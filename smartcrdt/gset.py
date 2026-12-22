@@ -57,6 +57,16 @@ class GSet(Generic[T]):
         result.merge(other)
         return result
 
+    # -- serialization -----------------------------------------------------
+
+    def to_dict(self) -> dict:
+        """Plain data for JSON. Elements must themselves be JSON types."""
+        return {"elements": sorted(self._elements, key=repr)}
+
+    @classmethod
+    def from_dict(cls, data: dict) -> GSet:
+        return cls(_elements=set(data["elements"]))
+
     # -- dunder ------------------------------------------------------------
 
     def __contains__(self, element: T) -> bool:

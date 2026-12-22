@@ -67,8 +67,11 @@ class LWWRegister(Generic[T]):
             self._value = other._value
             self._timestamp = other._timestamp
             self._node = other._node
-        elif other._timestamp == self._timestamp and other._node > self._node:
-            # Tie-break by node id (deterministic)
+        elif other._timestamp == self._timestamp and (
+            (other._node, repr(other._value)) > (self._node, repr(self._value))
+        ):
+            # Tie-break by node id, then by value: two writes in one clock tick,
+            # or by registers that were never given a node id, must still agree.
             self._value = other._value
             self._timestamp = other._timestamp
             self._node = other._node
