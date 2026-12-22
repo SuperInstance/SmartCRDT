@@ -341,7 +341,7 @@ export class MotionTracker {
   ): MotionResult {
     const timestamp = performance.now();
 
-    let globalMotion = { vx: 0, vy: 0 };
+    const globalMotion = { vx: 0, vy: 0 };
     let motionMagnitude = 0;
     const patterns: MotionPattern[] = [];
 

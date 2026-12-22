@@ -12,7 +12,7 @@
 
 import { describe, bench, beforeEach } from "vitest";
 import { CascadeRouter } from "@lsi/cascade";
-import { MockAdapter } from "./mocks/MockAdapter";
+import { MockAdapter } from "./mocks/MockAdapter.js";
 
 describe("@lsi/cascade Benchmarks", () => {
   let router: CascadeRouter;

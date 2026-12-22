@@ -11,6 +11,7 @@ import {
   ProgressBar,
   ProgressFormat,
 } from './index.js';
+import { formatBytes, formatProgress } from './progress.js';
 
 describe('Downloader', () => {
   let tempDir: string;
@@ -312,7 +313,6 @@ describe('Downloader', () => {
     });
 
     it('should format bytes correctly', () => {
-      const { formatBytes } = require('./progress.ts');
 
       expect(formatBytes(100)).toBe('100.0 B');
       expect(formatBytes(1024)).toBe('1.0 KB');
@@ -321,7 +321,6 @@ describe('Downloader', () => {
     });
 
     it('should format progress correctly', () => {
-      const { formatProgress } = require('./progress.ts');
 
       const progress = {
         component: 'test',

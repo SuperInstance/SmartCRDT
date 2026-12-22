@@ -39,7 +39,7 @@
 import {
   VisualPrivacyClassification,
   PrivacyElement,
-} from "./VisualPrivacyClassifier";
+} from "./VisualPrivacyClassifier.js";
 
 /**
  * Redaction result

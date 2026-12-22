@@ -6,6 +6,7 @@
 // @ts-ignore - Sharp is optional
 import type sharp from "sharp";
 import type { CollectedScreenshot, DatasetError } from "../types.js";
+import type { QualityFilterConfig, QualityIssue, QualityIssueType, QualityMetrics, QualityReport } from "../types.js";
 
 // Re-export types
 export type {

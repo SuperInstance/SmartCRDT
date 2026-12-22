@@ -7,7 +7,7 @@
  * @packageDocumentation
  */
 
-import { EmbeddingResult, EmbeddingServiceConfig } from "../OpenAIEmbeddingService";
+import { EmbeddingResult, EmbeddingServiceConfig } from "../OpenAIEmbeddingService.js";
 
 /**
  * Mock OpenAI API response structure

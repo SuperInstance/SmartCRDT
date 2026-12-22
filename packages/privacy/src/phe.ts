@@ -525,7 +525,7 @@ export class PHE {
       // Set low bit to ensure odd
       bufArray[bytes - 1] |= 0x01;
 
-      let candidate = BigInt('0x' + Buffer.from(bufArray).toString('hex'));
+      const candidate = BigInt('0x' + Buffer.from(bufArray).toString('hex'));
 
       // Ensure it's actually prime
       if (await this.isProbablyPrime(candidate)) {

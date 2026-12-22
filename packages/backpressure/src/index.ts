@@ -112,9 +112,6 @@ export {
 export function createBackpressureDetector(
   config?: Partial<import("./types.js").BackpressureDetectorConfig>
 ): BackpressureDetector {
-  const {
-    BackpressureDetector: Detector,
-  } = require("./BackpressureDetector.js");
   return new Detector(config);
 }
 
@@ -124,7 +121,6 @@ export function createBackpressureDetector(
 export function createFlowController(
   config?: Partial<import("./FlowController.js").FlowControllerOptions>
 ): FlowController {
-  const { FlowController: Controller } = require("./FlowController.js");
   return new Controller(config);
 }
 
@@ -135,7 +131,6 @@ export function createBufferManager(
   maxSize?: number,
   dropStrategy?: DropStrategy
 ): BufferManager {
-  const { BufferManager: Manager } = require("./BufferManager.js");
   return new Manager(maxSize, dropStrategy);
 }
 
@@ -143,7 +138,6 @@ export function createBufferManager(
  * Create a priority queue with default config
  */
 export function createPriorityQueue(maxSize?: number): PriorityQueue {
-  const { PriorityQueue: Queue } = require("./PriorityQueue.js");
   return new Queue(maxSize);
 }
 
@@ -153,7 +147,6 @@ export function createPriorityQueue(maxSize?: number): PriorityQueue {
 export function createAdaptiveThrottler(
   config?: Partial<ThrottleParams>
 ): AdaptiveThrottler {
-  const { AdaptiveThrottler: Throttler } = require("./AdaptiveThrottler.js");
   return new Throttler(config);
 }
 
@@ -163,7 +156,6 @@ export function createAdaptiveThrottler(
 export function createSlowClientDetector(
   config?: Partial<import("./SlowClientDetector.js").SlowClientDetectorOptions>
 ): SlowClientDetector {
-  const { SlowClientDetector: Detector } = require("./SlowClientDetector.js");
   return new Detector(config);
 }
 
@@ -174,6 +166,19 @@ import { BufferManager as _BufferManager } from "./BufferManager.js";
 import { PriorityQueue as _PriorityQueue } from "./PriorityQueue.js";
 import { AdaptiveThrottler as _AdaptiveThrottler } from "./AdaptiveThrottler.js";
 import { SlowClientDetector as _SlowClientDetector } from "./SlowClientDetector.js";
+import { AdaptiveThrottler } from "./AdaptiveThrottler.js";
+import { BackpressureDetector } from "./BackpressureDetector.js";
+import { BufferManager } from "./BufferManager.js";
+import { FlowController } from "./FlowController.js";
+import { PriorityQueue } from "./PriorityQueue.js";
+import { SlowClientDetector } from "./SlowClientDetector.js";
+import type { DropStrategy, ThrottleParams } from "./types.js";
+import { BackpressureDetector as Detector } from "./BackpressureDetector.js";
+import { FlowController as Controller } from "./FlowController.js";
+import { BufferManager as Manager } from "./BufferManager.js";
+import { PriorityQueue as Queue } from "./PriorityQueue.js";
+import { AdaptiveThrottler as Throttler } from "./AdaptiveThrottler.js";
+import { SlowClientDetector as Detector } from "./SlowClientDetector.js";
 
 export { BackpressureDetector as _BackpressureDetector };
 export { FlowController as _FlowController };

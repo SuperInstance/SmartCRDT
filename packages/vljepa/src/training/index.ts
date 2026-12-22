@@ -7,6 +7,11 @@
  * @module training
  */
 
+import { UIFineTuningStrategy } from "./FineTuning.js";
+import { JEPATrainingStrategy } from "./JEPATrainingStrategy.js";
+import { UIDataset } from "./UIDataset.js";
+import type { JEPATrainingConfig, UIFineTuningConfig } from "./types.js";
+
 // Types
 export type {
   TrainingComparison,

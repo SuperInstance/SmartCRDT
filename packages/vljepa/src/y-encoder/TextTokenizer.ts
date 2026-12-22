@@ -350,7 +350,7 @@ export class TextTokenizer {
     }
 
     // Preprocess text
-    let processed = this.preprocess(text);
+    const processed = this.preprocess(text);
 
     // Split into words
     const words = processed.split(/\s+/).filter(w => w.length > 0);

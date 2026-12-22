@@ -15,6 +15,7 @@ import { ThermalMonitor } from "./ThermalMonitor.js";
 import { ThrottlingDetector } from "./ThrottlingDetector.js";
 import { PowerManager } from "./PowerManager.js";
 import { PredictiveThermalModel } from "./PredictiveThermalModel.js";
+import { PowerTransitionReason, ThermalEventType, ThermalComponent, ThermalAction } from "@lsi/protocol";
 import type {
   IThermalManager,
   ThermalManagementConfig,
@@ -22,15 +23,11 @@ import type {
   PowerState,
   PowerState as PowerStateType,
   PowerStateTransition,
-  PowerTransitionReason,
   ThermalPrediction,
   ThermalEvent,
-  ThermalEventType,
-  ThermalComponent,
   ThrottlingDetectionResult,
   ThermalStatistics,
   PowerPolicy,
-  ThermalAction,
   WorkloadType,
 } from "@lsi/protocol";
 

@@ -343,7 +343,7 @@ describe('DownloadManager', () => {
   });
 
   describe('Utility Functions', () => {
-    it('should format bytes correctly', () => {
+    it('should format bytes correctly', async () => {
       const { formatBytes } = await import('./DownloadManager.js');
 
       expect(formatBytes(0)).toBe('0 Bytes');
@@ -352,7 +352,7 @@ describe('DownloadManager', () => {
       expect(formatBytes(1024 * 1024 * 1024)).toBe('1 GB');
     });
 
-    it('should format duration correctly', () => {
+    it('should format duration correctly', async () => {
       const { formatDuration } = await import('./DownloadManager.js');
 
       expect(formatDuration(30)).toBe('30s');

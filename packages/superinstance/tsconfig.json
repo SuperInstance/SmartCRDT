@@ -3,7 +3,9 @@
     "target": "ES2022",
     "module": "ES2022",
     "moduleResolution": "bundler",
-    "lib": ["ES2022"],
+    "lib": [
+      "ES2022"
+    ],
     "outDir": "./dist",
     "rootDir": "./src",
     "declaration": true,
@@ -15,19 +17,19 @@
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
-    "noEmit": false,
-    "composite": true,
-    "paths": {
-      "@lsi/privacy": ["../privacy/dist/index"],
-      "@lsi/protocol": ["../protocol/dist/index"],
-      "@lsi/core": ["../core/dist/index"],
-      "@lsi/cascade": ["../cascade/dist/index"]
-    }
+    "composite": true
   },
-  "include": ["src/**/*"],
+  "include": [
+    "src/**/*"
+  ],
   "exclude": [
     "node_modules",
     "dist",
     "**/*.test.ts"
+  ],
+  "references": [
+    {
+      "path": "../protocol"
+    }
   ]
 }

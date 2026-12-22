@@ -44,7 +44,7 @@ export {
   VisualPrivacyAnalyzer,
   createDefaultPrivacyPolicy,
   createStrictPrivacyPolicy,
-} from "./VisualPrivacyAnalyzer";
+} from "./VisualPrivacyAnalyzer.js";
 
 export {
   VisualDataType,
@@ -52,21 +52,21 @@ export {
   ProcessingLocation,
   PrivacyRiskLevel,
   VisualDataAction,
-} from "./VisualPrivacyAnalyzer";
+} from "./VisualPrivacyAnalyzer.js";
 
 export type {
   BoundingBox,
   VisualPrivacyPolicy,
   VisualPrivacyAnalysis,
   VisualPrivacyAnalyzerConfig,
-} from "./VisualPrivacyAnalyzer";
+} from "./VisualPrivacyAnalyzer.js";
 
 // On-Device Policy
 export {
   OnDevicePolicy,
   createStrictOnDevicePolicy,
   createBalancedOnDevicePolicy,
-} from "./OnDevicePolicy";
+} from "./OnDevicePolicy.js";
 
 export type {
   VLJEPAConfig,
@@ -74,34 +74,34 @@ export type {
   SanitizedEmbedding,
   DataLeakCheck,
   OnDevicePolicyConfig,
-} from "./OnDevicePolicy";
+} from "./OnDevicePolicy.js";
 
 // Visual PII Redaction
 export {
   VisualPIIRedactor,
   createDefaultRedactionConfig,
-} from "./VisualPIIRedaction";
+} from "./VisualPIIRedaction.js";
 
-export { RedactionStrategy } from "./VisualPIIRedaction";
+export { RedactionStrategy } from "./VisualPIIRedaction.js";
 
 export type {
   RedactionRegion,
   RedactionResult,
   VisualPIIRedactionConfig,
   RedactionQuality,
-} from "./VisualPIIRedaction";
+} from "./VisualPIIRedaction.js";
 
 // Visual Intent Encoder (Integration with existing privacy suite)
 export {
   VisualIntentEncoder,
   createDefaultVisualIntentEncoder,
-} from "./VisualIntentEncoder";
+} from "./VisualIntentEncoder.js";
 
 export type {
   VisualIntentEncoderConfig,
   VisualIntentResult,
   VisualEncodingOptions,
-} from "./VisualIntentEncoder";
+} from "./VisualIntentEncoder.js";
 
 // ============================================================================
 // NEW: Visual Privacy Layer (Round 20)
@@ -114,13 +114,13 @@ export {
   createConservativeClassifier,
   createBalancedClassifier,
   createPermissiveClassifier,
-} from "./VisualPrivacyClassifier";
+} from "./VisualPrivacyClassifier.js";
 
 export type {
   VisualPrivacyClassification,
   PrivacyElement,
   VisualPrivacyClassifierConfig,
-} from "./VisualPrivacyClassifier";
+} from "./VisualPrivacyClassifier.js";
 
 // Embedding Redaction Protocol
 export {
@@ -129,13 +129,13 @@ export {
   createBalancedRedaction,
   createPermissiveRedaction,
   calculateTradeoffMetrics,
-} from "./EmbeddingRedactionProtocol";
+} from "./EmbeddingRedactionProtocol.js";
 
 export type {
   RedactionResult,
   RedactionConfig,
   RehydrationResult,
-} from "./EmbeddingRedactionProtocol";
+} from "./EmbeddingRedactionProtocol.js";
 
 // On Device Processing Policy (Enhanced)
 export {
@@ -144,13 +144,13 @@ export {
   createStrictPolicy,
   createStandardPolicy,
   createPermissivePolicy,
-} from "./OnDeviceProcessingPolicy";
+} from "./OnDeviceProcessingPolicy.js";
 
 export type {
   PrivacyAuditEntry,
   ProcessingPolicyConfig,
   PolicyValidationResult,
-} from "./OnDeviceProcessingPolicy";
+} from "./OnDeviceProcessingPolicy.js";
 
 // Visual Privacy Firewall
 export {
@@ -158,7 +158,7 @@ export {
   createDefaultFirewall,
   createStrictFirewall,
   createPermissiveFirewall,
-} from "./VisualPrivacyFirewall";
+} from "./VisualPrivacyFirewall.js";
 
 export type {
   FirewallAction,
@@ -168,7 +168,7 @@ export type {
   QuarantineEntry,
   FirewallStats,
   VisualPrivacyFirewallConfig,
-} from "./VisualPrivacyFirewall";
+} from "./VisualPrivacyFirewall.js";
 
 // Intent Encoder Bridge (Unified Privacy)
 export {
@@ -176,11 +176,11 @@ export {
   createStandardBridge,
   createStrictBridge,
   createPermissiveBridge,
-} from "./IntentEncoderBridge";
+} from "./IntentEncoderBridge.js";
 
 export type {
   UnifiedPrivacyState,
   CoordinatedRedactionResult,
   PrivacyBudgetConfig,
   IntentEncoderBridgeConfig,
-} from "./IntentEncoderBridge";
+} from "./IntentEncoderBridge.js";

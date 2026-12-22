@@ -13,26 +13,26 @@
  */
 
 // PrivacyFilter exports
-export { PrivacyFilter } from "./PrivacyFilter";
-export { DataSensitivity, PIIType } from "./PrivacyFilter";
+export { PrivacyFilter } from "./PrivacyFilter.js";
+export { DataSensitivity, PIIType } from "./PrivacyFilter.js";
 export type {
   PrivacyFilterResult,
   PrivacyFilterConfig,
   PIIDetection,
-} from "./PrivacyFilter";
+} from "./PrivacyFilter.js";
 
 // ShadowLogger exports
-export { ShadowLogger, createShadowLogger } from "./ShadowLogger";
+export { ShadowLogger, createShadowLogger } from "./ShadowLogger.js";
 export type {
   ShadowLogEntry,
   ShadowLoggerStats,
   ShadowLoggerConfig,
-} from "./ShadowLogger";
+} from "./ShadowLogger.js";
 
 // PreferencePairGenerator exports
 export {
   PreferencePairGenerator,
   generatePreferencePairs,
   exportForORPO,
-} from "./PreferencePairGenerator";
-export type { PreferencePair } from "./PreferencePairGenerator";
+} from "./PreferencePairGenerator.js";
+export type { PreferencePair } from "./PreferencePairGenerator.js";

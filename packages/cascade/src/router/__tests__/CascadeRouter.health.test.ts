@@ -12,6 +12,7 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import { CascadeRouter } from "../CascadeRouter";
 import type { RouterConfig } from "../../types";
 import type { OllamaHealthCheckResult } from "@lsi/protocol";
+import { createOllamaHealthChecker } from "../../health/OllamaHealthChecker.js";
 
 // Mock OllamaHealthChecker
 vi.mock("../../health/OllamaHealthChecker", () => ({
@@ -85,7 +86,6 @@ describe("CascadeRouter Health Integration", () => {
     vi.clearAllMocks();
 
     // Import after mocking
-    const { createOllamaHealthChecker } = require("../../health/OllamaHealthChecker");
     mockHealthChecker = createOllamaHealthChecker();
 
     router = new CascadeRouter({

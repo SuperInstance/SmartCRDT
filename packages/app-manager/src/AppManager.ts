@@ -55,11 +55,14 @@ const STATE_FILENAME = "app-state.json";
  * Manages app lifecycle including pull, run, enhance, and remove operations.
  */
 export class AppManager {
-  private registry: ComponentRegistry;
+  /** Given, or the global registry once initialize() has run. */
+  private registry!: ComponentRegistry;
   private appsPath: string;
 
   constructor(registry?: ComponentRegistry) {
-    this.registry = registry;
+    if (registry) {
+      this.registry = registry;
+    }
     this.appsPath = path.join(
       process.env.HOME || process.env.USERPROFILE || "~",
       ".aequor",
@@ -348,10 +351,14 @@ export class AppManager {
     try {
       // Load app manifest
       const manifest = await this.loadAppManifest(appName);
+      const appState = await this.getAppState(appName);
+      if (!appState) {
+        throw new Error(`App is not installed: ${appName}`);
+      }
 
       if (!manifest.advanced_components || manifest.advanced_components.length === 0) {
         spinner.warn(chalk.yellow(`No advanced components available for: ${appName}`));
-        return await this.getAppState(appName);
+        return appState;
       }
 
       // Filter components to add
@@ -361,7 +368,7 @@ export class AppManager {
 
       if (componentsToAdd.length === 0) {
         spinner.warn(chalk.yellow(`No matching advanced components found`));
-        return await this.getAppState(appName);
+        return appState;
       }
 
       // Preview changes
@@ -373,7 +380,7 @@ export class AppManager {
             console.log(chalk.gray(`    ${component.description}`));
           }
         }
-        return await this.getAppState(appName);
+        return appState;
       }
 
       // Install advanced components
@@ -388,22 +395,19 @@ export class AppManager {
       }
 
       // Update app state
-      const appState = await this.getAppState(appName);
-      if (appState) {
-        for (const component of componentsToAdd) {
-          const installed = await this.registry.info(component.name);
-          appState.components.push({
-            name: component.name,
-            version: installed.current_version || installed.latest_version,
-            status: "resolved",
-            advanced: true,
-            path: "", // Will be filled by registry
-          });
-        }
-
-        const statePath = path.join(appState.path, STATE_FILENAME);
-        await fs.writeFile(statePath, JSON.stringify(appState, null, 2), "utf-8");
+      for (const component of componentsToAdd) {
+        const installed = await this.registry.info(component.name);
+        appState.components.push({
+          name: component.name,
+          version: installed.current_version || installed.latest_version,
+          status: "resolved",
+          advanced: true,
+          path: "", // Will be filled by registry
+        });
       }
+
+      const statePath = path.join(appState.path, STATE_FILENAME);
+      await fs.writeFile(statePath, JSON.stringify(appState, null, 2), "utf-8");
 
       spinner.succeed(
         chalk.green(`Enhanced app with ${componentsToAdd.length} advanced component(s):`)

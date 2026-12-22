@@ -753,7 +753,7 @@ export class KnowledgeGraphBuilder {
     const stats: GraphStatistics = {};
 
     // Calculate max depth (longest path)
-    let maxDepth = 0;
+    const maxDepth = 0;
     for (const nodeId of this.graph.nodes.keys()) {
       const result = this.dfs({ from: nodeId, to: nodeId });
       // Note: This is a simplification; real max depth requires more complex algorithm

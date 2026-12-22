@@ -607,7 +607,7 @@ export class SecureAggregator {
     const startTime = Date.now();
 
     // Step 1: Apply pairwise masking (optional)
-    let maskedParameters = [...parameters];
+    const maskedParameters = [...parameters];
     const doubleMaskCorrection: number[] = new Array(parameters.length).fill(0);
 
     if (this.config.enablePairwiseMasking) {
@@ -722,7 +722,7 @@ export class SecureAggregator {
     }
 
     // Step 1: Reconstruct aggregate from shares
-    let parameters = this.secretSharing.reconstructVector(aggregatedShares);
+    const parameters = this.secretSharing.reconstructVector(aggregatedShares);
 
     // Step 2: Remove double-masking corrections if present
     if (this.config.enablePairwiseMasking && doubleMaskCorrections) {

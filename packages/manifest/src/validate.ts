@@ -22,7 +22,7 @@ import type {
   TestSpec,
   ValidationResult,
   ValidationError,
-} from './types';
+} from './types.js';
 
 import {
   PATTERNS,
@@ -30,7 +30,7 @@ import {
   LANGUAGE_RUNTIMES,
   NATIVE_TYPES,
   DEFAULTS,
-} from './types';
+} from './types.js';
 
 /**
  * Validate a component manifest

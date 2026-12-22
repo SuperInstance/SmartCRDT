@@ -180,6 +180,12 @@ import type {
   ScheduleOptions,
   DiffOptions,
 } from "./types.js";
+import { ChunkScheduler } from "./ChunkScheduler.js";
+import { DiffEngine } from "./DiffEngine.js";
+import { ProgressiveRenderer } from "./ProgressiveRenderer.js";
+import { SSEStreamer } from "./SSEStreamer.js";
+import { A2UIProgressiveConverter } from "./a2ui.js";
+import { VisualFeedbackManager } from "./visual.js";
 
 // ============================================================================
 // UTILITY FUNCTIONS

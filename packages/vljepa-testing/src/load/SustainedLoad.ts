@@ -117,7 +117,7 @@ export class SustainedLoad {
 
     const results = await Promise.all(batchPromises);
 
-    let total = results.length;
+    const total = results.length;
     let successful = 0;
     let failed = 0;
 

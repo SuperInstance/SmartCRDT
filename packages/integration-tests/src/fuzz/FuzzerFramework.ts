@@ -22,6 +22,7 @@ import {
   readdirSync,
 } from "fs";
 import { join } from "path";
+import { test } from "vitest";
 
 // ============================================================================
 // TYPES AND INTERFACES
@@ -693,7 +694,6 @@ export function registerFuzz(
   targetFn: FuzzTargetFn,
   config: FuzzConfig = {}
 ): void {
-  const { test } = require("vitest");
 
   test(`Fuzz: ${name}`, async () => {
     const result = await fuzz(name, targetFn, config);

@@ -78,14 +78,16 @@ async function executePrivacy(
     // Analyze query
     const filterResult = await privacyFilter.filter(query, "");
     const sensitivity = filterResult.sensitivity;
+    // The types only: the matches themselves are what must not be repeated.
+    const piiTypes = [...new Set(filterResult.detectedPII.map(pii => pii.type))];
 
     if (_options.format === "json") {
       // JSON output
       const result: Record<string, unknown> = {
         query,
         sensitivity,
-        confidence: filterResult.confidence ?? 0,
-        piiDetected: filterResult.detectedPII ?? [],
+        reason: filterResult.reason,
+        piiDetected: piiTypes,
       };
 
       if (_options.encode) {
@@ -115,14 +117,14 @@ async function executePrivacy(
         `${chalk.cyan("Privacy Classification:")} ${sensitivityBadge}`
       );
       console.log(
-        `${chalk.cyan("Confidence:")} ${(filterResult.confidence ? filterResult.confidence * 100 : 0).toFixed(1)}%`
+        `${chalk.cyan("Reason:")} ${filterResult.reason}`
       );
       logger.blank();
 
       // PII detection
-      if (filterResult.detectedPII && filterResult.detectedPII.length > 0) {
+      if (piiTypes.length > 0) {
         console.log(chalk.yellow("Detected PII:"));
-        for (const pii of filterResult.detectedPII) {
+        for (const pii of piiTypes) {
           console.log(`  ${chalk.red("•")} ${pii} (${getPiiDescription(pii)})`);
         }
         logger.blank();
@@ -131,7 +133,7 @@ async function executePrivacy(
       // Recommendation
       const recommendation = getRecommendation(
         sensitivity,
-        filterResult.detectedPII ?? []
+        piiTypes
       );
       console.log(
         `${chalk.cyan("Recommendation:")} ${chalk.bold(recommendation.strategy)}`
@@ -193,7 +195,7 @@ async function executePrivacy(
           logger.warn(`Encoding failed: ${(encodeError as Error).message}`);
           logger.info("Intent encoding requires OpenAI API key. Set it with:");
           console.log(
-            `  ${chalk.cyan("aequor _config --set backend.cloud.apiKey <key>")}`
+            `  ${chalk.cyan("aequor config set backend.cloud.apiKey <key>")}`
           );
         }
         logger.blank();
@@ -283,18 +285,19 @@ function getSensitivityDescription(sensitivity: DataSensitivity): string {
  */
 function getPiiDescription(pii: PIIType): string {
   const descriptions: Record<PIIType, string> = {
-    [PIIType.EMAIL_ADDRESS]: "Email address",
-    [PIIType.PHONE_NUMBER]: "Phone number",
+    [PIIType.EMAIL]: "Email address",
+    [PIIType.PHONE]: "Phone number",
     [PIIType.SSN]: "Social Security Number",
+    [PIIType.PASSWORD]: "Password",
     [PIIType.CREDIT_CARD]: "Credit card number",
-    [PIIType.DATE_OF_BIRTH]: "Date of birth",
+    [PIIType.NAME]: "Name",
     [PIIType.ADDRESS]: "Physical address",
-    [PIIType.PASSPORT_NUMBER]: "Passport number",
-    [PIIType.DRIVER_LICENSE]: "Driver's license number",
+    [PIIType.API_KEY]: "API key",
     [PIIType.BANK_ACCOUNT]: "Bank account number",
+    [PIIType.MEDICAL_RECORD]: "Medical record number",
+    [PIIType.HEALTH_ID]: "Health ID",
     [PIIType.IP_ADDRESS]: "IP address",
     [PIIType.URL]: "URL with sensitive info",
-    [PIIType.OTHER]: "Other PII",
   };
   return descriptions[pii] || "Unknown";
 }
@@ -330,7 +333,7 @@ function getRecommendation(
     default:
       return {
         strategy: chalk.grey("UNKNOWN"),
-        reason: "Unable to classify privacy _level.",
+        reason: "Unable to classify privacy level.",
       };
   }
 }

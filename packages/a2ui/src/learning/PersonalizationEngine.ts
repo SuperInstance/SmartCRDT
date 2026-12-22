@@ -544,7 +544,7 @@ export class PersonalizationEngine {
           result.layout.padding = spacing.padding;
         }
         if (result.components) {
-          let { components } = this.reorderComponents(
+          const { components } = this.reorderComponents(
             result.components,
             profile
           );

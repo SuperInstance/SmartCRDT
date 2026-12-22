@@ -20,7 +20,7 @@ import type {
   PIIType,
   PrivacyLevel
 } from "@lsi/protocol";
-import type { AuditLogFilter } from "./AuditLogger";
+import type { AuditLogFilter } from "./AuditLogger.js";
 
 const pipelineAsync = promisify(pipeline);
 

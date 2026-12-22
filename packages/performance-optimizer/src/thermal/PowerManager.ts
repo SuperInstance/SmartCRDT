@@ -9,17 +9,8 @@
  */
 
 import { EventEmitter } from "events";
-import type {
-  PowerState,
-  PowerReading,
-  PowerState as PowerStateType,
-  PowerPolicy,
-  PowerStateTransition,
-  PowerTransitionReason,
-  ThermalComponent,
-  ThermalStatus,
-  WorkloadCharacteristics,
-} from "@lsi/protocol";
+import { PowerState, PowerPolicy, PowerTransitionReason, ThermalComponent, ThermalStatus } from "@lsi/protocol";
+import type { PowerReading, PowerState as PowerStateType, PowerStateTransition, WorkloadCharacteristics } from "@lsi/protocol";
 
 /**
  * Power state configuration

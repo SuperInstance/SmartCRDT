@@ -569,8 +569,8 @@ export class MemoryManager {
     const startTime = Date.now();
 
     const beforeStats = this.getMemoryStats();
-    let movedBuffers = 0;
-    let copiedBytes = 0;
+    const movedBuffers = 0;
+    const copiedBytes = 0;
 
     // For each pool, compact allocations
     for (const pool of this.pools.values()) {
@@ -622,7 +622,7 @@ export class MemoryManager {
    */
   garbageCollect(): GCResult {
     const startTime = Date.now();
-    let collectedCount = 0;
+    const collectedCount = 0;
     let freedBytes = 0;
     let poolsReleased = 0;
 
@@ -640,10 +640,6 @@ export class MemoryManager {
     }
 
     const duration = Date.now() - startTime;
-
-      poolsReleased,
-      duration,
-    });
 
     return {
       collectedCount,

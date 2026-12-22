@@ -502,7 +502,13 @@ export class DependencyResolver {
     const resolved = new Map<string, string>();
     const conflicts: Conflict[] = [];
     const warnings: string[] = [];
-    const backtrackStack: BacktrackPoint[] = [];
+    const startTime = Date.now();
+    const stepsBefore = this.stats.backtrackingSteps;
+    const metadata = () => ({
+      componentsResolved: resolved.size,
+      backtrackingSteps: this.stats.backtrackingSteps - stepsBefore,
+      resolutionTime: Date.now() - startTime,
+    });
 
     const resolveComponent = async (componentName: string): Promise<boolean> => {
       // Skip if already resolved
@@ -594,6 +600,7 @@ export class DependencyResolver {
           components: resolved,
           conflicts,
           warnings,
+          metadata: metadata(),
         };
       }
     }
@@ -603,6 +610,7 @@ export class DependencyResolver {
       components: resolved,
       conflicts: [],
       warnings,
+      metadata: metadata(),
     };
   }
 

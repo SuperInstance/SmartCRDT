@@ -11,6 +11,7 @@ import type {
   ScaleManagerConfig,
   WorkerPoolState,
 } from "../types.js";
+import type { ScaleDirection } from "../types.js";
 
 /**
  * Threshold strategy configuration

@@ -26,7 +26,7 @@ import {
   deserializePrivateKey,
   serializeEncryptedEmbedding,
   deserializeEncryptedEmbedding,
-} from "../phe";
+} from "../phe.js";
 
 /**
  * Validation result

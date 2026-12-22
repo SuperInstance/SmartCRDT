@@ -8,4 +8,4 @@ export {
   MotivationSessionContext,
   SimpleSessionContext,
   MotivationDetector,
-} from "./MotivationEncoder";
+} from "./MotivationEncoder.js";

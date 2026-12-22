@@ -594,7 +594,7 @@ export class SecurityManager {
     }
 
     // Check for state tampering by comparing with previous hashes
-    let tamperingDetected = tamperingDetails.length > 0;
+    const tamperingDetected = tamperingDetails.length > 0;
     let previousHash: string | undefined;
 
     if (this.stateHashHistory.length > 0) {

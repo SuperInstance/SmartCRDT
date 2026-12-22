@@ -227,8 +227,8 @@ export class TutorialSystem {
           ]);
 
           if (run.run) {
+            const spinner = ora('Running command...').start();
             try {
-              const spinner = ora('Running command...').start();
               const output = execSync(step.command, { encoding: 'utf-8', cwd: process.cwd() });
               spinner.succeed('Command completed');
               console.log(output);

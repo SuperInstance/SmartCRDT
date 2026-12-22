@@ -605,9 +605,9 @@ export class CacheInvalidator {
   ): ProtocolInvalidationResult {
     const startTime = Date.now();
     const entries: ProtocolInvalidationEntry[] = [];
-    let count = 0;
-    let skipped = 0;
-    let examined = 0;
+    const count = 0;
+    const skipped = 0;
+    const examined = 0;
 
     const now = Date.now();
     const changedKeys = config.changedKeys;

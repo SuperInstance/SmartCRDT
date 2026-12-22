@@ -204,7 +204,7 @@ describe('PriorityQueue', () => {
   });
 
   describe('getExpiredRequests', () => {
-    it('should identify expired requests', () => {
+    it('should identify expired requests', async () => {
       const shortQueue = new PriorityQueue(100, 100);
 
       shortQueue.enqueue(createMockRequest('req-1', 'normal', 1));

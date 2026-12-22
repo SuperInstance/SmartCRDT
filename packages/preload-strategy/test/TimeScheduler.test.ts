@@ -173,7 +173,7 @@ describe('TimeScheduler', () => {
       expect(updated).toBe(false);
     });
 
-    it('should update timestamp on modification', () => {
+    it('should update timestamp on modification', async () => {
       const scheduleId = scheduler.addSchedule({
         moduleName: 'test-module',
         cron: '0 * * * *',

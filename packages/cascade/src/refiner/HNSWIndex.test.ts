@@ -476,7 +476,7 @@ describe("HNSWIndex", () => {
           autoTuneIndex.addVector(`vec_${i}`, vector);
         }
 
-        let metrics1 = autoTuneIndex.getMetrics();
+        const metrics1 = autoTuneIndex.getMetrics();
         expect(metrics1.lastAutoTune).toBeUndefined();
 
         // Add one more to trigger auto-tuning

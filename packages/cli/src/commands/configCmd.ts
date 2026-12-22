@@ -11,14 +11,14 @@ import { configManager } from "../config/manager.js";
  * Create _config command
  */
 export function createConfigCommand(): Command {
-  const cmd = new Command("_config");
+  const cmd = new Command("config");
 
   cmd
     .description("Manage Aequor configuration")
     .argument("[action]", "Action to perform", "get")
     .argument("[key]", "Configuration key (e.g., backend.localUrl)")
     .argument("[value]", "Configuration value (for set action)")
-    .option("-e, --edit", "Open _config in editor")
+    .option("-e, --edit", "Open config in editor")
     .option("--reset", "Reset configuration to defaults")
     .option("--show", "Show current configuration")
     .action(
@@ -107,8 +107,8 @@ async function executeConfigCommand(
 async function getConfigValue(key: string): Promise<void> {
   if (!key) {
     logger.error("Configuration key is required");
-    logger.info("Usage: aequor _config get <key>");
-    logger.info("Example: aequor _config get backend.localUrl");
+    logger.info("Usage: aequor config get <key>");
+    logger.info("Example: aequor config get backend.localUrl");
     process.exit(1);
   }
 
@@ -133,9 +133,9 @@ async function getConfigValue(key: string): Promise<void> {
 async function setConfigValue(key: string, value: string): Promise<void> {
   if (!key) {
     logger.error("Configuration key is required");
-    logger.info("Usage: aequor _config set <key> <value>");
+    logger.info("Usage: aequor config set <key> <value>");
     logger.info(
-      "Example: aequor _config set backend.localUrl http://localhost:11434"
+      "Example: aequor config set backend.localUrl http://localhost:11434"
     );
     process.exit(1);
   }
@@ -165,7 +165,7 @@ async function setConfigValue(key: string, value: string): Promise<void> {
 async function deleteConfigValue(key: string): Promise<void> {
   if (!key) {
     logger.error("Configuration key is required");
-    logger.info("Usage: aequor _config delete <key>");
+    logger.info("Usage: aequor config delete <key>");
     process.exit(1);
   }
 

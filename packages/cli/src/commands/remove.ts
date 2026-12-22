@@ -13,7 +13,7 @@ import {
   CliError,
 } from '../utils/errors.js';
 import chalk from 'chalk';
-import * as inquirer from 'inquirer';
+import inquirer from 'inquirer';
 
 // ============================================================================
 // REMOVE OPTIONS

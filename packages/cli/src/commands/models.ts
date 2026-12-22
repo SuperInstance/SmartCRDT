@@ -181,7 +181,7 @@ function outputTextModels(
   // Help text
   console.log(chalk.grey("Tips:"));
   console.log(
-    `  ${chalk.grey("•")} Set default model: ${chalk.cyan("aequor _config set defaultModel <model>")}`
+    `  ${chalk.grey("•")} Set default model: ${chalk.cyan("aequor config set defaultModel <model>")}`
   );
   console.log(
     `  ${chalk.grey("•")} Pull new model: ${chalk.cyan("ollama pull <model>")}`

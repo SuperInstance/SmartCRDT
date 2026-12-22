@@ -734,7 +734,7 @@ export class EmbeddingOps {
 
     for (let dim = 0; dim < targetDim; dim++) {
       // Power iteration
-      let eigenvector = new Float32Array(D);
+      const eigenvector = new Float32Array(D);
       eigenvector[0] = 1; // Initial guess
 
       const iterations = 100;

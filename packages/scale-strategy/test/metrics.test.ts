@@ -429,7 +429,7 @@ describe('CustomMetric', () => {
 
 describe('createGaugeMetric', () => {
   it('should create gauge metric', async () => {
-    let value = 50;
+    const value = 50;
 
     const metric = createGaugeMetric('test_gauge', () => value, {
       thresholdUp: 80,

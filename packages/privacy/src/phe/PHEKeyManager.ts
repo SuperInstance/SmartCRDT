@@ -24,7 +24,7 @@
  */
 
 import { randomBytes } from "crypto";
-import { PHE, PaillierKeyPair, PaillierPublicKey, PaillierPrivateKey } from "../phe";
+import { PHE, PaillierKeyPair, PaillierPublicKey, PaillierPrivateKey } from "../phe.js";
 
 /**
  * Key size options for Paillier encryption

@@ -25,9 +25,12 @@
  * ```
  */
 
-export { MetricsCollector } from "./MetricsCollector";
-export { MetricsStore, RedisMetricsStore } from "./MetricsStore";
-export { MetricsServer } from "./MetricsServer";
+import { MetricsCollector } from "./MetricsCollector.js";
+import { MetricsServer } from "./MetricsServer.js";
+
+export { MetricsCollector } from "./MetricsCollector.js";
+export { MetricsStore, RedisMetricsStore } from "./MetricsStore.js";
+export { MetricsServer } from "./MetricsServer.js";
 
 export type {
   // Core types
@@ -63,7 +66,7 @@ export type {
   // Alerts
   AlertRule,
   Alert,
-} from "./types";
+} from "./types.js";
 
 /**
  * Create a configured metrics collector
@@ -71,7 +74,6 @@ export type {
 export function createMetricsCollector(
   config?: Partial<import("./types.js").MetricsConfig>
 ): import("./MetricsCollector.js").MetricsCollector {
-  const { MetricsCollector } = require("./MetricsCollector.js");
   return new MetricsCollector(config);
 }
 
@@ -82,6 +84,5 @@ export function createMetricsServer(
   collector: import("./MetricsCollector.js").MetricsCollector,
   config?: Partial<import("./types.js").MetricsConfig>
 ): import("./MetricsServer.js").MetricsServer {
-  const { MetricsServer } = require("./MetricsServer.js");
   return new MetricsServer(collector, config);
 }

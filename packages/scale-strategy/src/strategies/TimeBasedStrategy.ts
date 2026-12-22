@@ -12,6 +12,7 @@ import type {
   WorkerPoolState,
   TimeBasedSchedule,
 } from "../types.js";
+import type { ScaleDirection } from "../types.js";
 
 /**
  * Time-based strategy configuration

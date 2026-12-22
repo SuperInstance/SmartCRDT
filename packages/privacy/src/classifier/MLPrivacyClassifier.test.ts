@@ -442,7 +442,7 @@ describe('MLPrivacyClassifier', () => {
       ];
 
       let correct = 0;
-      let total = testCases.length;
+      const total = testCases.length;
 
       for (const testCase of testCases) {
         const detected = await classifier.detectPII(testCase.text);
@@ -463,7 +463,7 @@ describe('MLPrivacyClassifier', () => {
       ];
 
       let correct = 0;
-      let total = testCases.length;
+      const total = testCases.length;
 
       for (const testCase of testCases) {
         const result = await classifier.classify(testCase.text);

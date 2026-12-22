@@ -4,6 +4,12 @@
  * Benchmark entry point - exports all benchmark suites and utilities.
  */
 
+import { runCacheBenchmarks } from "./CacheBenchmarks.js";
+import { runIntegrationBenchmarks } from "./IntegrationBenchmarks.js";
+import { runPrivacyBenchmarks } from "./PrivacyBenchmarks.js";
+import { runProtocolBenchmarks } from "./ProtocolBenchmarks.js";
+import { runTrainingBenchmarks } from "./TrainingBenchmarks.js";
+
 // Core utilities
 export {
   createTracker,

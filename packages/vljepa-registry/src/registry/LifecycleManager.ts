@@ -10,6 +10,7 @@ import type {
   RegisteredModel,
   TransitionCondition,
 } from "../types.js";
+import type { ModelVersion } from "../types.js";
 
 /**
  * Lifecycle manager for model stage management

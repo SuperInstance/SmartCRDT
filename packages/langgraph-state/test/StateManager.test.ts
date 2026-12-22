@@ -172,14 +172,14 @@ describe('AdvancedStateManager', () => {
       expect(() => manager.createBranch('feature')).toThrow();
     });
 
-    it('should switch to branch', () => {
+    it('should switch to branch', async () => {
       manager.createBranch('feature');
-      manager.switchBranch('feature');
+      await manager.switchBranch('feature');
       expect(manager.currentBranch).toBe('feature');
     });
 
-    it('should throw for missing branch', () => {
-      expect(() => manager.switchBranch('missing')).toThrow();
+    it('should throw for missing branch', async () => {
+      await expect(manager.switchBranch('missing')).rejects.toThrow();
     });
   });
 

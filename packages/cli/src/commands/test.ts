@@ -200,7 +200,7 @@ async function testCloudBackend(): Promise<TestResult> {
         duration: Date.now() - startTime,
         message: "No API key configured",
         details:
-          "Set API key with: aequor _config set backend.cloud.apiKey <key>",
+          "Set API key with: aequor config set backend.cloud.apiKey <key>",
       };
     }
 

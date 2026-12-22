@@ -13,6 +13,7 @@ import {
   StateSerializer,
   Compression,
 } from '../src/index.js';
+import { MultiModalQuery } from '../src/query/MultiModalQuery.js';
 
 describe('HybridIndex Tests', () => {
   let index: HybridIndex;

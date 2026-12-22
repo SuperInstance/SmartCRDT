@@ -79,7 +79,7 @@ export async function listCommand(options: ListOptions = {}): Promise<void> {
 /**
  * Format as table
  */
-function formatTable(components: any[], verbose: boolean, installedOnly: boolean): void {
+function formatTable(components: any[], verbose?: boolean, installedOnly?: boolean): void {
   if (components.length === 0) {
     console.log(chalk.yellow('No components found.'));
     return;
@@ -91,9 +91,9 @@ function formatTable(components: any[], verbose: boolean, installedOnly: boolean
       chalk.cyan('Name'),
       chalk.cyan('Version'),
       chalk.cyan('Type'),
-      ...[verbose ? chalk.cyan('Size') : []],
-      ...[!installedOnly ? chalk.cyan('Status') : []],
-    ].filter(Boolean),
+      ...(verbose ? [chalk.cyan('Size')] : []),
+      ...(!installedOnly ? [chalk.cyan('Status')] : []),
+    ],
     style: {
       head: [],
       border: ['gray'],

@@ -20,6 +20,7 @@ export {
 export type {
   ComponentStatus,
   ComponentState,
+  RunOptions,
   DownloadProgress,
   VerificationResult,
   RepairResult,

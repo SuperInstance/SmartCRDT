@@ -21,6 +21,7 @@ import {
   HITLCheckpointManager,
   createHITLCheckpointManager,
 } from "../checkpoints/HITLCheckpoint.js";
+import { serializeAgentState, deserializeAgentState, createStateDiff, validateAgentState } from "../state/VLJEPAAgentState.js";
 
 describe("VL-JEPA Integration Tests", () => {
   describe("End-to-End Bridge Workflow", () => {
@@ -234,11 +235,6 @@ describe("VL-JEPA Integration Tests", () => {
 
   describe("State Serialization", () => {
     it("should serialize and deserialize agent state", () => {
-      const {
-        serializeAgentState,
-        deserializeAgentState,
-        VLJEPAAgentStateManager,
-      } = require("../state/VLJEPAAgentState.js");
 
       const manager = new VLJEPAAgentStateManager();
       const state = manager.getState();
@@ -251,10 +247,6 @@ describe("VL-JEPA Integration Tests", () => {
     });
 
     it("should create state diff", () => {
-      const {
-        createStateDiff,
-        VLJEPAAgentStateManager,
-      } = require("../state/VLJEPAAgentState.js");
 
       const manager = new VLJEPAAgentStateManager();
       const before = manager.getState();
@@ -270,10 +262,6 @@ describe("VL-JEPA Integration Tests", () => {
     });
 
     it("should validate agent state", () => {
-      const {
-        validateAgentState,
-        VLJEPAAgentStateManager,
-      } = require("../state/VLJEPAAgentState.js");
 
       const manager = new VLJEPAAgentStateManager();
       const state = manager.getState();

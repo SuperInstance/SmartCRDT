@@ -245,6 +245,10 @@ async function handleUpdate(name: string | undefined, options: any): Promise<voi
   if (options.check || options['check-only']) {
     await checkUpdatesCommand(name || undefined);
   } else if (options.rollback) {
+    if (!name) {
+      console.error(chalk.red('Error: --rollback needs a component name'));
+      process.exit(1);
+    }
     const targetVersion = typeof options.rollback === 'string' ? options.rollback : undefined;
     await rollbackCommand(name, targetVersion);
   } else if (options.all) {

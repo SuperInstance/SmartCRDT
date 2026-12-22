@@ -160,7 +160,7 @@ export class PredictiveLoader {
     const probability = this.calculateUsageProbability(pattern, now);
     const predictedTime = this.predictNextUseTime(pattern, now);
 
-    let reason = this.getReason(pattern, probability);
+    const reason = this.getReason(pattern, probability);
 
     return {
       image_ref: imageRef,

@@ -29,10 +29,7 @@ import {
   SemanticPIIRedactor,
   RedactionStrategy
 } from "@lsi/privacy/src/redaction/index.js";
-import type {
-  PIIType,
-  PrivacyLevel,
-} from "@lsi/protocol";
+import { PIIType, PrivacyLevel } from "@lsi/protocol";
 
 /**
  * Attack payload database

@@ -16,7 +16,7 @@ import type {
   RealtimeBenchmark,
   CachingMetrics,
   BenchmarkSuiteResults,
-} from "./types";
+} from "./types.js";
 
 /**
  * VL-JEPA Benchmark Suite

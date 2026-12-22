@@ -17,9 +17,9 @@
  */
 
 import { IntentEncoder, IntentVector } from "@lsi/privacy/intention";
-import { VisualPrivacyClassification } from "./VisualPrivacyClassifier";
-import { RedactionResult } from "./EmbeddingRedactionProtocol";
-import { ProcessingLocation } from "./VisualPrivacyAnalyzer";
+import { VisualPrivacyClassification } from "./VisualPrivacyClassifier.js";
+import { RedactionResult } from "./EmbeddingRedactionProtocol.js";
+import { ProcessingLocation } from "./VisualPrivacyAnalyzer.js";
 
 /**
  * Unified privacy state across text and visual modalities

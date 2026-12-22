@@ -23,7 +23,7 @@ export class SmartEviction {
 
   constructor(
     maxMemory: number,
-    private strategy: EvictionStrategy = 'lru'
+    private strategy: EvictionStrategy = EvictionStrategy.LRU
   ) {
     this.maxMemory = maxMemory;
   }
@@ -146,21 +146,27 @@ export class SmartEviction {
     const entries = Array.from(this.cache.values());
 
     switch (this.strategy) {
+      case EvictionStrategy.LRU:
         // Least recently used first
         return entries.sort((a, b) => a.lastAccess - b.lastAccess);
 
+      case EvictionStrategy.LFU:
         // Least frequently used first
         return entries.sort((a, b) => a.accessCount - b.accessCount);
 
+      case EvictionStrategy.FIFO:
         // Oldest first
         return entries.sort((a, b) => a.createdAt - b.createdAt);
 
+      case EvictionStrategy.Priority:
         // Lowest priority first
         return entries.sort((a, b) => a.priority - b.priority);
 
+      case EvictionStrategy.Size:
         // Largest first
         return entries.sort((a, b) => b.size - a.size);
 
+      case EvictionStrategy.Random:
         // Random order
         return entries.sort(() => Math.random() - 0.5);
 
@@ -210,6 +216,7 @@ export class SmartEviction {
   /**
    * Set eviction strategy
    */
+  setStrategy(strategy: EvictionStrategy): void {
     this.strategy = strategy;
   }
 

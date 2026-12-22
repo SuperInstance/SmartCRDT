@@ -12,8 +12,8 @@ describe('Shadow Logging Integration Test Suite', () => {
   let orpoLearner: ORPOLearner;
   let hypothesisGenerator: HypothesisGenerator;
   let experienceReplayer: ExperienceReplayer;
-  let logPath = '/tmp/shadow-logs.json';
-  let logDir = '/tmp/shadow-logs/';
+  const logPath = '/tmp/shadow-logs.json';
+  const logDir = '/tmp/shadow-logs/';
 
   beforeAll(async () => {
     // Initialize all components

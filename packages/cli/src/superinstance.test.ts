@@ -7,6 +7,10 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { Command } from 'commander';
 import { createProgram } from './superinstance.js';
+import { getGlobalRegistry } from '@lsi/registry';
+import { ConfigManager } from '@lsi/config';
+import { ComponentManager } from '@lsi/manager';
+import { DependencyResolver } from '@lsi/resolver';
 
 // Mock dependencies
 vi.mock('@lsi/registry', () => ({
@@ -238,22 +242,18 @@ describe('SuperInstance CLI', () => {
 
   describe('Integration with Dependencies', () => {
     it('should import from @lsi/registry', () => {
-      const { getGlobalRegistry } = require('@lsi/registry');
       expect(getGlobalRegistry).toBeDefined();
     });
 
     it('should import from @lsi/config', () => {
-      const { ConfigManager } = require('@lsi/config');
       expect(ConfigManager).toBeDefined();
     });
 
     it('should import from @lsi/manager', () => {
-      const { ComponentManager } = require('@lsi/manager');
       expect(ComponentManager).toBeDefined();
     });
 
     it('should import from @lsi/resolver', () => {
-      const { DependencyResolver } = require('@lsi/resolver');
       expect(DependencyResolver).toBeDefined();
     });
   });

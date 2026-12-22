@@ -2,8 +2,8 @@
  * Semantic Cache for storing and retrieving similar queries
  */
 
-import type { Vector, CacheHit } from './types';
-import { ensureFloat32Array } from './types';
+import type { Vector, CacheHit } from './types.js';
+import { ensureFloat32Array } from './types.js';
 
 let wasmModule: any = null;
 

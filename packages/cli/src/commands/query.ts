@@ -176,7 +176,7 @@ async function executeCloudQuery(
 
   if (!apiKey) {
     logger.error(
-      "Cloud backend requires API key. Set it with: aequor _config set backend.cloud.apiKey <key>"
+      "Cloud backend requires API key. Set it with: aequor config set backend.cloud.apiKey <key>"
     );
     process.exit(1);
   }

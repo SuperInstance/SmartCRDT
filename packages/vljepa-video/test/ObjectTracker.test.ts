@@ -162,7 +162,7 @@ describe("ObjectTracker", () => {
   describe("Track Matching", () => {
     it("should match detections to existing tracks", () => {
       // Create initial track
-      let detections: DetectedObject[] = [
+      const detections: DetectedObject[] = [
         {
           id: "det_1",
           class: "person",
@@ -191,7 +191,7 @@ describe("ObjectTracker", () => {
     });
 
     it("should not match tracks with different classes", () => {
-      let detections: DetectedObject[] = [
+      const detections: DetectedObject[] = [
         {
           id: "det_1",
           class: "person",
@@ -222,7 +222,7 @@ describe("ObjectTracker", () => {
       config.iouThreshold = 0.5;
       tracker = new ObjectTracker(config);
 
-      let detections: DetectedObject[] = [
+      const detections: DetectedObject[] = [
         {
           id: "det_1",
           class: "person",
@@ -253,7 +253,7 @@ describe("ObjectTracker", () => {
 
   describe("Trajectory Tracking", () => {
     it("should update trajectory with position history", () => {
-      let detections: DetectedObject[] = [
+      const detections: DetectedObject[] = [
         {
           id: "det_1",
           class: "person",
@@ -282,7 +282,7 @@ describe("ObjectTracker", () => {
     });
 
     it("should calculate velocity from trajectory", () => {
-      let detections: DetectedObject[] = [
+      const detections: DetectedObject[] = [
         {
           id: "det_1",
           class: "person",
@@ -311,7 +311,7 @@ describe("ObjectTracker", () => {
     });
 
     it("should predict next position", () => {
-      let detections: DetectedObject[] = [
+      const detections: DetectedObject[] = [
         {
           id: "det_1",
           class: "person",
@@ -346,7 +346,7 @@ describe("ObjectTracker", () => {
       config.maxAge = 3;
       tracker = new ObjectTracker(config);
 
-      let detections: DetectedObject[] = [
+      const detections: DetectedObject[] = [
         {
           id: "det_1",
           class: "person",
@@ -483,7 +483,7 @@ describe("ObjectTracker", () => {
 
   describe("Track Filtering", () => {
     it("should get only confirmed tracks", () => {
-      let detections: DetectedObject[] = [
+      const detections: DetectedObject[] = [
         {
           id: "det_1",
           class: "person",

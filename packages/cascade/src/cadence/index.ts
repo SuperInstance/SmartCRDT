@@ -7,4 +7,4 @@ export {
   ProsodyFeatures,
   TrendAnalysis,
   ProsodyConfig,
-} from "./ProsodyDetector";
+} from "./ProsodyDetector.js";

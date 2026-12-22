@@ -3,13 +3,13 @@
  * Remote application that provides modules to host applications
  */
 
+import { FederationError } from "../types.js";
 import type {
   FederationConfig,
   Expose,
   ModuleInfo,
   SharedDependency,
   FederationContainer,
-  FederationError,
 } from "../types.js";
 
 export class FederationRemote {

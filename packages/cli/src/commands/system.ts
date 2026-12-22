@@ -192,7 +192,7 @@ async function executeSystemHealth(
 
     // Memory health
     let memoryStatus = chalk.green("Healthy");
-    let memoryDetails = `${memoryUsagePercent.toFixed(1)}% used`;
+    const memoryDetails = `${memoryUsagePercent.toFixed(1)}% used`;
     if (memoryUsagePercent > 90) {
       memoryStatus = chalk.red("Critical");
     } else if (memoryUsagePercent > 75) {
@@ -295,13 +295,13 @@ async function executeSystemHealth(
 
     console.log(chalk.cyan("Health Management:"));
     console.log(
-      `  ${chalk.grey("•")} Enable cache: ${chalk.cyan("aequor _config set cache.enabled true")}`
+      `  ${chalk.grey("•")} Enable cache: ${chalk.cyan("aequor config set cache.enabled true")}`
     );
     console.log(
-      `  ${chalk.grey("•")} Enable privacy: ${chalk.cyan("aequor _config set privacy.enabled true")}`
+      `  ${chalk.grey("•")} Enable privacy: ${chalk.cyan("aequor config set privacy.enabled true")}`
     );
     console.log(
-      `  ${chalk.grey("•")} Set backend: ${chalk.cyan("aequor _config set backend.local.url <url>")}`
+      `  ${chalk.grey("•")} Set backend: ${chalk.cyan("aequor config set backend.local.url <url>")}`
     );
     logger.blank();
   } catch (error) {
@@ -358,7 +358,7 @@ async function executeSystemMetrics(
 
     console.log(chalk.cyan("Enable Metrics:"));
     console.log(
-      `  ${chalk.grey("1.")} Enable shadow logging: ${chalk.cyan("aequor _config set logging.shadowEnabled true")}`
+      `  ${chalk.grey("1.")} Enable shadow logging: ${chalk.cyan("aequor config set logging.shadowEnabled true")}`
     );
     console.log(`  ${chalk.grey("2.")} Run queries to collect data`);
     console.log(

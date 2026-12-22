@@ -520,8 +520,8 @@ export class KubernetesClient {
     const nodes = await this.listNodes();
     let totalCpu = 0;
     let totalMemory = 0;
-    let usedCpu = 0;
-    let usedMemory = 0;
+    const usedCpu = 0;
+    const usedMemory = 0;
 
     for (const node of nodes) {
       const allocatable = node.status?.allocatable;

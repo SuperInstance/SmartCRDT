@@ -11,6 +11,7 @@ import {
   quickMultiGPUInference,
 } from '../src/integration';
 import type { MultiGPUConfig, GPUDevice, WorkDistribution } from '../src/types';
+import { DeviceManager } from '../src/DeviceManager.js';
 
 function createMockDevice(id: string): GPUDevice {
   return {

@@ -10,7 +10,7 @@ export {
   validateManifest,
   ValidationResult,
   ValidationError,
-} from './validate';
+} from './validate.js';
 
 export {
   ComponentManifest,
@@ -33,14 +33,14 @@ export {
   LANGUAGE_RUNTIMES,
   NATIVE_TYPES,
   DEFAULTS,
-} from './types';
+} from './types.js';
 
 import * as YAML from 'js-yaml';
 import * as fs from 'fs';
 import * as path from 'path';
-import type { ValidationResult } from './types';
-import { validateManifest } from './validate';
-import type { ComponentManifest, MergeOptions, ComponentType, Language } from './types';
+import type { ValidationResult } from './types.js';
+import { validateManifest } from './validate.js';
+import type { ComponentManifest, MergeOptions, ComponentType, Language } from './types.js';
 
 /**
  * Load and validate a manifest from a file

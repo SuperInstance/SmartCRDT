@@ -47,7 +47,7 @@
  * @packageDocumentation
  */
 
-import { ProcessingLocation, VisualDataType } from "./VisualPrivacyAnalyzer";
+import { ProcessingLocation, VisualDataType } from "./VisualPrivacyAnalyzer.js";
 
 /**
  * VL-JEPA configuration that must respect on-device policy

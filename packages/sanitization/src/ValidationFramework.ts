@@ -22,6 +22,7 @@ import {
   type InputContext,
   InputSource,
 } from "@lsi/protocol";
+import { SchemaValidator } from "./SchemaValidator.js";
 
 // ============================================================================
 // TYPE VALIDATORS
@@ -349,7 +350,6 @@ export class ValidationFramework implements IValidator {
    */
   validateSchema(data: unknown, schema: unknown): unknown {
     // Import SchemaValidator to avoid circular dependency
-    const { SchemaValidator } = require("./SchemaValidator");
     const validator = new SchemaValidator();
     return validator.validate(data, schema as never);
   }

@@ -16,8 +16,8 @@ interface ChangelogConfig {
   repoUrl?: string;
   format: 'markdown' | 'json';
   output: string;
-  fromRef?: string;
-  toRef?: string;
+  fromRef: string;
+  toRef: string;
   categories: string[];
 }
 
@@ -190,17 +190,17 @@ async function generateChangelog(config: ChangelogConfig): Promise<void> {
 async function getCommits(fromRef: string, toRef: string): Promise<Commit[]> {
   try {
     const gitLog = execSync(
-      `git log ${fromRef}..${toRef} --pretty=format:"%H|%an|%ad|%s|%b" --date=iso`,
+      `git log ${fromRef}..${toRef} --pretty=format:"%H%x1f%an%x1f%ad%x1f%s%x1f%b%x1e" --date=iso`,
       { encoding: 'utf-8' }
     );
 
-    const lines = gitLog.trim().split('\n');
+    const lines = gitLog.split('\x1e').map(entry => entry.trim());
     const commits: Commit[] = [];
 
     for (const line of lines) {
       if (!line) continue;
 
-      const [hash, author, date, message, body] = line.split('|');
+      const [hash, author, date, message, body = ''] = line.split('\x1f');
 
       // Parse commit message
       const parsed = parseCommitMessage(message, body);
@@ -224,7 +224,7 @@ async function getCommits(fromRef: string, toRef: string): Promise<Commit[]> {
 /**
  * Parse commit message following Conventional Commits
  */
-function parseCommitMessage(message: string, body: string): Partial<Commit> | null {
+function parseCommitMessage(message: string, body: string): Omit<Commit, 'hash' | 'author' | 'date'> | null {
   // Skip merge commits and revert commits
   if (message.startsWith('Merge ') || message.startsWith('Revert ')) {
     return null;
@@ -539,14 +539,10 @@ async function createVersionTag(version: string, messageTemplate: string): Promi
 
   try {
     // Check if tag already exists
-    execSync(`git rev-parse ${tagName} 2>/dev/null || echo "not exists"`, {
-      encoding: 'utf-8',
-      stdio: 'pipe'
-    }).then((result) => {
-      if (!result.includes('not exists')) {
-        throw new Error(`Tag ${tagName} already exists`);
-      }
-    });
+    const existing = execSync(`git tag --list "${tagName}"`, { encoding: 'utf-8' });
+    if (existing.trim()) {
+      throw new Error(`Tag ${tagName} already exists`);
+    }
 
     // Create tag
     execSync(`git tag -a ${tagName} -m "${message}"`, { stdio: 'inherit' });

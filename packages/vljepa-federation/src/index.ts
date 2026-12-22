@@ -7,6 +7,9 @@
  * @version 1.0.0
  */
 
+import { FederationHost } from "./federation/FederationHost.js";
+import { FederationRemote } from "./federation/FederationRemote.js";
+
 // ============================================================================
 // Error Classes
 // ============================================================================
@@ -218,9 +221,9 @@ export function createRemote(config: {
   return new FederationRemote({
     name: config.name,
     filename: "remoteEntry.js",
-    exposes: Object.entries(config.exposes).map(([name, import]) => ({
+    exposes: Object.entries(config.exposes).map(([name, path]) => ({
       name,
-      import,
+      import: path,
     })),
     remotes: [],
     shared: Object.entries(config.shared || {}).map(([key, dep]) => ({

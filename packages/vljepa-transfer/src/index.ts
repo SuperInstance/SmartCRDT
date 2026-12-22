@@ -3,6 +3,16 @@
  * Transfer VL-JEPA models to other UI frameworks
  */
 
+import type { UIFramework } from "./types.js";
+import { ReactAdapter } from "./adapters/ReactAdapter.js";
+import { VueAdapter } from "./adapters/VueAdapter.js";
+import { AngularAdapter } from "./adapters/AngularAdapter.js";
+import { FlutterAdapter } from "./adapters/FlutterAdapter.js";
+import { SvelteAdapter } from "./adapters/SvelteAdapter.js";
+import { SwiftUIAdapter } from "./adapters/SwiftUIAdapter.js";
+import { TransferTrainer } from "./training/TransferTrainer.js";
+import { ComponentMapper } from "./mapping/ComponentMapping.js";
+
 // ============================================================================
 // Adapters
 // ============================================================================
@@ -287,22 +297,16 @@ export function createAdapter(
 > {
   switch (framework) {
     case "react":
-      const { ReactAdapter } = require("./adapters/ReactAdapter.js");
       return new ReactAdapter();
     case "vue":
-      const { VueAdapter } = require("./adapters/VueAdapter.js");
       return new VueAdapter(config);
     case "angular":
-      const { AngularAdapter } = require("./adapters/AngularAdapter.js");
       return new AngularAdapter(config);
     case "flutter":
-      const { FlutterAdapter } = require("./adapters/FlutterAdapter.js");
       return new FlutterAdapter(config);
     case "svelte":
-      const { SvelteAdapter } = require("./adapters/SvelteAdapter.js");
       return new SvelteAdapter(config);
     case "swiftui":
-      const { SwiftUIAdapter } = require("./adapters/SwiftUIAdapter.js");
       return new SwiftUIAdapter(config);
     default:
       throw new Error(`Unsupported framework: ${framework}`);
@@ -315,7 +319,6 @@ export function createAdapter(
 export function createTransferTrainer(
   config?: Partial<import("./types.js").TransferLearningConfig>
 ): import("./training/TransferTrainer.js").TransferTrainer {
-  const { TransferTrainer } = require("./training/TransferTrainer.js");
   return new TransferTrainer(config);
 }
 
@@ -323,7 +326,6 @@ export function createTransferTrainer(
  * Create a component mapper
  */
 export function createComponentMapper(): typeof import("./mapping/ComponentMapping.js").ComponentMapper {
-  const { ComponentMapper } = require("./mapping/ComponentMapping.js");
   return ComponentMapper;
 }
 
