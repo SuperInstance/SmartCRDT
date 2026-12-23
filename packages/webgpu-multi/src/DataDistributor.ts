@@ -4,7 +4,6 @@
  * Distributes data across multiple GPU devices and gathers results.
  */
 
-import { ArrayBuffer } from "./types.js";
 import type { GPUDevice, DataDistribution } from "./types.js";
 
 /**
