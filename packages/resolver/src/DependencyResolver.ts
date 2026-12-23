@@ -135,18 +135,6 @@ export interface ResolutionResult {
   };
 }
 
-/**
- * Backtracking point for conflict resolution
- */
-interface BacktrackPoint {
-  /** Component name */
-  name: string;
-  /** Versions tried */
-  triedVersions: Set<string>;
-  /** Parent backtrack point */
-  parent: BacktrackPoint | null;
-}
-
 // ============================================================================
 // DEPENDENCY GRAPH
 // ============================================================================
@@ -495,123 +483,123 @@ export class DependencyResolver {
 
   /**
    * Backtracking resolution algorithm
+   *
+   * Takes one component at a time and tries its versions, best first. A version must satisfy the
+   * manifest and everything chosen so far. When nothing fits, the choice before it is changed.
    */
   private async backtrackResolve(
     manifest: ComponentManifest
   ): Promise<ResolutionResult> {
-    const resolved = new Map<string, string>();
-    const conflicts: Conflict[] = [];
-    const warnings: string[] = [];
     const startTime = Date.now();
     const stepsBefore = this.stats.backtrackingSteps;
-    const metadata = () => ({
-      componentsResolved: resolved.size,
-      backtrackingSteps: this.stats.backtrackingSteps - stepsBefore,
-      resolutionTime: Date.now() - startTime,
-    });
+    const deadline = startTime + (this.options.timeout ?? 30000);
+    // The same dead end is reached many times: report it once.
+    const conflicts = new Map<string, Conflict>();
 
-    const resolveComponent = async (componentName: string): Promise<boolean> => {
-      // Skip if already resolved
-      if (resolved.has(componentName)) {
-        return true;
+    const choose = (
+      pending: string[],
+      resolved: Map<string, string>
+    ): Map<string, string> | null => {
+      if (Date.now() > deadline) {
+        throw new Error('Resolution timed out');
       }
 
-      // Get constraint
-      const constraint = manifest.dependencies.get(componentName) || '*';
+      const [name, ...rest] = pending;
+      if (name === undefined) {
+        return resolved;
+      }
+      if (resolved.has(name)) {
+        // Its version was checked against each component that needs it.
+        return choose(rest, resolved);
+      }
 
-      // Get matching versions
-      const versions = this.getMatchingVersions(componentName, constraint);
+      const required = this.constraintsOn(name, manifest, resolved);
+      const versions = this.registry.getVersions(name);
+      const matching = versions.filter(v => required.every(r => satisfies(v, r.constraint)));
 
-      if (versions.length === 0) {
-        conflicts.push({
-          type: 'missing',
-          message: `No version found for ${componentName}@${constraint}`,
-          components: [componentName],
+      if (matching.length === 0) {
+        const wanted = required.map(r => `${r.constraint} (${r.by})`).join(', ');
+        // Every constraint can be met alone, but not all of them together
+        const isConflict =
+          required.length > 1 &&
+          required.every(r => versions.some(v => satisfies(v, r.constraint)));
+        const message = isConflict
+          ? `Version conflict for ${name}: no version satisfies ${wanted}`
+          : `No version found for ${name}: ${wanted || 'any'}`;
+        conflicts.set(message, {
+          type: isConflict ? 'version' : 'missing',
+          message,
+          components: [name, ...required.map(r => r.by).filter(by => by !== 'manifest')],
         });
-        return false;
+        return null;
       }
 
-      // Sort by heuristic (newest first, prefer stable)
-      const sortedVersions = this.sortByHeuristic(versions);
-
-      // Try each version
-      for (const version of sortedVersions) {
-        // Check if compatible with resolved dependencies
-        if (!this.isCompatible(componentName, version, resolved)) {
-          this.stats.backtrackingSteps++;
-          continue;
-        }
-
-        // Tentatively resolve
-        resolved.set(componentName, version);
-
-        // Get component info
-        const component = this.registry.getComponent(componentName, version);
-        if (!component) {
-          resolved.delete(componentName);
-          continue;
-        }
-
-        // Resolve dependencies
-        let allDepsOk = true;
-        for (const [depName, depConstraint] of component.dependencies) {
-          if (resolved.has(depName)) {
-            // Check if resolved version is compatible
-            const resolvedVersion = resolved.get(depName)!;
-            if (!satisfies(resolvedVersion, depConstraint)) {
-              conflicts.push({
+      for (const version of this.sortByHeuristic(matching)) {
+        const component = this.registry.getComponent(name, version);
+        if (component && this.isCompatible(name, version, resolved)) {
+          const result = choose(
+            [...component.dependencies.keys(), ...rest],
+            new Map(resolved).set(name, version)
+          );
+          if (result) {
+            return result;
+          }
+        } else if (component) {
+          for (const [depName, constraint] of component.dependencies) {
+            const chosen = resolved.get(depName);
+            if (chosen !== undefined && !satisfies(chosen, constraint)) {
+              const message = `Version conflict for ${depName}: ${chosen} does not satisfy ${constraint} (required by ${name}@${version})`;
+              conflicts.set(message, {
                 type: 'version',
-                message: `Version conflict for ${depName}: ${resolvedVersion} does not satisfy ${depConstraint} (required by ${componentName}@${version})`,
-                components: [componentName, depName],
-                incompatibleVersions: [resolvedVersion],
-                requiredConstraint: depConstraint,
+                message,
+                components: [name, depName],
+                incompatibleVersions: [chosen],
+                requiredConstraint: constraint,
               });
-              allDepsOk = false;
-              break;
-            }
-          } else {
-            // Recursively resolve dependency
-            const success = await resolveComponent(depName);
-            if (!success) {
-              allDepsOk = false;
-              break;
             }
           }
         }
-
-        if (allDepsOk) {
-          return true; // Success!
-        }
-
-        // Backtrack
-        resolved.delete(componentName);
         this.stats.backtrackingSteps++;
       }
 
-      return false; // No version worked
+      return null;
     };
 
-    // Resolve all root components
-    for (const componentName of manifest.components) {
-      const success = await resolveComponent(componentName);
-      if (!success) {
-        return {
-          success: false,
-          components: resolved,
-          conflicts,
-          warnings,
-          metadata: metadata(),
-        };
-      }
-    }
+    const components = choose([...manifest.components], new Map());
 
     return {
-      success: true,
-      components: resolved,
-      conflicts: [],
-      warnings,
-      metadata: metadata(),
+      success: components !== null,
+      components: components ?? new Map(),
+      conflicts: components ? [] : [...conflicts.values()],
+      warnings: [],
+      metadata: {
+        componentsResolved: components?.size ?? 0,
+        backtrackingSteps: this.stats.backtrackingSteps - stepsBefore,
+        resolutionTime: Date.now() - startTime,
+      },
     };
+  }
+
+  /**
+   * Every constraint on a component: the manifest's, and those of the components chosen so far
+   */
+  private constraintsOn(
+    name: string,
+    manifest: ComponentManifest,
+    resolved: Map<string, string>
+  ): { constraint: string; by: string }[] {
+    const required: { constraint: string; by: string }[] = [];
+    const own = manifest.dependencies.get(name);
+    if (own) {
+      required.push({ constraint: own, by: 'manifest' });
+    }
+    for (const [dependent, version] of resolved) {
+      const constraint = this.registry.getComponent(dependent, version)?.dependencies.get(name);
+      if (constraint) {
+        required.push({ constraint, by: dependent });
+      }
+    }
+    return required;
   }
 
   /**

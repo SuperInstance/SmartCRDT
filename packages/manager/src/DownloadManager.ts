@@ -6,7 +6,7 @@
  */
 
 import axios, { AxiosProgressEvent } from 'axios';
-import * as fs from 'fs-extra';
+import fs from 'fs-extra';
 import * as path from 'path';
 import * as crypto from 'crypto';
 import { createHash } from 'crypto';

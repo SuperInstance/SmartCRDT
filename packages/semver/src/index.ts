@@ -51,6 +51,8 @@ export type RangeOperator =
 export interface SemverRange {
   operator: RangeOperator;
   version: Semver;
+  /** For a tilde range: how many numbers were written. ~1 allows more than ~1.0.0 does. */
+  parts?: number;
 }
 
 /**
@@ -153,6 +155,16 @@ export function parseConstraint(constraint: string): VersionConstraint {
   return { ranges, raw: trimmed };
 }
 
+/** Parse a version that may leave out numbers at the end: "1.2" is 1.2.0. */
+function parsePartial(version: string): { version: Semver; parts: number } {
+  const trimmed = version.trim();
+  if (!/^v?\d+(\.\d+)?$/.test(trimmed)) {
+    return { version: parse(trimmed), parts: 3 };
+  }
+  const parts = trimmed.split('.').length;
+  return { version: parse(trimmed + '.0'.repeat(3 - parts)), parts };
+}
+
 /**
  * Parse a single version range
  *
@@ -172,18 +184,20 @@ export function parseConstraint(constraint: string): VersionConstraint {
 function parseRange(range: string): SemverRange {
   const trimmed = range.trim();
 
+  // Handle any version
+  if (trimmed === '*' || trimmed === 'x') {
+    return { operator: '>=', version: parse('0.0.0') };
+  }
+
   // Handle caret (^)
   if (trimmed.startsWith('^')) {
-    const versionStr = trimmed.slice(1);
-    const version = parse(versionStr);
+    const { version } = parsePartial(trimmed.slice(1));
     return { operator: 'caret', version };
   }
 
   // Handle tilde (~)
   if (trimmed.startsWith('~')) {
-    const versionStr = trimmed.slice(1);
-    const version = parse(versionStr);
-    return { operator: 'tilde', version };
+    return { operator: 'tilde', ...parsePartial(trimmed.slice(1)) };
   }
 
   // Handle comparison operators (>=, >, <=, <, =)
@@ -562,7 +576,7 @@ function satisfiesRange(version: Semver, range: SemverRange): boolean {
         return false;
       }
 
-      if (base.minor === 0 && base.patch === 0) {
+      if (range.parts === 1) {
         // ~1 -> >=1.0.0 <2.0.0
         return version.major === base.major;
       }

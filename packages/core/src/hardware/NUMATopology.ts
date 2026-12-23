@@ -13,6 +13,7 @@
  * @module hardware/NUMATopology
  */
 
+import * as os from "os";
 import { exec } from "child_process";
 import { promisify } from "util";
 
@@ -497,7 +498,6 @@ export class NUMATopologyDetector {
    * @returns UMA topology
    */
   private createUMATopology(): NUMATopology {
-    const os = require("os");
     const cpus = os.cpus();
     const totalMem = os.totalmem();
     const freeMem = os.freemem();

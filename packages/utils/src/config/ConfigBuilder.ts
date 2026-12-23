@@ -88,8 +88,7 @@ function parseEnvValue(value: string | undefined): unknown {
 export class ConfigBuilder<T extends Record<string, unknown>> {
   private defaults: Required<T>;
   private config: Partial<T> = {};
-  private validationErrors: string[] = [];
-  private validators: ConfigValidator<T>[] = [];
+  private validators: { validator: ConfigValidator<T>; message: string }[] = [];
 
   constructor(defaults: T) {
     this.defaults = defaults as Required<T>;
@@ -157,9 +156,9 @@ export class ConfigBuilder<T extends Record<string, unknown>> {
           if (envKey.startsWith(prefix) && envValue !== undefined) {
             const configKey = envKey.substring(prefix.length);
             // Convert to camelCase
-            const camelKey = configKey.replace(/_([a-z])/g, (_, letter) =>
-              letter.toUpperCase()
-            );
+            const camelKey = configKey
+              .toLowerCase()
+              .replace(/_([a-z])/g, (_, letter) => letter.toUpperCase());
             if (camelKey in this.defaults) {
               this.config[camelKey as keyof T] = parseEnvValue(
                 envValue
@@ -176,10 +175,8 @@ export class ConfigBuilder<T extends Record<string, unknown>> {
    * Add a validation rule
    */
   validate(validator: ConfigValidator<T>, errorMessage: string): this {
-    this.validators.push(validator);
-    if (!validator(this.build())) {
-      this.validationErrors.push(errorMessage);
-    }
+    // Run by build(), when every value has been set.
+    this.validators.push({ validator, message: errorMessage });
     return this;
   }
 
@@ -191,12 +188,10 @@ export class ConfigBuilder<T extends Record<string, unknown>> {
     validator: (value: T[K]) => boolean,
     errorMessage: string
   ): this {
-    this.validators.push(config => validator(config[key]));
-    const currentValue = this.build()[key];
-    if (!validator(currentValue)) {
-      this.validationErrors.push(`${String(key)}: ${errorMessage}`);
-    }
-    return this;
+    return this.validate(
+      config => validator(config[key]),
+      `${String(key)}: ${errorMessage}`
+    );
   }
 
   /**
@@ -258,14 +253,16 @@ export class ConfigBuilder<T extends Record<string, unknown>> {
    * @throws {ConfigValidationError} If validation fails
    */
   build(): T {
-    if (this.validationErrors.length > 0) {
+    const config = { ...this.defaults, ...this.config } as T;
+    const errors = this.getErrors();
+    if (errors.length > 0) {
       throw new ConfigValidationError(
-        `Configuration validation failed:\n${this.validationErrors.map(e => `  - ${e}`).join("\n")}`,
-        this.validationErrors
+        `Configuration validation failed:\n${errors.map(e => `  - ${e}`).join("\n")}`,
+        errors
       );
     }
 
-    return { ...this.defaults, ...this.config } as T;
+    return config;
   }
 
   /**
@@ -283,14 +280,17 @@ export class ConfigBuilder<T extends Record<string, unknown>> {
    * Get current validation errors without building
    */
   getErrors(): string[] {
-    return [...this.validationErrors];
+    const config = { ...this.defaults, ...this.config } as T;
+    return this.validators
+      .filter(({ validator }) => !validator(config))
+      .map(({ message }) => message);
   }
 
   /**
    * Check if current configuration is valid
    */
   isValid(): boolean {
-    return this.validationErrors.length === 0;
+    return this.getErrors().length === 0;
   }
 
   /**
@@ -298,7 +298,6 @@ export class ConfigBuilder<T extends Record<string, unknown>> {
    */
   reset(): this {
     this.config = {};
-    this.validationErrors = [];
     this.validators = [];
     return this;
   }
@@ -344,12 +343,12 @@ export class ConfigBuilder<T extends Record<string, unknown>> {
   snapshot(): {
     defaults: Required<T>;
     config: Partial<T>;
-    validationErrors: string[];
+    validators: { validator: ConfigValidator<T>; message: string }[];
   } {
     return {
       defaults: { ...this.defaults },
       config: { ...this.config },
-      validationErrors: [...this.validationErrors],
+      validators: [...this.validators],
     };
   }
 
@@ -359,7 +358,7 @@ export class ConfigBuilder<T extends Record<string, unknown>> {
   restore(snapshot: ReturnType<ConfigBuilder<T>["snapshot"]>): this {
     this.defaults = snapshot.defaults;
     this.config = snapshot.config;
-    this.validationErrors = snapshot.validationErrors;
+    this.validators = [...snapshot.validators];
     return this;
   }
 
@@ -369,7 +368,6 @@ export class ConfigBuilder<T extends Record<string, unknown>> {
   clone(): ConfigBuilder<T> {
     const cloned = new ConfigBuilder({ ...this.defaults } as T);
     cloned.config = { ...this.config };
-    cloned.validationErrors = [...this.validationErrors];
     cloned.validators = [...this.validators];
     return cloned;
   }

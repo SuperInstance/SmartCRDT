@@ -10,7 +10,7 @@
  * - Remove apps and cleanup
  */
 
-import * as fs from "fs-extra";
+import fs from "fs-extra";
 import * as path from "path";
 import * as yaml from "yaml";
 import semver from "semver";

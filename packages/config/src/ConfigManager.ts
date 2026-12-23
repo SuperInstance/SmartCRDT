@@ -9,7 +9,7 @@
  * - Hot reloading support
  */
 
-import * as fs from 'fs-extra';
+import fs from 'fs-extra';
 import * as path from 'path';
 import * as os from 'os';
 import YAML from 'yaml';
@@ -164,6 +164,9 @@ export class ConfigManager {
       } else {
         // Create default configuration
         await this.save(this.config);
+
+        // After saving: a token from the environment does not belong in the file
+        this.applyEnvOverrides();
         return this.config;
       }
     } catch (error) {

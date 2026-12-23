@@ -12,7 +12,7 @@
  */
 
 import { spawn, ChildProcess } from 'child_process';
-import * as fs from 'fs-extra';
+import fs from 'fs-extra';
 import * as path from 'path';
 import * as os from 'os';
 import * as crypto from 'crypto';
@@ -20,7 +20,7 @@ import { v4 as uuidv4 } from 'uuid';
 import semver from 'semver';
 import YAML from 'yaml';
 import axios from 'axios';
-import tar from 'archiver';
+import * as tar from 'tar';
 
 // ============================================================================
 // TYPE DEFINITIONS
@@ -1088,13 +1088,7 @@ export class ComponentManager {
     await fs.remove(componentPath);
 
     // Extract archive
-    await new Promise<void>((resolve, reject) => {
-      const tar = require('tar');
-      tar.x({
-        file: archivePath,
-        cwd: tempPath,
-      }).then(() => resolve()).catch(reject);
-    });
+    await tar.x({ file: archivePath, cwd: tempPath });
 
     // Move to final location
     await fs.move(tempPath, componentPath);
