@@ -39,6 +39,9 @@ merge(s₁, s₂) = s₁ ⊔ s₂  (join semilattice)
 apply(s, op₁ ∘ op₂) = apply(s, op₂ ∘ op₁)
 ```
 
+> **Python:** `pip install git+https://github.com/SuperInstance/SmartCRDT` installs the dependency-free `smartcrdt`
+> package. See the [Python guide](docs/python-crdts.md) and run `python examples/python/partition.py`.
+
 ### Implemented CRDT Types
 
 | Type | Merge Semantics | Complexity |
