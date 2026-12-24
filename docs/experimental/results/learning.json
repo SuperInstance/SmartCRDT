@@ -1,0 +1,34 @@
+{
+ "name": "learning",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 32,
+  "failed": 3,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/learning/src/LearningEngine.test.ts",
+    "test": "LearningEngine > query recording > should record query successfully",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/learning/src/LearningEngine.test.ts:86:37"
+   },
+   {
+    "file": "packages/learning/src/LearningEngine.test.ts",
+    "test": "LearningEngine > query recording > should record multiple queries",
+    "message": "AssertionError: expected +0 to be 10 // Object.is equality",
+    "at": "packages/learning/src/LearningEngine.test.ts:109:37"
+   },
+   {
+    "file": "packages/learning/src/TelemetryCollector.test.ts",
+    "test": "TelemetryCollector > retrieval > should get recent entries",
+    "message": "AssertionError: expected 4 to be 3 // Object.is equality",
+    "at": "packages/learning/src/TelemetryCollector.test.ts:114:29"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": []
+}

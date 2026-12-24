@@ -15,22 +15,11 @@
  * ```
  */
 
+import * as crypto from "crypto";
 import type { MetricsCollector } from "./MetricsCollector.js";
-import type {
-  MetricsConfig,
-  MetricsQuery,
-  AggregationWindow,
-} from "./types.js";
+import type { MetricsConfig } from "./types.js";
 import { createServer, IncomingMessage, ServerResponse, Server } from "http";
 import { URL } from "url";
-
-/**
- * HTTP request handler
- */
-type RequestHandler = (
-  req: IncomingMessage,
-  res: ServerResponse
-) => void | Promise<void>;
 
 /**
  * WebSocket connection
@@ -340,13 +329,6 @@ export class MetricsServer {
       url.searchParams.get("end") || Date.now().toString(),
       10
     );
-    const window = url.searchParams.get("window") as AggregationWindow;
-    const aggregation = url.searchParams.get("aggregation") as
-      | "sum"
-      | "avg"
-      | "min"
-      | "max"
-      | "count";
 
     const metricName = url.searchParams.get("metric");
     if (!metricName) {
@@ -424,7 +406,7 @@ export class MetricsServer {
   private handleWebSocketUpgrade(
     req: IncomingMessage,
     socket: any,
-    head: Buffer
+    _head: Buffer
   ): void {
     const url = new URL(req.url || "", `http://${req.headers.host}`);
 
@@ -494,7 +476,7 @@ export class MetricsServer {
   /**
    * Send message to a WebSocket client
    */
-  private sendToClient(client: WebSocketConnection, message: any): void {
+  private sendToClient(client: WebSocketConnection, message: unknown): void {
     const data = JSON.stringify(message);
     const frame = this.createWebSocketFrame(data);
     client.socket.write(frame);
@@ -516,7 +498,6 @@ export class MetricsServer {
    * Generate WebSocket accept key
    */
   private generateWebSocketAccept(key: string): string {
-    const crypto = require("crypto");
     const GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
     const hash = crypto
       .createHash("sha1")
@@ -528,11 +509,11 @@ export class MetricsServer {
   /**
    * Convert JSON to CSV
    */
-  private jsonToCsv(obj: any): string {
+  private jsonToCsv(obj: unknown): string {
     const lines: string[] = [];
 
-    const flatten = (obj: any, prefix = ""): any => {
-      const result: any = {};
+    const flatten = (obj: any, prefix = ""): Record<string, unknown> => {
+      const result: Record<string, unknown> = {};
       for (const [key, value] of Object.entries(obj)) {
         const newKey = prefix ? `${prefix}.${key}` : key;
         if (

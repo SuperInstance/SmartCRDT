@@ -15,16 +15,12 @@ import type {
   ZKPWitness,
   Commitment,
 } from "./types.js";
-import {
-  DISJUNCTION_PROOF_CONSTANTS,
-  ZKP_ERROR_CODES,
-} from "./constants.js";
+import { DISJUNCTION_PROOF_CONSTANTS } from "./constants.js";
 import { ProofGenerator } from "./ProofGenerator.js";
 import { ProofVerifier } from "./ProofVerifier.js";
 import {
   computeCommitment,
   hashToField,
-  generateProofId,
   generateStatementId,
   generateWitnessId,
 } from "./utils.js";
@@ -415,8 +411,8 @@ export class DisjunctionProof {
    * Build constraints for disjunction proof
    */
   private buildConstraints(
-    statements: DisjunctionStatement[],
-    minTrueCount: number
+    _statements: DisjunctionStatement[],
+    _minTrueCount: number
   ): string[] {
     const constraints: string[] = [];
 
@@ -432,7 +428,7 @@ export class DisjunctionProof {
   private async generateSatisfactionProof(
     trueStatementIndex: number,
     statements: DisjunctionStatement[],
-    witness: Record<string, unknown>
+    _witness: Record<string, unknown>
   ): Promise<{ hash: string; challenge: string; response: string }> {
     // Sigma protocol for disjunction proof
 
@@ -552,7 +548,7 @@ export class DisjunctionProofVerifier {
    */
   private async verifySatisfactionProof(
     proofData: DisjunctionProofData,
-    publicInputs: DisjunctionProofPublicInputs
+    _publicInputs: DisjunctionProofPublicInputs
   ): Promise<boolean> {
     // Verify the satisfaction proof structure
     const { satisfactionProof } = proofData;

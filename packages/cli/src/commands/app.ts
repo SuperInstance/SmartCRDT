@@ -343,7 +343,7 @@ export async function appListCommand(options: AppListOptions = {}): Promise<void
 /**
  * Format apps as table
  */
-function formatTable(apps: any[], verbose: boolean): void {
+function formatTable(apps: any[], verbose?: boolean): void {
   if (apps.length === 0) {
     console.log(chalk.yellow('No apps found.'));
     return;
@@ -404,7 +404,7 @@ function formatTable(apps: any[], verbose: boolean): void {
 /**
  * Format apps as JSON
  */
-function formatJson(apps: any[]): void {
+function formatJson(apps: unknown[]): void {
   console.log(JSON.stringify(apps, null, 2));
 }
 
@@ -681,7 +681,7 @@ function formatInfoPretty(
 /**
  * Format app info as JSON
  */
-function formatInfoJson(manifest: any, status: any, appState: any): void {
+function formatInfoJson(manifest: unknown, status: unknown, appState: unknown): void {
   const output = {
     manifest,
     status,

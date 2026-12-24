@@ -13,7 +13,7 @@
  * - Secure inter-VM communication channels
  */
 
-import type { ResourceLimits, ResourceUsage, VMState } from "./SecureVM.js";
+import type { VMState } from "./SecureVM.js";
 
 /**
  * Security event types for audit logging
@@ -594,7 +594,7 @@ export class SecurityManager {
     }
 
     // Check for state tampering by comparing with previous hashes
-    let tamperingDetected = tamperingDetails.length > 0;
+    const tamperingDetected = tamperingDetails.length > 0;
     let previousHash: string | undefined;
 
     if (this.stateHashHistory.length > 0) {
@@ -640,7 +640,7 @@ export class SecurityManager {
     const windowStart = now - this.config.securityEventWindowMs;
 
     // Clean old events
-    for (const [key, count] of Array.from(this.securityEventCounts.entries())) {
+    for (const [key] of Array.from(this.securityEventCounts.entries())) {
       const timestamp = Number.parseInt(key.split("-")[0]);
       if (timestamp < windowStart) {
         this.securityEventCounts.delete(key);

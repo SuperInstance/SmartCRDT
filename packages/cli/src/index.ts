@@ -7,7 +7,7 @@
 
 import { Command } from "commander";
 import chalk from "chalk";
-import packageJson from "../package.json" with { type: "json" };
+import { readFileSync } from "fs";
 import { createQueryCommand } from "./commands/query.js";
 import { createChatCommand } from "./commands/chat.js";
 import { createStatusCommand } from "./commands/status.js";
@@ -25,6 +25,10 @@ import { createTrainingSubCommands } from "./commands/training.js";
 import { createExportCommand } from "./commands/export.js";
 import { createImportCommand } from "./commands/import.js";
 import { createAppPullCommand, createAppRunCommand, createAppStopCommand, createAppEnhanceCommand, createAppListCommand, createAppStatusCommand, createAppRemoveCommand, createAppSearchCommand } from "@lsi/app-cli";
+
+const packageJson = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf-8")
+) as { version: string };
 
 /**
  * Create the CLI program
@@ -47,13 +51,19 @@ function createProgram(): Command {
   program.addCommand(createCostCommand());
   program.addCommand(createCacheCommand());
   program.addCommand(createTestCommand());
-  program.addCommand(createPrivacyCommand());
+  // `aequor privacy "<query>"` analyzes; classify, redact, encode and audit are subcommands.
+  // Positional: options after a subcommand belong to it, though both have --format.
+  program.enablePositionalOptions();
+  const privacyCommand = createPrivacyCommand().enablePositionalOptions();
+  for (const subcommand of createPrivacySubCommands().commands) {
+    privacyCommand.addCommand(subcommand);
+  }
+  program.addCommand(privacyCommand);
   program.addCommand(createTrainCommand());
   program.addCommand(createExportCommand());
   program.addCommand(createImportCommand());
   program.addCommand(createCartridgeCommand());
   program.addCommand(createSystemCommand());
-  program.addCommand(createPrivacySubCommands());
   program.addCommand(createTrainingSubCommands());
 
   // Add app commands

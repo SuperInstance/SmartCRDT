@@ -1,0 +1,18 @@
+{
+ "name": "config-cli",
+ "measured": "2026-12-24",
+ "commit": "0a70394-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 0,
+  "failed": 0,
+  "skipped": 0,
+  "failures": [],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/config-cli/src/cli.ts:19 TS2307 Cannot find module 'table' or its corresponding type declarations.",
+  "packages/config-cli/src/cli.ts:342 TS2769 No overload matches this call.   Overload 1 of 4, '(command: string, options: ExecOptionsWithBufferEncoding): PromiseWithChild<{ stdout: NonSharedBuffer; stderr: NonSharedBuffer; }>', gave the followi"
+ ]
+}

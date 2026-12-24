@@ -10,7 +10,7 @@ describe('Knowledge Persistence Integration Test Suite', () => {
   let knowledgeGraph: KnowledgeGraph;
   let semanticStore: SemanticStore;
   let vectorStore: VectorStore;
-  let testDbPath = '/tmp/test-knowledge.db';
+  const testDbPath = '/tmp/test-knowledge.db';
 
   beforeAll(async () => {
     // Initialize SQLite service

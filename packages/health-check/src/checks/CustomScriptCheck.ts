@@ -50,7 +50,7 @@ export class CustomScriptCheck {
       // Execute script
       const result = await this.executeScript();
 
-      let passed = result.exitCode === this.config.expectedExitCode;
+      const passed = result.exitCode === this.config.expectedExitCode;
       let value = 0;
 
       // Parse output as metric if configured

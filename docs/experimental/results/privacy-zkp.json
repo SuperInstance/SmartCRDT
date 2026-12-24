@@ -1,0 +1,154 @@
+{
+ "name": "privacy-zkp",
+ "measured": "2026-12-24",
+ "commit": "0a70394-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 67,
+  "failed": 23,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/privacy/src/zkp/ZKPEnhanced.test.ts",
+    "test": "RouterProofVerifier > should verify a valid routing proof",
+    "message": "AssertionError: expected undefined to be true // Object.is equality",
+    "at": "packages/privacy/src/zkp/ZKPEnhanced.test.ts:165:35"
+   },
+   {
+    "file": "packages/privacy/src/zkp/ZKPEnhanced.test.ts",
+    "test": "RangeProof > should verify a valid range proof",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/privacy/src/zkp/ZKPEnhanced.test.ts:248:26"
+   },
+   {
+    "file": "packages/privacy/src/zkp/ZKPEnhanced.test.ts",
+    "test": "RangeProof helpers > should prove age range",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/privacy/src/zkp/ZKPEnhanced.test.ts:264:26"
+   },
+   {
+    "file": "packages/privacy/src/zkp/ZKPEnhanced.test.ts",
+    "test": "RangeProof helpers > should prove score range",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/privacy/src/zkp/ZKPEnhanced.test.ts:277:26"
+   },
+   {
+    "file": "packages/privacy/src/zkp/ZKPEnhanced.test.ts",
+    "test": "SetMembershipProof > should throw error for element not in set",
+    "message": "Error: expected [Function] to throw error including 'Element \"eve@example.com\" is not in t…' but got 'Element \"eve@example.com\" is not in t…'",
+    "at": "packages/privacy/src/zkp/ZKPEnhanced.test.ts:315:6"
+   },
+   {
+    "file": "packages/privacy/src/zkp/ZKPEnhanced.test.ts",
+    "test": "DisjunctionProof > should generate a valid disjunction proof",
+    "message": "ZKPGenerationError: Statement must have at least one constraint",
+    "at": "packages/privacy/src/zkp/ProofGenerator.ts:262:13"
+   },
+   {
+    "file": "packages/privacy/src/zkp/ZKPEnhanced.test.ts",
+    "test": "DisjunctionProof > should verify a valid disjunction proof",
+    "message": "ZKPGenerationError: Statement must have at least one constraint",
+    "at": "packages/privacy/src/zkp/ProofGenerator.ts:262:13"
+   },
+   {
+    "file": "packages/privacy/src/zkp/ZKPEnhanced.test.ts",
+    "test": "DisjunctionProof > should handle multiple statements correctly",
+    "message": "Error: Witness does not satisfy constraint: score >= 80 && score < 90 (got 85, expected >= 80 && score < 90)",
+    "at": "packages/privacy/src/zkp/DisjunctionProof.ts:356:17"
+   },
+   {
+    "file": "packages/privacy/src/zkp/ZKPEnhanced.test.ts",
+    "test": "DisjunctionProof helpers > should prove one of multiple conditions",
+    "message": "ZKPGenerationError: Statement must have at least one constraint",
+    "at": "packages/privacy/src/zkp/ProofGenerator.ts:262:13"
+   },
+   {
+    "file": "packages/privacy/src/zkp/ZKPEnhanced.test.ts",
+    "test": "ProofAggregator > should aggregate multiple proofs",
+    "message": "AssertionError: expected undefined to be 3 // Object.is equality",
+    "at": "packages/privacy/src/zkp/ZKPEnhanced.test.ts:582:52"
+   },
+   {
+    "file": "packages/privacy/src/zkp/ZKPEnhanced.test.ts",
+    "test": "ProofAggregator > should track aggregation statistics",
+    "message": "Error: Batch size must be between 2 and 10000",
+    "at": "packages/privacy/src/zkp/ProofAggregation.ts:229:13"
+   },
+   {
+    "file": "packages/privacy/src/zkp/ZKPEnhanced.test.ts",
+    "test": "AggregatedProofVerifier > should batch verify multiple aggregated proofs",
+    "message": "Error: Batch size must be between 2 and 10000",
+    "at": "packages/privacy/src/zkp/ProofAggregation.ts:229:13"
+   },
+   {
+    "file": "packages/privacy/src/zkp/ZKPEnhanced.test.ts",
+    "test": "ZKP Integration Tests > should generate and verify routing proof end-to-end",
+    "message": "AssertionError: expected undefined to be true // Object.is equality",
+    "at": "packages/privacy/src/zkp/ZKPEnhanced.test.ts:807:35"
+   },
+   {
+    "file": "packages/privacy/src/zkp/ZKPEnhanced.test.ts",
+    "test": "ZKP Integration Tests > should generate and verify range proof end-to-end",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/privacy/src/zkp/ZKPEnhanced.test.ts:815:26"
+   },
+   {
+    "file": "packages/privacy/src/zkp/ZKPEnhanced.test.ts",
+    "test": "ZKP Integration Tests > should generate and verify disjunction proof end-to-end",
+    "message": "ZKPGenerationError: Statement must have at least one constraint",
+    "at": "packages/privacy/src/zkp/ProofGenerator.ts:262:13"
+   },
+   {
+    "file": "packages/privacy/src/zkp/ZKPEnhanced.test.ts",
+    "test": "ZKP Integration Tests > should aggregate and verify multiple different proof types",
+    "message": "AssertionError: expected undefined to be 3 // Object.is equality",
+    "at": "packages/privacy/src/zkp/ZKPEnhanced.test.ts:879:56"
+   },
+   {
+    "file": "packages/privacy/src/zkp/zkp.test.ts",
+    "test": "ZKPSystem > proof verification > should verify a valid proof",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/privacy/src/zkp/zkp.test.ts:141:28"
+   },
+   {
+    "file": "packages/privacy/src/zkp/zkp.test.ts",
+    "test": "ZKPSystem > batch verification > should verify multiple proofs",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/privacy/src/zkp/zkp.test.ts:176:43"
+   },
+   {
+    "file": "packages/privacy/src/zkp/zkp.test.ts",
+    "test": "ZKPSystem > batch verification > should handle mixed valid and invalid proofs",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/privacy/src/zkp/zkp.test.ts:189:32"
+   },
+   {
+    "file": "packages/privacy/src/zkp/zkp.test.ts",
+    "test": "ZKPSystem > caching > should cache verified proofs",
+    "message": "AssertionError: expected +0 to be 1 // Object.is equality",
+    "at": "packages/privacy/src/zkp/zkp.test.ts:207:27"
+   },
+   {
+    "file": "packages/privacy/src/zkp/zkp.test.ts",
+    "test": "RouterProofVerifier > proof verification > should verify valid routing proof",
+    "message": "AssertionError: expected undefined to be true // Object.is equality",
+    "at": "packages/privacy/src/zkp/zkp.test.ts:438:37"
+   },
+   {
+    "file": "packages/privacy/src/zkp/zkp.test.ts",
+    "test": "RangeProofVerifier > proof verification > should verify valid range proof",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/privacy/src/zkp/zkp.test.ts:573:28"
+   },
+   {
+    "file": "packages/privacy/src/zkp/zkp.test.ts",
+    "test": "range proof convenience functions > should verify range proof",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/privacy/src/zkp/zkp.test.ts:590:26"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": []
+}

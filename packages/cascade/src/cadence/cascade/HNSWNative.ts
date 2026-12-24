@@ -50,9 +50,9 @@ export async function loadNativeModule(): Promise<boolean> {
       typeof bindings.cosine_similarity_simd === 'function' ||
       typeof bindings.euclidean_distance_simd_ffi === 'function' ||
       typeof bindings.dot_product_simd_ffi === 'function' ||
-      typeof (module as any).cosine_similarity_simd === 'function' ||
-      typeof (module as any).euclidean_distance_simd_ffi === 'function' ||
-      typeof (module as any).dot_product_simd_ffi === 'function';
+      typeof (module as Record<string, unknown>).cosine_similarity_simd === 'function' ||
+      typeof (module as Record<string, unknown>).euclidean_distance_simd_ffi === 'function' ||
+      typeof (module as Record<string, unknown>).dot_product_simd_ffi === 'function';
 
     if (hasAnyFunction) {
       nativeModule = module as NativeHNSWModule;

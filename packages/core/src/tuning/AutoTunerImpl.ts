@@ -16,10 +16,7 @@ import {
   WorkloadPattern,
   WorkloadState,
 } from "./WorkloadAnalyzer.js";
-import {
-  ParameterOptimizer,
-  OptimizationResult,
-} from "./ParameterOptimizer.js";
+import { ParameterOptimizer } from "./ParameterOptimizer.js";
 import {
   TunableParameter,
   AutoTunerConfig,
@@ -181,7 +178,7 @@ export class AutoTunerImpl {
    */
   private async applyRecommendation(
     recommendation: TuningRecommendation,
-    currentState: WorkloadState
+    _currentState: WorkloadState
   ): Promise<void> {
     const { parameter, currentValue, recommendedValue } = recommendation;
 
@@ -432,28 +429,31 @@ export class AutoTunerImpl {
     let improvement = 0;
 
     switch (this.config.objective.primary) {
-      case "latency":
+      case "latency": {
         // Negative latency change is improvement
         const latencyChange =
           (after.latency.p95 - before.latency.p95) / before.latency.p95;
         improvement = -latencyChange;
         break;
+      }
 
-      case "throughput":
+      case "throughput": {
         // Positive throughput change is improvement
         const throughputChange =
           (after.throughput - before.throughput) / before.throughput;
         improvement = throughputChange;
         break;
+      }
 
-      case "quality":
+      case "quality": {
         // Positive quality change is improvement
         const qualityChange =
           (after.qualityScore - before.qualityScore) / before.qualityScore;
         improvement = qualityChange;
         break;
+      }
 
-      case "efficiency":
+      case "efficiency": {
         // Combined: latency down, throughput up, cost down
         const latImprovement =
           -(after.latency.p95 - before.latency.p95) / before.latency.p95;
@@ -464,14 +464,16 @@ export class AutoTunerImpl {
           (before.costPerRequest || 0.001);
         improvement = (latImprovement + tputImprovement + costImprovement) / 3;
         break;
+      }
 
-      case "cost":
+      case "cost": {
         // Negative cost change is improvement
         const costChange =
           (after.costPerRequest - before.costPerRequest) /
           (before.costPerRequest || 0.001);
         improvement = -costChange;
         break;
+      }
     }
 
     return improvement;

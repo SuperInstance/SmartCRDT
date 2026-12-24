@@ -18,7 +18,7 @@
 
 import { SemanticCache, PRODUCTION_SEMANTIC_CACHE_CONFIG } from '../src/refiner/SemanticCache.js';
 import { measureHitRate, formatHitRateResults, DEFAULT_WORKLOAD } from '../tools/measure-hit-rate.js';
-import { CacheWarmer, getCommonQueries } from '../src/cache/CacheWarmer.js';
+import { getCommonQueries } from '../src/cache/CacheWarmer.js';
 import { CacheOptimizer } from '../src/cache/CacheOptimizer.js';
 import type { RefinedQuery, QueryType } from '../src/types.js';
 

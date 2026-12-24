@@ -76,7 +76,7 @@ export {
   // Validation Types
   type ValidationResult,
   type ValidationError,
-  ValidationErrorCode,
+  InputValidationErrorCode as ValidationErrorCode,
   type ValidationWarning,
   // Data Type Validation
   DataType,

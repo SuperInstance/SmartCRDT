@@ -31,10 +31,8 @@
  * ```
  */
 
-import type {
-  BaseLLM,
-  BaseLLMParams,
-} from "@langchain/core/language_models/llms/base";
+import { BaseLLM } from "@langchain/core/language_models/llms/base";
+import type { BaseLLMParams } from "@langchain/core/language_models/llms/base";
 import { LangChainParams } from "@langchain/core/language_models/llms/base";
 import type {
   BaseCallOptions,

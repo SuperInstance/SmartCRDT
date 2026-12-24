@@ -175,53 +175,53 @@ describe("EmbeddingError", () => {
 
   describe("fromAxiosError", () => {
     it("should map timeout error", () => {
-      const axiosError = {
+      const httpError = {
         code: "ETIMEDOUT",
         config: { timeout: 30000 },
       };
       const error = EmbeddingError.fromAxiosError(
         "Embedding",
         "embed",
-        axiosError as any
+        httpError as any
       );
 
       expect(error.code).toBe(EmbeddingErrorCode.TIMEOUT);
     });
 
     it("should map 429 to rateLimit", () => {
-      const axiosError = {
+      const httpError = {
         response: { status: 429 },
       };
       const error = EmbeddingError.fromAxiosError(
         "Embedding",
         "embed",
-        axiosError as any
+        httpError as any
       );
 
       expect(error.code).toBe(EmbeddingErrorCode.RATE_LIMIT);
     });
 
     it("should map 404 to modelNotFound", () => {
-      const axiosError = {
+      const httpError = {
         response: { status: 404 },
       };
       const error = EmbeddingError.fromAxiosError(
         "Embedding",
         "embed",
-        axiosError as any
+        httpError as any
       );
 
       expect(error.code).toBe(EmbeddingErrorCode.MODEL_NOT_FOUND);
     });
 
     it("should map 5xx to serviceUnavailable", () => {
-      const axiosError = {
+      const httpError = {
         response: { status: 503 },
       };
       const error = EmbeddingError.fromAxiosError(
         "Embedding",
         "embed",
-        axiosError as any
+        httpError as any
       );
 
       expect(error.code).toBe(EmbeddingErrorCode.SERVICE_UNAVAILABLE);

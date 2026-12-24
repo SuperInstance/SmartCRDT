@@ -11,7 +11,7 @@ import type {
   UIFrameBenchmark,
   UserIntentBenchmark,
   GoalPredictionBenchmark,
-} from "./types";
+} from "./types.js";
 
 /**
  * Mock VL-JEPA Adapter Configuration

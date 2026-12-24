@@ -298,7 +298,7 @@ describe("PrivacyFirewall", () => {
           type: "deny",
           reason: "Test",
         },
-        priority: 50,
+        priority: 200, // above the default rules
         enabled: true,
       };
 
@@ -328,7 +328,7 @@ describe("PrivacyFirewall", () => {
           type: "deny",
           reason: "Test",
         },
-        priority: 50,
+        priority: 200, // above the default rules
         enabled: true,
       };
 
@@ -358,7 +358,7 @@ describe("PrivacyFirewall", () => {
           type: "redact",
           strategy: RedactionStrategy.FULL,
         },
-        priority: 50,
+        priority: 200, // above the default rules
         enabled: true,
       };
 
@@ -390,7 +390,7 @@ describe("PrivacyFirewall", () => {
           type: "deny",
           reason: "HIPAA compliance required",
         },
-        priority: 50,
+        priority: 200, // above the default rules
         enabled: true,
       };
 

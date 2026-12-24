@@ -14,7 +14,7 @@ import type {
   VLMComparisonResult,
   VLJEPABenchmarkResult,
   BenchmarkConfiguration,
-} from "./types";
+} from "./types.js";
 
 /**
  * Traditional VLM Profiles

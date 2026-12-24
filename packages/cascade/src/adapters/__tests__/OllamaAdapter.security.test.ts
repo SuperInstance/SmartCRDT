@@ -19,7 +19,7 @@ import {
   createOllamaAdapter,
 } from "../OllamaAdapter.js";
 import type { RoutingDecision } from "@lsi/protocol";
-import type { AxiosError } from "axios";
+import type { HttpError } from "../../http.js";
 // @lsi/testing utilities - currently using local implementations until package is linked
 // TODO: Link @lsi/testing package to demo workspace
 
@@ -221,10 +221,10 @@ const securityTestSuite = {
   },
 };
 
-// Mock axios
+// Mock http
 const mockPost = vi.fn();
 const mockGet = vi.fn();
-const mockAxiosInstance = {
+const mockClient = {
   post: mockPost,
   get: mockGet,
   defaults: {
@@ -234,13 +234,13 @@ const mockAxiosInstance = {
 };
 
 // Track which errors should be treated as Axios errors
-const axiosErrorSet = new WeakSet<object>();
+const httpErrorSet = new WeakSet<object>();
 
-vi.mock("axios", () => ({
+vi.mock("../../http.js", () => ({
   default: {
-    create: vi.fn(() => mockAxiosInstance),
-    isAxiosError: (error: unknown): error is AxiosError => {
-      return axiosErrorSet.has(error as object);
+    create: vi.fn(() => mockClient),
+    isHttpError: (error: unknown): error is HttpError => {
+      return httpErrorSet.has(error as object);
     },
   },
 }));
@@ -745,7 +745,7 @@ describe("OllamaAdapter Security Tests", () => {
         response: { status: 404 },
         message: "Not Found",
       };
-      axiosErrorSet.add(error404);
+      httpErrorSet.add(error404);
       mockPost.mockRejectedValue(error404);
 
       try {
@@ -816,7 +816,7 @@ describe("OllamaAdapter Security Tests", () => {
         response: { status: 404 },
         message: "/api/internal/path not found",
       };
-      axiosErrorSet.add(error404);
+      httpErrorSet.add(error404);
       mockPost.mockRejectedValue(error404);
 
       try {
@@ -906,7 +906,7 @@ describe("OllamaAdapter Security Tests", () => {
         response: { status: 429 },
         message: "Too many requests",
       };
-      axiosErrorSet.add(rateLimitError);
+      httpErrorSet.add(rateLimitError);
       mockPost.mockRejectedValue(rateLimitError);
 
       try {
@@ -937,7 +937,7 @@ describe("OllamaAdapter Security Tests", () => {
 
       const timeoutError = new Error("timeout of 100ms exceeded") as any;
       timeoutError.code = "ETIMEDOUT";
-      axiosErrorSet.add(timeoutError);
+      httpErrorSet.add(timeoutError);
       mockPost.mockRejectedValue(timeoutError);
 
       try {

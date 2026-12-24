@@ -2,25 +2,25 @@
  * @lsi/cascade/refiner - Query refinement and semantic caching
  */
 
-export { QueryRefiner, DEFAULT_REFINER_CONFIG } from "./QueryRefiner";
+export { QueryRefiner, DEFAULT_REFINER_CONFIG } from "./QueryRefiner.js";
 
 export {
   SemanticCache,
   DEFAULT_SEMANTIC_CACHE_CONFIG,
   PRODUCTION_SEMANTIC_CACHE_CONFIG,
-} from "./SemanticCache";
+} from "./SemanticCache.js";
 
 export {
   EmbeddingCache,
   DEFAULT_EMBEDDING_CACHE_CONFIG,
-} from "./EmbeddingCache";
+} from "./EmbeddingCache.js";
 
 // P0 fix: HNSW index for O(log n) semantic search
 export {
   HNSWIndex,
   DEFAULT_HNSW_CONFIG_768,
   DEFAULT_HNSW_CONFIG_1536,
-} from "./HNSWIndex";
+} from "./HNSWIndex.js";
 
 // Re-export from @lsi/embeddings for backward compatibility
 export { OpenAIEmbeddingService } from "@lsi/embeddings";
@@ -28,12 +28,12 @@ export { OpenAIEmbeddingService } from "@lsi/embeddings";
 // Cached embedding service with HNSW acceleration
 export {
   CachedEmbeddingService,
-} from "./CachedEmbeddingService";
+} from "./CachedEmbeddingService.js";
 
 export {
   MultiLevelCache,
   DEFAULT_MULTI_LEVEL_CACHE_CONFIG,
-} from "./MultiLevelCache";
+} from "./MultiLevelCache.js";
 
 export type {
   QueryType,
@@ -42,7 +42,7 @@ export type {
   RefinementSuggestion,
   RefinedQuery,
   SemanticCacheEntry,
-} from "../types";
+} from "../types.js";
 
 export type {
   SemanticCacheConfig,
@@ -51,13 +51,13 @@ export type {
   EnhancedCacheStats,
   AdaptiveThresholdConfig,
   QueryTypeThresholds,
-} from "./SemanticCache";
+} from "./SemanticCache.js";
 
 export type {
   CacheEntry,
   CacheStats,
   EmbeddingCacheConfig,
-} from "./EmbeddingCache";
+} from "./EmbeddingCache.js";
 
 export type {
   EmbeddingServiceConfig,
@@ -71,18 +71,18 @@ export type {
   MultiLevelCacheStats,
   MultiLevelCacheHit,
   MultiLevelCacheMiss,
-} from "./MultiLevelCache";
+} from "./MultiLevelCache.js";
 
-export type { HNSWConfig, SearchResult } from "./HNSWIndex";
+export type { HNSWConfig, SearchResult } from "./HNSWIndex.js";
 
 export type {
   CachedEmbeddingServiceConfig,
   CachedEmbeddingStats,
   SimilarityResult,
-} from "./CachedEmbeddingService";
+} from "./CachedEmbeddingService.js";
 
 // Cache invalidation strategies
 export {
   CacheInvalidationManager,
   createInvalidationManager,
-} from "./CacheInvalidationManager";
+} from "./CacheInvalidationManager.js";

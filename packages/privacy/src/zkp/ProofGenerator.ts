@@ -14,16 +14,11 @@ import type {
   Commitment,
 } from "./types.js";
 import {
-  DEFAULT_ZKP_CONFIG,
-  ZKP_ERROR_CODES,
-} from "./constants.js";
-import {
   computeCommitment,
   hashToField,
   generateProofId,
   generateStatementId,
   generateWitnessId,
-  measureTime,
 } from "./utils.js";
 import { ZKPGenerationError } from "./types.js";
 

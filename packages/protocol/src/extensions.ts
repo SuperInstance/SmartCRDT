@@ -770,9 +770,7 @@ export class ExtensionLoader {
     directory: string,
     options: ExtensionLoadOptions = {}
   ): Promise<ProtocolExtension[]> {
-    // @ts-ignore - Node.js modules
     const fs = await import("fs/promises");
-    // @ts-ignore - Node.js modules
     const path = await import("path");
 
     const extensions: ProtocolExtension[] = [];

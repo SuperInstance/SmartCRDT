@@ -1,0 +1,126 @@
+{
+ "name": "worker-pool",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 173,
+  "failed": 18,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/worker-pool/test/EdgeCases.test.ts",
+    "test": "Edge Cases - WorkerPoolManager > concurrent reservations > should handle many concurrent reservations",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/worker-pool/test/EdgeCases.test.ts:42:5"
+   },
+   {
+    "file": "packages/worker-pool/test/EdgeCases.test.ts",
+    "test": "Edge Cases - WorkerPoolManager > concurrent reservations > should handle mixed priorities concurrently",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/worker-pool/test/EdgeCases.test.ts:63:5"
+   },
+   {
+    "file": "packages/worker-pool/test/EdgeCases.test.ts",
+    "test": "Edge Cases - WorkerPoolManager > worker failures > should handle worker creation failure",
+    "message": "Error: promise rejected \"Error: Worker creation failed\" instead of resolving",
+    "at": "packages/worker-pool/test/EdgeCases.test.ts:105:37"
+   },
+   {
+    "file": "packages/worker-pool/test/EdgeCases.test.ts",
+    "test": "Edge Cases - WorkerPoolManager > queue overflow > should reject when queue is full",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/worker-pool/test/EdgeCases.test.ts:126:5"
+   },
+   {
+    "file": "packages/worker-pool/test/EdgeCases.test.ts",
+    "test": "Edge Cases - WorkerPoolManager > empty and full states > should work with zero initial workers",
+    "message": "AssertionError: expected 2 to be +0 // Object.is equality",
+    "at": "packages/worker-pool/test/EdgeCases.test.ts:238:34"
+   },
+   {
+    "file": "packages/worker-pool/test/EdgeCases.test.ts",
+    "test": "Edge Cases - PriorityQueue > timeout handling > should clean expired requests",
+    "message": "AssertionError: expected +0 to be 1 // Object.is equality",
+    "at": "packages/worker-pool/test/EdgeCases.test.ts:329:23"
+   },
+   {
+    "file": "packages/worker-pool/test/Integration.test.ts",
+    "test": "WorkerAwareRouter > should route task to worker",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/worker-pool/test/Integration.test.ts:196:3"
+   },
+   {
+    "file": "packages/worker-pool/test/Integration.test.ts",
+    "test": "WorkerAwareRouter > should determine task priority correctly",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/worker-pool/test/Integration.test.ts:221:3"
+   },
+   {
+    "file": "packages/worker-pool/test/LoadBalancer.test.ts",
+    "test": "LoadBalancer > selectWorkers > should return fewer workers if not enough available",
+    "message": "AssertionError: expected 10 to be less than or equal to 3",
+    "at": "packages/worker-pool/test/LoadBalancer.test.ts:89:30"
+   },
+   {
+    "file": "packages/worker-pool/test/PriorityQueue.test.ts",
+    "test": "PriorityQueue > getExpiredRequests > should identify expired requests",
+    "message": "AssertionError: expected [] to have a length of 1 but got +0",
+    "at": "packages/worker-pool/test/PriorityQueue.test.ts:217:23"
+   },
+   {
+    "file": "packages/worker-pool/test/PriorityQueue.test.ts",
+    "test": "PriorityQueue > cleanExpiredRequests > should clean and reject expired requests",
+    "message": "AssertionError: expected +0 to be 1 // Object.is equality",
+    "at": "packages/worker-pool/test/PriorityQueue.test.ts:237:23"
+   },
+   {
+    "file": "packages/worker-pool/test/WorkerPoolManager.test.ts",
+    "test": "WorkerPoolManager > reserveWorkers > should reserve workers",
+    "message": "Error: Hook timed out in 10000ms.\nIf this is a long-running hook, pass a timeout value as the last argument or configure it globally with \"hookTimeout\".",
+    "at": "packages/worker-pool/test/WorkerPoolManager.test.ts:36:3"
+   },
+   {
+    "file": "packages/worker-pool/test/WorkerPoolManager.test.ts",
+    "test": "WorkerPoolManager > reserveWorkers > should reserve workers with priority",
+    "message": "Error: Hook timed out in 10000ms.\nIf this is a long-running hook, pass a timeout value as the last argument or configure it globally with \"hookTimeout\".",
+    "at": "packages/worker-pool/test/WorkerPoolManager.test.ts:36:3"
+   },
+   {
+    "file": "packages/worker-pool/test/WorkerPoolManager.test.ts",
+    "test": "WorkerPoolManager > reserveWorkers > should queue request when workers unavailable",
+    "message": "Error: Hook timed out in 10000ms.\nIf this is a long-running hook, pass a timeout value as the last argument or configure it globally with \"hookTimeout\".",
+    "at": "packages/worker-pool/test/WorkerPoolManager.test.ts:36:3"
+   },
+   {
+    "file": "packages/worker-pool/test/WorkerPoolManager.test.ts",
+    "test": "WorkerPoolManager > reserveWorkers > should reject when queue is full",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/worker-pool/test/WorkerPoolManager.test.ts:143:5"
+   },
+   {
+    "file": "packages/worker-pool/test/WorkerPoolManager.test.ts",
+    "test": "WorkerPoolManager > releaseWorkers > should process queue after releasing workers",
+    "message": "Error: Hook timed out in 10000ms.\nIf this is a long-running hook, pass a timeout value as the last argument or configure it globally with \"hookTimeout\".",
+    "at": "packages/worker-pool/test/WorkerPoolManager.test.ts:36:3"
+   },
+   {
+    "file": "packages/worker-pool/test/WorkerPoolManager.test.ts",
+    "test": "WorkerPoolManager > drainAll > should drain all workers",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/worker-pool/test/WorkerPoolManager.test.ts:311:32"
+   },
+   {
+    "file": "packages/worker-pool/test/WorkerPoolManager.test.ts",
+    "test": "WorkerPoolManager > drainAll > should clear queue",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/worker-pool/test/WorkerPoolManager.test.ts:318:5"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/worker-pool/src/PriorityQueue.ts:289 TS2322 Type 'Timeout' is not assignable to type 'number'."
+ ]
+}

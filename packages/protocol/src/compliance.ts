@@ -474,6 +474,14 @@ export class ProtocolComplianceChecker {
       checkedTypes++;
 
       // Check if implementation has the type/property
+      if (impl[typeSpec.name] === undefined && typeSpec.type === "enum") {
+        // An implementation may use an enum's values without exporting the enum.
+        warnings.push({
+          category: "type",
+          message: `Enum not found, so not checked: ${typeSpec.name}`,
+        });
+        continue;
+      }
       if (impl[typeSpec.name] === undefined) {
         violations.push({
           category: "type",
@@ -700,10 +708,18 @@ export class ProtocolComplianceChecker {
         }
         break;
 
-      case "enum":
+      case "enum": {
         const enumDef = def as EnumDefinition;
         const enumValues = Object.values(enumDef.values);
-        if (!enumValues.includes(value as string | number)) {
+        // Either one of its values, or the enum itself
+        const actualValues =
+          typeof value === "object" && value !== null
+            ? Object.values(value)
+            : [value];
+        if (
+          actualValues.length === 0 ||
+          !actualValues.every(v => enumValues.includes(v as string | number))
+        ) {
           violations.push({
             category: "type",
             severity: "error",
@@ -714,6 +730,7 @@ export class ProtocolComplianceChecker {
           });
         }
         break;
+      }
 
       case "type":
         // Type aliases are hard to verify at runtime
@@ -928,6 +945,13 @@ export class ProtocolComplianceChecker {
       };
     }
 
+    const knownErrors = new Set(
+      this.specification.messages.flatMap(m => [
+        ...(m.error_handling?.retryable_errors ?? []),
+        ...(m.error_handling?.non_retryable_errors ?? []),
+      ])
+    );
+
     // Check each error
     for (let i = 0; i < errors.length; i++) {
       const error = errors[i];
@@ -949,6 +973,14 @@ export class ProtocolComplianceChecker {
             severity: "error",
             message: `Error at index ${i} missing required fields (type, message)`,
             location: `errors[${i}]`,
+          });
+        } else if (
+          knownErrors.size > 0 &&
+          !knownErrors.has(String(error.type))
+        ) {
+          warnings.push({
+            category: "message",
+            message: `Unknown error type: ${String(error.type)}`,
           });
         }
       }
@@ -1049,7 +1081,7 @@ export class ProtocolComplianceChecker {
         violations.push({
           category: "behavior",
           severity: "error",
-          message: `Precondition check failed: ${precondition.description} - ${e}`,
+          message: `Precondition failed: ${precondition.description} - ${e}`,
           specification_reference: `behavior:${behavior}.precondition`,
         });
       }
@@ -1685,7 +1717,7 @@ export function buildBehaviorTest(options: {
     test_fn: async impl => {
       const context: ExecutionContext = {
         method_name: options.behaviorName,
-        parameters: {},
+        parameters: impl as Record<string, unknown>,
         state: impl as Record<string, unknown>,
         timestamp: Date.now(),
       };

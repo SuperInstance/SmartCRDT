@@ -38,6 +38,30 @@ describe("SSOService", () => {
     });
   });
 
+  describe("SAML", () => {
+    it("should not accept a response whose signature nobody checked", async () => {
+      const provider = new SAMLServiceProvider({
+        id: "saml",
+        protocol: SSOProtocol.SAML,
+        provider: IdentityProvider.OKTA,
+        enabled: true,
+        displayName: "SAML",
+        organizationId: "test-org",
+        providerConfig: {} as SAMLProviderConfig,
+      });
+
+      const result = await provider.validateAuthResponse({
+        samlResponse: Buffer.from(
+          "<saml:NameID>admin@example.com</saml:NameID>"
+        ).toString("base64"),
+      } as never);
+
+      expect(result.success).toBe(false);
+      expect(result.user).toBeUndefined();
+      expect(result.error?.code).toBe("INVALID_SIGNATURE");
+    });
+  });
+
   describe("SSO Configuration Management", () => {
     it("should register SSO configuration", () => {
       const config: SSOConfig = {

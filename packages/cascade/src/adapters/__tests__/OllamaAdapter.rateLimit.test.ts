@@ -3,26 +3,26 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
-import axios from "axios";
+import http from "../../http.js";
 import { OllamaAdapter, OllamaAdapterError } from "../OllamaAdapter.js";
 import { TokenBucketRateLimiter } from "../../ratelimit/TokenBucket.js";
 import { SlidingWindowRateLimiter } from "../../ratelimit/SlidingWindow.js";
 import { RateLimitError } from "../../ratelimit/RateLimiter.js";
 import type { RoutingDecision } from "@lsi/protocol";
 
-// Mock axios
-vi.mock("axios");
+// Mock http
+vi.mock("../../http.js");
 
 describe("OllamaAdapter Rate Limiting", () => {
   let adapter: OllamaAdapter;
-  let mockAxiosInstance: any;
+  let mockClient: any;
 
   beforeEach(() => {
     vi.useFakeTimers();
     vi.setSystemTime(0);
 
-    // Create mock axios instance
-    mockAxiosInstance = {
+    // Create mock HTTP client
+    mockClient = {
       post: vi.fn(),
       get: vi.fn(),
       defaults: {
@@ -31,8 +31,8 @@ describe("OllamaAdapter Rate Limiting", () => {
       },
     };
 
-    // Mock axios.create to return our mock instance
-    vi.mocked(axios.create).mockReturnValue(mockAxiosInstance as any);
+    // Mock http.create to return our mock instance
+    vi.mocked(http.create).mockReturnValue(mockClient as any);
   });
 
   afterEach(() => {
@@ -59,7 +59,7 @@ describe("OllamaAdapter Rate Limiting", () => {
       );
 
       // Mock successful response
-      mockAxiosInstance.post.mockResolvedValue({
+      mockClient.post.mockResolvedValue({
         data: {
           response: "Test response",
           model: "llama2",
@@ -166,7 +166,7 @@ describe("OllamaAdapter Rate Limiting", () => {
       );
 
       // Mock successful response
-      mockAxiosInstance.post.mockResolvedValue({
+      mockClient.post.mockResolvedValue({
         data: {
           response: "Test response",
           model: "llama2",
@@ -244,7 +244,7 @@ describe("OllamaAdapter Rate Limiting", () => {
       adapter = new OllamaAdapter("http://localhost:11434", "llama2");
 
       // Mock successful response
-      mockAxiosInstance.post.mockResolvedValue({
+      mockClient.post.mockResolvedValue({
         data: {
           response: "Test response",
           model: "llama2",
@@ -279,7 +279,7 @@ describe("OllamaAdapter Rate Limiting", () => {
       adapter = new OllamaAdapter("http://localhost:11434", "llama2");
 
       // Mock successful response
-      mockAxiosInstance.post.mockResolvedValue({
+      mockClient.post.mockResolvedValue({
         data: {
           response: "Test response",
           model: "llama2",
@@ -384,7 +384,7 @@ describe("OllamaAdapter Rate Limiting", () => {
       );
 
       // Mock successful response
-      mockAxiosInstance.post.mockResolvedValue({
+      mockClient.post.mockResolvedValue({
         data: {
           response: "Test response",
           model: "llama2",
@@ -425,7 +425,7 @@ describe("OllamaAdapter Rate Limiting", () => {
       );
 
       // Mock successful response
-      mockAxiosInstance.post.mockResolvedValue({
+      mockClient.post.mockResolvedValue({
         data: {
           response: "Test response",
           model: "llama2",

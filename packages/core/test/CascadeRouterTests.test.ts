@@ -29,7 +29,7 @@ describe('CascadeRouter - Routing Decisions', () => {
 
     const decision: RouteDecision = await router.route(context.query, context);
 
-    expect(decision.backend).toBe('local');
+    expect(decision.route).toBe('local');
     expect(decision.confidence).toBeGreaterThan(0);
   });
 
@@ -44,7 +44,7 @@ describe('CascadeRouter - Routing Decisions', () => {
     const decision: RouteDecision = await router.route(context.query, context);
 
     // Complex queries may go to cloud
-    expect(decision.backend).toBeDefined();
+    expect(decision.route).toBeDefined();
     expect(decision.confidence).toBeGreaterThan(0);
   });
 
@@ -62,7 +62,7 @@ describe('CascadeRouter - Routing Decisions', () => {
 
     const decision1 = await router.route(simpleContext.query, simpleContext);
 
-    expect(decision1.backend).toBeDefined();
+    expect(decision1.route).toBeDefined();
   });
 
   it('should route based on confidence', async () => {
@@ -75,7 +75,7 @@ describe('CascadeRouter - Routing Decisions', () => {
     const decision: RouteDecision = await router.route(context.query, context);
 
     expect(decision.confidence).toBeGreaterThan(0);
-    expect(decision.backend).toBeDefined();
+    expect(decision.route).toBeDefined();
   });
 
   it('should handle privacy constraints', async () => {
@@ -89,9 +89,7 @@ describe('CascadeRouter - Routing Decisions', () => {
     const decision: RouteDecision = await router.route(context.query, context);
 
     // Sovereign data should stay local
-    if (context.privacyLevel === 'sovereign') {
-      expect(decision.backend).toBeDefined();
-    }
+    expect(decision.route).toBe('local');
   });
 
   it('should handle cost constraints', async () => {
@@ -111,7 +109,7 @@ describe('CascadeRouter - Routing Decisions', () => {
 
     const decision: RouteDecision = await router.route(context.query, context);
 
-    expect(decision.backend).toBeDefined();
+    expect(decision.route).toBeDefined();
   });
 
   it('should handle latency constraints', async () => {
@@ -127,7 +125,7 @@ describe('CascadeRouter - Routing Decisions', () => {
 
     const decision: RouteDecision = await router.route(context.query, context);
 
-    expect(decision.backend).toBeDefined();
+    expect(decision.route).toBeDefined();
   });
 
   it('should handle thermal constraints', async () => {
@@ -143,7 +141,7 @@ describe('CascadeRouter - Routing Decisions', () => {
 
     const decision: RouteDecision = await router.route(context.query, context);
 
-    expect(decision.backend).toBeDefined();
+    expect(decision.route).toBeDefined();
   });
 });
 

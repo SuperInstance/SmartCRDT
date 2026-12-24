@@ -17,10 +17,7 @@ import {
   SimpleClientConnection,
   type FederatedServerConfig,
 } from "./FederatedServer.js";
-import type {
-  ServerStatus,
-  RoundStatus,
-} from "@lsi/protocol/federated";
+import { ServerStatus, RoundStatus } from "@lsi/protocol/federated";
 import {
   FederatedConfig,
   AggregationStrategy,

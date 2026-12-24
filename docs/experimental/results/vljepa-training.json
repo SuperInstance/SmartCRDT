@@ -1,0 +1,173 @@
+{
+ "name": "vljepa-training",
+ "measured": "2026-12-24",
+ "commit": "0a70394-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 329,
+  "failed": 24,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vljepa-training/test/EarlyStopping.test.ts",
+    "test": "EarlyStopping > Monitoring Validation Loss (min mode) > should stop after patience epochs",
+    "message": "AssertionError: expected 1 to be 4 // Object.is equality",
+    "at": "packages/vljepa-training/test/EarlyStopping.test.ts:119:36"
+   },
+   {
+    "file": "packages/vljepa-training/test/EarlyStopping.test.ts",
+    "test": "EarlyStopping > Best Metrics Tracking > should update best metrics on improvement",
+    "message": "AssertionError: expected 1 to be 3 // Object.is equality",
+    "at": "packages/vljepa-training/test/EarlyStopping.test.ts:214:33"
+   },
+   {
+    "file": "packages/vljepa-training/test/LRScheduler.test.ts",
+    "test": "LRScheduler > Manual LR Control > should maintain manual LR across steps",
+    "message": "AssertionError: expected 0.00028000000000000003 to be 0.005 // Object.is equality",
+    "at": "packages/vljepa-training/test/LRScheduler.test.ts:269:40"
+   },
+   {
+    "file": "packages/vljepa-training/test/MetricsTracker.test.ts",
+    "test": "MetricsTracker > Construction > should create tracker with config",
+    "message": "TypeError: tracker.active is not a function",
+    "at": "packages/vljepa-training/test/MetricsTracker.test.ts:63:22"
+   },
+   {
+    "file": "packages/vljepa-training/test/MetricsTracker.test.ts",
+    "test": "MetricsTracker > Aggregation > should compute mean aggregation",
+    "message": "AssertionError: expected 0.5 to be close to 2, received difference is 1.5, but expected 0.5",
+    "at": "packages/vljepa-training/test/MetricsTracker.test.ts:182:44"
+   },
+   {
+    "file": "packages/vljepa-training/test/MetricsTracker.test.ts",
+    "test": "MetricsTracker > Statistics > should compute standard deviation",
+    "message": "AssertionError: expected 1.632993161855452 to be close to 2.31, received difference is 0.677006838144548, but expected 0.05",
+    "at": "packages/vljepa-training/test/MetricsTracker.test.ts:235:26"
+   },
+   {
+    "file": "packages/vljepa-training/test/ModelRegistry.test.ts",
+    "test": "ModelRegistry > Listing Models and Versions > should list all models",
+    "message": "AssertionError: expected 3 to be 2 // Object.is equality",
+    "at": "packages/vljepa-training/test/ModelRegistry.test.ts:252:29"
+   },
+   {
+    "file": "packages/vljepa-training/test/ModelRegistry.test.ts",
+    "test": "ModelRegistry > Listing Models and Versions > should list versions of a model",
+    "message": "AssertionError: expected [ { id: 'model-a:1.0.0', …(7) }, …(3) ] to have a length of 2 but got 4",
+    "at": "packages/vljepa-training/test/ModelRegistry.test.ts:258:24"
+   },
+   {
+    "file": "packages/vljepa-training/test/ModelRegistry.test.ts",
+    "test": "ModelRegistry > Searching Models > should search by single tag",
+    "message": "AssertionError: expected [ …(3) ] to have a length of 2 but got 3",
+    "at": "packages/vljepa-training/test/ModelRegistry.test.ts:302:23"
+   },
+   {
+    "file": "packages/vljepa-training/test/ModelRegistry.test.ts",
+    "test": "ModelRegistry > Searching Models > should search by multiple tags (AND)",
+    "message": "AssertionError: expected [ { id: 'model1:1.0.0', …(7) }, …(1) ] to have a length of 1 but got 2",
+    "at": "packages/vljepa-training/test/ModelRegistry.test.ts:308:23"
+   },
+   {
+    "file": "packages/vljepa-training/test/ModelRegistry.test.ts",
+    "test": "ModelRegistry > Managing Tags > should add tags",
+    "message": "AssertionError: expected [ 'tag2', 'tag3' ] to include 'tag1'",
+    "at": "packages/vljepa-training/test/ModelRegistry.test.ts:343:29"
+   },
+   {
+    "file": "packages/vljepa-training/test/ModelRegistry.test.ts",
+    "test": "ModelRegistry > Comparing Models > should compare two models",
+    "message": "AssertionError: expected undefined to be close to 0.02, received difference is NaN, but expected 0.0000049999999999999996",
+    "at": "packages/vljepa-training/test/ModelRegistry.test.ts:504:48"
+   },
+   {
+    "file": "packages/vljepa-training/test/ModelRegistry.test.ts",
+    "test": "ModelRegistry > Statistics > should get registry statistics",
+    "message": "AssertionError: expected 8 to be 1 // Object.is equality",
+    "at": "packages/vljepa-training/test/ModelRegistry.test.ts:538:33"
+   },
+   {
+    "file": "packages/vljepa-training/test/TrainingPipeline.test.ts",
+    "test": "TrainingPipeline > Stage Execution Order > should build execution order respecting dependencies",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-training/test/TrainingPipeline.test.ts:281:30"
+   },
+   {
+    "file": "packages/vljepa-training/test/TrainingPipeline.test.ts",
+    "test": "TrainingPipeline > Stage Execution Order > should skip disabled stages",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-training/test/TrainingPipeline.test.ts:303:30"
+   },
+   {
+    "file": "packages/vljepa-training/test/TrainingPipeline.test.ts",
+    "test": "TrainingPipeline > Training Execution > should execute complete pipeline successfully",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-training/test/TrainingPipeline.test.ts:316:30"
+   },
+   {
+    "file": "packages/vljepa-training/test/TrainingPipeline.test.ts",
+    "test": "TrainingPipeline > Validation > should run validation at specified intervals",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-training/test/TrainingPipeline.test.ts:493:34"
+   },
+   {
+    "file": "packages/vljepa-training/test/ValidationCallback.test.ts",
+    "test": "ValidationCallback > Improvement Detection > should detect improvement",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-training/test/ValidationCallback.test.ts:210:38"
+   },
+   {
+    "file": "packages/vljepa-training/test/ValidationCallback.test.ts",
+    "test": "ValidationCallback > Detailed Validation > should generate F1 from precision and recall",
+    "message": "AssertionError: expected 0.7895890116844921 to be close to 0.793629804165656, received difference is 0.004040792481163846, but expected 0.000049999999999999996",
+    "at": "packages/vljepa-training/test/ValidationCallback.test.ts:293:27"
+   },
+   {
+    "file": "packages/vljepa-training/test/Visualization.test.ts",
+    "test": "EmbeddingVisualizer > Edge Cases > should handle empty embeddings",
+    "message": "Error: promise rejected \"TypeError: Cannot read properties of unde…\" instead of resolving",
+    "at": "packages/vljepa-training/test/Visualization.test.ts:137:63"
+   },
+   {
+    "file": "packages/vljepa-training/test/Visualization.test.ts",
+    "test": "AttentionVisualizer > Edge Cases > should handle empty attention",
+    "message": "Error: promise rejected \"TypeError: Cannot read properties of unde…\" instead of resolving",
+    "at": "packages/vljepa-training/test/Visualization.test.ts:268:63"
+   },
+   {
+    "file": "packages/vljepa-training/test/WandBLogger.test.ts",
+    "test": "WandBLogger > Logging Scalars > should log multiple scalars",
+    "message": "AssertionError: expected +0 to be 3 // Object.is equality",
+    "at": "packages/vljepa-training/test/WandBLogger.test.ts:80:39"
+   },
+   {
+    "file": "packages/vljepa-training/test/WandBLogger.test.ts",
+    "test": "WandBLogger > Large Scale > should handle many scalar logs efficiently",
+    "message": "AssertionError: expected +0 to be 9999 // Object.is equality",
+    "at": "packages/vljepa-training/test/WandBLogger.test.ts:413:39"
+   },
+   {
+    "file": "packages/vljepa-training/test/WandBLogger.test.ts",
+    "test": "WandBLogger > Multiple Runs > should support multiple independent loggers",
+    "message": "AssertionError: expected +0 to be 10 // Object.is equality",
+    "at": "packages/vljepa-training/test/WandBLogger.test.ts:434:40"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/vljepa-training/src/callbacks/LRScheduler.ts:52 TS2678 Type '\"reduce_on_plateau\"' is not comparable to type '\"step\" | \"cosine\" | \"warmup_cosine\" | \"exponential\" | \"one_cycle\" | \"constant\"'.",
+  "packages/vljepa-training/src/cli/evaluate.ts:110 TS18048 'result.metrics.top5Accuracy' is possibly 'undefined'.",
+  "packages/vljepa-training/src/cli/evaluate.ts:114 TS18048 'result.metrics.preferenceAccuracy' is possibly 'undefined'.",
+  "packages/vljepa-training/src/cli/evaluate.ts:220 TS7006 Parameter 'a' implicitly has an 'any' type.",
+  "packages/vljepa-training/src/cli/evaluate.ts:220 TS7006 Parameter 'b' implicitly has an 'any' type.",
+  "packages/vljepa-training/src/cli/train.ts:60 TS2741 Property 'prototype' is missing in type 'GenericTable<HorizontalTableRow | VerticalTableRow | CrossTableRow>' but required in type 'CliTable3'.",
+  "packages/vljepa-training/src/cli/train.ts:168 TS2339 Property 'push' does not exist on type 'CliTable3'.",
+  "packages/vljepa-training/src/cli/train.ts:175 TS2339 Property 'push' does not exist on type 'CliTable3'.",
+  "packages/vljepa-training/src/cli/train.ts:181 TS2339 Property 'push' does not exist on type 'CliTable3'.",
+  "packages/vljepa-training/src/cli/train.ts:187 TS2339 Property 'push' does not exist on type 'CliTable3'.",
+  "packages/vljepa-training/src/cli/visualize.ts:152 TS2345 Argument of type '{ attention: number[][][][]; tokens: string[]; }' is not assignable to parameter of type 'AttentionData'.   Types of property 'attention' are incompatible.     Type 'number[][][][]' ",
+  "packages/vljepa-training/src/pipeline/TrainingPipeline.ts:210 TS2322 Type 'TrainingMetrics' is not assignable to type 'Record<string, unknown>'.   Index signature for type 'string' is missing in type 'TrainingMetrics'."
+ ]
+}

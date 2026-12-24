@@ -37,20 +37,20 @@ export type {
   RequestRateMetrics,
   TierRouter,
   RoutingDecision,
-} from "./types";
+} from "./types.js";
 
 // Constants
-export { DEFAULT_TIER_LIMITS, DEFAULT_TIER_CONFIG } from "./types";
+export { DEFAULT_TIER_LIMITS, DEFAULT_TIER_CONFIG } from "./types.js";
 
 // Core components
-export { TierManager } from "./TierManager";
-export { RequestRateMonitor } from "./RequestRateMonitor";
-export { QuickFlowRouter } from "./QuickFlowRouter";
+export { TierManager } from "./TierManager.js";
+export { RequestRateMonitor } from "./RequestRateMonitor.js";
+export { QuickFlowRouter } from "./QuickFlowRouter.js";
 export {
   EnterpriseRouter,
   DEFAULT_ENTERPRISE_CONFIG,
-} from "./EnterpriseRouter";
-export { RequestQueue } from "./RequestQueue";
+} from "./EnterpriseRouter.js";
+export { RequestQueue } from "./RequestQueue.js";
 
 // Convenience function for tier-based routing
 export async function routeByTier(
@@ -66,13 +66,15 @@ export async function routeByTier(
   switch (tier) {
     case "quick":
       return routers.quick.route(request, context as any);
-    case "standard":
+    case "standard": {
       const decision = await routers.standard.route(request, context);
       return { ...decision, tier: "standard" as const };
+    }
     case "enterprise":
       return routers.enterprise.route(request, context as any);
-    default:
+    default: {
       const _exhaustive: never = tier;
       throw new Error(`Unknown tier: ${_exhaustive}`);
+    }
   }
 }

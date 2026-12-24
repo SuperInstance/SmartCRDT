@@ -388,6 +388,8 @@ export class IntentEncoder implements IntentEncoderInterface {
     const startTime = Date.now();
     const eps = epsilon ?? this.config.epsilon;
 
+    this.checkPrivacyBudget(eps);
+
     // Step 1: Generate OpenAI embedding (1536-dim)
     const embeddingResult = await this.openai.embed(trimmed);
     const embedding = embeddingResult.embedding;
@@ -529,6 +531,20 @@ export class IntentEncoder implements IntentEncoderInterface {
   }
 
   /**
+   * @throws Error if spending epsilon would go over the budget. A limit that only
+   *         counts protects nobody.
+   */
+  private checkPrivacyBudget(epsilon: number): void {
+    const { used, total } = this.privacyBudget;
+    // Sums of fractions are a little off
+    if (used + epsilon > total * (1 + 1e-9)) {
+      throw new Error(
+        `Privacy budget exceeded: ${used} of ${total} used, ${epsilon} more needed`
+      );
+    }
+  }
+
+  /**
    * Update privacy budget tracker
    *
    * Tracks cumulative privacy budget usage across all operations.
@@ -563,12 +579,12 @@ export class IntentEncoder implements IntentEncoderInterface {
   }
 
   /**
-   * Check if privacy budget is exceeded
+   * Check if the privacy budget is spent
    *
-   * @returns true if budget has been exceeded
+   * @returns true if nothing is left, so that the next encoding will be refused
    */
   public isPrivacyBudgetExceeded(): boolean {
-    return this.privacyBudget.used > this.privacyBudget.total;
+    return this.privacyBudget.used >= this.privacyBudget.total;
   }
 
   /**

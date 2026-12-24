@@ -25,7 +25,7 @@ import type {
 function createMockEmbedding(seed: number): number[] {
   const embedding = new Float32Array(768);
   for (let i = 0; i < 768; i++) {
-    embedding[i] = Math.sin(seed * i * 1234.5678);
+    embedding[i] = Math.sin((seed + 1) * i * 1234.5678); // seed 0 would be all zeros
   }
   const norm = Math.sqrt(embedding.reduce((sum, v) => sum + v * v, 0));
   return Array.from(embedding.map(v => v / norm));
@@ -430,7 +430,8 @@ describe("SemanticCache Performance Benchmarks", () => {
   });
 
   describe("Memory Target (<1GB for 100K entries)", () => {
-    it("should use <1GB for 100K entries", async () => {
+    // More than two minutes of work: see docs/experimental/required-packages.md
+    it.runIf(process.env.RUN_SLOW_TESTS)("should use <1GB for 100K entries", async () => {
       const largeCache = new SemanticCache({
         ...PRODUCTION_SEMANTIC_CACHE_CONFIG,
         maxSize: 100000,

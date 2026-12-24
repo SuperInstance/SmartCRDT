@@ -1,0 +1,425 @@
+{
+ "name": "vljepa-orpo",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 224,
+  "failed": 67,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vljepa-orpo/test/Integration.test.ts",
+    "test": "VL-JEPA ORPO Integration > Data + Training Pipeline > should generate synthetic data and train",
+    "message": "TypeError: Cannot set properties of undefined (setting 'attributes')",
+    "at": "packages/vljepa-orpo/src/data/SyntheticPreferences.ts:269:28"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/Integration.test.ts",
+    "test": "VL-JEPA ORPO Integration > Collection + Training Pipeline > should collect and train on preferences",
+    "message": "TypeError: Cannot set properties of undefined (setting 'attributes')",
+    "at": "packages/vljepa-orpo/src/data/SyntheticPreferences.ts:269:28"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/Integration.test.ts",
+    "test": "VL-JEPA ORPO Integration > Model Comparison > should compare two models",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-orpo/test/Integration.test.ts:214:5"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/Integration.test.ts",
+    "test": "VL-JEPA ORPO Integration > Full Pipeline Integration > should run complete training pipeline",
+    "message": "TypeError: Cannot set properties of undefined (setting 'attributes')",
+    "at": "packages/vljepa-orpo/src/data/SyntheticPreferences.ts:269:28"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/LossFunctions.test.ts",
+    "test": "ORPOLossFunction > SFT Loss > should handle zero log prob",
+    "message": "AssertionError: expected -0 to be +0 // Object.is equality",
+    "at": "packages/vljepa-orpo/test/LossFunctions.test.ts:62:20"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/LossFunctions.test.ts",
+    "test": "ORPOLossFunction > Complete Loss Computation > should compute reference log odds ratio",
+    "message": "AssertionError: expected 0.30000000000000004 to be 0.3 // Object.is equality",
+    "at": "packages/vljepa-orpo/test/LossFunctions.test.ts:185:38"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/LossFunctions.test.ts",
+    "test": "ORPOLossFunction > Sigmoid Function > should approach 1 for large positive",
+    "message": "AssertionError: expected 0.5124973964842103 to be greater than 0.95",
+    "at": "packages/vljepa-orpo/test/LossFunctions.test.ts:276:34"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/LossFunctions.test.ts",
+    "test": "ORPOLossFunction > Sigmoid Function > should approach 0 for large negative",
+    "message": "AssertionError: expected 0.4875026035157896 to be less than 0.05",
+    "at": "packages/vljepa-orpo/test/LossFunctions.test.ts:282:34"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/MultimodalORPOModel.test.ts",
+    "test": "MultimodalORPOModel > Forward Pass > should compute SFT loss",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-orpo/test/MultimodalORPOModel.test.ts:125:30"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Construction > should create trainer with config",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Construction > should initialize trainer",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Construction > should get model",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Construction > should get config",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Training > should train on preference pairs",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Training > should call progress callback during training",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Training > should emit start event",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Training > should emit complete event",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Training > should reject insufficient data",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Training > should require minimum 50 pairs",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Training State > should track training progress",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Training State > should indicate training in progress",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Training State > should complete training",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Checkpoints > should save checkpoints",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Checkpoints > should track checkpoint step numbers",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Checkpoints > should track checkpoint epochs",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Validation > should perform validation during training",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Validation > should use validation split",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Early Stopping > should support early stopping patience",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Optimization Result > should return optimization result",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Optimization Result > should calculate training duration",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Optimization Result > should report success on completion",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Stop Training > should support stopping training",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Batch Processing > should respect batch size",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Batch Processing > should handle partial batches",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Error Handling > should handle training errors gracefully",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Error Handling > should emit error event on failure",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Metrics Tracking > should track loss metrics",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Metrics Tracking > should track learning rate",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/ORPOTrainer.test.ts",
+    "test": "ORPOTrainer > Metrics Tracking > should track epoch progress",
+    "message": "TypeError: Cannot read properties of undefined (reading 'baseModel')",
+    "at": "packages/vljepa-orpo/src/models/MultimodalORPOModel.ts:354:32"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/PreferenceDataset.test.ts",
+    "test": "PreferenceDataset > Shuffling > should start new epoch",
+    "message": "AssertionError: expected 2 to be 1 // Object.is equality",
+    "at": "packages/vljepa-orpo/test/PreferenceDataset.test.ts:172:34"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/PreferenceDataset.test.ts",
+    "test": "PreferenceDataset > Statistics > should compute statistics",
+    "message": "AssertionError: expected 0.7999999999999985 to be 0.8 // Object.is equality",
+    "at": "packages/vljepa-orpo/test/PreferenceDataset.test.ts:243:35"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/PreferenceDataset.test.ts",
+    "test": "PreferenceDataset > Concatenation > should preserve all pairs in concatenation",
+    "message": "AssertionError: expected 100 to be 110 // Object.is equality",
+    "at": "packages/vljepa-orpo/test/PreferenceDataset.test.ts:290:27"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/PreferenceDataset.test.ts",
+    "test": "PreferenceDataset > Edge Cases > should handle very large batch size",
+    "message": "AssertionError: expected +0 to be 1 // Object.is equality",
+    "at": "packages/vljepa-orpo/test/PreferenceDataset.test.ts:360:30"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Generation > should use configured number",
+    "message": "TypeError: Cannot set properties of undefined (setting 'attributes')",
+    "at": "packages/vljepa-orpo/src/data/SyntheticPreferences.ts:295:28"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Generation > should generate with custom count",
+    "message": "TypeError: Cannot set properties of undefined (setting 'attributes')",
+    "at": "packages/vljepa-orpo/src/data/SyntheticPreferences.ts:295:28"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Generated Preferences > should have reason",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts:100:31"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Generated Preferences > should have confidence",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts:106:35"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Generated Preferences > should have strategy",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts:113:33"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Strategy Selection > should use design principle strategy",
+    "message": "TypeError: Cannot set properties of undefined (setting 'attributes')",
+    "at": "packages/vljepa-orpo/src/data/SyntheticPreferences.ts:269:28"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Strategy Selection > should use AB simulation strategy",
+    "message": "AssertionError: expected undefined to be 'ab_simulation' // Object.is equality",
+    "at": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts:138:28"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Strategy Selection > should use rule based strategy",
+    "message": "AssertionError: expected undefined to be 'rule_based' // Object.is equality",
+    "at": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts:150:28"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Design Principles > should generate Gestalt principle preferences",
+    "message": "TypeError: Cannot read properties of undefined (reading 'includes')",
+    "at": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts:158:55"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Design Principles > should generate contrast principle preferences",
+    "message": "TypeError: Cannot read properties of undefined (reading 'includes')",
+    "at": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts:164:56"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Design Principles > should generate hierarchy principle preferences",
+    "message": "TypeError: Cannot read properties of undefined (reading 'includes')",
+    "at": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts:170:57"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > A/B Simulation > should generate A/B test preferences",
+    "message": "TypeError: Cannot set properties of undefined (setting 'attributes')",
+    "at": "packages/vljepa-orpo/src/data/SyntheticPreferences.ts:295:28"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > A/B Simulation > should mention conversion rate in reason",
+    "message": "TypeError: Cannot set properties of undefined (setting 'attributes')",
+    "at": "packages/vljepa-orpo/src/data/SyntheticPreferences.ts:295:28"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Rule Based > should generate CTA size rule preferences",
+    "message": "TypeError: Cannot set properties of undefined (setting 'attributes')",
+    "at": "packages/vljepa-orpo/src/data/SyntheticPreferences.ts:295:28"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Rule Based > should generate color contrast rule preferences",
+    "message": "TypeError: Cannot set properties of undefined (setting 'attributes')",
+    "at": "packages/vljepa-orpo/src/data/SyntheticPreferences.ts:295:28"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Rule Based > should generate spacing rule preferences",
+    "message": "TypeError: Cannot set properties of undefined (setting 'attributes')",
+    "at": "packages/vljepa-orpo/src/data/SyntheticPreferences.ts:295:28"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Reproducibility > should generate same results with same seed",
+    "message": "TypeError: Cannot set properties of undefined (setting 'attributes')",
+    "at": "packages/vljepa-orpo/src/data/SyntheticPreferences.ts:295:28"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Convenience Function > should generate preferences via convenience function",
+    "message": "TypeError: Cannot set properties of undefined (setting 'attributes')",
+    "at": "packages/vljepa-orpo/src/data/SyntheticPreferences.ts:269:28"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Convenience Function > should accept config in convenience function",
+    "message": "TypeError: Cannot set properties of undefined (setting 'attributes')",
+    "at": "packages/vljepa-orpo/src/data/SyntheticPreferences.ts:269:28"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Edge Cases > should handle empty strategies",
+    "message": "TypeError: Cannot read properties of undefined (reading 'type')",
+    "at": "packages/vljepa-orpo/src/data/SyntheticPreferences.ts:130:22"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Edge Cases > should handle extreme quality weight",
+    "message": "TypeError: Cannot set properties of undefined (setting 'attributes')",
+    "at": "packages/vljepa-orpo/src/data/SyntheticPreferences.ts:269:28"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/SyntheticPreferences.test.ts",
+    "test": "SyntheticPreferences > Edge Cases > should handle zero diversity",
+    "message": "TypeError: Cannot set properties of undefined (setting 'attributes')",
+    "at": "packages/vljepa-orpo/src/data/SyntheticPreferences.ts:269:28"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/WinRateCalculator.test.ts",
+    "test": "WinRateCalculator > Bootstrap Confidence Intervals > should respect confidence level",
+    "message": "AssertionError: expected 0.15999999999999992 to be greater than or equal to 0.16999999999999993",
+    "at": "packages/vljepa-orpo/test/WinRateCalculator.test.ts:213:39"
+   },
+   {
+    "file": "packages/vljepa-orpo/test/WinRateCalculator.test.ts",
+    "test": "WinRateCalculator > Win Rate Calculation > should return 0.5 for identical models",
+    "message": "AssertionError: expected 0.5 to be +0 // Object.is equality",
+    "at": "packages/vljepa-orpo/test/WinRateCalculator.test.ts:227:23"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/vljepa-orpo/src/types.ts:13 TS2687 All declarations of 'data' must have identical modifiers.",
+  "packages/vljepa-orpo/src/types.ts:13 TS2717 Subsequent property declarations must have the same type.  Property 'data' must be of type 'ImageDataArray', but here has type 'Uint8ClampedArray<ArrayBufferLike>'.",
+  "packages/vljepa-orpo/src/types.ts:14 TS2687 All declarations of 'width' must have identical modifiers.",
+  "packages/vljepa-orpo/src/types.ts:15 TS2687 All declarations of 'height' must have identical modifiers.",
+  "packages/vljepa-orpo/src/types.ts:16 TS2687 All declarations of 'colorSpace' must have identical modifiers.",
+  "packages/vljepa-orpo/src/types.ts:16 TS2717 Subsequent property declarations must have the same type.  Property 'colorSpace' must be of type 'PredefinedColorSpace', but here has type 'string'."
+ ]
+}

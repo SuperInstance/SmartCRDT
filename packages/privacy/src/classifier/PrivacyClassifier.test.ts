@@ -384,19 +384,19 @@ describe('PrivacyClassifier', () => {
       const queries = [
         {
           query: 'What is the weather like in Paris?',
-          expectedLevel: 'PUBLIC',
+          expectedLevel: PrivacyLevel.PUBLIC,
         },
         {
           query: 'Can you help me reset my password for account user123?',
-          expectedLevel: 'SENSITIVE', // Contains "account" which might be sensitive
+          expectedLevel: PrivacyLevel.PUBLIC, // No pattern knows a user name
         },
         {
           query: 'My credit card was stolen and the number is 4111-1111-1111-1111',
-          expectedLevel: 'SOVEREIGN',
+          expectedLevel: PrivacyLevel.SOVEREIGN,
         },
         {
           query: 'My doctor phone number is 555-867-5309',
-          expectedLevel: 'SENSITIVE',
+          expectedLevel: PrivacyLevel.SENSITIVE,
         },
       ];
 

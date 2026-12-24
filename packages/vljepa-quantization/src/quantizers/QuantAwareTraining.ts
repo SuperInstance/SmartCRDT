@@ -22,6 +22,7 @@ import type {
 
 import { INT8Quantizer, type INT8QuantizerConfig } from "./INT8Quantizer.js";
 import { QuantizationError } from "../types.js";
+import type { LayerInfo } from "../types.js";
 
 // ============================================================================
 // QAT CONFIGURATION

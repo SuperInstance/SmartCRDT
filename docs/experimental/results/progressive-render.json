@@ -1,0 +1,324 @@
+{
+ "name": "progressive-render",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 144,
+  "failed": 34,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/progressive-render/test/ChunkScheduler.test.ts",
+    "test": "ChunkScheduler > Critical Path > should identify critical path chunks",
+    "message": "AssertionError: expected [] to have a length of 1 but got +0",
+    "at": "packages/progressive-render/test/ChunkScheduler.test.ts:272:20"
+   },
+   {
+    "file": "packages/progressive-render/test/ChunkScheduler.test.ts",
+    "test": "ChunkScheduler > Bandwidth Estimation > should estimate render time based on bandwidth",
+    "message": "AssertionError: expected 1034 to be less than 1000",
+    "at": "packages/progressive-render/test/ChunkScheduler.test.ts:461:28"
+   },
+   {
+    "file": "packages/progressive-render/test/DiffEngine.test.ts",
+    "test": "DiffEngine > Component Diffing > should detect added components",
+    "message": "AssertionError: expected +0 to have property 'length'",
+    "at": "packages/progressive-render/test/DiffEngine.test.ts:31:30"
+   },
+   {
+    "file": "packages/progressive-render/test/DiffEngine.test.ts",
+    "test": "DiffEngine > Component Diffing > should detect removed components",
+    "message": "AssertionError: expected +0 to have property 'length'",
+    "at": "packages/progressive-render/test/DiffEngine.test.ts:49:30"
+   },
+   {
+    "file": "packages/progressive-render/test/DiffEngine.test.ts",
+    "test": "DiffEngine > Component Diffing > should detect replaced components",
+    "message": "AssertionError: expected +0 to be 1 // Object.is equality",
+    "at": "packages/progressive-render/test/DiffEngine.test.ts:71:35"
+   },
+   {
+    "file": "packages/progressive-render/test/DiffEngine.test.ts",
+    "test": "DiffEngine > Component Diffing > should detect property updates",
+    "message": "TypeError: Cannot read properties of undefined (reading 'patch_type')",
+    "at": "packages/progressive-render/test/DiffEngine.test.ts:94:32"
+   },
+   {
+    "file": "packages/progressive-render/test/DiffEngine.test.ts",
+    "test": "DiffEngine > Component Diffing > should detect moved components",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/progressive-render/test/DiffEngine.test.ts:136:28"
+   },
+   {
+    "file": "packages/progressive-render/test/DiffEngine.test.ts",
+    "test": "DiffEngine > Component Diffing > should handle nested components",
+    "message": "AssertionError: expected +0 to be 1 // Object.is equality",
+    "at": "packages/progressive-render/test/DiffEngine.test.ts:187:32"
+   },
+   {
+    "file": "packages/progressive-render/test/DiffEngine.test.ts",
+    "test": "DiffEngine > Reconciliation > should generate reconciliation result",
+    "message": "TypeError: diffResult.updates is not iterable",
+    "at": "packages/progressive-render/src/DiffEngine.ts:165:37"
+   },
+   {
+    "file": "packages/progressive-render/test/DiffEngine.test.ts",
+    "test": "DiffEngine > Reconciliation > should identify components to unmount",
+    "message": "TypeError: diffResult.updates is not iterable",
+    "at": "packages/progressive-render/src/DiffEngine.ts:165:37"
+   },
+   {
+    "file": "packages/progressive-render/test/DiffEngine.test.ts",
+    "test": "DiffEngine > Reconciliation > should identify components to mount",
+    "message": "TypeError: diffResult.updates is not iterable",
+    "at": "packages/progressive-render/src/DiffEngine.ts:165:37"
+   },
+   {
+    "file": "packages/progressive-render/test/ProgressiveRenderer.test.ts",
+    "test": "ProgressiveRenderer > Phase Management > should calculate TTI when reaching interactive phase",
+    "message": "Error: A function to advance timers was called but the timers APIs are not mocked. Call `vi.useFakeTimers()` in the test file first.",
+    "at": "packages/progressive-render/test/ProgressiveRenderer.test.ts:167:10"
+   },
+   {
+    "file": "packages/progressive-render/test/ProgressiveRenderer.test.ts",
+    "test": "ProgressiveRenderer > Event Handling > should emit stream:start event",
+    "message": "AssertionError: expected \"vi.fn()\" to be called with arguments: [ ObjectContaining{…} ]\n\nReceived:\n\n  1st vi.fn() call:\n\n  [\n-   ObjectContaining {\n+   {\n      \"componentId\": \"test-component\",\n-     \"strategy\": \"critical-first\",\n+     \"strategy\": \"top-down\",\n+     \"streamId\": \"test-component-1798075345634-i8etlz0\",\n    },\n  ]\n\n\nNumber of calls: 1",
+    "at": "packages/progressive-render/test/ProgressiveRenderer.test.ts:233:23"
+   },
+   {
+    "file": "packages/progressive-render/test/ProgressiveRenderer.test.ts",
+    "test": "ProgressiveRenderer > Cleanup > should cleanup old streams",
+    "message": "Error: A function to advance timers was called but the timers APIs are not mocked. Call `vi.useFakeTimers()` in the test file first.",
+    "at": "packages/progressive-render/test/ProgressiveRenderer.test.ts:314:10"
+   },
+   {
+    "file": "packages/progressive-render/test/SSEStreamer.test.ts",
+    "test": "SSEStreamer > Progress Updates > should clamp progress to 0-100",
+    "message": "AssertionError: expected 'event: chunk\\nid: 0\\ndata: {\"type\":\"h…' to contain '-10'",
+    "at": "packages/progressive-render/test/SSEStreamer.test.ts:176:23"
+   },
+   {
+    "file": "packages/progressive-render/test/SSEStreamer.test.ts",
+    "test": "SSEStreamer > Heartbeat > should send heartbeat events",
+    "message": "AssertionError: expected 'event: chunk\\nid: 0\\ndata: {\"type\":\"h…' to contain 'event: heartbeat'",
+    "at": "packages/progressive-render/test/SSEStreamer.test.ts:352:23"
+   },
+   {
+    "file": "packages/progressive-render/test/SSEStreamer.test.ts",
+    "test": "SSEStreamer > Statistics > should provide streamer statistics",
+    "message": "ReferenceError: EventSource is not defined",
+    "at": "packages/progressive-render/src/SSEStreamer.ts:598:51"
+   },
+   {
+    "file": "packages/progressive-render/test/SSEStreamer.test.ts",
+    "test": "SSEStreamer > Edge Cases > should handle multiple concurrent streams",
+    "message": "ReferenceError: EventSource is not defined",
+    "at": "packages/progressive-render/src/SSEStreamer.ts:598:51"
+   },
+   {
+    "file": "packages/progressive-render/test/a2ui.test.ts",
+    "test": "A2UIProgressiveConverter > Response Conversion > should convert multiple components",
+    "message": "AssertionError: expected 3 to be greater than 3",
+    "at": "packages/progressive-render/test/a2ui.test.ts:86:29"
+   },
+   {
+    "file": "packages/progressive-render/test/a2ui.test.ts",
+    "test": "A2UIProgressiveConverter > Component Conversion > should convert nested components",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/progressive-render/test/a2ui.test.ts:138:38"
+   },
+   {
+    "file": "packages/progressive-render/test/a2ui.test.ts",
+    "test": "A2UIProgressiveConverter > Component Versioning > should reset component version",
+    "message": "AssertionError: expected +0 to be 1 // Object.is equality",
+    "at": "packages/progressive-render/test/a2ui.test.ts:257:23"
+   },
+   {
+    "file": "packages/progressive-render/test/a2ui.test.ts",
+    "test": "A2UIProgressiveConverter > Chunk Sorting > should sort by critical-first strategy",
+    "message": "AssertionError: expected 4 to be less than 1",
+    "at": "packages/progressive-render/test/a2ui.test.ts:338:29"
+   },
+   {
+    "file": "packages/progressive-render/test/a2ui.test.ts",
+    "test": "A2UIProgressiveConverter > Render Strategies > should support top-down strategy",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/progressive-render/test/a2ui.test.ts:419:111"
+   },
+   {
+    "file": "packages/progressive-render/test/a2ui.test.ts",
+    "test": "A2UIProgressiveConverter > Render Strategies > should support critical-first strategy",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/progressive-render/test/a2ui.test.ts:419:111"
+   },
+   {
+    "file": "packages/progressive-render/test/a2ui.test.ts",
+    "test": "A2UIProgressiveConverter > Render Strategies > should support lazy strategy",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/progressive-render/test/a2ui.test.ts:419:111"
+   },
+   {
+    "file": "packages/progressive-render/test/visual.test.ts",
+    "test": "VisualFeedbackManager > Skeleton Configuration > should apply custom options to skeleton",
+    "message": "AssertionError: expected 'shimmer' to be 'pulse' // Object.is equality",
+    "at": "packages/progressive-render/test/visual.test.ts:82:32"
+   },
+   {
+    "file": "packages/progressive-render/test/visual.test.ts",
+    "test": "VisualFeedbackManager > Complete CSS Bundle > should include all effect types in complete CSS",
+    "message": "AssertionError: expected '\\n      /* Skeleton Animations */\\n  …' to contain 'progressive-effect-fade-in'",
+    "at": "packages/progressive-render/test/visual.test.ts:340:21"
+   },
+   {
+    "file": "packages/progressive-render/test/visual.test.ts",
+    "test": "VisualFeedbackManager > Progressive Enhancement > should apply progressive enhancement to element",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/progressive-render/test/visual.test.ts:356:23"
+   },
+   {
+    "file": "packages/progressive-render/test/visual.test.ts",
+    "test": "VisualFeedbackManager > Progressive Enhancement > should remove previous phase classes",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/progressive-render/test/visual.test.ts:366:23"
+   },
+   {
+    "file": "packages/progressive-render/test/visual.test.ts",
+    "test": "VisualFeedbackManager > Progressive Enhancement > should apply skeleton phase class",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/progressive-render/test/visual.test.ts:379:23"
+   },
+   {
+    "file": "packages/progressive-render/test/visual.test.ts",
+    "test": "VisualFeedbackManager > Progressive Enhancement > should apply content phase class",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/progressive-render/test/visual.test.ts:379:23"
+   },
+   {
+    "file": "packages/progressive-render/test/visual.test.ts",
+    "test": "VisualFeedbackManager > Progressive Enhancement > should apply interactive phase class",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/progressive-render/test/visual.test.ts:379:23"
+   },
+   {
+    "file": "packages/progressive-render/test/visual.test.ts",
+    "test": "VisualFeedbackManager > Progressive Enhancement > should apply complete phase class",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/progressive-render/test/visual.test.ts:379:23"
+   },
+   {
+    "file": "packages/progressive-render/test/visual.test.ts",
+    "test": "VisualFeedbackManager > Edge Cases > should handle custom skeleton options",
+    "message": "AssertionError: expected 'shimmer' to be 'wave' // Object.is equality",
+    "at": "packages/progressive-render/test/visual.test.ts:415:32"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/progressive-render/src/DiffEngine.ts:110 TS2322 Type 'number' is not assignable to type 'UIUpdate[]'.",
+  "packages/progressive-render/src/DiffEngine.ts:115 TS1117 An object literal cannot have multiple properties with the same name.",
+  "packages/progressive-render/src/DiffEngine.ts:115 TS2322 Type 'number' is not assignable to type 'UIUpdate[]'.",
+  "packages/progressive-render/src/DiffEngine.ts:399 TS7029 Fallthrough case in switch.",
+  "packages/progressive-render/src/a2ui.ts:390 TS2322 Type '{}' is not assignable to type 'string | number | undefined'.",
+  "packages/progressive-render/src/a2ui.ts:391 TS2322 Type '{}' is not assignable to type 'string | number | undefined'.",
+  "packages/progressive-render/src/a2ui.ts:399 TS2322 Type '{}' is not assignable to type 'string | number | undefined'.",
+  "packages/progressive-render/src/a2ui.ts:400 TS2322 Type '{}' is not assignable to type 'string | number | undefined'.",
+  "packages/progressive-render/src/a2ui.ts:408 TS2339 Property 'length' does not exist on type '{}'.",
+  "packages/progressive-render/src/a2ui.ts:414 TS2322 Type '{}' is not assignable to type 'string | number | undefined'.",
+  "packages/progressive-render/src/a2ui.ts:415 TS2322 Type '{}' is not assignable to type 'string | number | undefined'.",
+  "packages/progressive-render/src/react.tsx:10 TS2307 Cannot find module 'react' or its corresponding type declarations.",
+  "packages/progressive-render/src/react.tsx:42 TS7031 Binding element 'componentId' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:43 TS7031 Binding element 'children' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:46 TS7031 Binding element 'skeletonConfig' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:47 TS7031 Binding element 'ErrorFallback' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:48 TS7031 Binding element 'LoadingIndicator' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:49 TS7031 Binding element 'onComplete' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:50 TS7031 Binding element 'onError' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:51 TS7031 Binding element 'onPhaseChange' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:231 TS7006 Parameter '_' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:231 TS7006 Parameter 'data' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:233 TS7006 Parameter 'prev' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:237 TS7006 Parameter '_' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:237 TS7006 Parameter 'data' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:243 TS7006 Parameter '_' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:243 TS7006 Parameter 'data' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:249 TS7006 Parameter '_' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:249 TS7006 Parameter 'data' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:284 TS7031 Binding element 'children' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:285 TS7031 Binding element 'fallback' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:286 TS7031 Binding element 'skeletonConfig' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:287 TS7031 Binding element 'ErrorFallback' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:316 TS2339 Property 'state' does not exist on type 'ProgressiveErrorBoundary'.",
+  "packages/progressive-render/src/react.tsx:328 TS2339 Property 'state' does not exist on type 'ProgressiveErrorBoundary'.",
+  "packages/progressive-render/src/react.tsx:329 TS2339 Property 'props' does not exist on type 'ProgressiveErrorBoundary'.",
+  "packages/progressive-render/src/react.tsx:330 TS2339 Property 'props' does not exist on type 'ProgressiveErrorBoundary'.",
+  "packages/progressive-render/src/react.tsx:331 TS2339 Property 'state' does not exist on type 'ProgressiveErrorBoundary'.",
+  "packages/progressive-render/src/react.tsx:336 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/progressive-render/src/react.tsx:336 TS2875 This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.",
+  "packages/progressive-render/src/react.tsx:337 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/progressive-render/src/react.tsx:337 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/progressive-render/src/react.tsx:338 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/progressive-render/src/react.tsx:339 TS2339 Property 'state' does not exist on type 'ProgressiveErrorBoundary'.",
+  "packages/progressive-render/src/react.tsx:340 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/progressive-render/src/react.tsx:341 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/progressive-render/src/react.tsx:345 TS2339 Property 'props' does not exist on type 'ProgressiveErrorBoundary'.",
+  "packages/progressive-render/src/react.tsx:362 TS7031 Binding element 'config' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:384 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/progressive-render/src/react.tsx:386 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/progressive-render/src/react.tsx:395 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/progressive-render/src/react.tsx:401 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/progressive-render/src/react.tsx:413 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/progressive-render/src/react.tsx:431 TS7031 Binding element 'children' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:432 TS7031 Binding element 'effect' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:451 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/progressive-render/src/react.tsx:453 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/progressive-render/src/react.tsx:470 TS7031 Binding element 'chunk' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:471 TS7031 Binding element 'onComplete' implicitly has an 'any' type.",
+  "packages/progressive-render/src/react.tsx:498 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/progressive-render/src/react.tsx:498 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/progressive-render/src/react.tsx:502 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/progressive-render/src/react.tsx:567 TS2488 Type 'React.ReactNode[] | undefined' must have a '[Symbol.iterator]()' method that returns an iterator.",
+  "packages/progressive-render/src/types.ts:449 TS2503 Cannot find namespace 'React'.",
+  "packages/progressive-render/src/types.ts:451 TS2503 Cannot find namespace 'React'.",
+  "packages/progressive-render/src/types.ts:513 TS2300 Duplicate identifier 'updates'.",
+  "packages/progressive-render/src/types.ts:523 TS2300 Duplicate identifier 'updates'.",
+  "packages/progressive-render/src/types.ts:523 TS2717 Subsequent property declarations must have the same type.  Property 'updates' must be of type 'UIUpdate[]', but here has type 'number'.",
+  "packages/progressive-render/src/types.ts:635 TS2484 Export declaration conflicts with exported declaration of 'RenderPhase'.",
+  "packages/progressive-render/src/types.ts:636 TS2484 Export declaration conflicts with exported declaration of 'RenderStrategy'.",
+  "packages/progressive-render/src/types.ts:637 TS2484 Export declaration conflicts with exported declaration of 'ProgressiveChunk'.",
+  "packages/progressive-render/src/types.ts:638 TS2484 Export declaration conflicts with exported declaration of 'ChunkContent'.",
+  "packages/progressive-render/src/types.ts:639 TS2484 Export declaration conflicts with exported declaration of 'ChunkMetadata'.",
+  "packages/progressive-render/src/types.ts:640 TS2484 Export declaration conflicts with exported declaration of 'SkeletonConfig'.",
+  "packages/progressive-render/src/types.ts:641 TS2484 Export declaration conflicts with exported declaration of 'PlaceholderConfig'.",
+  "packages/progressive-render/src/types.ts:643 TS2484 Export declaration conflicts with exported declaration of 'PatchType'.",
+  "packages/progressive-render/src/types.ts:644 TS2484 Export declaration conflicts with exported declaration of 'UIUpdate'.",
+  "packages/progressive-render/src/types.ts:645 TS2484 Export declaration conflicts with exported declaration of 'UpdateData'.",
+  "packages/progressive-render/src/types.ts:646 TS2484 Export declaration conflicts with exported declaration of 'UpdateMetadata'.",
+  "packages/progressive-render/src/types.ts:647 TS2484 Export declaration conflicts with exported declaration of 'UpdateBatch'.",
+  "packages/progressive-render/src/types.ts:649 TS2484 Export declaration conflicts with exported declaration of 'RenderStats'.",
+  "packages/progressive-render/src/types.ts:650 TS2484 Export declaration conflicts with exported declaration of 'PerformanceMetrics'.",
+  "packages/progressive-render/src/types.ts:652 TS2484 Export declaration conflicts with exported declaration of 'SSEEventType'.",
+  "packages/progressive-render/src/types.ts:653 TS2484 Export declaration conflicts with exported declaration of 'SSEEvent'.",
+  "packages/progressive-render/src/types.ts:654 TS2484 Export declaration conflicts with exported declaration of 'SSEEventData'.",
+  "packages/progressive-render/src/types.ts:655 TS2484 Export declaration conflicts with exported declaration of 'RenderError'.",
+  "packages/progressive-render/src/types.ts:657 TS2484 Export declaration conflicts with exported declaration of 'FlowControlState'.",
+  "packages/progressive-render/src/types.ts:658 TS2484 Export declaration conflicts with exported declaration of 'FlowControlOptions'.",
+  "packages/progressive-render/src/types.ts:660 TS2484 Export declaration conflicts with exported declaration of 'ChunkPriority'.",
+  "packages/progressive-render/src/types.ts:661 TS2484 Export declaration conflicts with exported declaration of 'ScheduleOptions'.",
+  "packages/progressive-render/src/types.ts:662 TS2484 Export declaration conflicts with exported declaration of 'ScheduledChunk'.",
+  "packages/progressive-render/src/types.ts:664 TS2484 Export declaration conflicts with exported declaration of 'ProgressiveRenderOptions'.",
+  "packages/progressive-render/src/types.ts:665 TS2484 Export declaration conflicts with exported declaration of 'ProgressiveRenderContext'.",
+  "packages/progressive-render/src/types.ts:666 TS2484 Export declaration conflicts with exported declaration of 'UseProgressiveRenderReturn'.",
+  "packages/progressive-render/src/types.ts:668 TS2484 Export declaration conflicts with exported declaration of 'DiffResult'.",
+  "packages/progressive-render/src/types.ts:669 TS2484 Export declaration conflicts with exported declaration of 'DiffOptions'.",
+  "packages/progressive-render/src/types.ts:671 TS2484 Export declaration conflicts with exported declaration of 'ReconciliationResult'.",
+  "packages/progressive-render/src/types.ts:672 TS2484 Export declaration conflicts with exported declaration of 'VirtualNode'.",
+  "packages/progressive-render/src/types.ts:674 TS2484 Export declaration conflicts with exported declaration of 'VisualEffectType'.",
+  "packages/progressive-render/src/types.ts:675 TS2484 Export declaration conflicts with exported declaration of 'VisualEffect'.",
+  "packages/progressive-render/src/types.ts:676 TS2484 Export declaration conflicts with exported declaration of 'VisualFeedbackState'.",
+  "packages/progressive-render/test/setup.ts:6 TS2307 Cannot find module '@testing-library/react' or its corresponding type declarations.",
+  "packages/progressive-render/test/setup.ts:18 TS2304 Cannot find name 'vi'."
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "name": "vljepa-optimization",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 172,
+  "failed": 25,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vljepa-optimization/test/AutoTuner.test.ts",
+    "test": "DeviceTuner > tuneForDevice > should cache device profiles",
+    "message": "AssertionError: expected \"vi.fn()\" to be called 1 times, but got 10 times",
+    "at": "packages/vljepa-optimization/test/AutoTuner.test.ts:300:24"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/DynamicBatcher.test.ts",
+    "test": "DynamicBatcher > add > should resolve with result",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-optimization/test/DynamicBatcher.test.ts:47:5"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/DynamicBatcher.test.ts",
+    "test": "DynamicBatcher > add > should handle priority",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-optimization/test/DynamicBatcher.test.ts:53:5"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/DynamicBatcher.test.ts",
+    "test": "DynamicBatcher > add > should process multiple requests",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-optimization/test/DynamicBatcher.test.ts:59:5"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/DynamicBatcher.test.ts",
+    "test": "DynamicBatcher > getStats > should return batcher statistics",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-optimization/test/DynamicBatcher.test.ts:85:5"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/MemoryOptimizer.test.ts",
+    "test": "MemoryOptimizer > optimize > should apply in-place optimizations",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-optimization/test/MemoryOptimizer.test.ts:122:29"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/OptimizationIntegration.test.ts",
+    "test": "Optimization Integration > Batching Integration > should batch multiple inference requests",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-optimization/test/OptimizationIntegration.test.ts:139:5"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/OptimizationIntegration.test.ts",
+    "test": "Optimization Integration > Caching Integration > should cache and retrieve inference results",
+    "message": "TypeError: cache.stats is not a function",
+    "at": "packages/vljepa-optimization/test/OptimizationIntegration.test.ts:179:27"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/ResultCache.test.ts",
+    "test": "ResultCache > get and set > should update hit rate on cache hit",
+    "message": "TypeError: cache.stats is not a function",
+    "at": "packages/vljepa-optimization/test/ResultCache.test.ts:62:27"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/ResultCache.test.ts",
+    "test": "ResultCache > get and set > should update miss count on cache miss",
+    "message": "TypeError: cache.stats is not a function",
+    "at": "packages/vljepa-optimization/test/ResultCache.test.ts:71:27"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/ResultCache.test.ts",
+    "test": "ResultCache > get and set > should track hit rate correctly",
+    "message": "TypeError: cache.stats is not a function",
+    "at": "packages/vljepa-optimization/test/ResultCache.test.ts:83:27"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/ResultCache.test.ts",
+    "test": "ResultCache > invalidate > should update cache size",
+    "message": "TypeError: cache.stats is not a function",
+    "at": "packages/vljepa-optimization/test/ResultCache.test.ts:139:27"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/ResultCache.test.ts",
+    "test": "ResultCache > clear > should clear all entries",
+    "message": "TypeError: cache.stats is not a function",
+    "at": "packages/vljepa-optimization/test/ResultCache.test.ts:153:27"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/ResultCache.test.ts",
+    "test": "ResultCache > clear > should reset statistics",
+    "message": "TypeError: cache.stats is not a function",
+    "at": "packages/vljepa-optimization/test/ResultCache.test.ts:168:27"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/ResultCache.test.ts",
+    "test": "ResultCache > findSimilar > should return empty array if no similar embeddings",
+    "message": "AssertionError: expected 1 to be +0 // Object.is equality",
+    "at": "packages/vljepa-optimization/test/ResultCache.test.ts:197:30"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/ResultCache.test.ts",
+    "test": "ResultCache > stats > should return cache statistics",
+    "message": "TypeError: cache.stats is not a function",
+    "at": "packages/vljepa-optimization/test/ResultCache.test.ts:207:27"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/ResultCache.test.ts",
+    "test": "ResultCache > stats > should calculate memory usage correctly",
+    "message": "TypeError: cache.stats is not a function",
+    "at": "packages/vljepa-optimization/test/ResultCache.test.ts:223:27"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/ResultCache.test.ts",
+    "test": "EmbeddingCache > getStats > should return stats for all layers",
+    "message": "TypeError: cache.stats is not a function",
+    "at": "packages/vljepa-optimization/src/caching/ResultCache.ts:356:28"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/ResultCache.test.ts",
+    "test": "HierarchicalCache > get and set > should store in both L1 and L2",
+    "message": "TypeError: this.l1.stats is not a function",
+    "at": "packages/vljepa-optimization/src/caching/ResultCache.ts:536:19"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/ResultCache.test.ts",
+    "test": "HierarchicalCache > get and set > should check L1 first",
+    "message": "TypeError: this.l1.stats is not a function",
+    "at": "packages/vljepa-optimization/src/caching/ResultCache.ts:536:19"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/ResultCache.test.ts",
+    "test": "HierarchicalCache > get and set > should promote from L2 to L1 on miss",
+    "message": "TypeError: this.l1.stats is not a function",
+    "at": "packages/vljepa-optimization/src/caching/ResultCache.ts:536:19"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/ResultCache.test.ts",
+    "test": "HierarchicalCache > invalidate > should invalidate from both levels",
+    "message": "TypeError: this.l1.stats is not a function",
+    "at": "packages/vljepa-optimization/src/caching/ResultCache.ts:536:19"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/ResultCache.test.ts",
+    "test": "HierarchicalCache > clear > should clear all levels",
+    "message": "TypeError: this.l1.stats is not a function",
+    "at": "packages/vljepa-optimization/src/caching/ResultCache.ts:536:19"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/ResultCache.test.ts",
+    "test": "HierarchicalCache > getStats > should return aggregated statistics",
+    "message": "TypeError: this.l1.stats is not a function",
+    "at": "packages/vljepa-optimization/src/caching/ResultCache.ts:536:19"
+   },
+   {
+    "file": "packages/vljepa-optimization/test/ResultCache.test.ts",
+    "test": "HierarchicalCache > getStats > should calculate overall hit rate",
+    "message": "TypeError: this.l1.stats is not a function",
+    "at": "packages/vljepa-optimization/src/caching/ResultCache.ts:536:19"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/vljepa-optimization/src/batching/DynamicBatcher.ts:50 TS2339 Property 'resolve' does not exist on type 'BatchRequest'.",
+  "packages/vljepa-optimization/src/batching/DynamicBatcher.ts:51 TS2339 Property 'reject' does not exist on type 'BatchRequest'.",
+  "packages/vljepa-optimization/src/batching/DynamicBatcher.ts:92 TS2339 Property 'reject' does not exist on type 'BatchRequest'.",
+  "packages/vljepa-optimization/src/batching/DynamicBatcher.ts:93 TS2339 Property 'reject' does not exist on type 'BatchRequest'.",
+  "packages/vljepa-optimization/src/batching/DynamicBatcher.ts:149 TS2339 Property 'reject' does not exist on type 'BatchRequest'.",
+  "packages/vljepa-optimization/src/batching/DynamicBatcher.ts:150 TS2339 Property 'reject' does not exist on type 'BatchRequest'.",
+  "packages/vljepa-optimization/src/batching/DynamicBatcher.ts:182 TS2339 Property 'resolve' does not exist on type 'BatchRequest'.",
+  "packages/vljepa-optimization/src/batching/DynamicBatcher.ts:183 TS2339 Property 'resolve' does not exist on type 'BatchRequest'.",
+  "packages/vljepa-optimization/src/batching/DynamicBatcher.ts:380 TS2353 Object literal may only specify known properties, and 'resolve' does not exist in type 'BatchRequest'.",
+  "packages/vljepa-optimization/src/batching/DynamicBatcher.ts:462 TS2339 Property 'resolve' does not exist on type 'BatchRequest'.",
+  "packages/vljepa-optimization/src/batching/DynamicBatcher.ts:463 TS2339 Property 'resolve' does not exist on type 'BatchRequest'.",
+  "packages/vljepa-optimization/src/batching/DynamicBatcher.ts:469 TS2339 Property 'reject' does not exist on type 'BatchRequest'.",
+  "packages/vljepa-optimization/src/batching/DynamicBatcher.ts:470 TS2339 Property 'reject' does not exist on type 'BatchRequest'.",
+  "packages/vljepa-optimization/src/caching/ResultCache.ts:11 TS2300 Duplicate identifier 'stats'.",
+  "packages/vljepa-optimization/src/caching/ResultCache.ts:151 TS2300 Duplicate identifier 'stats'.",
+  "packages/vljepa-optimization/src/caching/ResultCache.ts:356 TS2341 Property 'stats' is private and only accessible within class 'ResultCache'.",
+  "packages/vljepa-optimization/src/caching/ResultCache.ts:356 TS2349 This expression is not callable.   Type 'CacheStats' has no call signatures.",
+  "packages/vljepa-optimization/src/caching/ResultCache.ts:368 TS2304 Cannot find name 'GPUShaderModule'.",
+  "packages/vljepa-optimization/src/caching/ResultCache.ts:369 TS2304 Cannot find name 'GPUComputePipeline'.",
+  "packages/vljepa-optimization/src/caching/ResultCache.ts:371 TS2304 Cannot find name 'GPUBindGroupLayout'.",
+  "packages/vljepa-optimization/src/caching/ResultCache.ts:536 TS2341 Property 'stats' is private and only accessible within class 'ResultCache'.",
+  "packages/vljepa-optimization/src/caching/ResultCache.ts:536 TS2349 This expression is not callable.   Type 'CacheStats' has no call signatures.",
+  "packages/vljepa-optimization/src/caching/ResultCache.ts:537 TS2341 Property 'stats' is private and only accessible within class 'ResultCache'.",
+  "packages/vljepa-optimization/src/caching/ResultCache.ts:537 TS2349 This expression is not callable.   Type 'CacheStats' has no call signatures.",
+  "packages/vljepa-optimization/src/memory/BufferPool.ts:14 TS2552 Cannot find name 'GPUBuffer'. Did you mean 'Buffer'?",
+  "packages/vljepa-optimization/src/memory/BufferPool.ts:15 TS2552 Cannot find name 'GPUBuffer'. Did you mean 'Buffer'?",
+  "packages/vljepa-optimization/src/memory/BufferPool.ts:30 TS2552 Cannot find name 'GPUBuffer'. Did you mean 'Buffer'?",
+  "packages/vljepa-optimization/src/memory/BufferPool.ts:30 TS2552 Cannot find name 'GPUBuffer'. Did you mean 'Buffer'?",
+  "packages/vljepa-optimization/src/memory/BufferPool.ts:45 TS2552 Cannot find name 'GPUBuffer'. Did you mean 'Buffer'?",
+  "packages/vljepa-optimization/src/memory/BufferPool.ts:169 TS2552 Cannot find name 'GPUBuffer'. Did you mean 'Buffer'?",
+  "packages/vljepa-optimization/src/memory/BufferPool.ts:183 TS2552 Cannot find name 'GPUBuffer'. Did you mean 'Buffer'?",
+  "packages/vljepa-optimization/src/memory/BufferPool.ts:192 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa-optimization/src/memory/BufferPool.ts:256 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa-optimization/src/memory/BufferPool.ts:586 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa-optimization/src/memory/BufferPool.ts:586 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa-optimization/src/memory/BufferPool.ts:599 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa-optimization/src/optimizers/GraphOptimizer.ts:389 TS2322 Type '{}' is not assignable to type 'string'.",
+  "packages/vljepa-optimization/src/optimizers/MemoryOptimizer.ts:430 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa-optimization/src/optimizers/MemoryOptimizer.ts:431 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa-optimization/src/optimizers/MemoryOptimizer.ts:443 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa-optimization/src/optimizers/MemoryOptimizer.ts:459 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa-optimization/src/optimizers/MemoryOptimizer.ts:499 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa-optimization/src/optimizers/MemoryOptimizer.ts:501 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa-optimization/src/optimizers/MemoryOptimizer.ts:540 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa-optimization/src/tuning/AutoTuner.ts:537 TS2304 Cannot find name 'GPUAdapter'.",
+  "packages/vljepa-optimization/src/tuning/AutoTuner.ts:569 TS2304 Cannot find name 'GPUAdapter'.",
+  "packages/vljepa-optimization/src/tuning/AutoTuner.ts:591 TS2304 Cannot find name 'GPUDevice'.",
+  "packages/vljepa-optimization/src/types.ts:203 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa-optimization/src/types.ts:203 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa-optimization/src/types.ts:204 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa-optimization/src/types.ts:391 TS2304 Cannot find name 'GPUShaderModule'.",
+  "packages/vljepa-optimization/src/types.ts:392 TS2304 Cannot find name 'GPUComputePipeline'.",
+  "packages/vljepa-optimization/src/types.ts:394 TS2304 Cannot find name 'GPUBindGroupLayout'."
+ ]
+}

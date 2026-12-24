@@ -153,7 +153,7 @@ export class RedactionAdditionProtocol {
     return [
       {
         type: PIIType.EMAIL,
-        regex: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/g,
+        regex: /(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.\p{L}{2,}/gu,
       },
       {
         type: PIIType.PHONE,

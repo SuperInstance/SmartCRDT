@@ -272,7 +272,7 @@ export class ConservativeThermalPolicy extends BaseThermalPolicy {
       case "normal":
         action = this.config.normalAction;
         break;
-      case "throttle":
+      case "throttle": {
         // Calculate throttle factor based on temperature
         const tempIntoThrottle = state.cpu - this.config.throttleThreshold;
         const throttleRange =
@@ -280,6 +280,7 @@ export class ConservativeThermalPolicy extends BaseThermalPolicy {
         const factor = 0.3 + (tempIntoThrottle / throttleRange) * 0.4; // 0.3-0.7
         action = { type: "throttle", factor };
         break;
+      }
       case "critical":
         // Queue short requests, redirect longer ones
         if (state.timeInZone < 3000) {
@@ -335,7 +336,7 @@ export class AggressiveThermalPolicy extends BaseThermalPolicy {
       case "normal":
         action = this.config.normalAction;
         break;
-      case "throttle":
+      case "throttle": {
         // Calculate throttle factor based on temperature
         const tempIntoThrottle = state.cpu - this.config.throttleThreshold;
         const throttleRange =
@@ -343,6 +344,7 @@ export class AggressiveThermalPolicy extends BaseThermalPolicy {
         const factor = 0.7 + (tempIntoThrottle / throttleRange) * 0.3; // 0.7-1.0
         action = { type: "throttle", factor: Math.min(1, factor) };
         break;
+      }
       case "critical":
         // Only redirect at very high temperatures (98+)
         if (state.cpu >= 98) {
@@ -394,7 +396,7 @@ export class BalancedThermalPolicy extends BaseThermalPolicy {
       case "normal":
         action = this.config.normalAction;
         break;
-      case "throttle":
+      case "throttle": {
         // Calculate throttle factor based on temperature
         const tempIntoThrottle = state.cpu - this.config.throttleThreshold;
         const throttleRange =
@@ -402,6 +404,7 @@ export class BalancedThermalPolicy extends BaseThermalPolicy {
         const factor = 0.5 + (tempIntoThrottle / throttleRange) * 0.3; // 0.5-0.8
         action = { type: "throttle", factor };
         break;
+      }
       case "critical":
         action = {
           type: "redirect",
@@ -485,11 +488,12 @@ export class AdaptiveThermalPolicy extends BaseThermalPolicy {
       case "normal":
         action = this.config.normalAction;
         break;
-      case "throttle":
+      case "throttle": {
         // Use adaptive throttle factor based on history
         const adaptiveFactor = this.getAdaptiveThrottleFactor();
         action = { type: "throttle", factor: adaptiveFactor };
         break;
+      }
       case "critical":
         action = {
           type: "redirect",
@@ -563,10 +567,6 @@ export class AdaptiveThermalPolicy extends BaseThermalPolicy {
     }
 
     const recent = this.history.slice(-1000);
-
-    // Calculate average temperature
-    const avgTemp =
-      recent.reduce((sum, entry) => sum + entry.temperature, 0) / recent.length;
 
     // Calculate time spent in each zone
     const zoneCounts = { normal: 0, throttle: 0, critical: 0 };
@@ -734,7 +734,7 @@ export class AdaptiveThermalPolicy extends BaseThermalPolicy {
    */
   private getActionForZone(
     zone: ThermalZone,
-    temperature: number
+    _temperature: number
   ): ThermalAction {
     switch (zone) {
       case "normal":

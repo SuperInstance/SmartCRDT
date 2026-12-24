@@ -4,6 +4,12 @@
 
 Advanced privacy suite for the Aequor Cognitive Orchestration Platform. Transform how your AI applications handle sensitive data with cryptographically sound privacy guarantees, differential privacy, and secure computation protocols.
 
+> **Read this first.** Several features below are promised more strongly than they are kept. At the default ε = 1 the encoded
+> intents carry almost no meaning, and their noise has not been shown to satisfy differential privacy. The zero-knowledge
+> proofs and the secure VM are experimental and protect nothing. The measurements and what is missing are in
+> [Lessons and rocks in the required packages](../../docs/experimental/required-packages.md). Redaction, classification, the
+> firewall and the encryption of embeddings are tested and work, the last one slowly.
+
 ## Features
 
 ### Core Privacy Capabilities
@@ -18,8 +24,8 @@ Advanced privacy suite for the Aequor Cognitive Orchestration Platform. Transfor
 ### Advanced Cryptographic Primitives
 
 - **Partially Homomorphic Encryption (PHE)** - Compute on encrypted embeddings without revealing the underlying data
-- **Zero-Knowledge Proofs (ZKP)** - Verify computations without revealing inputs (range proofs, set membership, routing proofs)
-- **Secure VM (WASM Sandbox)** - Execute untrusted code in isolated environments with resource limits
+- **Zero-Knowledge Proofs (ZKP)** (experimental, [not zero knowledge](../../docs/experimental/charts/privacy-zkp.md)) - Verify computations without revealing inputs (range proofs, set membership, routing proofs)
+- **Secure VM (WASM Sandbox)** (experimental, [does not run](../../docs/experimental/charts/privacy-vm.md)) - Execute untrusted code in isolated environments with resource limits
 - **Byzantine Ensemble** - Fault-tolerant multi-model inference with robust voting mechanisms
 
 ### Privacy-Preserving Machine Learning

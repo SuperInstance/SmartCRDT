@@ -15,18 +15,15 @@
  * @packageDocumentation
  */
 
+import * as crypto from "crypto";
 import {
   EncryptedEmbedding,
   PaillierPublicKey,
   PaillierPrivateKey,
   PaillierKeyPair,
-  serializePublicKey,
-  deserializePublicKey,
-  serializePrivateKey,
-  deserializePrivateKey,
   serializeEncryptedEmbedding,
   deserializeEncryptedEmbedding,
-} from "../phe";
+} from "../phe.js";
 
 /**
  * Validation result
@@ -411,13 +408,15 @@ export class PHEUtils {
       case "json":
         return serializeEncryptedEmbedding(embedding);
 
-      case "base64":
+      case "base64": {
         const jsonStr = serializeEncryptedEmbedding(embedding);
         return Buffer.from(jsonStr).toString("base64");
+      }
 
-      case "hex":
+      case "hex": {
         const jsonStr2 = serializeEncryptedEmbedding(embedding);
         return Buffer.from(jsonStr2).toString("hex");
+      }
 
       case "binary":
         return serializeEncryptedEmbedding(embedding);
@@ -442,13 +441,15 @@ export class PHEUtils {
       case "json":
         return deserializeEncryptedEmbedding(data);
 
-      case "base64":
+      case "base64": {
         const jsonStr = Buffer.from(data, "base64").toString("utf-8");
         return deserializeEncryptedEmbedding(jsonStr);
+      }
 
-      case "hex":
+      case "hex": {
         const jsonStr2 = Buffer.from(data, "hex").toString("utf-8");
         return deserializeEncryptedEmbedding(jsonStr2);
+      }
 
       case "binary":
         return deserializeEncryptedEmbedding(data);
@@ -548,7 +549,6 @@ export class PHEUtils {
    * @returns Fingerprint string
    */
   static generateFingerprint(publicKey: PaillierPublicKey): string {
-    const crypto = require("crypto");
     const hash = crypto.createHash("sha256");
 
     // Hash the modulus n

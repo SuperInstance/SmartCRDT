@@ -12,7 +12,7 @@ import {
   ErrorSeverity,
   RecoveryStrategy,
 } from "./AdapterError.js";
-import type { AxiosError } from "axios";
+import type { HttpError } from "../http.js";
 
 /**
  * Embedding-specific error codes
@@ -372,49 +372,49 @@ export class EmbeddingError extends AdapterError {
   }
 
   /**
-   * Create EmbeddingError from Axios error
+   * Create EmbeddingError from HTTP error
    * Overrides base class method to provide Embedding-specific error handling
    */
   static fromAxiosError(
     adapterName: string,
     operation: string,
-    axiosError: AxiosError<unknown>
+    httpError: HttpError<unknown>
   ): EmbeddingError {
-    const statusCode = axiosError.response?.status;
-    const errorCode = axiosError.code;
+    const statusCode = httpError.response?.status;
+    const errorCode = httpError.code;
 
     // Map error codes to specific errors
     if (errorCode === "ETIMEDOUT" || errorCode === "ECONNABORTED") {
       const timeout = parseInt(
-        axiosError.config?.timeout?.toString() || "30000"
+        httpError.config?.timeout?.toString() || "30000"
       );
-      return EmbeddingError.timeout(timeout, operation, axiosError);
+      return EmbeddingError.timeout(timeout, operation, httpError);
     }
 
     if (statusCode === 429) {
-      return EmbeddingError.rateLimit(undefined, axiosError);
+      return EmbeddingError.rateLimit(undefined, httpError);
     }
 
     if (statusCode === 404) {
-      return EmbeddingError.modelNotFound("unknown", [], axiosError);
+      return EmbeddingError.modelNotFound("unknown", [], httpError);
     }
 
     if (statusCode === 400) {
       return EmbeddingError.invalidInput(
-        axiosError.message,
+        httpError.message,
         undefined,
-        axiosError
+        httpError
       );
     }
 
     if (statusCode && statusCode >= 500) {
       return EmbeddingError.serviceUnavailable(
         "OpenAI embedding service",
-        axiosError
+        httpError
       );
     }
 
-    return EmbeddingError.unknown(operation, axiosError.message, axiosError);
+    return EmbeddingError.unknown(operation, httpError.message, httpError);
   }
 
   /**

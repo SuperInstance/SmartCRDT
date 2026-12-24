@@ -16,7 +16,6 @@
 import type {
   DashboardData,
   CacheAnalyticsReport,
-  ReportFormat,
   ReportConfig,
   PrometheusExport,
   GraphiteExport,
@@ -401,7 +400,7 @@ export class DashboardGenerator {
   /**
    * Generate CSV report
    */
-  private generateCSVReport(dashboard: DashboardData, config: ReportConfig): string {
+  private generateCSVReport(dashboard: DashboardData, _config: ReportConfig): string {
     const m = dashboard.metrics;
     let csv = "timestamp,cache_id,hit_rate,p50_latency,p95_latency,p99_latency,memory_usage,cache_size,evictions\n";
     csv += `${dashboard.generatedAt},${m.cacheId},${m.hitRate.overall},${m.latency.p50},${m.latency.p95},${m.latency.p99},${m.memory.currentUsage},${m.size},${m.entries.evictions}\n`;

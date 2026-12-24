@@ -101,7 +101,7 @@ export async function updateCommand(
     console.log('');
 
     if (options.dryRun) {
-      info(chalk.gray('Dry run: skipping actual update'));
+      console.log(chalk.gray('Dry run: skipping actual update'));
       console.log('');
       return;
     }
@@ -252,7 +252,7 @@ export async function checkUpdatesCommand(
   spinner.start();
 
   try {
-    let updates;
+    let updates: Awaited<ReturnType<ComponentRegistry['checkUpdates']>>;
 
     if (componentName) {
       // Check specific component

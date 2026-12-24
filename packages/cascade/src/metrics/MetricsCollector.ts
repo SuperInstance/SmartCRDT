@@ -20,7 +20,6 @@
 import type {
   Metric,
   RequestLabels,
-  ErrorLabels,
   CacheLabels,
   MetricsSnapshot,
   RequestMetrics,
@@ -59,22 +58,6 @@ const DEFAULT_CONFIG: MetricsConfig = {
     updateInterval: 1000,
   },
 };
-
-/**
- * Request record for tracking
- */
-interface RequestRecord {
-  timestamp: number;
-  backend: "local" | "cloud" | "hybrid";
-  model: string;
-  queryType: string;
-  latency: number;
-  success: boolean;
-  cost: number;
-  sessionId: string;
-  query: string;
-  requestId: string;
-}
 
 /**
  * MetricsCollector - Central collection service

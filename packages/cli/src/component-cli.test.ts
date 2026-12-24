@@ -39,6 +39,12 @@ vi.mock('@lsi/registry');
 vi.mock('@lsi/manager');
 vi.mock('@lsi/config');
 
+beforeEach(() => {
+  vi.mocked(ConfigManager).mockImplementation(function () {
+    return { load: vi.fn().mockResolvedValue({ components_path: '/components' }) } as any;
+  });
+});
+
 // ============================================================================
 // PULL COMMAND TESTS
 // ============================================================================
@@ -51,6 +57,7 @@ describe('pull command', () => {
   it('should pull a component successfully', async () => {
     const mockRegistry = {
       initialize: vi.fn().mockResolvedValue(undefined),
+      listInstalled: vi.fn().mockResolvedValue([]),
       info: vi.fn().mockResolvedValue({
         name: 'test-component',
         latest_version: '1.0.0',
@@ -75,7 +82,9 @@ describe('pull command', () => {
       }),
     };
 
-    vi.mocked(ComponentRegistry).mockImplementation(() => mockRegistry as any);
+    vi.mocked(ComponentRegistry).mockImplementation(function () {
+ return mockRegistry as any;
+});
 
     await expect(pullCommand('test-component')).resolves.not.toThrow();
   });
@@ -89,7 +98,9 @@ describe('pull command', () => {
       ]),
     };
 
-    vi.mocked(ComponentRegistry).mockImplementation(() => mockRegistry as any);
+    vi.mocked(ComponentRegistry).mockImplementation(function () {
+ return mockRegistry as any;
+});
 
     await expect(pullCommand('test-component')).rejects.toThrow();
   });
@@ -116,7 +127,9 @@ describe('pull command', () => {
       }),
     };
 
-    vi.mocked(ComponentRegistry).mockImplementation(() => mockRegistry as any);
+    vi.mocked(ComponentRegistry).mockImplementation(function () {
+ return mockRegistry as any;
+});
 
     await pullCommand('test-component', { force: true });
 
@@ -152,7 +165,9 @@ describe('list command', () => {
       ]),
     };
 
-    vi.mocked(ComponentRegistry).mockImplementation(() => mockRegistry as any);
+    vi.mocked(ComponentRegistry).mockImplementation(function () {
+ return mockRegistry as any;
+});
 
     await expect(listCommand()).resolves.not.toThrow();
     expect(mockRegistry.list).toHaveBeenCalledWith({
@@ -168,7 +183,9 @@ describe('list command', () => {
       list: vi.fn().mockResolvedValue([]),
     };
 
-    vi.mocked(ComponentRegistry).mockImplementation(() => mockRegistry as any);
+    vi.mocked(ComponentRegistry).mockImplementation(function () {
+ return mockRegistry as any;
+});
 
     await listCommand({ type: 'routing' });
 
@@ -191,7 +208,9 @@ describe('list command', () => {
       ]),
     };
 
-    vi.mocked(ComponentRegistry).mockImplementation(() => mockRegistry as any);
+    vi.mocked(ComponentRegistry).mockImplementation(function () {
+ return mockRegistry as any;
+});
 
     await listInstalledCommand();
 
@@ -218,12 +237,15 @@ describe('run command', () => {
         path: '/path/to/component',
       }),
       run: vi.fn().mockResolvedValue({
-        on: vi.fn(),
+        // It ends at once
+        on: vi.fn((event, listener) => event === 'exit' && listener(0)),
         kill: vi.fn(),
       }),
     };
 
-    vi.mocked(ComponentManager).mockImplementation(() => mockManager as any);
+    vi.mocked(ComponentManager).mockImplementation(function () {
+ return mockManager as any;
+});
 
     await expect(runCommand('test-component')).resolves.not.toThrow();
   });
@@ -237,7 +259,9 @@ describe('run command', () => {
       }),
     };
 
-    vi.mocked(ComponentManager).mockImplementation(() => mockManager as any);
+    vi.mocked(ComponentManager).mockImplementation(function () {
+ return mockManager as any;
+});
 
     await expect(runCommand('test-component')).rejects.toThrow();
   });
@@ -271,7 +295,9 @@ describe('info command', () => {
       listInstalled: vi.fn().mockResolvedValue([]),
     };
 
-    vi.mocked(ComponentRegistry).mockImplementation(() => mockRegistry as any);
+    vi.mocked(ComponentRegistry).mockImplementation(function () {
+ return mockRegistry as any;
+});
 
     await expect(infoCommand('test-component')).resolves.not.toThrow();
   });
@@ -306,7 +332,9 @@ describe('update command', () => {
       }),
     };
 
-    vi.mocked(ComponentRegistry).mockImplementation(() => mockRegistry as any);
+    vi.mocked(ComponentRegistry).mockImplementation(function () {
+ return mockRegistry as any;
+});
 
     await expect(updateCommand('test-component')).resolves.not.toThrow();
   });
@@ -327,7 +355,9 @@ describe('update command', () => {
       }),
     };
 
-    vi.mocked(ComponentRegistry).mockImplementation(() => mockRegistry as any);
+    vi.mocked(ComponentRegistry).mockImplementation(function () {
+ return mockRegistry as any;
+});
 
     await expect(updateCommand('test-component')).resolves.not.toThrow();
   });
@@ -356,12 +386,16 @@ describe('remove command', () => {
         {
           name: 'test-component',
           version: '1.0.0',
+          manifest: { dependencies: [] },
         },
       ]),
+      list: vi.fn().mockResolvedValue([]),
       uninstall: vi.fn().mockResolvedValue(undefined),
     };
 
-    vi.mocked(ComponentRegistry).mockImplementation(() => mockRegistry as any);
+    vi.mocked(ComponentRegistry).mockImplementation(function () {
+ return mockRegistry as any;
+});
 
     await expect(removeCommand('test-component', { force: true })).resolves.not.toThrow();
   });
@@ -388,7 +422,9 @@ describe('search command', () => {
       ]),
     };
 
-    vi.mocked(ComponentRegistry).mockImplementation(() => mockRegistry as any);
+    vi.mocked(ComponentRegistry).mockImplementation(function () {
+ return mockRegistry as any;
+});
 
     await expect(searchCommand('router')).resolves.not.toThrow();
   });
@@ -399,7 +435,9 @@ describe('search command', () => {
       search: vi.fn().mockResolvedValue([]),
     };
 
-    vi.mocked(ComponentRegistry).mockImplementation(() => mockRegistry as any);
+    vi.mocked(ComponentRegistry).mockImplementation(function () {
+ return mockRegistry as any;
+});
 
     await searchCommand('router', { type: 'routing', limit: 10 });
 
@@ -504,6 +542,7 @@ describe('CLI integration tests', () => {
 
     const mockRegistry = {
       initialize: vi.fn().mockResolvedValue(undefined),
+      listInstalled: vi.fn().mockResolvedValue([]),
       info: vi.fn().mockResolvedValue({
         name: 'test-component',
         latest_version: '1.0.0',
@@ -531,7 +570,9 @@ describe('CLI integration tests', () => {
       ]),
     };
 
-    vi.mocked(ComponentRegistry).mockImplementation(() => mockRegistry as any);
+    vi.mocked(ComponentRegistry).mockImplementation(function () {
+ return mockRegistry as any;
+});
 
     // Pull
     await pullCommand('test-component');

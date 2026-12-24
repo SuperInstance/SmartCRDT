@@ -2,12 +2,15 @@
  * Tests for shell completion scripts
  */
 
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vitest';
 import { readFileSync } from 'fs';
 import { join } from 'path';
 
+// The scripts of this package, whatever directory the tests start in
+const completionDir = join(__dirname, '../../completion');
+
 describe('Bash Completion', () => {
-  const completionPath = join(process.cwd(), 'completion/bash/aequor.bash');
+  const completionPath = join(completionDir, 'bash/aequor.bash');
   let completionScript: string;
 
   beforeAll(() => {
@@ -49,7 +52,7 @@ describe('Bash Completion', () => {
 });
 
 describe('Zsh Completion', () => {
-  const completionPath = join(process.cwd(), 'completion/zsh/_aequor');
+  const completionPath = join(completionDir, 'zsh/_aequor');
   let completionScript: string;
 
   beforeAll(() => {
@@ -89,7 +92,7 @@ describe('Zsh Completion', () => {
 });
 
 describe('PowerShell Completion', () => {
-  const completionPath = join(process.cwd(), 'completion/powershell/aequor.ps1');
+  const completionPath = join(completionDir, 'powershell/aequor.ps1');
   let completionScript: string;
 
   beforeAll(() => {
@@ -128,9 +131,9 @@ describe('PowerShell Completion', () => {
 
 describe('Completion Integration', () => {
   it('should have consistent commands across all shells', () => {
-    const bashPath = join(process.cwd(), 'completion/bash/aequor.bash');
-    const zshPath = join(process.cwd(), 'completion/zsh/_aequor');
-    const psPath = join(process.cwd(), 'completion/powershell/aequor.ps1');
+    const bashPath = join(completionDir, 'bash/aequor.bash');
+    const zshPath = join(completionDir, 'zsh/_aequor');
+    const psPath = join(completionDir, 'powershell/aequor.ps1');
 
     const bashScript = readFileSync(bashPath, 'utf-8');
     const zshScript = readFileSync(zshPath, 'utf-8');
@@ -147,8 +150,8 @@ describe('Completion Integration', () => {
   });
 
   it('should have consistent subcommands across all shells', () => {
-    const bashScript = readFileSync(join(process.cwd(), 'completion/bash/aequor.bash'), 'utf-8');
-    const zshScript = readFileSync(join(process.cwd(), 'completion/zsh/_aequor'), 'utf-8');
+    const bashScript = readFileSync(join(completionDir, 'bash/aequor.bash'), 'utf-8');
+    const zshScript = readFileSync(join(completionDir, 'zsh/_aequor'), 'utf-8');
 
     // Check cache subcommands
     expect(bashScript).toContain('cache_commands=');
@@ -157,7 +160,7 @@ describe('Completion Integration', () => {
 });
 
 describe('Installation Script', () => {
-  const installScriptPath = join(process.cwd(), 'completion/install.sh');
+  const installScriptPath = join(completionDir, 'install.sh');
   let installScript: string;
 
   beforeAll(() => {
@@ -194,7 +197,7 @@ describe('Installation Script', () => {
 });
 
 describe('Completion README', () => {
-  const readmePath = join(process.cwd(), 'completion/README.md');
+  const readmePath = join(completionDir, 'README.md');
   let readme: string;
 
   beforeAll(() => {

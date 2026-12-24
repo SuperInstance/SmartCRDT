@@ -1,0 +1,75 @@
+{
+ "name": "langgraph-state",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 144,
+  "failed": 5,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/langgraph-state/test/conflict.test.ts",
+    "test": "ConflictResolver > merge > should merge without conflicts",
+    "message": "AssertionError: expected [ …(2) ] to have a length of +0 but got 2",
+    "at": "packages/langgraph-state/test/conflict.test.ts:98:32"
+   },
+   {
+    "file": "packages/langgraph-state/test/conflict.test.ts",
+    "test": "threeWayMerge > should handle nested objects",
+    "message": "AssertionError: expected { user: { name: 'John', age: 31 } } to deeply equal { user: { name: 'John', …(2) } }",
+    "at": "packages/langgraph-state/test/conflict.test.ts:329:27"
+   },
+   {
+    "file": "packages/langgraph-state/test/middleware.test.ts",
+    "test": "CacheMiddleware > should cache state",
+    "message": "AssertionError: expected 2 to be 1 // Object.is equality",
+    "at": "packages/langgraph-state/test/middleware.test.ts:370:23"
+   },
+   {
+    "file": "packages/langgraph-state/test/types.test.ts",
+    "test": "StateVersion > createStateVersion > should compare versions with branches",
+    "message": "AssertionError: expected 1 to be less than 0",
+    "at": "packages/langgraph-state/test/types.test.ts:49:30"
+   },
+   {
+    "file": "packages/langgraph-state/test/types.test.ts",
+    "test": "StateVersion > isVersionCompatible > should check minor version compatibility",
+    "message": "AssertionError: expected true to be false // Object.is equality",
+    "at": "packages/langgraph-state/test/types.test.ts:95:43"
+   }
+  ],
+  "unloadable": [
+   {
+    "file": "packages/langgraph-state/test/StateManager.test.ts",
+    "message": "Cannot find package 'zod' imported from packages/langgraph-state/src/validation.ts"
+   },
+   {
+    "file": "packages/langgraph-state/test/integration.test.ts",
+    "message": "Cannot find package 'zod' imported from packages/langgraph-state/src/validation.ts"
+   },
+   {
+    "file": "packages/langgraph-state/test/validation.test.ts",
+    "message": "Cannot find package 'zod' imported from packages/langgraph-state/test/validation.test.ts"
+   }
+  ],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/langgraph-state/src/StateManager.ts:570 TS2322 Type 'unknown' is not assignable to type 'T'.   'T' could be instantiated with an arbitrary type which could be unrelated to 'unknown'.",
+  "packages/langgraph-state/src/conflict.ts:149 TS2345 Argument of type 'object' is not assignable to parameter of type 'Record<string, unknown>'.   Index signature for type 'string' is missing in type '{}'.",
+  "packages/langgraph-state/src/integration.ts:84 TS2322 Type '(state: T, payload: unknown) => Promise<T & { [x: string]: unknown; }>' is not assignable to type 'StateReducer<unknown, unknown>'.   Types of parameters 'state' and 'state' are incompatible.   ",
+  "packages/langgraph-state/src/persistence.ts:365 TS2307 Cannot find module 'pg' or its corresponding type declarations.",
+  "packages/langgraph-state/src/persistence.ts:913 TS2307 Cannot find module 'msgpack-lite' or its corresponding type declarations.",
+  "packages/langgraph-state/src/reducers.ts:402 TS2345 Argument of type '<T extends Record<string, unknown>>(state: T, payload: Partial<T>) => T' is not assignable to parameter of type 'StateReducer<T>'.   Types of parameters 'payload' and 'payload' are i",
+  "packages/langgraph-state/src/reducers.ts:407 TS2345 Argument of type '<T>(state: T, payload: T) => T' is not assignable to parameter of type 'StateReducer<T>'.   Type 'unknown' is not assignable to type 'T | Promise<T>'.",
+  "packages/langgraph-state/src/types.ts:722 TS2862 Type 'T' is generic and can only be indexed for reading.",
+  "packages/langgraph-state/src/types.ts:727 TS2862 Type 'T' is generic and can only be indexed for reading.",
+  "packages/langgraph-state/src/validation.ts:12 TS2307 Cannot find module 'zod' or its corresponding type declarations.",
+  "packages/langgraph-state/src/validation.ts:101 TS2345 Argument of type 'SchemaDefinition<T>' is not assignable to parameter of type 'SchemaDefinition<unknown>'.   Type 'unknown' is not assignable to type 'T'.     'T' could be instantiated with an arbitra",
+  "packages/langgraph-state/src/validation.ts:186 TS2345 Argument of type 'unknown' is not assignable to parameter of type 'T'.   'T' could be instantiated with an arbitrary type which could be unrelated to 'unknown'.",
+  "packages/langgraph-state/src/validation.ts:325 TS7006 Parameter 'issue' implicitly has an 'any' type.",
+  "packages/langgraph-state/src/validation.ts:357 TS2345 Argument of type 'ValidationConstraint<T>' is not assignable to parameter of type 'ValidationConstraint<unknown>'.   Type 'unknown' is not assignable to type 'T'.     'T' could be instantiated with an",
+  "packages/langgraph-state/src/validation.ts:361 TS2345 Argument of type 'ValidationConstraint<T>' is not assignable to parameter of type 'ValidationConstraint<unknown>'.   Type 'unknown' is not assignable to type 'T'.     'T' could be instantiated with an"
+ ]
+}

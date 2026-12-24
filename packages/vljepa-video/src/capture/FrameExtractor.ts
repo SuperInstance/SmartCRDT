@@ -110,7 +110,7 @@ export class FrameExtractor {
     for (let y = 0; y < frame.height; y++) {
       for (let x = 0; x < frame.width; x++) {
         const srcIdx = (y * frame.width + x) * 4;
-        let dstIdx = srcIdx;
+        const dstIdx = srcIdx;
 
         // Interpolate missing lines
         if (y % 2 === 1 && y < frame.height - 1) {

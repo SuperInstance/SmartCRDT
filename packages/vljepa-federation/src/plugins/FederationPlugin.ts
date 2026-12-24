@@ -19,9 +19,9 @@ export function federationPlugin(options: FederationPluginOptions): Plugin {
       config = {
         name: options.name,
         filename: options.filename || "remoteEntry.js",
-        exposes: Object.entries(options.exposes || {}).map(([name, import]) => ({
+        exposes: Object.entries(options.exposes || {}).map(([name, path]) => ({
           name,
-          import,
+          import: path,
         })),
         remotes: Object.entries(options.remotes || {}).map(([name, entry]) => {
           const [url, global] = entry.split("@");

@@ -470,7 +470,6 @@ export class Profiler {
 
   private startMemorySampling(): void {
     const interval = 1000 / this.config.samplingRate;
-    let sampleId: number | null = null;
 
     const sample = () => {
       if (!this.enabled) {
@@ -482,7 +481,7 @@ export class Profiler {
         memory: this.getCurrentMemory(),
       });
 
-      sampleId = window.setTimeout(sample, interval);
+      setTimeout(sample, interval);
     };
 
     sample();

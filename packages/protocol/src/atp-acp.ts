@@ -303,7 +303,7 @@ export interface ACPRequest {
   workflow: WorkflowStep[];
 
   /** Shared context available to all workflow steps */
-  sharedContext: Map<string, any>;
+  sharedContext: Map<string, unknown>;
 
   /** Global constraints for the entire workflow */
   constraints: {
@@ -353,7 +353,7 @@ export interface WorkflowStep {
   operation: "generate" | "embed" | "classify" | "rank" | "analyze" | "transform";
 
   /** Input for this step (can be string, object, or reference) */
-  input: any;
+  input: unknown;
 
   /** Step-specific constraints (overrides global constraints) */
   constraints?: {
@@ -384,7 +384,7 @@ export interface WorkflowStep {
     /** Top-k sampling parameter */
     topK?: number;
     /** Custom parameters for specific models */
-    custom?: Record<string, any>;
+    custom?: Record<string, unknown>;
   };
 
   /** Estimated cost for this step in USD (optional, for planning) */
@@ -1099,10 +1099,10 @@ export interface ConstraintValidationError {
   message: string;
 
   /** Constraint value that caused the error */
-  value?: any;
+  value?: unknown;
 
   /** Expected value or range */
-  expected?: any;
+  expected?: unknown;
 
   /** Related constraint names (for dependency conflicts) */
   relatedConstraints?: string[];
@@ -1122,7 +1122,7 @@ export class ConstraintValidator {
    * @returns Validation result with errors
    */
   validateConstraints(
-    constraints: Record<string, any>
+    constraints: Record<string, unknown>
   ): {
     valid: boolean;
     errors: ConstraintValidationError[];
@@ -1289,7 +1289,7 @@ export class ConstraintValidator {
    * @param serialized - Serialized constraint
    * @returns Constraint object
    */
-  deserializeConstraint(serialized: ConstraintSerialization): any {
+  deserializeConstraint(serialized: ConstraintSerialization): unknown {
     const typeMap: Record<string, string> = {
       budget: "BUDGET",
       latency: "LATENCY",
@@ -1321,7 +1321,7 @@ export class ConstraintValidator {
   parseConstraintsFromJSON(jsonString: string): {
     valid: boolean;
     errors: ConstraintValidationError[];
-    constraints: Record<string, any>;
+    constraints: Record<string, unknown>;
   } {
     try {
       const parsed = JSON.parse(jsonString);
@@ -1333,7 +1333,7 @@ export class ConstraintValidator {
         constraints: validation.serialized.reduce((acc, constraint) => {
           acc[constraint.name] = this.deserializeConstraint(constraint);
           return acc;
-        }, {} as Record<string, any>),
+        }, {} as Record<string, unknown>),
       };
     } catch (error) {
       return {
@@ -1422,7 +1422,7 @@ export interface ProtocolInfo {
  */
 export interface IntentionPlaneConfig {
   /** Optional router instance for custom routing logic */
-  router?: any;
+  router?: unknown;
 
   /** Enable reasoning mode */
   enableReasoning?: boolean;

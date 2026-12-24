@@ -1,0 +1,204 @@
+{
+ "name": "webgpu-profiler",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 206,
+  "failed": 31,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/webgpu-profiler/test/bottleneck.test.ts",
+    "test": "BottleneckAnalyzer > empty report > should handle empty report",
+    "message": "AssertionError: expected 1 to be +0 // Object.is equality",
+    "at": "packages/webgpu-profiler/test/bottleneck.test.ts:447:43"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/memory.test.ts",
+    "test": "MemoryProfiler > pattern analysis > should analyze allocation patterns",
+    "message": "AssertionError: expected undefined to be 3 // Object.is equality",
+    "at": "packages/webgpu-profiler/test/memory.test.ts:183:40"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/profiler.test.ts",
+    "test": "GPUProfiler > kernel profiling > should record kernel dispatch",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/webgpu-profiler/test/profiler.test.ts:95:29"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/report.test.ts",
+    "test": "PerformanceReport > exportAsJSON > should include timeline when requested",
+    "message": "AssertionError: expected +0 to be 1 // Object.is equality",
+    "at": "packages/webgpu-profiler/test/report.test.ts:152:38"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/report.test.ts",
+    "test": "PerformanceReport > exportAsHTML > should escape HTML in report data",
+    "message": "AssertionError: expected '<!DOCTYPE html>\\n<html>\\n<head>\\n  <m…' to contain '&lt;script&gt;'",
+    "at": "packages/webgpu-profiler/test/report.test.ts:262:20"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/report.test.ts",
+    "test": "PerformanceReport > analyzeTrends > should handle single report",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/webgpu-profiler/test/report.test.ts:467:40"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/report.test.ts",
+    "test": "PerformanceReport > HTML escaping > should escape special HTML characters",
+    "message": "AssertionError: expected '<!DOCTYPE html>\\n<html>\\n<head>\\n  <m…' to contain '&lt;script&gt;'",
+    "at": "packages/webgpu-profiler/test/report.test.ts:500:20"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/timeline.test.ts",
+    "test": "TimelineView > export formats > should export as JSON",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/webgpu-profiler/test/timeline.test.ts:342:36"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/timeline.test.ts",
+    "test": "TimelineView > edge cases > should handle events with zero duration",
+    "message": "AssertionError: expected -Infinity to be greater than or equal to 0",
+    "at": "packages/webgpu-profiler/test/timeline.test.ts:436:47"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > transfer tracking > should begin and complete transfer",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:20:34"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > transfer tracking > should throw on complete without begin",
+    "message": "AssertionError: expected [Function] to throw error including 'No active transfer found' but got 'profiler.completeTransfer is not a fu…'",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:25:62"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > transfer tracking > should record multiple transfers",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:30:16"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > direction statistics > should track statistics by direction",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:43:18"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > direction statistics > should get all direction statistics",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:60:16"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > bandwidth analysis > should analyze bandwidth by size",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:78:18"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > bandwidth analysis > should get peak bandwidth",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:91:16"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > bandwidth analysis > should get peak bandwidth by direction",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:102:16"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > bandwidth analysis > should get average bandwidth",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:114:18"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > transfer metrics > should get total bytes transferred",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:125:16"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > transfer metrics > should get total bytes by direction",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:136:16"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > transfer metrics > should get total transfer time",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:150:16"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > timeline > should get transfer timeline",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:163:16"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > filtered queries > should get transfers by size range",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:179:16"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > filtered queries > should get slowest transfers",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:179:16"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > filtered queries > should get fastest transfers",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:179:16"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > statistics calculations > should calculate percentiles correctly",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:214:18"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > statistics calculations > should calculate standard deviation",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:226:16"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > metrics > should generate performance metrics",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:236:16"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler > clear > should clear all data",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:274:16"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler edge cases > should handle zero-size transfers",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:290:32"
+   },
+   {
+    "file": "packages/webgpu-profiler/test/transfer.test.ts",
+    "test": "TransferProfiler edge cases > should handle device-to-device transfers",
+    "message": "TypeError: profiler.completeTransfer is not a function",
+    "at": "packages/webgpu-profiler/test/transfer.test.ts:299:32"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/webgpu-profiler/src/integration.ts:36 TS2451 Cannot redeclare block-scoped variable 'document'."
+ ]
+}

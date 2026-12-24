@@ -30,7 +30,7 @@ describe('RetryHelper', () => {
         return 'success';
       });
 
-      const result = await RetryHelper.withRetry(fn, { maxAttempts: 3 });
+      const result = await RetryHelper.withRetry(fn, { maxAttempts: 3, initialDelay: 1 });
 
       expect(result).toBe('success');
       expect(fn).toHaveBeenCalledTimes(3);
@@ -39,16 +39,23 @@ describe('RetryHelper', () => {
     it('should fail after max attempts', async () => {
       const fn = vi.fn().mockRejectedValue(new Error('Permanent failure'));
 
-      await expect(RetryHelper.withRetry(fn, { maxAttempts: 3 }))
+      await expect(RetryHelper.withRetry(fn, { maxAttempts: 3, initialDelay: 1 }))
         .rejects.toThrow('Permanent failure');
 
       expect(fn).toHaveBeenCalledTimes(4); // initial + 3 retries
     });
 
+    it('should not retry a mistake in the code', async () => {
+      const fn = vi.fn().mockRejectedValue(new TypeError('x is not a function'));
+
+      await expect(RetryHelper.withRetry(fn, { initialDelay: 1 })).rejects.toThrow('x is not');
+      expect(fn).toHaveBeenCalledTimes(1);
+    });
+
     it('should respect custom maxAttempts', async () => {
       const fn = vi.fn().mockRejectedValue(new Error('Failure'));
 
-      await expect(RetryHelper.withRetry(fn, { maxAttempts: 5 }))
+      await expect(RetryHelper.withRetry(fn, { maxAttempts: 5, initialDelay: 1 }))
         .rejects.toThrow();
 
       expect(fn).toHaveBeenCalledTimes(6); // initial + 5 retries
@@ -166,7 +173,7 @@ describe('RetryHelper', () => {
         return 'success';
       });
 
-      const result = await RetryHelper.withRetry(fn, { maxAttempts: 3 });
+      const result = await RetryHelper.withRetry(fn, { maxAttempts: 3, initialDelay: 1 });
 
       expect(result).toBe('success');
       expect(fn).toHaveBeenCalledTimes(2);
@@ -186,7 +193,7 @@ describe('RetryHelper', () => {
         return 'success';
       });
 
-      const result = await RetryHelper.withRetry(fn, { maxAttempts: 3 });
+      const result = await RetryHelper.withRetry(fn, { maxAttempts: 3, initialDelay: 1 });
 
       expect(result).toBe('success');
 
@@ -242,7 +249,7 @@ describe('RetryHelper', () => {
         return 'success';
       });
 
-      await RetryHelper.withRetry(fn, { maxAttempts: 3 });
+      await RetryHelper.withRetry(fn, { maxAttempts: 3, initialDelay: 1 });
 
       const stats = RetryHelper.getStats();
       expect(stats.totalAttempts).toBe(3);
@@ -377,7 +384,7 @@ describe('RetryHelper', () => {
 
       // Should open circuit after 5 failures
       await expect(RetryHelper.withRetryAndCircuitBreaker(fn, {
-        maxAttempts: 2,
+        maxAttempts: 5,
         failureThreshold: 5,
         recoveryTimeout: 100,
       })).rejects.toThrow('Circuit breaker is open');

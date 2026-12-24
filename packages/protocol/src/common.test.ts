@@ -9,6 +9,7 @@
  */
 
 import { describe, it, expect } from "vitest";
+import { createRequestId, createEventId } from "./common.js";
 import type {
   BaseConfig,
   LoggingConfig,
@@ -48,8 +49,6 @@ import type {
   CacheState,
   RequestId,
   EventId,
-  createRequestId,
-  createEventId,
   RequiredFields,
   OptionalFields,
   KeysOfType,

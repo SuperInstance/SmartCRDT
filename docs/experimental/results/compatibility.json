@@ -1,0 +1,44 @@
+{
+ "name": "compatibility",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 0,
+  "failed": 0,
+  "skipped": 0,
+  "failures": [],
+  "unloadable": [
+   {
+    "file": "packages/compatibility/src/CompatibilityChecker.test.ts",
+    "message": "1 call in \"packages/compatibility/src/CompatibilityChecker.test.ts\" was defined outside of the module's top level scope:\n\n- vi.mock(\"fs\") at packages/compatibility/src/CompatibilityChecker.test.ts:129:5\n\nAlthough it appears nested, it will be hoisted and executed before anything in this file. Move it to the top level to reflect its actual execution order.\nSee: https://vitest.dev/guide/mocking/modules#how-it-works"
+   }
+  ],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/compatibility/src/CompatibilityChecker.ts:501 TS2353 Object literal may only specify known properties, and 'reason' does not exist in type 'CompatibilityIssue'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:575 TS2339 Property 'compare' does not exist on type 'string'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:619 TS2339 Property 'compare' does not exist on type 'string'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:677 TS2677 A type predicate's type must be assignable to its parameter's type.   Type 'SemVer' is not assignable to type 'string'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:678 TS18047 'a' is possibly 'null'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:678 TS2339 Property 'compare' does not exist on type 'string'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:688 TS18047 'ver' is possibly 'null'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:688 TS2339 Property 'compare' does not exist on type 'string'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:688 TS18047 'ver' is possibly 'null'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:688 TS2339 Property 'compare' does not exist on type 'string'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:689 TS18047 'ver' is possibly 'null'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:689 TS2339 Property 'version' does not exist on type 'string'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:765 TS2677 A type predicate's type must be assignable to its parameter's type.   Type 'SemVer' is not assignable to type 'string'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:766 TS18047 'a' is possibly 'null'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:766 TS2339 Property 'compare' does not exist on type 'string'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:769 TS18047 'ver' is possibly 'null'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:769 TS2339 Property 'compare' does not exist on type 'string'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:769 TS18047 'ver' is possibly 'null'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:769 TS2339 Property 'compare' does not exist on type 'string'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:770 TS18047 'ver' is possibly 'null'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:770 TS2339 Property 'version' does not exist on type 'string'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:827 TS2322 Type 'string | null' is not assignable to type 'SemVer | null'.   Type 'string' is not assignable to type 'SemVer'.",
+  "packages/compatibility/src/CompatibilityChecker.ts:831 TS2322 Type 'string | null' is not assignable to type 'SemVer | null'.   Type 'string' is not assignable to type 'SemVer'."
+ ]
+}

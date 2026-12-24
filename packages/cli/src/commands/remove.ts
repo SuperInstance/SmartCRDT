@@ -13,7 +13,7 @@ import {
   CliError,
 } from '../utils/errors.js';
 import chalk from 'chalk';
-import * as inquirer from 'inquirer';
+import inquirer from 'inquirer';
 
 // ============================================================================
 // REMOVE OPTIONS
@@ -222,7 +222,7 @@ export async function removeAllCommand(
 async function findDependents(
   registry: ComponentRegistry,
   componentName: string,
-  versions: any[]
+  _versions: unknown[]
 ): Promise<Array<{ name: string; version: string }>> {
   const installed = await registry.listInstalled();
   const dependents: Array<{ name: string; version: string }> = [];
@@ -382,7 +382,7 @@ export async function cleanCommand(options: {
 /**
  * Calculate total size of components
  */
-function calculateSize(components: any[]): string {
+function calculateSize(components: unknown[]): string {
   // This is a simplified calculation
   // In reality, you'd calculate based on actual file sizes
   const avgSizeMB = 50; // Assume 50MB per component

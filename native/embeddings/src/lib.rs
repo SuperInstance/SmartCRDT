@@ -74,8 +74,11 @@ pub fn find_similar(
         })
         .collect();
 
-    // Sort by score (descending)
-    results.sort_by(|a, b| b.partial_cmp(a).unwrap_or(std::cmp::Ordering::Equal));
+    // Best first: the smallest distance, or the highest similarity
+    results.sort_by(|a, b| match metric {
+        SimilarityMetric::Euclidean => a.score.total_cmp(&b.score),
+        SimilarityMetric::Cosine | SimilarityMetric::DotProduct => b.score.total_cmp(&a.score),
+    });
 
     // Keep top-k
     results.truncate(k);
@@ -119,5 +122,9 @@ mod tests {
         let results = find_similar(&query, &candidates, SimilarityMetric::Cosine, 2).unwrap();
         assert_eq!(results.len(), 2);
         assert_eq!(results[0].score, 1.0); // Exact match
+        assert!((results[1].score - 0.707).abs() < 0.01);
+
+        let nearest = find_similar(&query, &candidates, SimilarityMetric::Euclidean, 1).unwrap();
+        assert_eq!(nearest[0].score, 0.0); // No distance
     }
 }

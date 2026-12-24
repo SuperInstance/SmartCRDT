@@ -82,7 +82,7 @@ export class ReactAdapter extends BaseFrameworkAdapter {
   // ------------------------------------------------------------------------
 
   async parseUI(ui: string): Promise<ParsedUI> {
-    const components = this.extractComponents(ui);
+    const components = await this.extractComponents(ui);
     const styles = this.extractStyles(ui);
     const imports = this.extractImportsFromCode(ui);
     const exports = this.extractExportsFromCode(ui);
@@ -230,7 +230,7 @@ export class ReactAdapter extends BaseFrameworkAdapter {
   // Private Helper Methods
   // ------------------------------------------------------------------------
 
-  private extractComponents(code: string): ParsedComponent[] {
+  private async extractComponents(code: string): Promise<ParsedComponent[]> {
     const components: ParsedComponent[] = [];
 
     // Match functional components

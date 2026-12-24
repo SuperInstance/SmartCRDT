@@ -22,15 +22,15 @@ import {
   calculateConfidence,
   recommendAction,
 } from "./HardwareState.js";
+import * as readings from "./readings.js";
 
 // Dynamic import for systeminformation (optional dependency)
 let si: any = null;
 async function loadSystemInformation() {
   if (!si) {
     try {
-      // @ts-ignore - systeminformation is optional
       si = await import("systeminformation");
-    } catch (e) {
+    } catch  {
       // systeminformation not available
       si = null;
     }
@@ -68,6 +68,9 @@ export const DEFAULT_MONITOR_CONFIG: HardwareMonitorConfig = {
   enableEvents: true,
 };
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- each event has arguments of its own
+export type HardwareMonitorListener = (...args: any[]) => void;
+
 /**
  * HardwareMonitor - Monitors system hardware state in real-time
  */
@@ -76,8 +79,8 @@ export class HardwareMonitor {
   private currentState: HardwareState | null = null;
   private previousState: HardwareState | null = null;
   private monitoringInterval: NodeJS.Timeout | null = null;
-  private eventListeners: Map<HardwareMonitorEvent, Set<Function>> = new Map();
-  private gpuInfo: any[] | null = null;
+  private eventListeners: Map<HardwareMonitorEvent, Set<HardwareMonitorListener>> = new Map();
+  private gpuInfo: unknown[] | null = null;
   private timeInThermalZone: number = 0;
 
   constructor(config: HardwareMonitorConfig = {}) {
@@ -143,12 +146,7 @@ export class HardwareMonitor {
    * Capture a snapshot of current hardware state
    */
   async captureState(): Promise<HardwareState> {
-    const si = await loadSystemInformation();
-
-    if (!si) {
-      // Return mock state when systeminformation is not available
-      return this.getMockState();
-    }
+    const si = (await loadSystemInformation()) ?? readings;
 
     const [cpuData, memData, tempData, networkData] = await Promise.all([
       si.currentLoad(),
@@ -280,48 +278,9 @@ export class HardwareMonitor {
       const graphics = await si.graphics();
       this.gpuInfo =
         graphics.controllers?.length > 0 ? graphics.controllers : null;
-    } catch (error) {
+    } catch  {
       this.gpuInfo = null;
     }
-  }
-
-  /**
-   * Get mock hardware state (when systeminformation is not available)
-   */
-  private getMockState(): HardwareState {
-    return {
-      cpu: {
-        usage: 0.3,
-        temperature: 50,
-        availableCores: 4,
-        totalCores: 4,
-        frequency: 3000,
-        loadAverage: [0.3],
-      },
-      memory: {
-        used: 4000,
-        total: 16000,
-        available: 12000,
-        usageRatio: 0.25,
-        cached: 1000,
-        buffers: 500,
-      },
-      thermal: {
-        cpu: 50,
-        critical: false,
-        zone: "normal",
-        timeInZone: 0,
-      },
-      network: {
-        latency: 10,
-        available: true,
-        type: "ethernet",
-      },
-      timestamp: Date.now(),
-      canProcessLocal: true,
-      recommendedAction: "local",
-      confidence: 1.0,
-    };
   }
 
   /**
@@ -338,7 +297,7 @@ export class HardwareMonitor {
 
     const si = await loadSystemInformation();
     if (!si) {
-      return { latency: 10, available: true, type: "unknown" };
+      return { latency: 0, available: readings.isOnline(), type: "unknown" };
     }
 
     try {
@@ -349,7 +308,7 @@ export class HardwareMonitor {
 
       const networkStats = await si.networkStats();
       const defaultIface = networkStats.find(
-        (iface: any) => iface.iface === networkInterface
+        (iface: Record<string, unknown>) => iface.iface === networkInterface
       );
 
       return {
@@ -357,7 +316,7 @@ export class HardwareMonitor {
         available: true,
         type: defaultIface?.type || "unknown",
       };
-    } catch (error) {
+    } catch  {
       return { latency: 0, available: false };
     }
   }
@@ -470,7 +429,7 @@ export class HardwareMonitor {
   /**
    * Add event listener
    */
-  on(event: HardwareMonitorEvent, callback: Function): void {
+  on(event: HardwareMonitorEvent, callback: HardwareMonitorListener): void {
     const listeners = this.eventListeners.get(event);
     if (listeners) {
       listeners.add(callback);
@@ -480,7 +439,7 @@ export class HardwareMonitor {
   /**
    * Remove event listener
    */
-  off(event: HardwareMonitorEvent, callback: Function): void {
+  off(event: HardwareMonitorEvent, callback: HardwareMonitorListener): void {
     const listeners = this.eventListeners.get(event);
     if (listeners) {
       listeners.delete(callback);

@@ -148,13 +148,13 @@ export class ConfidenceScorer {
     intentEmbedding: Float32Array
   ): ConfidenceResult {
     // Normalize if configured
-    let goal = this.config.normalize
+    const goal = this.config.normalize
       ? normalizeEmbedding(goalEmbedding)
       : goalEmbedding;
-    let intent = this.config.normalize
+    const intent = this.config.normalize
       ? normalizeEmbedding(intentEmbedding)
       : intentEmbedding;
-    let context = this.config.normalize
+    const context = this.config.normalize
       ? normalizeEmbedding(contextEmbedding)
       : contextEmbedding;
 

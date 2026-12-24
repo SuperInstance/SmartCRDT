@@ -79,7 +79,7 @@ export async function listCommand(options: ListOptions = {}): Promise<void> {
 /**
  * Format as table
  */
-function formatTable(components: any[], verbose: boolean, installedOnly: boolean): void {
+function formatTable(components: any[], verbose?: boolean, installedOnly?: boolean): void {
   if (components.length === 0) {
     console.log(chalk.yellow('No components found.'));
     return;
@@ -91,9 +91,9 @@ function formatTable(components: any[], verbose: boolean, installedOnly: boolean
       chalk.cyan('Name'),
       chalk.cyan('Version'),
       chalk.cyan('Type'),
-      ...[verbose ? chalk.cyan('Size') : []],
-      ...[!installedOnly ? chalk.cyan('Status') : []],
-    ].filter(Boolean),
+      ...(verbose ? [chalk.cyan('Size')] : []),
+      ...(!installedOnly ? [chalk.cyan('Status')] : []),
+    ],
     style: {
       head: [],
       border: ['gray'],
@@ -144,7 +144,7 @@ function formatTable(components: any[], verbose: boolean, installedOnly: boolean
 /**
  * Format as JSON
  */
-function formatJson(components: any[]): void {
+function formatJson(components: unknown[]): void {
   console.log(JSON.stringify(components, null, 2));
 }
 
@@ -213,7 +213,7 @@ export async function listInstalledCommand(options: ListOptions = {}): Promise<v
 /**
  * List available updates
  */
-export async function listUpdatesCommand(options: ListOptions = {}): Promise<void> {
+export async function listUpdatesCommand(_options: ListOptions = {}): Promise<void> {
   const configManager = new ConfigManager();
   const config = await configManager.load();
 

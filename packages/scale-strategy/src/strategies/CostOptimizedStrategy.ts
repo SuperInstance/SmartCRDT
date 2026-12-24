@@ -12,6 +12,7 @@ import type {
   WorkerPoolState,
   CostOptimizedConfig,
 } from "../types.js";
+import type { ScaleDirection } from "../types.js";
 
 /**
  * Cost optimization configuration

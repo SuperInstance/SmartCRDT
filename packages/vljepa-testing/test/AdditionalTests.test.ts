@@ -5,6 +5,7 @@
 
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { LoadTester, StressTester, EnduranceTester, ScaleTester, ScenarioBuilder, SLAReporter, TrafficGenerator, LatencyProfiler, ResourceMonitor, createRampStrategy } from '../src/index.js';
+import { MemoryLeakDetector } from '../src/endurance/MemoryLeakDetector.js';
 
 describe('Additional Edge Case Tests', () => {
   let mockExecutor: any;
@@ -547,7 +548,6 @@ describe('Additional Edge Case Tests', () => {
     });
 
     it('should handle memory leak detector with many snapshots', () => {
-      const { MemoryLeakDetector } = require('../src/endurance/MemoryLeakDetector.js');
       const detector = new MemoryLeakDetector({
         maxSamples: 10000,
         sampleInterval: 10

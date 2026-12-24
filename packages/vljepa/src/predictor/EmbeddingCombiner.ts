@@ -175,8 +175,8 @@ export class EmbeddingCombiner {
     validateEmbeddingDimension(yEmbedding, this.embeddingDim);
 
     // Normalize if configured
-    let x = this.config.normalize ? this.normalize(xEmbedding) : xEmbedding;
-    let y = this.config.normalize ? this.normalize(yEmbedding) : yEmbedding;
+    const x = this.config.normalize ? this.normalize(xEmbedding) : xEmbedding;
+    const y = this.config.normalize ? this.normalize(yEmbedding) : yEmbedding;
 
     // Combine based on strategy
     switch (this.config.strategy) {

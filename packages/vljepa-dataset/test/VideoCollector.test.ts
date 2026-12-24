@@ -3,6 +3,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
+import { VideoCollector } from '../src/collectors/VideoCollector';
 
 describe('VideoCollector', () => {
   describe('Initialization', () => {
@@ -89,13 +90,11 @@ describe('VideoCollector', () => {
     });
 
     it('should respect fps setting', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector({ fps: 2 });
       expect(collector).toBeDefined();
     });
 
     it('should record frame metadata', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
@@ -107,7 +106,6 @@ describe('VideoCollector', () => {
     });
 
     it('should stop at max actions', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector({ maxActionsPerVideo: 10 });
       expect(collector).toBeDefined();
     });
@@ -121,61 +119,51 @@ describe('VideoCollector', () => {
     });
 
     it('should prioritize buttons', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should prioritize links', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should prioritize inputs', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should capture before state', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should capture after state', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should record click actions', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should record type actions', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should record scroll actions', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should record hover actions', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should determine action type', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
@@ -183,31 +171,26 @@ describe('VideoCollector', () => {
 
   describe('Frame Extraction', () => {
     it('should extract key frames', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should limit key frames', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should sample evenly', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should preserve frame order', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should attach frame metadata', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
@@ -221,13 +204,11 @@ describe('VideoCollector', () => {
     });
 
     it('should align frames with actions', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should handle missing frames', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
@@ -235,37 +216,31 @@ describe('VideoCollector', () => {
 
   describe('Categorization', () => {
     it('should categorize developer tools', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should categorize design sites', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should categorize component libraries', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should categorize payment sites', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should categorize ecommerce', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
 
     it('should default to general', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
@@ -273,21 +248,18 @@ describe('VideoCollector', () => {
 
   describe('Progress Tracking', () => {
     it('should track completed videos', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       const progress = collector.getProgress();
       expect(progress.completed).toBe(0);
     });
 
     it('should track failed videos', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       const progress = collector.getProgress();
       expect(progress.failed).toBe(0);
     });
 
     it('should update progress', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       expect(collector).toBeDefined();
     });
@@ -295,14 +267,12 @@ describe('VideoCollector', () => {
 
   describe('Cleanup', () => {
     it('should clear collected segments', () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       collector.clear();
       expect(collector).toBeDefined();
     });
 
     it('should close browser', async () => {
-      const { VideoCollector } from '../src/collectors/VideoCollector';
       const collector = new VideoCollector();
       await collector.close();
       expect(collector).toBeDefined();

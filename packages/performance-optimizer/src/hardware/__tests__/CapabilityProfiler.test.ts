@@ -6,11 +6,8 @@
 
 import { describe, it, expect } from "vitest";
 import { CapabilityProfiler } from "../CapabilityProfiler.js";
-import type {
-  HardwareProfile,
-  OperationType,
-  GPUType,
-} from "@lsi/protocol";
+import { OperationType, GPUType } from "@lsi/protocol";
+import type { HardwareProfile } from "@lsi/protocol";
 
 describe("CapabilityProfiler", () => {
   let profiler: CapabilityProfiler;

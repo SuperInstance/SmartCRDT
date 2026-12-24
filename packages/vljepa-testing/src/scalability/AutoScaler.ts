@@ -278,8 +278,8 @@ export class AutoScaler {
 
     if (stable && overshoots === 0 && undershoots === 0) {
       parts.push('EXCELLENT: Auto-scaling is working correctly.');
-      parts.push(`- Scale up latency: ${scaleUpLatency / 1000.toFixed(1)}s`);
-      parts.push(`- Scale down latency: ${scaleDownLatency / 1000.toFixed(1)}s`);
+      parts.push(`- Scale up latency: ${(scaleUpLatency / 1000).toFixed(1)}s`);
+      parts.push(`- Scale down latency: ${(scaleDownLatency / 1000).toFixed(1)}s`);
       return parts.join('\n');
     }
 

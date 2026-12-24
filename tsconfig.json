@@ -1,12 +1,62 @@
 {
   "files": [],
   "references": [
-    { "path": "./packages/protocol" },
-    { "path": "./packages/core" },
-    { "path": "./packages/cascade" },
-    { "path": "./packages/superinstance" },
-    { "path": "./packages/privacy" },
-    { "path": "./packages/swarm" },
-    { "path": "./packages/cli" }
+    {
+      "path": "./packages/protocol"
+    },
+    {
+      "path": "./packages/core"
+    },
+    {
+      "path": "./packages/utils"
+    },
+    {
+      "path": "./packages/embeddings"
+    },
+    {
+      "path": "./packages/semver"
+    },
+    {
+      "path": "./packages/config"
+    },
+    {
+      "path": "./packages/registry"
+    },
+    {
+      "path": "./packages/manager"
+    },
+    {
+      "path": "./packages/resolver"
+    },
+    {
+      "path": "./packages/cascade"
+    },
+    {
+      "path": "./packages/superinstance"
+    },
+    {
+      "path": "./packages/privacy"
+    },
+    {
+      "path": "./packages/swarm"
+    },
+    {
+      "path": "./packages/app-manager"
+    },
+    {
+      "path": "./packages/app-cli"
+    },
+    {
+      "path": "./packages/cli"
+    },
+    {
+      "path": "./packages/state"
+    },
+    {
+      "path": "./packages/vljepa-abtesting"
+    },
+    {
+      "path": "./packages/fleet-collab"
+    }
   ]
 }

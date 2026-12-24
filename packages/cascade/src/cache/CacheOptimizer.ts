@@ -23,10 +23,7 @@
  * ```
  */
 
-import {
-  SemanticCache,
-  type SemanticCacheConfig,
-} from "../refiner/SemanticCache.js";
+import { SemanticCache } from "../refiner/SemanticCache.js";
 import type { EnhancedCacheStats } from "../refiner/SemanticCache.js";
 import type { QueryType } from "../types.js";
 
@@ -507,7 +504,6 @@ export class CacheOptimizer {
   private async applyMemoryOptimization(
     suggestion: OptimizationSuggestion
   ): Promise<OptimizationResult> {
-    const action = suggestion.action.toLowerCase();
     const targetSize = 500; // Reduce to 500 entries
 
     this.cache.setMaxSize(targetSize);

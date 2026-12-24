@@ -12,15 +12,13 @@
  */
 
 import { spawn, ChildProcess } from 'child_process';
-import * as fs from 'fs-extra';
+import fs from 'fs-extra';
 import * as path from 'path';
-import * as os from 'os';
 import * as crypto from 'crypto';
-import { v4 as uuidv4 } from 'uuid';
 import semver from 'semver';
 import YAML from 'yaml';
-import axios from 'axios';
-import tar from 'archiver';
+import { DownloadManager, createDefaultDownloadConfig } from './DownloadManager.js';
+import * as tar from 'tar';
 
 // ============================================================================
 // TYPE DEFINITIONS
@@ -169,6 +167,18 @@ export interface AequorConfig {
 }
 
 /**
+ * How to run a component
+ */
+export interface RunOptions {
+  /** Working directory (default: this process's) */
+  cwd?: string;
+  /** Extra environment variables */
+  env?: Record<string, string>;
+  /** Stop the process after this many milliseconds */
+  timeout?: number;
+}
+
+/**
  * Component info (detailed metadata)
  */
 export interface ComponentInfo {
@@ -214,7 +224,7 @@ export type EventListener = (event: ComponentEvent) => void;
 /**
  * Manages persistent state database for components
  */
-class ComponentStateDatabase {
+export class ComponentStateDatabase {
   private dbPath: string;
   private state: Map<string, ComponentState>;
 
@@ -239,10 +249,14 @@ class ComponentStateDatabase {
           this.state.set(`${name}@${version}`, state);
         }
       }
-    } catch (error) {
+    } catch  {
       // File doesn't exist yet, start with empty state
       this.state.clear();
     }
+  }
+
+  async exists(): Promise<boolean> {
+    return fs.pathExists(this.dbPath);
   }
 
   /**
@@ -252,7 +266,10 @@ class ComponentStateDatabase {
     const components: Record<string, unknown> = {};
 
     for (const [key, state] of this.state.entries()) {
-      const [name, version] = key.split('@');
+      // The last one: a scoped name has one of its own
+      const at = key.lastIndexOf('@');
+      const name = key.slice(0, at);
+      const version = key.slice(at + 1);
       if (!components[name]) {
         components[name] = {
           versions: {},
@@ -260,7 +277,7 @@ class ComponentStateDatabase {
           state: state.status,
         };
       }
-      (components[name] as Record<string, unknown>).versions[version] = state;
+      (components[name] as { versions: Record<string, ComponentState> }).versions[version] = state;
     }
 
     const content = YAML.stringify({ version: '1.0', components });
@@ -311,9 +328,9 @@ class ComponentStateDatabase {
 /**
  * Manages file-based locks for concurrent operations
  */
-class ComponentLockManager {
+export class ComponentLockManager {
   private locksPath: string;
-  private locks: Map<string, fs.FileHandle>;
+  private locks: Map<string, number>;
 
   constructor(cachePath: string) {
     this.locksPath = path.join(cachePath, 'locks');
@@ -325,7 +342,7 @@ class ComponentLockManager {
    */
   async acquire(name: string, timeout: number = 10000): Promise<boolean> {
     await fs.ensureDir(this.locksPath);
-    const lockPath = path.join(this.locksPath, `${name}.lock`);
+    const lockPath = this.lockPath(name);
 
     const startTime = Date.now();
     while (Date.now() - startTime < timeout) {
@@ -333,7 +350,7 @@ class ComponentLockManager {
         const handle = await fs.open(lockPath, 'wx');
         this.locks.set(name, handle);
         return true;
-      } catch (error) {
+      } catch  {
         // Lock exists, check if stale
         try {
           const stats = await fs.stat(lockPath);
@@ -356,11 +373,11 @@ class ComponentLockManager {
    */
   async release(name: string): Promise<void> {
     const handle = this.locks.get(name);
-    if (handle) {
-      await handle.close();
+    if (handle !== undefined) {
+      await fs.close(handle);
       this.locks.delete(name);
     }
-    const lockPath = path.join(this.locksPath, `${name}.lock`);
+    const lockPath = this.lockPath(name);
     try {
       await fs.unlink(lockPath);
     } catch {
@@ -368,11 +385,15 @@ class ComponentLockManager {
     }
   }
 
+  private lockPath(name: string): string {
+    return path.join(this.locksPath, `${encodeURIComponent(name)}.lock`);
+  }
+
   /**
    * Check if component is locked
    */
   async isLocked(name: string): Promise<boolean> {
-    const lockPath = path.join(this.locksPath, `${name}.lock`);
+    const lockPath = this.lockPath(name);
     try {
       await fs.access(lockPath);
       return true;
@@ -394,7 +415,8 @@ export class ComponentManager {
   private db: ComponentStateDatabase;
   private lockManager: ComponentLockManager;
   private eventListeners: Map<ComponentEventType, EventListener[]>;
-  private runningProcesses: Map<string, ChildProcess>;
+  private runningProcesses: Map<string, { name: string; process: ChildProcess }>;
+  private downloads: DownloadManager;
 
   constructor(config: AequorConfig) {
     this.config = config;
@@ -402,6 +424,11 @@ export class ComponentManager {
     this.lockManager = new ComponentLockManager(config.cache_path);
     this.eventListeners = new Map();
     this.runningProcesses = new Map();
+    this.downloads = new DownloadManager({
+      ...createDefaultDownloadConfig(config.cache_path),
+      timeout: config.timeout,
+      maxConcurrent: config.concurrent_downloads,
+    });
   }
 
   /**
@@ -415,6 +442,9 @@ export class ComponentManager {
     await fs.ensureDir(path.join(this.config.cache_path, 'downloads'));
     await fs.ensureDir(path.join(this.config.cache_path, 'archives'));
     await fs.ensureDir(path.join(this.config.cache_path, 'temp'));
+    if (!(await this.db.exists())) {
+      await this.db.save();
+    }
   }
 
   // ============================================================================
@@ -486,7 +516,7 @@ export class ComponentManager {
       await this.db.save();
 
       // Install component
-      await this.install(name, manifest.version);
+      await this.installLocked(name, manifest.version);
 
       await this.lockManager.release(name);
 
@@ -512,6 +542,17 @@ export class ComponentManager {
       throw new Error(`Failed to acquire lock for ${name}`);
     }
 
+    try {
+      await this.installLocked(name, version);
+    } finally {
+      await this.lockManager.release(name);
+    }
+  }
+
+  /**
+   * The work of `install`, for callers that hold the lock already: it cannot be had twice.
+   */
+  private async installLocked(name: string, version: string): Promise<void> {
     try {
       const state = this.db.get(name, version);
       if (!state) {
@@ -548,10 +589,7 @@ export class ComponentManager {
         data: { state },
         timestamp: new Date(),
       });
-
-      await this.lockManager.release(name);
     } catch (error) {
-      await this.lockManager.release(name);
       this.emit('error', {
         type: 'error',
         component: name,
@@ -566,7 +604,7 @@ export class ComponentManager {
   /**
    * Run component as process
    */
-  async run(name: string, args: string[] = []): Promise<ChildProcess> {
+  async run(name: string, args: string[] = [], options: RunOptions = {}): Promise<ChildProcess> {
     const state = await this.getLatestState(name);
     if (!state) {
       throw new Error(`Component ${name} not found`);
@@ -576,34 +614,31 @@ export class ComponentManager {
       throw new Error(`Component ${name} is not installed`);
     }
 
-    // Update last_used
-    state.last_used = new Date();
-    this.db.set(name, state.version, state);
-    await this.db.save();
-
     // Determine entry point
     const entryPoint = path.join(state.path, 'dist', 'index.js');
     if (!await fs.pathExists(entryPoint)) {
       throw new Error(`Entry point not found for ${name}`);
     }
 
-    // Spawn process
-    const childProcess = spawn('node', [entryPoint, ...args], {
-      stdio: 'inherit',
-      env: { ...process.env, AEQUOR_COMPONENT: name, AEQUOR_VERSION: state.version },
-    });
-
-    // Track process
-    const processId = uuidv4();
-    this.runningProcesses.set(processId, childProcess);
-
-    // Update state
+    state.last_used = new Date();
     state.status = 'running';
     this.db.set(name, state.version, state);
     await this.db.save();
 
+    // Nothing may be awaited from here on: a short program could end before anyone listens
+    const childProcess = spawn('node', [entryPoint, ...args], {
+      stdio: 'inherit',
+      cwd: options.cwd,
+      timeout: options.timeout,
+      env: { ...process.env, ...options.env, AEQUOR_COMPONENT: name, AEQUOR_VERSION: state.version },
+    });
+
+    // Track process
+    const processId = crypto.randomUUID();
+    this.runningProcesses.set(processId, { name, process: childProcess });
+
     // Handle process exit
-    childProcess.on('exit', (code) => {
+    childProcess.on('exit', () => {
       state.status = 'installed';
       this.db.set(name, state.version, state);
       this.db.save();
@@ -673,7 +708,7 @@ export class ComponentManager {
       await this.db.save();
 
       // Install new version
-      await this.install(name, manifest.version);
+      await this.installLocked(name, manifest.version);
 
       // Remove old version (optional)
       // await this.remove(name, currentState.version);
@@ -868,8 +903,10 @@ export class ComponentManager {
 
     const issues: string[] = [];
 
-    // Verify checksum
-    const checksumValid = await this.verifyChecksum(state.path, state.checksum);
+    // Verify the archive: the manifest has no checksums of the files in it
+    const checksumValid =
+      (await fs.pathExists(state.path)) &&
+      (await this.verifyChecksum(this.archivePath(name, state.version), state.checksum));
     if (!checksumValid) {
       issues.push(`Checksum mismatch for ${name}`);
     }
@@ -916,9 +953,11 @@ export class ComponentManager {
     if (!verification.checksum_valid) {
       actions.push('Re-downloading component files');
       try {
+        // `pull` leaves alone what is installed
+        state.status = 'failed';
         await this.pull(name, state.version);
         issuesFixed.push('Checksum mismatch fixed');
-      } catch (error) {
+      } catch  {
         remainingIssues.push('Failed to re-download component');
       }
     }
@@ -928,7 +967,7 @@ export class ComponentManager {
       try {
         await this.installDependencies(state.dependencies);
         issuesFixed.push('Dependencies fixed');
-      } catch (error) {
+      } catch  {
         remainingIssues.push('Failed to install dependencies');
       }
     }
@@ -938,7 +977,7 @@ export class ComponentManager {
       try {
         await this.configureComponent(name, state.version);
         issuesFixed.push('Configuration restored');
-      } catch (error) {
+      } catch  {
         remainingIssues.push('Failed to restore configuration');
       }
     }
@@ -992,72 +1031,52 @@ export class ComponentManager {
       ? `${this.config.registry_url}/components/${name}/${version}/manifest.yaml`
       : `${this.config.registry_url}/components/${name}/manifest.yaml`;
 
-    const response = await axios.get(url, { timeout: this.config.timeout });
-    return response.data as ComponentManifest;
+    // JSON is YAML too
+    const manifest = YAML.parse(await this.fetchText(url)) as ComponentManifest;
+    for (const field of ['name', 'version', 'checksum', 'download_url'] as const) {
+      if (!manifest?.[field]) {
+        throw new Error(`The manifest of ${name} has no ${field}`);
+      }
+    }
+    return { ...manifest, dependencies: manifest.dependencies ?? {} };
   }
 
   /**
    * Download component files
    */
   private async downloadComponent(manifest: ComponentManifest): Promise<string> {
-    const filename = `${manifest.name}-${manifest.version}.tar.gz`;
-    const downloadPath = path.join(this.config.cache_path, 'downloads', filename);
-    const archivePath = path.join(this.config.cache_path, 'archives', filename);
+    const archivePath = this.archivePath(manifest.name, manifest.version);
 
-    await fs.ensureDir(path.dirname(downloadPath));
-    await fs.ensureDir(path.dirname(archivePath));
-
-    // Download with progress tracking
-    const writer = fs.createWriteStream(downloadPath);
-    const response = await axios({
-      method: 'GET',
-      url: manifest.download_url,
-      responseType: 'stream',
-      timeout: this.config.timeout,
-    });
-
-    const totalLength = parseInt(response.headers['content-length'] || '0', 10);
-    let downloadedLength = 0;
-
-    response.data.on('data', (chunk: Buffer) => {
-      downloadedLength += chunk.length;
-      const progress = totalLength > 0 ? (downloadedLength / totalLength) * 100 : 0;
-
-      this.emit('progress', {
-        type: 'progress',
-        component: manifest.name,
-        version: manifest.version,
-        data: {
-          name: manifest.name,
+    await this.downloads.download(manifest.download_url, archivePath, {
+      onProgress: progress =>
+        this.emit('progress', {
+          type: 'progress',
+          component: manifest.name,
           version: manifest.version,
-          downloaded_bytes: downloadedLength,
-          total_bytes: totalLength,
-          progress,
-          speed: 0,
-          eta: 0,
-          status: 'Downloading',
-        },
-        timestamp: new Date(),
-      });
+          data: { ...progress, name: manifest.name, version: manifest.version },
+          timestamp: new Date(),
+        }),
     });
-
-    response.data.pipe(writer);
-
-    await new Promise((resolve, reject) => {
-      writer.on('finish', resolve);
-      writer.on('error', reject);
-    });
-
-    // Move to archives
-    await fs.move(downloadPath, archivePath);
 
     return archivePath;
+  }
+
+  /** Where the archive of a component is kept, to check and repair it */
+  private archivePath(name: string, version: string): string {
+    return path.join(
+      this.config.cache_path,
+      'archives',
+      `${encodeURIComponent(name)}-${version}.tar.gz`
+    );
   }
 
   /**
    * Verify file checksum
    */
   private async verifyChecksum(filePath: string, expectedChecksum: string): Promise<boolean> {
+    if (!(await fs.pathExists(filePath))) {
+      return false;
+    }
     const content = await fs.readFile(filePath);
     const hash = crypto.createHash('sha256').update(content).digest('hex');
     return hash === expectedChecksum.replace('sha256:', '');
@@ -1070,17 +1089,11 @@ export class ComponentManager {
     const componentPath = path.join(this.config.components_path, manifest.name, manifest.version);
     const tempPath = path.join(this.config.cache_path, 'temp', manifest.name);
 
-    await fs.ensureDir(tempPath);
+    await fs.emptyDir(tempPath);
     await fs.remove(componentPath);
 
     // Extract archive
-    await new Promise<void>((resolve, reject) => {
-      const tar = require('tar');
-      tar.x({
-        file: archivePath,
-        cwd: tempPath,
-      }).then(() => resolve()).catch(reject);
-    });
+    await tar.x({ file: archivePath, cwd: tempPath });
 
     // Move to final location
     await fs.move(tempPath, componentPath);
@@ -1139,8 +1152,15 @@ export class ComponentManager {
    */
   private async listVersions(name: string): Promise<string[]> {
     const url = `${this.config.registry_url}/components/${name}/versions`;
-    const response = await axios.get(url, { timeout: this.config.timeout });
-    return response.data.versions as string[];
+    return (JSON.parse(await this.fetchText(url)) as { versions: string[] }).versions;
+  }
+
+  private async fetchText(url: string): Promise<string> {
+    const response = await fetch(url, { signal: AbortSignal.timeout(this.config.timeout) });
+    if (!response.ok) {
+      throw new Error(`${url}: status ${response.status}`);
+    }
+    return response.text();
   }
 
   /**
@@ -1182,8 +1202,8 @@ export class ComponentManager {
     }
 
     // Find and kill running processes
-    for (const [pid, process] of this.runningProcesses.entries()) {
-      if (process.spawnargs.includes(name)) {
+    for (const [pid, { name: running, process }] of this.runningProcesses.entries()) {
+      if (running === name) {
         process.kill();
         this.runningProcesses.delete(pid);
       }

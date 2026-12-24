@@ -70,7 +70,7 @@ export class StateSync {
       }
 
       // Apply resolutions
-      let synced = true;
+      const synced = true;
       let syncedState = local;
 
       for (const resolution of resolutions) {

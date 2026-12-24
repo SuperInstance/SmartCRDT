@@ -251,7 +251,7 @@ export class LoadGenerator {
 
     const results: QueryResult[] = [];
     const timeSeriesData: LoadTestResult["timeSeriesData"] = [];
-    let lastSampleTime = startTime;
+    const lastSampleTime = startTime;
 
     try {
       switch (config.pattern) {

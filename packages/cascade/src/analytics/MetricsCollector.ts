@@ -378,7 +378,6 @@ export class MetricsCollector {
    * Calculate entry metrics
    */
   private calculateEntryMetrics(): EntryMetrics {
-    const now = Date.now();
     const totalEntries = this.currentSize;
     const activeEntries = totalEntries; // Approximation
     const expiredEntries = 0; // Would need actual tracking
@@ -722,12 +721,12 @@ export class MetricsCollector {
    */
   getCounters(): {
     hits: number;
-    missCount: number;
+    misses: number;
     evictions: number;
   } {
     return {
       hits: this.hits,
-      missCount: this.missCount,
+      misses: this.missCount,
       evictions: this.evictions,
     };
   }

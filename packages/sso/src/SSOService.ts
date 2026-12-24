@@ -5,7 +5,7 @@
  * user provisioning, and RBAC.
  */
 
-import { randomUUID } from "uuid";
+import { randomUUID } from "crypto";
 import {
   ISSOService,
   SSOConfig,

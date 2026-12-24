@@ -11,7 +11,7 @@
  * - Goal predictions can be cached for identical scenarios
  */
 
-import type { CachingMetrics } from "./types";
+import type { CachingMetrics } from "./types.js";
 
 /**
  * Cache Entry Metadata

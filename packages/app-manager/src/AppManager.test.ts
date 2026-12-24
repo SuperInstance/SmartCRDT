@@ -7,8 +7,9 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { AppManager } from "./AppManager.js";
 import { AppManifest, PullOptions, RunOptions, EnhanceOptions } from "./types.js";
-import * as fs from "fs-extra";
+import fs from "fs-extra";
 import * as path from "path";
+import * as YAML from "yaml";
 
 // Mock dependencies
 vi.mock("fs-extra");
@@ -274,7 +275,6 @@ describe("AppManager", () => {
         category: "ai-assistant",
       });
       vi.spyOn(appManager as any, "validateConfiguration").mockResolvedValue(undefined);
-      vi.spyOn(appManager, "run" as any).mockResolvedValue(undefined);
 
       const applyConfigSpy = vi.spyOn(appManager as any, "applyConfigOverrides");
 
@@ -339,6 +339,15 @@ describe("AppManager", () => {
         category: "ai-assistant",
       });
 
+      vi.spyOn(appManager as any, "getAppState").mockResolvedValue({
+        name: appName,
+        version: "1.0.0",
+        status: "configured",
+        path: "/mock/path",
+        components: [],
+        updated_at: new Date(),
+      });
+
       const consoleSpy = vi.spyOn(console, "log");
 
       await appManager.enhance(appName, options);
@@ -372,9 +381,18 @@ describe("AppManager", () => {
         updated_at: new Date(),
       });
 
+      const install = vi.fn();
+      (appManager as any).registry = {
+        install,
+        info: vi.fn().mockResolvedValue({ latest_version: "1.2.0" }),
+      };
+
       const result = await appManager.enhance(appName, options);
 
-      expect(result).toBeDefined();
+      expect(install).toHaveBeenCalledTimes(1);
+      expect(result.components).toMatchObject([
+        { name: "privacy-layer", version: "1.2.0", advanced: true },
+      ]);
     });
   });
 
@@ -384,12 +402,12 @@ describe("AppManager", () => {
 
   describe("list", () => {
     it("should list all installed apps", async () => {
-      vi.spyOn(fs, "readdir").mockResolvedValue([
+      (vi.mocked(fs.readdir) as any).mockResolvedValue([
         { name: "chat-assistant@1.0.0", isDirectory: () => true } as any,
       ]);
 
-      vi.spyOn(fs, "pathExists").mockResolvedValue(true);
-      vi.spyOn(fs, "readFile")
+      (vi.mocked(fs.pathExists) as any).mockResolvedValue(true);
+      (vi.mocked(fs.readFile) as any)
         .mockResolvedValueOnce(
           YAML.stringify({
             apiVersion: "v1",
@@ -421,7 +439,7 @@ describe("AppManager", () => {
     });
 
     it("should return empty array when no apps installed", async () => {
-      vi.spyOn(fs, "readdir").mockResolvedValue([]);
+      (vi.mocked(fs.readdir) as any).mockResolvedValue([]);
 
       const apps = await appManager.list();
 
@@ -489,7 +507,7 @@ describe("AppManager", () => {
       };
 
       vi.spyOn(appManager as any, "getAppState").mockResolvedValue(mockState);
-      vi.spyOn(fs, "remove").mockResolvedValue(undefined);
+      (vi.mocked(fs.remove) as any).mockResolvedValue(undefined);
 
       await appManager.remove(appName, false);
 
@@ -509,7 +527,7 @@ describe("AppManager", () => {
       };
 
       vi.spyOn(appManager as any, "getAppState").mockResolvedValue(mockState);
-      vi.spyOn(fs, "remove").mockResolvedValue(undefined);
+      (vi.mocked(fs.remove) as any).mockResolvedValue(undefined);
 
       await appManager.remove(appName, true);
 
@@ -530,7 +548,7 @@ describe("AppManager", () => {
 
       vi.spyOn(appManager as any, "getAppState").mockResolvedValue(mockState);
       vi.spyOn(appManager, "stop" as any).mockResolvedValue(undefined);
-      vi.spyOn(fs, "remove").mockResolvedValue(undefined);
+      (vi.mocked(fs.remove) as any).mockResolvedValue(undefined);
 
       await appManager.remove(appName, false);
 

@@ -13,11 +13,11 @@ import {
   GEMINI_MODELS,
 } from "../GeminiAdapter.js";
 import type { RoutingDecision } from "@lsi/protocol";
-import type { AxiosError } from "axios";
+import type { HttpError } from "../../http.js";
 
-// Mock axios
+// Mock http
 const mockPost = vi.fn();
-const mockAxiosInstance = {
+const mockClient = {
   post: mockPost,
   defaults: {
     timeout: 60000,
@@ -29,13 +29,13 @@ const mockAxiosInstance = {
 };
 
 // Track which errors should be treated as Axios errors
-const axiosErrorSet = new WeakSet<object>();
+const httpErrorSet = new WeakSet<object>();
 
-vi.mock("axios", () => ({
+vi.mock("../../http.js", () => ({
   default: {
-    create: vi.fn(() => mockAxiosInstance),
-    isAxiosError: (error: unknown): error is AxiosError => {
-      return axiosErrorSet.has(error as object);
+    create: vi.fn(() => mockClient),
+    isHttpError: (error: unknown): error is HttpError => {
+      return httpErrorSet.has(error as object);
     },
   },
 }));
@@ -126,7 +126,10 @@ describe("GeminiAdapter", () => {
         modelVersion: GEMINI_MODELS.GEMINI_1_5_PRO,
       };
 
-      mockPost.mockResolvedValueOnce({ data: mockResponse });
+      mockPost.mockImplementationOnce(async () => {
+        vi.advanceTimersByTime(5); // the time the request takes
+        return { data: mockResponse };
+      });
 
       const decision: RoutingDecision = {
         backend: "cloud",
@@ -170,7 +173,7 @@ describe("GeminiAdapter", () => {
           const error: any = new Error("Rate limit exceeded");
           error.response = { status: 429 };
           error.code = "429";
-          axiosErrorSet.add(error);
+          httpErrorSet.add(error);
           throw error;
         }
         return { data: mockResponse };
@@ -184,7 +187,9 @@ describe("GeminiAdapter", () => {
         appliedPrinciples: [],
       };
 
-      const result = await adapter.execute(decision, "test");
+      const pending = adapter.execute(decision, "test");
+      await vi.runAllTimersAsync(); // the waits between the tries
+      const result = await pending;
 
       expect(result.content).toBe("42");
       expect(attemptCount).toBe(3);
@@ -251,7 +256,7 @@ describe("GeminiAdapter", () => {
     it("should return unhealthy status when service is unreachable", async () => {
       const error: any = new Error("ECONNREFUSED");
       error.code = "ECONNREFUSED";
-      axiosErrorSet.add(error);
+      httpErrorSet.add(error);
       mockPost.mockRejectedValueOnce(error);
 
       const health = await adapter.checkHealth();

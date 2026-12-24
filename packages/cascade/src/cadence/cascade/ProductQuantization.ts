@@ -353,7 +353,7 @@ export class ProductQuantizer {
     const nVectors = vectors.length;
 
     // Initialize centroids using K-means++
-    let centroids = this.kmeansPlusPlusInit(vectors, k);
+    const centroids = this.kmeansPlusPlusInit(vectors, k);
 
     let finalError = 0;
 

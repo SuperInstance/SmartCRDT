@@ -1,0 +1,194 @@
+{
+ "name": "vljepa-evolution",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 191,
+  "failed": 27,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vljepa-evolution/test/ChangeDetector.test.ts",
+    "test": "ChangeDetector > detectChanges > should detect all changes",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-evolution/test/ChangeDetector.test.ts:84:30"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/ChangeDetector.test.ts",
+    "test": "ChangeDetector > detectChanges > should only detect enabled change types",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-evolution/test/ChangeDetector.test.ts:104:30"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/ChangeDetector.test.ts",
+    "test": "ChangeDetector > detectVisualChanges > should detect style changes",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-evolution/test/ChangeDetector.test.ts:115:73"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/ChangeDetector.test.ts",
+    "test": "ChangeDetector > detectVisualChanges > should detect theme changes",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-evolution/test/ChangeDetector.test.ts:124:66"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/ChangeDetector.test.ts",
+    "test": "ChangeDetector > detectVisualChanges > should detect layout type changes",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-evolution/test/ChangeDetector.test.ts:133:72"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/ChangeDetector.test.ts",
+    "test": "ChangeDetector > detectVisualChanges > should detect dimension changes",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-evolution/test/ChangeDetector.test.ts:142:64"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/ChangeDetector.test.ts",
+    "test": "ChangeDetector > detectVisualChanges > should detect position changes",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-evolution/test/ChangeDetector.test.ts:151:62"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/ChangeDetector.test.ts",
+    "test": "ChangeDetector > detectVisualChanges > should detect component style changes",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-evolution/test/ChangeDetector.test.ts:160:59"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/ChangeDetector.test.ts",
+    "test": "ChangeDetector > detectStructuralChanges > should detect component moves",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-evolution/test/ChangeDetector.test.ts:198:58"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/ChangeDetector.test.ts",
+    "test": "ChangeDetector > detectBehavioralChanges > should detect added events",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-evolution/test/ChangeDetector.test.ts:212:66"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/ChangeDetector.test.ts",
+    "test": "ChangeDetector > detectBehavioralChanges > should detect removed events",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-evolution/test/ChangeDetector.test.ts:221:68"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/ChangeDetector.test.ts",
+    "test": "ChangeDetector > detectBehavioralChanges > should detect added actions",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-evolution/test/ChangeDetector.test.ts:233:66"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/ChangeDetector.test.ts",
+    "test": "ChangeDetector > detectBehavioralChanges > should detect removed actions",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-evolution/test/ChangeDetector.test.ts:242:68"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/ChangeDetector.test.ts",
+    "test": "ChangeDetector > detectBehavioralChanges > should detect state machine additions",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-evolution/test/ChangeDetector.test.ts:257:80"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/ChangeDetector.test.ts",
+    "test": "ChangeDetector > detectBehavioralChanges > should detect state machine removals",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-evolution/test/ChangeDetector.test.ts:272:82"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/ChangeDetector.test.ts",
+    "test": "ChangeDetector > detectSemanticChanges > should detect interaction pattern changes",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-evolution/test/ChangeDetector.test.ts:306:68"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/ChangeDetector.test.ts",
+    "test": "ChangeDetector > detectSemanticChanges > should detect accessibility prop changes",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-evolution/test/ChangeDetector.test.ts:318:74"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/DiffEngine.test.ts",
+    "test": "DiffEngine > diff > should detect style modifications",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-evolution/test/DiffEngine.test.ts:101:41"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/DiffEngine.test.ts",
+    "test": "DiffEngine > diff > should detect layout modifications",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-evolution/test/DiffEngine.test.ts:138:76"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/DiffEngine.test.ts",
+    "test": "DiffEngine > diff > should detect behavior modifications",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-evolution/test/DiffEngine.test.ts:150:41"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/DiffEngine.test.ts",
+    "test": "DiffEngine > summary computation > should determine severity as major for many changes",
+    "message": "AssertionError: expected 'minor' to be 'major' // Object.is equality",
+    "at": "packages/vljepa-evolution/test/DiffEngine.test.ts:329:37"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/EvolutionIntegration.test.ts",
+    "test": "Evolution Integration > Full Evolution Workflow > should detect and analyze changes",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-evolution/test/EvolutionIntegration.test.ts:128:30"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/EvolutionIntegration.test.ts",
+    "test": "Evolution Integration > Full Evolution Workflow > should compute diffs",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-evolution/test/EvolutionIntegration.test.ts:138:47"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/EvolutionTracker.test.ts",
+    "test": "EvolutionTracker > startTracking > should throw error when tracking already tracked UI",
+    "message": "Error: promise resolved \"undefined\" instead of rejecting",
+    "at": "packages/vljepa-evolution/test/EvolutionTracker.test.ts:86:60"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/EvolutionTracker.test.ts",
+    "test": "EvolutionTracker > version numbering > should increment minor version for major changes",
+    "message": "AssertionError: expected '1.0.1' to be '1.1.0' // Object.is equality",
+    "at": "packages/vljepa-evolution/test/EvolutionTracker.test.ts:383:44"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/RollbackManager.test.ts",
+    "test": "RollbackManager > rollbackToVersion > should extract changes",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-evolution/test/RollbackManager.test.ts:153:37"
+   },
+   {
+    "file": "packages/vljepa-evolution/test/RollbackManager.test.ts",
+    "test": "RollbackManager > verifyBackup > should return false for invalid backup",
+    "message": "AssertionError: expected true to be false // Object.is equality",
+    "at": "packages/vljepa-evolution/test/RollbackManager.test.ts:331:23"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/vljepa-evolution/src/diff/DiffEngine.ts:276 TS2345 Argument of type 'Dimensions' is not assignable to parameter of type 'Record<string, unknown>'.   Index signature for type 'string' is missing in type 'Dimensions'.",
+  "packages/vljepa-evolution/src/diff/DiffEngine.ts:283 TS2345 Argument of type 'Position' is not assignable to parameter of type 'Record<string, unknown>'.   Index signature for type 'string' is missing in type 'Position'.",
+  "packages/vljepa-evolution/src/history/BranchManager.ts:216 TS2550 Property 'intersection' does not exist on type 'Set<string>'. Do you need to change your target library? Try changing the 'lib' compiler option to 'esnext' or later.",
+  "packages/vljepa-evolution/src/history/BranchManager.ts:217 TS2550 Property 'difference' does not exist on type 'Set<string>'. Do you need to change your target library? Try changing the 'lib' compiler option to 'esnext' or later.",
+  "packages/vljepa-evolution/src/history/BranchManager.ts:218 TS2550 Property 'difference' does not exist on type 'Set<string>'. Do you need to change your target library? Try changing the 'lib' compiler option to 'esnext' or later.",
+  "packages/vljepa-evolution/src/rollback/RevertManager.ts:5 TS2305 Module '\"../types.js\"' has no exported member 'VersionHistory'.",
+  "packages/vljepa-evolution/src/rollback/RevertManager.ts:115 TS2367 This comparison appears to be unintentional because the types '\"merge\" | \"skip\" | \"overwrite\" | \"manual\"' and '\"cancel\"' have no overlap.",
+  "packages/vljepa-evolution/src/tracker/ChangeDetector.ts:28 TS2393 Duplicate function implementation.",
+  "packages/vljepa-evolution/src/tracker/ChangeDetector.ts:234 TS2345 Argument of type 'Dimensions' is not assignable to parameter of type 'Record<string, unknown>'.   Index signature for type 'string' is missing in type 'Dimensions'.",
+  "packages/vljepa-evolution/src/tracker/ChangeDetector.ts:242 TS2345 Argument of type 'Position' is not assignable to parameter of type 'Record<string, unknown>'.   Index signature for type 'string' is missing in type 'Position'.",
+  "packages/vljepa-evolution/src/tracker/ChangeDetector.ts:610 TS2393 Duplicate function implementation.",
+  "packages/vljepa-evolution/src/tracker/EvolutionTracker.ts:96 TS2339 Property 'author' does not exist on type 'Partial<EventMetadata>'.",
+  "packages/vljepa-evolution/src/visualization/TreeViz.ts:291 TS2739 Type '{ name: string; children: never[]; }' is missing the following properties from type 'D3TreeNode': id, branch, author, date, message",
+  "packages/vljepa-evolution/src/visualization/VisualDiff.ts:255 TS2339 Property 'components' does not exist on type 'ComponentState[]'.",
+  "packages/vljepa-evolution/src/visualization/VisualDiff.ts:409 TS2322 Type 'null' is not assignable to type 'VisualRegion'."
+ ]
+}

@@ -6,7 +6,7 @@
  * Handles serialization, merging, and provides a unified interface.
  */
 
-import { AgentId, type FleetSummary, CrdtKind, type MergeResult } from './types.js';
+import { AgentId, TaskStatus, type FleetSummary, type MergeResult } from './types.js';
 import { TaskBoard } from './task-board.js';
 import { KnowledgeBase } from './knowledge-base.js';
 import { FleetState } from './fleet-state.js';
@@ -14,6 +14,16 @@ import { MetricsAggregator } from './metrics.js';
 import { ConfigRegistry } from './config-registry.js';
 import { MembershipRegistry } from './membership.js';
 import type { CollabEvent, EventListener } from './types.js';
+
+/** Everything a store holds, as plain data */
+export interface FleetExport {
+  tasks: ReturnType<TaskBoard['exportState']>;
+  knowledge: ReturnType<KnowledgeBase['exportState']>;
+  fleetState: ReturnType<FleetState['exportState']>;
+  metrics: ReturnType<MetricsAggregator['exportState']>;
+  config: ReturnType<ConfigRegistry['exportState']>;
+  membership: ReturnType<MembershipRegistry['exportState']>;
+}
 
 export class FleetCollabStore {
   readonly taskBoard: TaskBoard;
@@ -36,7 +46,7 @@ export class FleetCollabStore {
     this.membership = new MembershipRegistry(replicaId);
 
     // Forward all sub-component events to global listeners
-    for (const sub of [this.taskBoard, this.knowledgeBase, this.fleetState, this.config, this.membership] as any[]) {
+    for (const sub of [this.taskBoard, this.knowledgeBase, this.fleetState, this.config, this.membership]) {
       sub.on((event: CollabEvent) => this.forwardEvent(event));
     }
   }
@@ -76,23 +86,16 @@ export class FleetCollabStore {
     const tasks = this.taskBoard.getAllTasks();
     return this.fleetState.getSummary({
       totalTasks: tasks.length,
-      pendingTasks: tasks.filter(t => t.status === 'pending' as any).length,
-      inProgressTasks: tasks.filter(t => t.status === 'in_progress' as any).length,
-      completedTasks: tasks.filter(t => t.status === 'completed' as any).length,
+      pendingTasks: tasks.filter(t => t.status === TaskStatus.PENDING).length,
+      inProgressTasks: tasks.filter(t => t.status === TaskStatus.IN_PROGRESS).length,
+      completedTasks: tasks.filter(t => t.status === TaskStatus.COMPLETED).length,
+      totalKnowledgeEntries: this.knowledgeBase.size(),
+      metricsCount: this.metrics.getMetricNames().length,
     });
   }
 
   /** Export entire store state */
-  exportAll(): {
-    tasks: Record<string, unknown>;
-    knowledge: Record<string, unknown>;
-    fleetState: ReturnType<FleetState['exportState']>;
-    metrics: ReturnType<MetricsAggregator['exportState']>;
-    config: Record<string, unknown>;
-    membership: ReturnType<MembershipRegistry['exportState']>;
-    replicaId: AgentId;
-    exportedAt: number;
-  } {
+  exportAll(): FleetExport & { replicaId: AgentId; exportedAt: number } {
     return {
       tasks: this.taskBoard.exportState(),
       knowledge: this.knowledgeBase.exportState(),
@@ -105,15 +108,8 @@ export class FleetCollabStore {
     };
   }
 
-  /** Import entire store state */
-  importAll(data: {
-    tasks?: Record<string, unknown>;
-    knowledge?: Record<string, unknown>;
-    fleetState?: ReturnType<FleetState['exportState']>;
-    metrics?: ReturnType<MetricsAggregator['exportState']>;
-    config?: Record<string, unknown>;
-    membership?: ReturnType<MembershipRegistry['exportState']>;
-  }): void {
+  /** Take over an exported state in place of what is here. To combine two, use `merge` */
+  importAll(data: Partial<FleetExport>): void {
     if (data.tasks) this.taskBoard.importState(data.tasks);
     if (data.knowledge) this.knowledgeBase.importState(data.knowledge);
     if (data.fleetState) this.fleetState.importState(data.fleetState);
@@ -134,7 +130,7 @@ export class FleetCollabStore {
 
   private forwardEvent(event: CollabEvent): void {
     for (const l of this.globalListeners) {
-      try { l(event); } catch (_) { /* swallow */ }
+      try { l(event); } catch { /* swallow */ }
     }
   }
 

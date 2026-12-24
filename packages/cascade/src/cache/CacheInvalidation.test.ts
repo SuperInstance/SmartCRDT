@@ -17,7 +17,8 @@
 
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { SemanticCache } from "../refiner/SemanticCache.js";
-import { CacheInvalidator } from "./CacheInvalidator.js";
+import { CacheInvalidator, InvalidationPolicy } from "./CacheInvalidator.js";
+import type { RefinedQuery } from "../types.js";
 import type {
   InvalidationConfig,
   TTLInvalidationConfig,
@@ -34,6 +35,33 @@ import type {
   CacheEntryMetadata,
 } from "@lsi/protocol";
 
+/** A refined query whose cache key is the query itself */
+const refined = (query: string): RefinedQuery => ({
+  original: query,
+  normalized: query,
+  staticFeatures: {
+    length: query.length,
+    wordCount: 1,
+    queryType: "general",
+    complexity: 0,
+    hasCode: false,
+    hasSQL: false,
+    hasUrl: false,
+    hasEmail: false,
+    questionMark: false,
+    exclamationCount: 0,
+    ellipsisCount: 0,
+    capitalizationRatio: 0,
+    punctuationDensity: 0,
+    technicalTerms: [],
+    domainKeywords: [],
+  },
+  semanticFeatures: null,
+  cacheKey: query,
+  suggestions: [],
+  timestamp: Date.now(),
+});
+
 describe("CacheInvalidator - TTL Strategy", () => {
   let cache: SemanticCache;
   let invalidator: CacheInvalidator;
@@ -46,8 +74,8 @@ describe("CacheInvalidator - TTL Strategy", () => {
   it("should invalidate entries older than TTL", async () => {
     // Add entries with different timestamps
     const now = Date.now();
-    await cache.set("query1", "result1");
-    await cache.set("query2", "result2");
+    await cache.set(refined("query1"), "result1");
+    await cache.set(refined("query2"), "result2");
 
     // Manually age the first entry
     const entry1 = cache.peek("query1");
@@ -63,15 +91,15 @@ describe("CacheInvalidator - TTL Strategy", () => {
       ttl: 5 * 60 * 1000, // 5 minutes
     };
 
-    const result = invalidator.invalidateSliding(config);
+    const result = await invalidator.invalidateWithConfig(config);
 
     expect(result.count).toBeGreaterThan(0);
-    expect(result.strategy).toBe("sliding");
+    expect(result.strategy).toBe("ttl");
     expect(result.success).toBe(true);
   });
 
   it("should respect dry run mode", async () => {
-    await cache.set("query1", "result1");
+    await cache.set(refined("query1"), "result1");
 
     const config: TTLInvalidationConfig = {
       strategy: "ttl",
@@ -81,8 +109,8 @@ describe("CacheInvalidator - TTL Strategy", () => {
       dryRun: true,
     };
 
-    const result = invalidator.invalidateSliding(config);
-    const entry = cache.get("query1");
+    const result = await invalidator.invalidateWithConfig(config);
+    const entry = cache.peek("query1");
 
     expect(result.count).toBeGreaterThan(0);
     expect(result.dryRun).toBe(true);
@@ -90,7 +118,7 @@ describe("CacheInvalidator - TTL Strategy", () => {
   });
 
   it("should provide detailed entry information", async () => {
-    await cache.set("query1", "result1");
+    await cache.set(refined("query1"), "result1");
 
     const config: TTLInvalidationConfig = {
       strategy: "ttl",
@@ -100,7 +128,7 @@ describe("CacheInvalidator - TTL Strategy", () => {
       dryRun: true,
     };
 
-    const result = invalidator.invalidateSliding(config);
+    const result = await invalidator.invalidateWithConfig(config);
 
     expect(result.entries).toBeDefined();
     expect(result.entries!.length).toBeGreaterThan(0);
@@ -124,7 +152,7 @@ describe("CacheInvalidator - Sliding Expiration", () => {
   });
 
   it("should invalidate entries not accessed within window", async () => {
-    await cache.set("query1", "result1");
+    await cache.set(refined("query1"), "result1");
 
     const now = Date.now();
     const entry = cache.peek("query1");
@@ -146,7 +174,7 @@ describe("CacheInvalidator - Sliding Expiration", () => {
   });
 
   it("should keep recently accessed entries", async () => {
-    await cache.set("query1", "result1");
+    await cache.set(refined("query1"), "result1");
 
     const config: SlidingExpirationConfig = {
       strategy: "sliding",
@@ -171,7 +199,7 @@ describe("CacheInvalidator - Semantic Drift", () => {
   });
 
   it("should detect semantic drift below threshold", async () => {
-    await cache.set("query1", "old result");
+    await cache.set(refined("query1"), "old result");
 
     const config: SemanticDriftConfig = {
       strategy: "semantic-drift",
@@ -194,7 +222,7 @@ describe("CacheInvalidator - Semantic Drift", () => {
   });
 
   it("should not invalidate recent entries", async () => {
-    await cache.set("query1", "result1");
+    await cache.set(refined("query1"), "result1");
 
     const config: SemanticDriftConfig = {
       strategy: "semantic-drift",
@@ -222,8 +250,8 @@ describe("CacheInvalidator - Tag-based", () => {
   });
 
   it("should invalidate entries matching tags (exact)", async () => {
-    await cache.set("query1", "result1");
-    await cache.set("query2", "result2");
+    await cache.set(refined("query1"), "result1");
+    await cache.set(refined("query2"), "result2");
 
     const entryMetadata = new Map<string, CacheEntryMetadata>();
     entryMetadata.set("query1", {
@@ -257,7 +285,7 @@ describe("CacheInvalidator - Tag-based", () => {
   });
 
   it("should support prefix tag matching", async () => {
-    await cache.set("query1", "result1");
+    await cache.set(refined("query1"), "result1");
 
     const entryMetadata = new Map<string, CacheEntryMetadata>();
     entryMetadata.set("query1", {
@@ -290,8 +318,8 @@ describe("CacheInvalidator - Tag-based", () => {
   });
 
   it("should cascade to dependencies if enabled", async () => {
-    await cache.set("query1", "result1");
-    await cache.set("query2", "result2");
+    await cache.set(refined("query1"), "result1");
+    await cache.set(refined("query2"), "result2");
 
     const entryMetadata = new Map<string, CacheEntryMetadata>();
     entryMetadata.set("query1", {
@@ -351,10 +379,10 @@ describe("CacheInvalidator - Dependency-based", () => {
   });
 
   it("should cascade invalidations to dependents", async () => {
-    await cache.set("dep1", "result1");
-    await cache.set("dep2", "result2");
-    await cache.set("dependent1", "result3");
-    await cache.set("dependent2", "result4");
+    await cache.set(refined("dep1"), "result1");
+    await cache.set(refined("dep2"), "result2");
+    await cache.set(refined("dependent1"), "result3");
+    await cache.set(refined("dependent2"), "result4");
 
     const entryMetadata = new Map<string, CacheEntryMetadata>();
     entryMetadata.set("dep1", {
@@ -403,9 +431,9 @@ describe("CacheInvalidator - Dependency-based", () => {
   });
 
   it("should respect cascade depth limit", async () => {
-    await cache.set("dep1", "result1");
-    await cache.set("dep2", "result2");
-    await cache.set("dep3", "result3");
+    await cache.set(refined("dep1"), "result1");
+    await cache.set(refined("dep2"), "result2");
+    await cache.set(refined("dep3"), "result3");
 
     const entryMetadata = new Map<string, CacheEntryMetadata>();
     entryMetadata.set("dep1", {
@@ -482,9 +510,9 @@ describe("CacheInvalidator - FIFO", () => {
     const now = Date.now();
 
     // Add entries with different creation times
-    await cache.set("query1", "result1");
-    await cache.set("query2", "result2");
-    await cache.set("query3", "result3");
+    await cache.set(refined("query1"), "result1");
+    await cache.set(refined("query2"), "result2");
+    await cache.set(refined("query3"), "result3");
 
     // Manually set creation times
     const entry1 = cache.peek("query1");
@@ -510,9 +538,9 @@ describe("CacheInvalidator - FIFO", () => {
   });
 
   it("should respect pinned entries", async () => {
-    await cache.set("query1", "result1");
-    await cache.set("query2", "result2");
-    await cache.set("query3", "result3");
+    await cache.set(refined("query1"), "result1");
+    await cache.set(refined("query2"), "result2");
+    await cache.set(refined("query3"), "result3");
 
     const entryMetadata = new Map<string, CacheEntryMetadata>();
     entryMetadata.set("query1", {
@@ -539,10 +567,12 @@ describe("CacheInvalidator - FIFO", () => {
       respectPinned: true,
     };
 
-    const result = invalidator.invalidateFIFO(config);
+    const result = invalidator.invalidateFIFO(config, entryMetadata);
 
     // Should skip pinned entry and evict query2 instead
     expect(result.skipped).toBe(1);
+    expect(result.count).toBe(1);
+    expect(cache.peek("query1")).not.toBeNull();
   });
 });
 
@@ -556,8 +586,8 @@ describe("CacheInvalidator - Policy Application", () => {
   });
 
   it("should apply multi-strategy policy", async () => {
-    await cache.set("query1", "result1");
-    await cache.set("query2", "result2");
+    await cache.set(refined("query1"), "result1");
+    await cache.set(refined("query2"), "result2");
 
     const policy: CacheInvalidationPolicy = {
       id: "test-policy",
@@ -601,7 +631,7 @@ describe("CacheInvalidator - Policy Application", () => {
   });
 
   it("should evaluate policy before applying", async () => {
-    await cache.set("query1", "result1");
+    await cache.set(refined("query1"), "result1");
 
     const policy: CacheInvalidationPolicy = {
       id: "test-policy",
@@ -681,8 +711,8 @@ describe("CacheInvalidator - LRU Strategy", () => {
   });
 
   it("should invalidate least recently used entries", async () => {
-    await cache.set("query1", "result1");
-    await cache.set("query2", "result2");
+    await cache.set(refined("query1"), "result1");
+    await cache.set(refined("query2"), "result2");
 
     const now = Date.now();
     const entry1 = cache.peek("query1");
@@ -714,8 +744,8 @@ describe("CacheInvalidator - LFU Strategy", () => {
   });
 
   it("should invalidate least frequently used entries", async () => {
-    await cache.set("query1", "result1");
-    await cache.set("query2", "result2");
+    await cache.set(refined("query1"), "result1");
+    await cache.set(refined("query2"), "result2");
 
     const entry1 = cache.peek("query1");
     if (entry1) {
@@ -739,13 +769,12 @@ describe("CacheInvalidator - LFU Strategy", () => {
 describe("InvalidationPolicy - Policy Management", () => {
   let cache: SemanticCache;
   let invalidator: CacheInvalidator;
-  let policyManager: InstanceType<typeof CacheInvalidator.prototype.constructor>;
+  let policyManager: InvalidationPolicy;
 
   beforeEach(() => {
     cache = new SemanticCache({ maxSize: 1000 });
     invalidator = new CacheInvalidator(cache);
-    // Create a simple policy manager for testing
-    policyManager = new (invalidator.constructor as any).InvalidationPolicy(invalidator);
+    policyManager = new InvalidationPolicy(invalidator);
   });
 
   it("should add and retrieve policies", () => {
@@ -832,7 +861,7 @@ describe("CacheInvalidator - Integration Tests", () => {
   it("should handle complex multi-strategy invalidation", async () => {
     // Add many entries
     for (let i = 0; i < 50; i++) {
-      await cache.set(`query${i}`, `result${i}`);
+      await cache.set(refined(`query${i}`), `result${i}`);
     }
 
     // Age some entries

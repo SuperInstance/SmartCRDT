@@ -57,7 +57,7 @@ export class HttpCheck {
       const maxResponseTime = this.config.maxResponseTime || 1000;
       const isDegraded = responseTime > maxResponseTime;
 
-      let passed = statusMatch && !isDegraded;
+      const passed = statusMatch && !isDegraded;
 
       return {
         name: "http-check",

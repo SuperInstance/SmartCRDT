@@ -1,0 +1,87 @@
+{
+ "name": "vljepa-quantization",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 126,
+  "failed": 9,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vljepa-quantization/test/Calibrators.test.ts",
+    "test": "MinMaxCalibrator > should handle single value",
+    "message": "CalibrationError: Constant tensor detected (min=5, max=5). Cannot calibrate.",
+    "at": "packages/vljepa-quantization/src/calibrators/MinMaxCalibrator.ts:104:13"
+   },
+   {
+    "file": "packages/vljepa-quantization/test/INT8Quantizer.test.ts",
+    "test": "INT8Quantizer > Asymmetric Quantization > should quantize with zero point",
+    "message": "AssertionError: expected +0 to be close to 10, received difference is 10, but expected 0.5",
+    "at": "packages/vljepa-quantization/test/INT8Quantizer.test.ts:105:22"
+   },
+   {
+    "file": "packages/vljepa-quantization/test/INT8Quantizer.test.ts",
+    "test": "INT8Quantizer > Layer Fusion > should fuse conv+bn+relu",
+    "message": "AssertionError: expected 10 to be less than 10",
+    "at": "packages/vljepa-quantization/test/INT8Quantizer.test.ts:234:51"
+   },
+   {
+    "file": "packages/vljepa-quantization/test/INT8Quantizer.test.ts",
+    "test": "INT8Quantizer > Layer Fusion > should fuse linear+relu",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-quantization/test/INT8Quantizer.test.ts:240:80"
+   },
+   {
+    "file": "packages/vljepa-quantization/test/OptimizersValidatorsDeployment.test.ts",
+    "test": "LayerFusionOptimizer > should report fused layers",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-quantization/test/OptimizersValidatorsDeployment.test.ts:63:32"
+   },
+   {
+    "file": "packages/vljepa-quantization/test/OptimizersValidatorsDeployment.test.ts",
+    "test": "LayerFusionOptimizer > should estimate speedup",
+    "message": "AssertionError: expected 1 to be greater than 1",
+    "at": "packages/vljepa-quantization/test/OptimizersValidatorsDeployment.test.ts:68:28"
+   },
+   {
+    "file": "packages/vljepa-quantization/test/OptimizersValidatorsDeployment.test.ts",
+    "test": "LayerFusionOptimizer > should track fusion time",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-quantization/test/OptimizersValidatorsDeployment.test.ts:73:31"
+   },
+   {
+    "file": "packages/vljepa-quantization/test/OptimizersValidatorsDeployment.test.ts",
+    "test": "AccuracyValidator > should track validation time",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-quantization/test/OptimizersValidatorsDeployment.test.ts:222:35"
+   },
+   {
+    "file": "packages/vljepa-quantization/test/OptimizersValidatorsDeployment.test.ts",
+    "test": "WebGPUOptimizer > should track compilation time",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-quantization/test/OptimizersValidatorsDeployment.test.ts:435:36"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": [
+   "packages/vljepa-quantization/test/QuantizationIntegration.test.ts"
+  ]
+ },
+ "typeErrors": [
+  "packages/vljepa-quantization/src/calibrators/MinMaxCalibrator.ts:107 TS2554 Expected 1-2 arguments, but got 3.",
+  "packages/vljepa-quantization/src/index.ts:23 TS2724 '\"./quantizers/INT8Quantizer.js\"' has no exported member named 'INT8QuantizerConfig'. Did you mean 'INT8Quantizer'?",
+  "packages/vljepa-quantization/src/index.ts:104 TS2459 Module '\"./optimizers/LayerFusion.js\"' declares 'FusionConfig' locally, but it is not exported.",
+  "packages/vljepa-quantization/src/index.ts:105 TS2459 Module '\"./optimizers/LayerFusion.js\"' declares 'FusionPattern' locally, but it is not exported.",
+  "packages/vljepa-quantization/src/index.ts:106 TS2459 Module '\"./optimizers/LayerFusion.js\"' declares 'FusionResult' locally, but it is not exported.",
+  "packages/vljepa-quantization/src/index.ts:131 TS2459 Module '\"./validators/AccuracyValidator.js\"' declares 'ValidationConfig' locally, but it is not exported.",
+  "packages/vljepa-quantization/src/index.ts:132 TS2459 Module '\"./validators/AccuracyValidator.js\"' declares 'ValidationResult' locally, but it is not exported.",
+  "packages/vljepa-quantization/src/index.ts:155 TS2459 Module '\"./deployment/WebGPUOptimizer.js\"' declares 'WebGPUConfig' locally, but it is not exported.",
+  "packages/vljepa-quantization/src/index.ts:156 TS2459 Module '\"./deployment/WebGPUOptimizer.js\"' declares 'WebGPUResult' locally, but it is not exported.",
+  "packages/vljepa-quantization/src/index.ts:163 TS2459 Module '\"./deployment/EdgePackager.js\"' declares 'EdgePackageConfig' locally, but it is not exported.",
+  "packages/vljepa-quantization/src/index.ts:164 TS2724 '\"./deployment/EdgePackager.js\"' has no exported member named 'EdgePackage'. Did you mean 'EdgePackager'?",
+  "packages/vljepa-quantization/src/quantizers/HybridQuantizer.ts:23 TS2724 '\"./INT8Quantizer.js\"' has no exported member named 'INT8QuantizerConfig'. Did you mean 'INT8Quantizer'?",
+  "packages/vljepa-quantization/src/quantizers/PostTrainingQuant.ts:25 TS2724 '\"./INT8Quantizer.js\"' has no exported member named 'INT8QuantizerConfig'. Did you mean 'INT8Quantizer'?",
+  "packages/vljepa-quantization/src/quantizers/QuantAwareTraining.ts:23 TS2724 '\"./INT8Quantizer.js\"' has no exported member named 'INT8QuantizerConfig'. Did you mean 'INT8Quantizer'?"
+ ]
+}

@@ -560,7 +560,7 @@ export class EmbeddingOps {
   async pca(
     embeddings: Float32Array[],
     targetDim: number,
-    config?: Partial<PCAConfig>
+    _config?: Partial<PCAConfig>
   ): Promise<PCAResult> {
     const N = embeddings.length;
     const D = embeddings[0].length;
@@ -602,7 +602,6 @@ export class EmbeddingOps {
     batchSize: number = 1000
   ): Promise<Float32Array[]> {
     const N = embeddings.length;
-    const D = embeddings[0].length;
 
     // Process in batches
     const batches: Float32Array[][] = [];
@@ -734,7 +733,7 @@ export class EmbeddingOps {
 
     for (let dim = 0; dim < targetDim; dim++) {
       // Power iteration
-      let eigenvector = new Float32Array(D);
+      const eigenvector = new Float32Array(D);
       eigenvector[0] = 1; // Initial guess
 
       const iterations = 100;

@@ -61,7 +61,7 @@ export class LayerCacheManager {
 
     // Compress if enabled
     let finalData = data;
-    let compressedSize = layer.compressed_size;
+    const compressedSize = layer.compressed_size;
 
     if (this.config.compress && !this.isCompressed(layer.media_type)) {
       // In real implementation, use zlib

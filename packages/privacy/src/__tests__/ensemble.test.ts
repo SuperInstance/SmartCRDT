@@ -155,7 +155,7 @@ describe("ByzantineEnsemble", () => {
       // Create ensemble with fallback
       const config: Partial<EnsembleConfig> = {
         size: 3,
-        quorum: 5, // Impossible to reach
+        quorum: 6, // Impossible to reach with five models
         fallbackOnQuorum: true,
         fallbackModel: "model-1",
       };

@@ -193,7 +193,7 @@ export class SpikeTester {
     const rampDuration = config.spikeDuration / 2;
     const sustainDuration = config.spikeDuration - rampDuration;
     const latencies: number[] = [];
-    let errors = 0;
+    const errors = 0;
     let total = 0;
 
     // Ramp up
@@ -240,7 +240,7 @@ export class SpikeTester {
     const waveCount = 3;
     const waveDuration = config.spikeDuration / waveCount;
     const latencies: number[] = [];
-    let errors = 0;
+    const errors = 0;
     let total = 0;
 
     for (let i = 0; i < waveCount; i++) {
@@ -335,7 +335,7 @@ export class SpikeTester {
   ): Promise<{ avgLatency: number; errorRate: number }> {
     const startTime = Date.now();
     const latencies: number[] = [];
-    let errors = 0;
+    const errors = 0;
     let total = 0;
 
     while (Date.now() - startTime < duration) {

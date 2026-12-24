@@ -1,0 +1,15 @@
+{
+ "name": "manifest-cli",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 0,
+  "failed": 0,
+  "skipped": 0,
+  "failures": [],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": []
+}

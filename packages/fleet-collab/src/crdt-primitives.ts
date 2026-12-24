@@ -6,7 +6,12 @@
  * These are self-contained, testable, and merge-safe data types for multi-agent coordination.
  */
 
-import { AgentId } from './types.js';
+/** One amount that is not a number would make the sum one for every replica, for good */
+function checkAmount(amount: number): void {
+  if (!Number.isFinite(amount) || amount < 0) {
+    throw new Error(`An amount must be >= 0, not ${amount}`);
+  }
+}
 
 // ============================================================================
 // G-COUNTER (Grow-only Counter)
@@ -22,7 +27,7 @@ export class GCounter {
   private counts: Map<string, number> = new Map();
 
   increment(node: string, amount: number = 1): void {
-    if (amount < 0) throw new Error('GCounter can only increment (amount must be >= 0)');
+    checkAmount(amount);
     const current = this.counts.get(node) || 0;
     this.counts.set(node, current + amount);
   }
@@ -83,13 +88,13 @@ export class PNCounter {
   private n: Map<string, number> = new Map();
 
   increment(node: string, amount: number = 1): void {
-    if (amount < 0) throw new Error('Increment amount must be >= 0');
+    checkAmount(amount);
     const current = this.p.get(node) || 0;
     this.p.set(node, current + amount);
   }
 
   decrement(node: string, amount: number = 1): void {
-    if (amount < 0) throw new Error('Decrement amount must be >= 0');
+    checkAmount(amount);
     const current = this.n.get(node) || 0;
     this.n.set(node, current + amount);
   }
@@ -149,8 +154,12 @@ export class PNCounter {
 
 /**
  * LWW-Register: stores a single value that is updated with a timestamp.
- * On merge, the value with the latest timestamp wins.
- * Ties are broken by comparing node IDs for deterministic resolution.
+ * On merge, the value with the latest timestamp wins. Ties are broken by node ID and then by the
+ * value itself, so that all replicas decide alike.
+ *
+ * The timestamp is the wall clock, pushed past the one it replaces: whoever changes a value after
+ * seeing it wins, also from a machine whose clock is behind. Only changes made while the replicas
+ * could not see each other are settled by the clocks.
  *
  * Use case: configuration values, current fleet coordinator, agent status.
  */
@@ -159,9 +168,10 @@ export class LWWRegister<T = unknown> {
   private _timestamp: number;
   private _node: string;
 
+  /** Without a node this is only a default, which any value that was set replaces */
   constructor(initialValue: T, node?: string) {
     this._value = initialValue;
-    this._timestamp = Date.now();
+    this._timestamp = node ? Date.now() : 0;
     this._node = node || '';
   }
 
@@ -175,7 +185,7 @@ export class LWWRegister<T = unknown> {
 
   set(value: T, node?: string): void {
     this._value = value;
-    this._timestamp = Date.now();
+    this._timestamp = Math.max(Date.now(), this._timestamp + 1);
     this._node = node || this._node;
   }
 
@@ -186,14 +196,15 @@ export class LWWRegister<T = unknown> {
     this._node = node;
   }
 
+  private isBefore(other: LWWRegister<T>): boolean {
+    if (other._timestamp !== this._timestamp) return other._timestamp > this._timestamp;
+    if (other._node !== this._node) return other._node > this._node;
+    return (JSON.stringify(other._value) ?? '') > (JSON.stringify(this._value) ?? '');
+  }
+
   merge(other: LWWRegister<T>): void {
-    // LWW: later timestamp wins; ties broken by node ID comparison
-    if (other._timestamp > this._timestamp) {
-      this._value = other._value;
-      this._timestamp = other._timestamp;
-      this._node = other._node;
-    } else if (other._timestamp === this._timestamp && other._node > this._node) {
-      this._value = other._value;
+    if (this.isBefore(other)) {
+      this._value = structuredClone(other._value);
       this._timestamp = other._timestamp;
       this._node = other._node;
     }
@@ -211,7 +222,7 @@ export class LWWRegister<T = unknown> {
   }
 
   clone(): LWWRegister<T> {
-    return LWWRegister.fromJSON(this.toJSON());
+    return LWWRegister.fromJSON(structuredClone(this.toJSON()));
   }
 }
 
@@ -384,12 +395,8 @@ export class LWWMap {
   }
 
   delete(key: string, node: string): void {
-    // LWW-Map deletion: set a tombstone register
-    const reg = this.entries.get(key);
-    const ts = (reg?.timestamp || 0) + 1;
-    const tombstone = new LWWRegister(undefined, node);
-    tombstone.setWithTimestamp(undefined, ts, node + ':delete');
-    this.entries.set(key, tombstone);
+    // Kept as a value that is missing, or a merge would bring the old one back
+    this.set(key, undefined, node);
   }
 
   keys(): string[] {
@@ -428,11 +435,8 @@ export class LWWMap {
   }
 
   toJSON(): Record<string, { value: unknown; timestamp: number; node: string }> {
-    const result: Record<string, { value: unknown; timestamp: number; node: string }> = {};
-    for (const [key, reg] of this.entries) {
-      result[key] = reg.toJSON() as { value: unknown; timestamp: number; node: string };
-    }
-    return result;
+    // Unlike an assignment, this takes `__proto__` for a key like any other
+    return Object.fromEntries([...this.entries].map(([key, reg]) => [key, reg.toJSON()]));
   }
 
   static fromJSON(data: Record<string, { value: unknown; timestamp: number; node: string }>): LWWMap {

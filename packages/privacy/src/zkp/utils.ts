@@ -5,20 +5,11 @@
  * operations used across the ZKP implementation.
  */
 
-import type {
-  ZKPConfig,
-  ZKPProof,
-  Commitment,
-  HashFunction,
-  HashInput,
-  HashOutput,
-  BrandedId,
-} from "./types.js";
+import type { ZKPConfig, ZKPProof, Commitment, HashInput, HashOutput, BrandedId } from "./types.js";
 import {
   DEFAULT_HASH_FUNCTION,
   DEFAULT_CHALLENGE_LENGTH,
   DEFAULT_COMMITMENT_RANDOMNESS_LENGTH,
-  HASH_OUTPUT_LENGTHS,
   ZKP_ERROR_CODES,
 } from "./constants.js";
 
@@ -149,7 +140,7 @@ export async function computeCommitment(
   let valueStr: string;
   try {
     valueStr = JSON.stringify(value) || String(value);
-  } catch (e) {
+  } catch  {
     // Handle circular references or non-serializable values
     valueStr = String(value);
   }

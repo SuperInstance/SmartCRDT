@@ -110,9 +110,9 @@ function formatTable(results: any[], query: any, verbose?: boolean): void {
       chalk.cyan('Version'),
       chalk.cyan('Type'),
       chalk.cyan('Score'),
-      ...[verbose ? chalk.cyan('Description') : []],
-      ...[verbose ? chalk.cyan('Installed') : []],
-    ].filter(Boolean),
+      ...(verbose ? [chalk.cyan('Description')] : []),
+      ...(verbose ? [chalk.cyan('Installed')] : []),
+    ],
     style: {
       head: [],
       border: ['gray'],
@@ -157,7 +157,7 @@ function formatTable(results: any[], query: any, verbose?: boolean): void {
 /**
  * Format as JSON
  */
-function formatJson(results: any[], query: any): void {
+function formatJson(results: unknown[], query: Record<string, unknown>): void {
   console.log(JSON.stringify({
     query: query.query,
     total: results.length,
@@ -170,7 +170,7 @@ function formatJson(results: any[], query: any): void {
 /**
  * Format as plain text
  */
-function formatPlain(results: any[], query: any, verbose?: boolean): void {
+function formatPlain(results: any[], query: Record<string, unknown>, verbose?: boolean): void {
   console.log('');
   console.log(`Search results for "${query.query}":`);
   console.log(`Found ${results.length} result(s)`);
@@ -215,7 +215,7 @@ function formatScore(score: number): string {
   } else if (percentage >= 70) {
     return chalk.yellow(percentage + '%');
   } else if (percentage >= 50) {
-    return chalk.orange(percentage + '%');
+    return chalk.hex('#ff8800')(percentage + '%');
   } else {
     return chalk.gray(percentage + '%');
   }
@@ -259,7 +259,7 @@ export async function searchByKeywordsCommand(
  */
 export async function fuzzySearchCommand(
   query: string,
-  options: SearchOptions = {}
+  _options: SearchOptions = {}
 ): Promise<void> {
   const configManager = new ConfigManager();
   const config = await configManager.load();

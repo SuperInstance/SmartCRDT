@@ -275,8 +275,8 @@ async function exampleCacheDemonstration(llm: AequorLLM, cache: AequorCache) {
   // First query (cache miss)
   console.log("\nQuery 1: Explain Aequor's caching mechanism");
   let startTime = Date.now();
-  let result1 = await llm.completeWithMetadata("Explain Aequor's caching mechanism");
-  let duration1 = Date.now() - startTime;
+  const result1 = await llm.completeWithMetadata("Explain Aequor's caching mechanism");
+  const duration1 = Date.now() - startTime;
 
   console.log(`Answer: ${result1.text.substring(0, 200)}...`);
   console.log(`Cache Hit: ${result1.cacheHit ? "✅" : "❌"}`);
@@ -285,8 +285,8 @@ async function exampleCacheDemonstration(llm: AequorLLM, cache: AequorCache) {
   // Semantically similar query (should hit cache)
   console.log("\nQuery 2: How does Aequor's cache work?");
   startTime = Date.now();
-  let result2 = await llm.completeWithMetadata("How does Aequor's cache work?");
-  let duration2 = Date.now() - startTime;
+  const result2 = await llm.completeWithMetadata("How does Aequor's cache work?");
+  const duration2 = Date.now() - startTime;
 
   console.log(`Answer: ${result2.text.substring(0, 200)}...`);
   console.log(`Cache Hit: ${result2.cacheHit ? "✅" : "❌"}`);
@@ -296,10 +296,10 @@ async function exampleCacheDemonstration(llm: AequorLLM, cache: AequorCache) {
   // Another similar query (should also hit cache)
   console.log("\nQuery 3: Tell me about the semantic cache in Aequor");
   startTime = Date.now();
-  let result3 = await llm.completeWithMetadata(
+  const result3 = await llm.completeWithMetadata(
     "Tell me about the semantic cache in Aequor"
   );
-  let duration3 = Date.now() - startTime;
+  const duration3 = Date.now() - startTime;
 
   console.log(`Answer: ${result3.text.substring(0, 200)}...`);
   console.log(`Cache Hit: ${result3.cacheHit ? "✅" : "❌"}`);

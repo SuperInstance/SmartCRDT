@@ -30,6 +30,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # The README and Dependabot install with pnpm
+      - name: Check that pnpm can install the same
+        run: npx --yes pnpm@10.28.0 install --frozen-lockfile --lockfile-only
+
       - name: Cache node_modules
         uses: actions/cache/save@v6
         with:
@@ -63,7 +67,7 @@ jobs:
           fail-on-cache-miss: true
 
       - name: Run TypeScript compilation check
-        run: npm run build -- --noEmit
+        run: npm run typecheck
 
       - name: Generate TypeScript diagnostics report
         if: failure()
@@ -72,7 +76,7 @@ jobs:
 
   # Linting
   lint:
-    name: Lint Code
+    name: Lint Required Packages
     runs-on: ubuntu-latest
     needs: install
     steps:
@@ -95,7 +99,7 @@ jobs:
           fail-on-cache-miss: true
 
       - name: Run ESLint
-        run: npm run lint
+        run: npm run lint:required
         continue-on-error: false
 
       - name: Annotate lint errors
@@ -108,7 +112,7 @@ jobs:
 
   # Testing
   test:
-    name: Run Tests
+    name: Test Required Packages
     runs-on: ubuntu-latest
     needs: install
     strategy:
@@ -134,7 +138,7 @@ jobs:
           fail-on-cache-miss: true
 
       - name: Run tests with coverage
-        run: npm test -- --coverage --shard=${{ matrix.shard }}/4 --reporter=verbose
+        run: npm run test:required -- --coverage --shard=${{ matrix.shard }}/4 --reporter=verbose
 
       - name: Upload coverage reports
         uses: actions/upload-artifact@v6
@@ -152,6 +156,42 @@ jobs:
             test-results/
             coverage/
           retention-days: 7
+
+  # The Python package
+  python:
+    name: Python Tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install the package and pytest
+        run: pip install . pytest
+
+      - name: Run tests
+        run: python -m pytest -q
+
+  # Every experimental package has notes and results, and the charts match them.
+  # Their tests run in experimental.yml and never block.
+  charts:
+    name: Charts of Experimental Packages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Check that they are complete and up to date
+        run: npm run experimental:chart -- --check
 
   # Coverage aggregation and reporting
   coverage:
@@ -206,7 +246,7 @@ jobs:
   build:
     name: Build Packages
     runs-on: ubuntu-latest
-    needs: [typecheck, lint, test]
+    needs: [typecheck, lint, test, python, charts]
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -233,7 +273,8 @@ jobs:
         run: |
           echo "Verifying build outputs..."
           ls -la packages/*/dist
-          for pkg in packages/*/; do
+          # The packages that are built are the references of the root tsconfig.json.
+          for pkg in $(node -p "JSON.parse(require('fs').readFileSync('tsconfig.json','utf8')).references.map(r => r.path + '/').join(' ')"); do
             if [ -d "${pkg}dist" ]; then
               echo "✓ Build output exists for ${pkg}"
             else
@@ -241,6 +282,9 @@ jobs:
               exit 1
             fi
           done
+
+      - name: Each package works by itself
+        run: npm run test:standalone
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v6
@@ -324,7 +368,7 @@ jobs:
   ci-summary:
     name: CI Summary
     runs-on: ubuntu-latest
-    needs: [typecheck, lint, test, build, security]
+    needs: [typecheck, lint, test, python, charts, build, security]
     if: always()
     steps:
       - name: Generate CI summary
@@ -336,6 +380,8 @@ jobs:
           echo "| TypeScript Check | ${{ needs.typecheck.result == 'success' && '✅ Passed' || '❌ Failed' }} |" >> $GITHUB_STEP_SUMMARY
           echo "| Linting | ${{ needs.lint.result == 'success' && '✅ Passed' || '❌ Failed' }} |" >> $GITHUB_STEP_SUMMARY
           echo "| Tests | ${{ needs.test.result == 'success' && '✅ Passed' || '❌ Failed' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Python | ${{ needs.python.result == 'success' && '✅ Passed' || '❌ Failed' }} |" >> $GITHUB_STEP_SUMMARY
+          echo "| Charts | ${{ needs.charts.result == 'success' && '✅ Passed' || '❌ Failed' }} |" >> $GITHUB_STEP_SUMMARY
           echo "| Build | ${{ needs.build.result == 'success' && '✅ Passed' || '❌ Failed' }} |" >> $GITHUB_STEP_SUMMARY
           echo "| Security Audit | ${{ needs.security.result == 'success' && '✅ Passed' || '⚠️ Review' }} |" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY

@@ -8,21 +8,10 @@
  * @packageDocumentation
  */
 
-import { createHash, randomBytes } from "crypto";
-import { createGzip } from "zlib";
+import { randomBytes } from "crypto";
 import { promises as fs } from "fs";
-import { Readable } from "stream";
-import { promisify } from "util";
-import { pipeline } from "stream";
-import type {
-  PrivacyAuditEvent,
-  FirewallDecision,
-  PIIType,
-  PrivacyLevel
-} from "@lsi/protocol";
-import type { AuditLogFilter } from "./AuditLogger";
-
-const pipelineAsync = promisify(pipeline);
+import type { PrivacyAuditEvent, PIIType, PrivacyLevel } from "@lsi/protocol";
+import type { AuditLogFilter } from "./AuditLogger.js";
 
 /**
  * Supported export formats
@@ -607,7 +596,7 @@ export class AuditExporter {
 
       const data = aggregated.get(key)!;
       data.count++;
-      (data.destinations as any)[event.destination] = ((data.destinations as any)[event.destination] || 0) + 1;
+      (data.destinations as Record<string, unknown>)[event.destination] = ((data.destinations as any)[event.destination] || 0) + 1;
 
       if (event.piiDetected) {
         for (const pii of event.piiDetected) {

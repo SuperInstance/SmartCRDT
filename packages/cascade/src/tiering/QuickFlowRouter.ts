@@ -52,7 +52,7 @@ export class QuickFlowRouter implements TierRouter {
    */
   async route(
     request: string,
-    context?: Record<string, unknown>
+    _context?: Record<string, unknown>
   ): Promise<RoutingDecision> {
     const startTime = performance.now();
     this.stats.totalRequests++;
@@ -95,7 +95,7 @@ export class QuickFlowRouter implements TierRouter {
    * Check if this router can handle the request
    * Quick flow can handle any request (it's the fallback)
    */
-  canHandle(request: string): boolean {
+  canHandle(_request: string): boolean {
     return true;
   }
 

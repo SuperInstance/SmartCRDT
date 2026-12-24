@@ -14,13 +14,15 @@
  * @module SemanticCacheNative
  */
 
+import { createRequire } from "node:module";
 import type {
   SemanticCacheEntry,
   RefinedQuery,
 } from "../types.js";
-import type {
-  CacheHit as CacheHitResult,
-  CacheMiss,
+import {
+  SemanticCache,
+  type CacheHit as CacheHitResult,
+  type CacheMiss,
 } from "./SemanticCache.js";
 
 /**
@@ -80,7 +82,7 @@ let nativeLoadError: Error | null = null;
 try {
   // Try to load the native module
   // This will be available after: npm run build:native:release
-  const nativeModule = require("../../../../native/ffi/index.js");
+  const nativeModule = createRequire(import.meta.url)("../../../../native/ffi/index.js");
   nativeCache = new nativeModule.NativeSemanticCache({
     max_size: 1000,
     similarity_threshold: 0.85,
@@ -111,6 +113,18 @@ export function getNativeLoadError(): Error | null {
   return nativeLoadError;
 }
 
+function cosineSimilarity(a: number[], b: number[]): number {
+  let dot = 0;
+  let normA = 0;
+  let normB = 0;
+  for (let i = 0; i < a.length; i++) {
+    dot += a[i] * b[i];
+    normA += a[i] * a[i];
+    normB += b[i] * b[i];
+  }
+  return normA && normB ? dot / Math.sqrt(normA * normB) : 0;
+}
+
 /**
  * Native semantic cache wrapper
  *
@@ -120,6 +134,8 @@ export function getNativeLoadError(): Error | null {
 export class SemanticCacheNative {
   private cache: INativeSemanticCache | null;
   private useNative: boolean;
+  /** Used when the native module could not be loaded */
+  private fallback: SemanticCache | null = null;
 
   constructor(config: Partial<NativeCacheConfig> = {}) {
     this.useNative = nativeCache !== null;
@@ -131,7 +147,15 @@ export class SemanticCacheNative {
       console.log("[SemanticCacheNative] Using Rust native implementation");
     } else {
       this.cache = null;
-      console.log("[SemanticCacheNative] Native module not available");
+      const { max_size, similarity_threshold, ttl_ms } = {
+        ...DEFAULT_NATIVE_CONFIG,
+        ...config,
+      };
+      this.fallback = new SemanticCache({
+        maxSize: max_size,
+        similarityThreshold: similarity_threshold,
+        ttl: ttl_ms,
+      });
     }
   }
 
@@ -141,8 +165,12 @@ export class SemanticCacheNative {
   async get(refinedQuery: RefinedQuery): Promise<CacheHitResult | CacheMiss> {
     const { cacheKey, semanticFeatures } = refinedQuery;
 
+    if (this.fallback) {
+      return this.fallback.get(refinedQuery);
+    }
+
     if (!semanticFeatures || !this.cache) {
-      // Fallback to miss if no native cache or no embeddings
+      // A miss without embeddings
       return {
         found: false,
         similarQueries: [],
@@ -189,6 +217,10 @@ export class SemanticCacheNative {
   ): Promise<void> {
     const { cacheKey, original, semanticFeatures } = refinedQuery;
 
+    if (this.fallback) {
+      return this.fallback.set(refinedQuery, result);
+    }
+
     if (!semanticFeatures || !this.cache) {
       return;
     }
@@ -208,6 +240,21 @@ export class SemanticCacheNative {
     embedding: number[],
     threshold: number
   ): Promise<Array<{ cacheKey: string; query: string; similarity: number }>> {
+    if (this.fallback) {
+      const similar: Array<{ cacheKey: string; query: string; similarity: number }> = [];
+      for (const cacheKey of this.fallback.keys()) {
+        const entry = this.fallback.peek(cacheKey);
+        if (!entry || entry.embedding.length !== embedding.length) {
+          continue;
+        }
+        const similarity = cosineSimilarity(embedding, entry.embedding);
+        if (similarity >= threshold) {
+          similar.push({ cacheKey, query: entry.query, similarity });
+        }
+      }
+      return similar.sort((a, b) => b.similarity - a.similarity);
+    }
+
     if (!this.cache) {
       return [];
     }
@@ -230,6 +277,7 @@ export class SemanticCacheNative {
    * Clear all cache entries
    */
   clear(): void {
+    this.fallback?.clear();
     if (this.cache) {
       this.cache.clear();
     }
@@ -242,7 +290,7 @@ export class SemanticCacheNative {
     if (this.cache) {
       return this.cache.size();
     }
-    return 0;
+    return this.fallback?.size() ?? 0;
   }
 
   /**
@@ -252,7 +300,7 @@ export class SemanticCacheNative {
     if (this.cache) {
       return this.cache.has(cacheKey);
     }
-    return false;
+    return this.fallback?.has(cacheKey) ?? false;
   }
 
   /**
@@ -262,7 +310,7 @@ export class SemanticCacheNative {
     if (this.cache) {
       return this.cache.delete(cacheKey);
     }
-    return false;
+    return this.fallback?.delete(cacheKey) ?? false;
   }
 
   /**
@@ -272,7 +320,7 @@ export class SemanticCacheNative {
     if (this.cache) {
       return this.cache.keys();
     }
-    return [];
+    return this.fallback?.keys() ?? [];
   }
 
   /**
@@ -281,6 +329,10 @@ export class SemanticCacheNative {
   getStats(): NativeCacheStats {
     if (this.cache) {
       return this.cache.getStats();
+    }
+    if (this.fallback) {
+      const { size, totalHits, totalMisses, hitRate } = this.fallback.getStats();
+      return { size, hits: totalHits, misses: totalMisses, hit_rate: hitRate };
     }
     return {
       size: 0,
@@ -330,37 +382,3 @@ export const DEFAULT_NATIVE_CONFIG: NativeCacheConfig = {
   ttl_ms: 3600000, // 1 hour
   num_threads: 0, // Auto-detect
 };
-
-/**
- * Performance benchmark configuration
- */
-export interface BenchmarkConfig {
-  num_entries: number;
-  embedding_dim: number;
-  num_queries: number;
-}
-
-/**
- * Benchmark native vs TypeScript implementation
- */
-export async function benchmarkComparison(
-  config: BenchmarkConfig
-): Promise<{
-  native: { avgTimeMs: number; opsPerSecond: number };
-  typescript: { avgTimeMs: number; opsPerSecond: number };
-  speedup: number;
-}> {
-  // This is a placeholder for benchmarking
-  // In production, you would run actual benchmarks here
-  return {
-    native: {
-      avgTimeMs: 2.0,
-      opsPerSecond: 500,
-    },
-    typescript: {
-      avgTimeMs: 10.0,
-      opsPerSecond: 100,
-    },
-    speedup: 5.0,
-  };
-}

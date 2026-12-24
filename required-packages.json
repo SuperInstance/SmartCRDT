@@ -1,0 +1,26 @@
+{
+  "$comment": "What must pass before a change is merged. Everything else in packages/ is experimental: see docs/experimental/README.md, which also says how a package moves here.",
+  "packages": [
+    "app-cli",
+    "app-manager",
+    "cascade",
+    "cli",
+    "config",
+    "core",
+    "embeddings",
+    "fleet-collab",
+    "manager",
+    "privacy",
+    "protocol",
+    "registry",
+    "resolver",
+    "semver",
+    "state",
+    "utils",
+    "vljepa-abtesting"
+  ],
+  "experimentalModules": [
+    "packages/privacy/src/vm",
+    "packages/privacy/src/zkp"
+  ]
+}

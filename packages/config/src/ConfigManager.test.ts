@@ -11,6 +11,12 @@ import * as path from 'path';
 import * as os from 'os';
 import YAML from 'yaml';
 
+vi.mock('os', async importOriginal => {
+  const real = await importOriginal<typeof import('os')>();
+  const mocked = { ...real, totalmem: vi.fn(real.totalmem), cpus: vi.fn(real.cpus) };
+  return { ...mocked, default: mocked };
+});
+
 describe('ConfigManager', () => {
   let configManager: ConfigManager;
   let testConfigPath: string;
@@ -313,6 +319,10 @@ describe('ConfigManager', () => {
 
   describe('Component Configuration', () => {
     it('should load component configuration', async () => {
+      await fs.writeFile(
+        testConfigPath,
+        YAML.stringify({ components_path: path.join(testCacheDir, 'components') })
+      );
       const manager = new ConfigManager(testConfigPath);
       await manager.load();
 
@@ -380,10 +390,8 @@ describe('ConfigManager', () => {
       currentConfig.registry_url = 'https://updated.com';
       await fs.writeFile(testConfigPath, YAML.stringify(currentConfig));
 
-      // Wait for file watcher to detect change
-      await new Promise(resolve => setTimeout(resolve, 100));
-
-      expect(callback).toHaveBeenCalled();
+      await vi.waitFor(() => expect(callback).toHaveBeenCalled(), 5000);
+      await manager.unwatch();
     }, 10000);
 
     it('should unwatch configuration', async () => {
@@ -420,8 +428,8 @@ describe('ConfigManager', () => {
     });
 
     it('should detect hardware profile', () => {
-      const totalMemSpy = vi.spyOn(os, 'totalmem');
-      const cpuCountSpy = vi.spyOn(os, 'cpus');
+      const totalMemSpy = vi.mocked(os.totalmem);
+      const cpuCountSpy = vi.mocked(os.cpus);
 
       // High profile
       totalMemSpy.mockReturnValue(20 * 1024 * 1024 * 1024); // 20GB

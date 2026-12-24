@@ -5,6 +5,7 @@
  * Integration tests with real OpenAI API should be separate.
  */
 
+import { Readable } from "node:stream";
 import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import {
   OpenAIAdapter,
@@ -12,12 +13,12 @@ import {
   createOpenAIAdapter,
 } from "../OpenAIAdapter.js";
 import type { RoutingDecision } from "@lsi/protocol";
-import type { AxiosError } from "axios";
+import type { HttpError } from "../../http.js";
 
-// Mock axios
+// Mock http
 const mockPost = vi.fn();
 const mockGet = vi.fn();
-const mockAxiosInstance = {
+const mockClient = {
   post: mockPost,
   get: mockGet,
   defaults: {
@@ -30,13 +31,14 @@ const mockAxiosInstance = {
 };
 
 // Track which errors should be treated as Axios errors
-const axiosErrorSet = new WeakSet<object>();
+const httpErrorSet = new WeakSet<object>();
 
-vi.mock("axios", () => ({
+vi.mock("../../http.js", async importOriginal => ({
+  ...(await importOriginal<typeof import("../../http.js")>()),
   default: {
-    create: vi.fn(() => mockAxiosInstance),
-    isAxiosError: (error: unknown): error is AxiosError => {
-      return axiosErrorSet.has(error as object);
+    create: vi.fn(() => mockClient),
+    isHttpError: (error: unknown): error is HttpError => {
+      return httpErrorSet.has(error as object);
     },
   },
 }));
@@ -258,6 +260,7 @@ describe("OpenAIAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
 
       // Advance timers for retries
       await vi.runAllTimersAsync();
@@ -280,6 +283,7 @@ describe("OpenAIAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       await expect(promise).rejects.toThrow();
@@ -291,7 +295,7 @@ describe("OpenAIAdapter", () => {
         response: { status: 401 },
         message: "Unauthorized",
       };
-      axiosErrorSet.add(error401);
+      httpErrorSet.add(error401);
       mockPost.mockRejectedValue(error401);
 
       const decision: RoutingDecision = {
@@ -315,7 +319,7 @@ describe("OpenAIAdapter", () => {
         response: { status: 429 },
         message: "Rate limit exceeded",
       };
-      axiosErrorSet.add(error429);
+      httpErrorSet.add(error429);
 
       mockPost.mockRejectedValueOnce(error429).mockResolvedValueOnce({
         data: {
@@ -343,6 +347,7 @@ describe("OpenAIAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       const result = await promise;
@@ -365,7 +370,7 @@ describe("OpenAIAdapter", () => {
         },
         message: "Bad Request",
       };
-      axiosErrorSet.add(openAIError);
+      httpErrorSet.add(openAIError);
       mockPost.mockRejectedValue(openAIError);
 
       const decision: RoutingDecision = {
@@ -434,25 +439,11 @@ describe("OpenAIAdapter", () => {
 
   describe("processStream", () => {
     it("should process prompt with streaming", async () => {
-      const mockStream = {
-        on: vi.fn((event, callback) => {
-          if (event === "data") {
-            // Simulate chunk
-            const chunks = [
-              'data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-3.5-turbo","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}\n\n',
-              'data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-3.5-turbo","choices":[{"index":0,"delta":{"content":" world"},"finish_reason":null}]}\n\n',
-              "data: [DONE]\n\n",
-            ];
-            chunks.forEach(chunk => {
-              callback(Buffer.from(chunk));
-            });
-          }
-          if (event === "end") {
-            setTimeout(() => callback(), 10);
-          }
-          return mockStream;
-        }),
-      };
+      const mockStream = Readable.from([
+        'data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-3.5-turbo","choices":[{"index":0,"delta":{"content":"Hello"},"finish_reason":null}]}\n\n',
+        'data: {"id":"chatcmpl-123","object":"chat.completion.chunk","created":1677652288,"model":"gpt-3.5-turbo","choices":[{"index":0,"delta":{"content":" world"},"finish_reason":null}]}\n\n',
+        "data: [DONE]\n\n",
+      ]);
 
       mockPost.mockResolvedValueOnce({ data: mockStream });
 
@@ -477,15 +468,11 @@ describe("OpenAIAdapter", () => {
     });
 
     it("should handle stream errors", async () => {
-      const mockStream = {
-        on: vi.fn((event, callback) => {
-          if (event === "error") {
-            // Immediately call error callback
-            callback(new Error("Stream error"));
-          }
-          return mockStream;
-        }),
-      };
+      const mockStream = new Readable({
+        read() {
+          this.destroy(new Error("Stream error"));
+        },
+      });
 
       mockPost.mockResolvedValueOnce({ data: mockStream });
 
@@ -544,20 +531,20 @@ describe("OpenAIAdapter", () => {
   });
 
   describe("updateConfig", () => {
-    it("should update timeout and reflect in axios", async () => {
+    it("should update timeout and reflect in http", async () => {
       adapter.updateConfig({ timeout: 120000 });
 
       const config = adapter.getConfig();
       expect(config.timeout).toBe(120000);
-      expect(mockAxiosInstance.defaults.timeout).toBe(120000);
+      expect(mockClient.defaults.timeout).toBe(120000);
     });
 
-    it("should update baseURL and reflect in axios", async () => {
+    it("should update baseURL and reflect in http", async () => {
       adapter.updateConfig({ baseURL: "https://new.openai.com/v1" });
 
       const config = adapter.getConfig();
       expect(config.baseURL).toBe("https://new.openai.com/v1");
-      expect(mockAxiosInstance.defaults.baseURL).toBe(
+      expect(mockClient.defaults.baseURL).toBe(
         "https://new.openai.com/v1"
       );
     });
@@ -613,7 +600,7 @@ describe("OpenAIAdapter", () => {
     it("should handle connection refused error", async () => {
       const connError: any = new Error("connect ECONNREFUSED");
       connError.code = "ECONNREFUSED";
-      axiosErrorSet.add(connError);
+      httpErrorSet.add(connError);
       mockPost.mockRejectedValue(connError);
 
       const decision: RoutingDecision = {
@@ -625,6 +612,7 @@ describe("OpenAIAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       await expect(promise).rejects.toThrow(OpenAIAdapterError);
@@ -634,7 +622,7 @@ describe("OpenAIAdapter", () => {
     it("should handle timeout error", async () => {
       const timeoutError: any = new Error("timeout of 60000ms exceeded");
       timeoutError.code = "ETIMEDOUT";
-      axiosErrorSet.add(timeoutError);
+      httpErrorSet.add(timeoutError);
       mockPost.mockRejectedValue(timeoutError);
 
       const decision: RoutingDecision = {
@@ -646,6 +634,7 @@ describe("OpenAIAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       await expect(promise).rejects.toThrow(OpenAIAdapterError);
@@ -657,7 +646,7 @@ describe("OpenAIAdapter", () => {
         response: { status: 500 },
         message: "Internal Server Error",
       };
-      axiosErrorSet.add(error500);
+      httpErrorSet.add(error500);
       mockPost.mockRejectedValue(error500);
 
       const decision: RoutingDecision = {
@@ -669,6 +658,7 @@ describe("OpenAIAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       await expect(promise).rejects.toThrow(OpenAIAdapterError);
@@ -724,6 +714,7 @@ describe("OpenAIAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
       await promise;
 

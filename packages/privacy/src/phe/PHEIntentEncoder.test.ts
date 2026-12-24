@@ -4,40 +4,69 @@
  * Tests for intent encoding with homomorphic encryption.
  */
 
-import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, beforeAll, beforeEach, afterEach, vi } from "vitest";
 import { PHEIntentEncoder } from "./PHEIntentEncoder";
-import type { PHEIntentEncoderConfig } from "./PHEIntentEncoder";
+import { IntentEncoder } from "../intention/IntentEncoder";
+import { PHE, type PaillierKeyPair } from "../phe";
 
 // Mock OpenAI key for testing
 const MOCK_OPENAI_KEY = "test-key-for-phe-intent-encoder";
 
+// Encrypting all 768 dimensions takes many seconds, so these tests keep the first few.
+const DIMENSIONS = 8;
+const encodeAll = IntentEncoder.prototype.encode;
+
 describe("PHEIntentEncoder", () => {
   let encoder: PHEIntentEncoder;
+  let keyPair: PaillierKeyPair;
+
+  beforeAll(async () => {
+    keyPair = await new PHE().generateKeyPair();
+  });
 
   beforeEach(async () => {
+    vi.spyOn(IntentEncoder.prototype, "encode").mockImplementation(async function (
+      this: IntentEncoder,
+      query,
+      epsilon
+    ) {
+      const intent = await encodeAll.call(this, query, epsilon);
+      return { ...intent, vector: intent.vector.slice(0, DIMENSIONS) };
+    });
+
     encoder = new PHEIntentEncoder({
       openaiKey: MOCK_OPENAI_KEY,
       enablePHE: true,
       keySize: 2048,
       epsilon: 1.0,
-    } as any);
+    });
     await encoder.initialize();
   });
 
   afterEach(async () => {
     await encoder.shutdown();
+    vi.restoreAllMocks();
   });
+
+  it.runIf(process.env.RUN_SLOW_TESTS)("should encrypt all 768 dimensions", async () => {
+    vi.restoreAllMocks();
+    const result = await encoder.encode("test query");
+    const decrypted = encoder.decrypt(result.encrypted!);
+
+    expect(decrypted.vector.length).toBe(768);
+    expect(decrypted.vector[767]).toBeCloseTo(result.intent.vector[767], 5);
+  }, 300_000);
 
   describe("Initialization", () => {
     it("should initialize with PHE disabled by default", async () => {
       const plainEncoder = new PHEIntentEncoder({
         openaiKey: MOCK_OPENAI_KEY,
-      } as any);
+      });
       await plainEncoder.initialize();
 
       const result = await plainEncoder.encode("test query");
       expect(result.isEncrypted).toBe(false);
-      expect(result.isEncrypted).toBeUndefined();
+      expect(result.encrypted).toBeUndefined();
 
       await plainEncoder.shutdown();
     });
@@ -79,7 +108,8 @@ describe("PHEIntentEncoder", () => {
       const customEncoder = new PHEIntentEncoder({
         openaiKey: MOCK_OPENAI_KEY,
         enablePHE: true,
-      } as any);
+        keyPair,
+      });
 
       await customEncoder.initialize();
 
@@ -125,7 +155,7 @@ describe("PHEIntentEncoder", () => {
         },
       };
 
-      // encoder.setKeyPair(keyPair); // TODO: Implement PHE module
+      encoder.setKeyPair(keyPair);
 
       const pubKey = encoder.getPublicKey();
       expect(pubKey?.n).toBe(BigInt(54321));
@@ -137,23 +167,23 @@ describe("PHEIntentEncoder", () => {
       const result = await encoder.encode("What is the capital of France?");
 
       expect(result.intent).toBeDefined();
-      expect(result.intent.vector.length).toBe(768);
+      expect(result.intent.vector.length).toBe(DIMENSIONS);
       expect(result.isEncrypted).toBe(true);
       expect(result.isEncrypted).toBeDefined();
-      expect(result.encrypted?.encrypted?.dimensions).toBe(768);
+      expect(result.encrypted?.encrypted?.dimensions).toBe(DIMENSIONS);
     });
 
     it("should encode query without PHE when disabled", async () => {
       const plainEncoder = new PHEIntentEncoder({
         openaiKey: MOCK_OPENAI_KEY,
         enablePHE: false,
-      } as any);
+      });
       await plainEncoder.initialize();
 
       const result = await plainEncoder.encode("test query");
 
       expect(result.isEncrypted).toBe(false);
-      expect(result.isEncrypted).toBeUndefined();
+      expect(result.encrypted).toBeUndefined();
       expect(result.intent).toBeDefined();
 
       await plainEncoder.shutdown();
@@ -187,15 +217,13 @@ describe("PHEIntentEncoder", () => {
     it("should decrypt encrypted intent", async () => {
       const result = await encoder.encode("test query");
 
-      if (result.isEncrypted && result.encrypted) {
-        const decrypted = encoder.decrypt(result.encrypted);
+      const decrypted = encoder.decrypt(result.encrypted!);
 
-        expect(decrypted.vector.length).toBe(768);
+      expect(decrypted.vector.length).toBe(DIMENSIONS);
 
-        // Verify values match original (within precision)
-        for (let i = 0; i < decrypted.vector.length; i++) {
-          expect(decrypted.vector[i]).toBeCloseTo(result.intent.vector[i], 4);
-        }
+      // Verify values match original (within precision)
+      for (let i = 0; i < decrypted.vector.length; i++) {
+        expect(decrypted.vector[i]).toBeCloseTo(result.intent.vector[i], 4);
       }
     });
 
@@ -203,7 +231,7 @@ describe("PHEIntentEncoder", () => {
       const badEncoder = new PHEIntentEncoder({
         openaiKey: MOCK_OPENAI_KEY,
         enablePHE: false,
-      } as any);
+      });
       await badEncoder.initialize();
 
       const encryptedIntent = {
@@ -246,18 +274,16 @@ describe("PHEIntentEncoder", () => {
       const result1 = await encoder.encode("hello");
       const result2 = await encoder.encode("world");
 
-      if (result1.isEncrypted && result2.isEncrypted && result1.encrypted && result2.encrypted) {
-        const sum = encoder.addEncrypted(result1.encrypted, result2.encrypted);
+      const sum = encoder.addEncrypted(result1.encrypted!, result2.encrypted!);
 
-        expect(sum.encrypted?.dimensions).toBe(768);
+      expect(sum.encrypted?.dimensions).toBe(DIMENSIONS);
 
-        const decrypted = encoder.decrypt(sum);
+      const decrypted = encoder.decrypt(sum);
 
-        // Verify sum matches plaintext sum
-        for (let i = 0; i < 768; i++) {
-          const expected = result1.intent.vector[i] + result2.intent.vector[i];
-          expect(decrypted.vector[i]).toBeCloseTo(expected, 3);
-        }
+      // Verify sum matches plaintext sum
+      for (let i = 0; i < DIMENSIONS; i++) {
+        const expected = result1.intent.vector[i] + result2.intent.vector[i];
+        expect(decrypted.vector[i]).toBeCloseTo(expected, 3);
       }
     });
 
@@ -268,15 +294,13 @@ describe("PHEIntentEncoder", () => {
       const otherEncoder = new PHEIntentEncoder({
         openaiKey: MOCK_OPENAI_KEY,
         enablePHE: true,
-      } as any);
+      });
       await otherEncoder.initialize();
       const result2 = await otherEncoder.encode("world");
 
-      if (result1.encrypted && result2.encrypted) {
-        expect(() => {
-          encoder.addEncrypted(result1.encrypted!, result2.encrypted!);
-        }).toThrow("different public keys");
-      }
+      expect(() => {
+        encoder.addEncrypted(result1.encrypted!, result2.encrypted!);
+      }).toThrow("different public keys");
 
       await otherEncoder.shutdown();
     });
@@ -284,72 +308,65 @@ describe("PHEIntentEncoder", () => {
     it("should scalar multiply encrypted intent", async () => {
       const result = await encoder.encode("test");
 
-      if (result.isEncrypted && result.encrypted) {
-        const scaled = encoder.scalarMultiply(result.encrypted, 2);
+      const scaled = encoder.scalarMultiply(result.encrypted!, 2);
 
-        expect(scaled.encrypted?.dimensions).toBe(768);
+      expect(scaled.encrypted?.dimensions).toBe(DIMENSIONS);
 
-        const decrypted = encoder.decrypt(scaled);
+      const decrypted = encoder.decrypt(scaled);
 
-        for (let i = 0; i < 768; i++) {
-          const expected = result.intent.vector[i] * 2;
-          expect(decrypted.vector[i]).toBeCloseTo(expected, 3);
-        }
+      for (let i = 0; i < DIMENSIONS; i++) {
+        const expected = result.intent.vector[i] * 2;
+        expect(decrypted.vector[i]).toBeCloseTo(expected, 3);
       }
     });
 
     it("should handle negative scalar multiplication", async () => {
       const result = await encoder.encode("test");
 
-      if (result.isEncrypted) {
-        const scaled = encoder.scalarMultiply(result.encrypted!, -1);
+      const scaled = encoder.scalarMultiply(result.encrypted!, -1);
 
-        const decrypted = encoder.decrypt(scaled);
+      const decrypted = encoder.decrypt(scaled);
 
-        for (let i = 0; i < 768; i++) {
-          const expected = result.intent.vector[i] * -1;
-          expect(decrypted.vector[i]).toBeCloseTo(expected, 3);
-        }
+      for (let i = 0; i < DIMENSIONS; i++) {
+        const expected = result.intent.vector[i] * -1;
+        expect(decrypted.vector[i]).toBeCloseTo(expected, 3);
       }
     });
   });
 
   describe("Similarity Computation", () => {
     it("should compute encrypted cosine similarity", async () => {
-      const result1 = await encoder.encode("similar test");
-      const result2 = await encoder.encode("similar test");
+      // With so little noise that it cannot hide the likeness
+      const result1 = await encoder.encode("similar test", 1e6);
+      const result2 = await encoder.encode("similar test", 1e6);
 
-      if (result1.encrypted && result2.encrypted) {
-        const similarity = encoder.encryptedCosineSimilarity(
-          result1.encrypted,
-          result2.encrypted
-        );
+      const similarity = encoder.encryptedCosineSimilarity(
+        result1.encrypted!,
+        result2.encrypted!
+      );
 
-        // Same query should have similarity close to 1
-        expect(similarity).toBeGreaterThan(0.95);
-      }
+      // Same query should have similarity close to 1
+      expect(similarity).toBeGreaterThan(0.95);
     });
 
     it("should compute similarity for different queries", async () => {
       const result1 = await encoder.encode("hello");
       const result2 = await encoder.encode("goodbye");
 
-      if (result1.isEncrypted && result2.isEncrypted && result1.encrypted && result2.encrypted) {
-        const similarity = encoder.encryptedCosineSimilarity(
-          result1.encrypted,
-          result2.encrypted
-        );
+      const similarity = encoder.encryptedCosineSimilarity(
+        result1.encrypted!,
+        result2.encrypted!
+      );
 
-        expect(similarity).toBeGreaterThanOrEqual(-1);
-        expect(similarity).toBeLessThanOrEqual(1);
-      }
+      expect(similarity).toBeGreaterThanOrEqual(-1);
+      expect(similarity).toBeLessThanOrEqual(1);
     });
 
     it("should throw when computing similarity without private key", async () => {
       const badEncoder = new PHEIntentEncoder({
         openaiKey: MOCK_OPENAI_KEY,
         enablePHE: false,
-      } as any);
+      });
       await badEncoder.initialize();
 
       const mockEncrypted = {
@@ -412,32 +429,30 @@ describe("PHEIntentEncoder", () => {
     it("should preserve embedding dimensions through encryption", async () => {
       const result = await encoder.encode("test query");
 
-      expect(result.intent.vector.length).toBe(768);
-      expect(result.encrypted?.encrypted?.dimensions).toBe(768);
+      expect(result.intent.vector.length).toBe(DIMENSIONS);
+      expect(result.encrypted?.encrypted?.dimensions).toBe(DIMENSIONS);
     });
 
     it("should be probabilistic (different ciphertexts for same query)", async () => {
       const result1 = await encoder.encode("same query");
       const result2 = await encoder.encode("same query");
 
-      if (result1.isEncrypted && result2.isEncrypted && result1.encrypted && result2.encrypted) {
-        // Ciphertexts should differ
-        expect(result1.encrypted.encrypted?.values[0]).not.toBe(
-          result2.encrypted.encrypted?.values[0]
-        );
+      // Ciphertexts should differ
+      expect(result1.encrypted.encrypted?.values[0]).not.toBe(
+        result2.encrypted.encrypted?.values[0]
+      );
 
-        // But decryption should give similar results (within DP noise)
-        const dec1 = encoder.decrypt(result1.encrypted);
-        const dec2 = encoder.decrypt(result2.encrypted);
+      // But decryption should give similar results (within DP noise)
+      const dec1 = encoder.decrypt(result1.encrypted);
+      const dec2 = encoder.decrypt(result2.encrypted!);
 
-        let maxDiff = 0;
-        for (let i = 0; i < 768; i++) {
-          maxDiff = Math.max(maxDiff, Math.abs(dec1.vector[i] - dec2.vector[i]));
-        }
-
-        // Due to DP noise, they can differ by a small amount
-        expect(maxDiff).toBeLessThan(0.5); // Allow for DP noise
+      let maxDiff = 0;
+      for (let i = 0; i < DIMENSIONS; i++) {
+        maxDiff = Math.max(maxDiff, Math.abs(dec1.vector[i] - dec2.vector[i]));
       }
+
+      // Due to DP noise, they can differ by a small amount
+      expect(maxDiff).toBeLessThan(0.5); // Allow for DP noise
     });
   });
 
@@ -451,7 +466,7 @@ describe("PHEIntentEncoder", () => {
 
       const result = await encoder.encode(longQuery);
 
-      expect(result.intent.vector.length).toBe(768);
+      expect(result.intent.vector.length).toBe(DIMENSIONS);
     });
 
     it("should handle special characters", async () => {
@@ -459,7 +474,7 @@ describe("PHEIntentEncoder", () => {
 
       const result = await encoder.encode(specialQuery);
 
-      expect(result.intent.vector.length).toBe(768);
+      expect(result.intent.vector.length).toBe(DIMENSIONS);
       expect(result.isEncrypted).toBe(true);
     });
 
@@ -468,7 +483,7 @@ describe("PHEIntentEncoder", () => {
 
       const result = await encoder.encode(unicodeQuery);
 
-      expect(result.intent.vector.length).toBe(768);
+      expect(result.intent.vector.length).toBe(DIMENSIONS);
     });
   });
 

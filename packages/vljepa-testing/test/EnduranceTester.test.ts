@@ -446,7 +446,7 @@ describe('MemoryLeakDetector', () => {
 
       expect(csv).toContain('timestamp');
       expect(csv).toContain('heapUsed');
-      expect(csv).split('\n').length).toBeGreaterThan(5);
+      expect(csv.split('\n').length).toBeGreaterThan(5);
 
       detector.stop();
     });

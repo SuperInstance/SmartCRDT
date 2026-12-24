@@ -220,8 +220,9 @@ export interface ApiResponse<T = unknown> {
 /** Merge request from another replica */
 export interface MergeRequest {
   fromReplica: AgentId;
-  crdtType: CrdtKind;
-  state: CRDTStateSnapshot;
+  crdtType?: CrdtKind;
+  /** What `/export` gave */
+  state: object;
 }
 
 // ============================================================================

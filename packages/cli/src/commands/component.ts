@@ -52,7 +52,7 @@ export interface ComponentCommandOptions {
   /** Arguments for run command */
   args?: string[];
   /** Additional options passed to sub-commands */
-  options?: any;
+  options?: unknown;
 }
 
 /**
@@ -61,7 +61,7 @@ export interface ComponentCommandOptions {
  * This is the main entry point for all component-related operations.
  * It routes to the appropriate sub-command based on the action.
  */
-export async function componentCommand(action: string, args: string[], options: any = {}): Promise<void> {
+export async function componentCommand(action: string, args: string[], options: Record<string, unknown> = {}): Promise<void> {
   const [name, ...restArgs] = args;
 
   switch (action) {
@@ -102,7 +102,7 @@ export async function componentCommand(action: string, args: string[], options: 
 /**
  * Handle pull command
  */
-async function handlePull(name: string | undefined, _args: string[], options: any): Promise<void> {
+async function handlePull(name: string | undefined, _args: string[], options: Record<string, unknown>): Promise<void> {
   if (!name) {
     console.error(chalk.red('Error: Component name is required'));
     console.log('');
@@ -117,7 +117,7 @@ async function handlePull(name: string | undefined, _args: string[], options: an
   }
 
   // Parse options
-  const pullOptions: any = {
+  const pullOptions: Record<string, unknown> = {
     version: options.version,
     force: options.force,
     skipDependencies: options.skipDependencies,
@@ -131,8 +131,8 @@ async function handlePull(name: string | undefined, _args: string[], options: an
 /**
  * Handle list command
  */
-async function handleList(options: any): Promise<void> {
-  const listOptions: any = {
+async function handleList(options: Record<string, unknown>): Promise<void> {
+  const listOptions: Record<string, unknown> = {
     installed: options.installed,
     type: options.type,
     stability: options.stability,
@@ -169,7 +169,7 @@ async function handleRun(name: string | undefined, args: string[], options: any)
     return;
   }
 
-  const runOptions: any = {
+  const runOptions: Record<string, unknown> = {
     args,
     env: options.env,
     cwd: options.cwd,
@@ -201,7 +201,7 @@ async function handleRun(name: string | undefined, args: string[], options: any)
 /**
  * Handle info command
  */
-async function handleInfo(name: string | undefined, options: any): Promise<void> {
+async function handleInfo(name: string | undefined, options: Record<string, unknown>): Promise<void> {
   if (!name) {
     console.error(chalk.red('Error: Component name is required'));
     console.log('');
@@ -215,7 +215,7 @@ async function handleInfo(name: string | undefined, options: any): Promise<void>
     return;
   }
 
-  const infoOptions: any = {
+  const infoOptions: Record<string, unknown> = {
     installed: options.installed,
     allVersions: options.allVersions || options['all-versions'],
     format: options.format || 'pretty',
@@ -232,8 +232,8 @@ async function handleInfo(name: string | undefined, options: any): Promise<void>
 /**
  * Handle update command
  */
-async function handleUpdate(name: string | undefined, options: any): Promise<void> {
-  const updateOptions: any = {
+async function handleUpdate(name: string | undefined, options: Record<string, unknown>): Promise<void> {
+  const updateOptions: Record<string, unknown> = {
     version: options.version,
     force: options.force,
     skipDependencies: options.skipDependencies,
@@ -245,6 +245,10 @@ async function handleUpdate(name: string | undefined, options: any): Promise<voi
   if (options.check || options['check-only']) {
     await checkUpdatesCommand(name || undefined);
   } else if (options.rollback) {
+    if (!name) {
+      console.error(chalk.red('Error: --rollback needs a component name'));
+      process.exit(1);
+    }
     const targetVersion = typeof options.rollback === 'string' ? options.rollback : undefined;
     await rollbackCommand(name, targetVersion);
   } else if (options.all) {
@@ -270,7 +274,7 @@ async function handleUpdate(name: string | undefined, options: any): Promise<voi
 /**
  * Handle remove command
  */
-async function handleRemove(name: string | undefined, options: any): Promise<void> {
+async function handleRemove(name: string | undefined, options: Record<string, unknown>): Promise<void> {
   if (!name) {
     console.error(chalk.red('Error: Component name is required'));
     console.log('');
@@ -285,7 +289,7 @@ async function handleRemove(name: string | undefined, options: any): Promise<voi
     return;
   }
 
-  const removeOptions: any = {
+  const removeOptions: Record<string, unknown> = {
     version: options.version,
     force: options.force,
     all: options.all,
@@ -354,28 +358,28 @@ function showComponentHelp(): void {
 /**
  * Pull multiple components
  */
-export async function componentPullMultiple(names: string[], options: any = {}): Promise<void> {
+export async function componentPullMultiple(names: string[], options: Record<string, unknown> = {}): Promise<void> {
   await pullMultiple(names, options);
 }
 
 /**
  * Update all components
  */
-export async function componentUpdateAll(options: any = {}): Promise<void> {
-  await pullAll(options);
+export async function componentUpdateAll(options: Record<string, unknown> = {}): Promise<void> {
+  await updateCommand(undefined, { ...options, all: true });
 }
 
 /**
  * Clean unused components
  */
-export async function componentClean(options: any = {}): Promise<void> {
+export async function componentClean(options: Record<string, unknown> = {}): Promise<void> {
   await cleanCommand(options);
 }
 
 /**
  * Purge all components
  */
-export async function componentPurge(options: any = {}): Promise<void> {
+export async function componentPurge(options: Record<string, unknown> = {}): Promise<void> {
   await purgeCommand(options);
 }
 

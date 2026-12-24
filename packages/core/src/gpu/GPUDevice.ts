@@ -33,17 +33,17 @@ interface WebGPUTexture {
 interface GPUDevice {
   createBuffer(descriptor: { size: number; usage: number }): WebGPUBuffer;
   createTexture(descriptor: { size: [number, number] | [number, number, number]; format: string; usage: number }): WebGPUTexture;
-  createShaderModule(descriptor: { code: string | Uint32Array }): any;
-  createComputePipeline(descriptor: { layout?: any; compute: { module: any; entryPoint: string } }): any;
-  createRenderPipeline(descriptor: any): any;
+  createShaderModule(descriptor: { code: string | Uint32Array }): unknown;
+  createComputePipeline(descriptor: { layout?: unknown; compute: { module: unknown; entryPoint: string } }): unknown;
+  createRenderPipeline(descriptor: unknown): unknown;
   createCommandEncoder(): any;
-  createBindGroupLayout(descriptor: { entries: any[] }): any;
-  createPipelineLayout(descriptor: { bindGroupLayouts: any[] }): any;
-  createBindGroup(descriptor: { layout: any; entries: any[] }): any;
-  createSampler(descriptor?: any): any;
-  createQuerySet(descriptor: { type: string; count: number }): any;
+  createBindGroupLayout(descriptor: { entries: unknown[] }): Record<string, unknown>;
+  createPipelineLayout(descriptor: { bindGroupLayouts: unknown[] }): unknown;
+  createBindGroup(descriptor: { layout: unknown; entries: unknown[] }): any;
+  createSampler(descriptor?: unknown): unknown;
+  createQuerySet(descriptor: { type: string; count: number }): unknown;
   queue: {
-    submit(commandBuffers: any[]): void;
+    submit(commandBuffers: unknown[]): void;
     writeBuffer(buffer: WebGPUBuffer, bufferOffset: number, data: ArrayBufferView, dataOffset?: number, size?: number): void;
   };
   readonly features: any;
@@ -52,10 +52,10 @@ interface GPUDevice {
 
 interface GPUCommandEncoder {
   encoder?: any;
-  beginComputePass?(descriptor?: any): any;
-  beginRenderPass(descriptor: any): any;
+  beginComputePass?(descriptor?: unknown): unknown;
+  beginRenderPass(descriptor: unknown): unknown;
   copyBufferToBuffer(source: WebGPUBuffer, sourceOffset: number, destination: WebGPUBuffer, destinationOffset: number, size: number): void;
-  finish(descriptor?: any): any;
+  finish(descriptor?: unknown): any;
 }
 
 interface GPUBindGroupLayout {
@@ -297,7 +297,7 @@ export class GPUBindGroup {
  * GPU command encoder wrapper
  */
 export class GPUCommandEncoderWrapper implements GPUCommandEncoder {
-  public encoder?: any;
+  public encoder?: Record<string, unknown>;
 
   constructor(
     public internalEncoder: any,
@@ -309,7 +309,7 @@ export class GPUCommandEncoderWrapper implements GPUCommandEncoder {
   /**
    * Begin compute pass
    */
-  beginComputePass?(descriptor?: any): any {
+  beginComputePass?(descriptor?: unknown): unknown {
     if (this.encoder && typeof this.encoder.beginComputePass === "function") {
       return this.encoder.beginComputePass(descriptor);
     }
@@ -319,7 +319,7 @@ export class GPUCommandEncoderWrapper implements GPUCommandEncoder {
   /**
    * Begin render pass
    */
-  beginRenderPass(descriptor: any): any {
+  beginRenderPass(descriptor: unknown): unknown {
     if (this.encoder && typeof this.encoder.beginRenderPass === "function") {
       return this.encoder.beginRenderPass(descriptor);
     }
@@ -798,7 +798,7 @@ export class GPUDeviceManager {
           bindGroupLayouts: [bindGroupLayout],
         }),
         compute: { module: shaderModule, entryPoint },
-      });
+      }) as GPUComputePipeline;
     } else if (this.getInternalBackend().startsWith("webgl") && this.gl) {
       // WebGL transform feedback or compute shader
       const vertexShader = this.compileWebGLVertexShader(code);
@@ -1010,6 +1010,4 @@ interface GPUBindGroupEntry {
 /**
  * Command buffer interface
  */
-interface GPUCommandBuffer {
-  // Placeholder for WebGPU command buffer
-}
+type GPUCommandBuffer = object;

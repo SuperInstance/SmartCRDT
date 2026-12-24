@@ -124,14 +124,6 @@ interface HNSWNode {
 }
 
 /**
- * Candidate for nearest neighbor selection
- */
-interface Candidate {
-  id: string;
-  distance: number;
-}
-
-/**
  * HNSWIndex - Optimized Approximate Nearest Neighbor Search
  *
  * Features:
@@ -224,7 +216,6 @@ export class HNSWIndex {
     try {
       const test = new Float32Array(4);
       test.fill(1);
-      const result = test.map((x) => x * 2);
       return true; // Assume available if basic operations work
     } catch {
       return false;
@@ -245,6 +236,11 @@ export class HNSWIndex {
 
     if (this.nodes.has(id)) {
       throw new Error(`Vector with id "${id}" already exists`);
+    }
+
+    // The distance to NaN is NaN, which is neither near nor far: a search that meets one stops
+    if (!vector.every(Number.isFinite)) {
+      throw new Error(`Vector "${id}" holds a value that is not a finite number`);
     }
 
     // Auto-tune if enabled and threshold reached
@@ -283,45 +279,31 @@ export class HNSWIndex {
     this.nodes.set(id, node);
 
     // Add to graph
-    if (this.entryPoint === null || maxLevel > this.maxLevel) {
-      // New entry point
-      if (this.entryPoint !== null) {
-        // Connect old entry point to new one at intermediate levels
-        for (let level = 0; level <= this.maxLevel; level++) {
-          this.addConnection(id, this.entryPoint, level);
-          this.addConnection(this.entryPoint, id, level);
-        }
-      }
-      this.entryPoint = id;
-      this.maxLevel = maxLevel;
-    } else {
-      // Insert at each level using search and connect
-      let current = this.entryPoint!;
+    if (this.entryPoint !== null) {
+      let current = this.entryPoint;
 
       // Search from top level down
       for (let level = this.maxLevel; level > maxLevel; level--) {
-        current = this.searchLayer(level, vector, current, 1);
+        current = this.searchLayer(level, vector, current);
       }
 
       // Insert at levels where node exists
       for (let level = Math.min(maxLevel, this.maxLevel); level >= 0; level--) {
-        current = this.searchLayer(level, vector, current, this.efConstruction);
-
         // Select M nearest neighbors to connect to
-        const candidates = this.findNearestNeighbors(
-          level,
-          vector,
-          current,
-          this.M
-        );
+        const candidates = this.findNearestNeighbors(level, vector, current, this.M);
         for (const candidate of candidates) {
           this.addConnection(id, candidate.id, level);
-          this.addConnection(candidate.id, id, level);
 
           // Prune connections if too many
           this.pruneConnections(candidate.id, level);
         }
+        current = candidates[0].id;
       }
+    }
+    if (maxLevel > this.maxLevel) {
+      // New entry point, for its level is above all others
+      this.entryPoint = id;
+      this.maxLevel = maxLevel;
     }
 
     // Compress graph if enabled
@@ -394,92 +376,21 @@ export class HNSWIndex {
 
     // Search from top level down to level 1
     for (let level = this.maxLevel; level > 0; level--) {
-      current = this.searchLayer(level, query, current, 1);
+      current = this.searchLayer(level, query, current);
     }
-
-    // Final search at level 0 with ef candidates
-    const candidates = new Map<string, number>();
-    const visited = new Set<string>([current]);
-    const W = new Set<string>([current]);
 
     // Prefetch optimization: load nearby nodes
     if (this.enablePrefetch) {
       this.prefetchNeighbors(current);
     }
 
-    for (const id of W) {
+    // Final search at level 0 with ef candidates
+    const candidates = this.searchBeam(0, query, current, Math.max(this.efSearch, k));
+    const now = Date.now();
+    for (const { id } of candidates) {
       const node = this.nodes.get(id)!;
-      // Update access statistics
       node.accessCount++;
-      node.lastAccess = Date.now();
-
-      // Use appropriate vector for distance calculation
-      const nodeVector = node.isQuantized && node.originalVector
-        ? node.originalVector
-        : node.vector;
-
-      const dist = this.simdDistanceFunc(query, nodeVector);
-      candidates.set(id, dist);
-      this.stats.totalDistanceCalcs++;
-    }
-
-    // Greedy search at level 0
-    while (W.size > 0) {
-      // Find closest in W
-      let closest: string | null = null;
-      let closestDist = Infinity;
-
-      for (const id of W) {
-        const dist = candidates.get(id)!;
-        if (dist < closestDist) {
-          closestDist = dist;
-          closest = id;
-        }
-      }
-
-      if (closest === null) break;
-      W.delete(closest);
-
-      const closestNode = this.nodes.get(closest)!;
-      const neighbors = closestNode.connections.get(0) || new Set();
-
-      for (const neighborId of neighbors) {
-        if (visited.has(neighborId)) continue;
-        visited.add(neighborId);
-
-        const neighborNode = this.nodes.get(neighborId);
-        if (!neighborNode) continue;
-
-        // Update access statistics
-        neighborNode.accessCount++;
-        neighborNode.lastAccess = Date.now();
-
-        // Use appropriate vector for distance calculation
-        const neighborVector = neighborNode.isQuantized && neighborNode.originalVector
-          ? neighborNode.originalVector
-          : neighborNode.vector;
-
-        const dist = this.simdDistanceFunc(query, neighborVector);
-        candidates.set(neighborId, dist);
-        this.stats.totalDistanceCalcs++;
-
-        if (candidates.size > this.efSearch) {
-          // Remove furthest
-          let furthest: string | null = null;
-          let furthestDist = -1;
-          for (const [id, d] of candidates.entries()) {
-            if (d > furthestDist) {
-              furthestDist = d;
-              furthest = id;
-            }
-          }
-          if (furthest) {
-            candidates.delete(furthest);
-          }
-        }
-
-        W.add(neighborId);
-      }
+      node.lastAccess = now;
     }
 
     // Update average search time
@@ -489,10 +400,7 @@ export class HNSWIndex {
       this.stats.totalSearches;
 
     // Sort and return top k
-    const results = Array.from(candidates.entries())
-      .map(([id, distance]) => ({ id, distance }))
-      .sort((a, b) => a.distance - b.distance)
-      .slice(0, k);
+    const results = candidates.slice(0, k);
 
     return results;
   }
@@ -531,7 +439,8 @@ export class HNSWIndex {
         : undefined,
       simdEnabled: this.enableSIMD,
       autoTuneEnabled: this.autoTune,
-      lastAutoTune: this.autoTuneParams
+      // No vectors were counted before the first tuning.
+      lastAutoTune: this.autoTuneParams?.vectorCount
         ? new Date(this.autoTuneParams.lastTune)
         : undefined,
     };
@@ -548,7 +457,7 @@ export class HNSWIndex {
       bytes += node.vector.byteLength;
 
       // Connections (rough estimate)
-      for (const [level, neighbors] of node.connections.entries()) {
+      for (const [, neighbors] of node.connections.entries()) {
         bytes += neighbors.size * 8; // 8 bytes per string reference
         bytes += 8; // Map entry overhead
       }
@@ -678,7 +587,7 @@ export class HNSWIndex {
     if (!node) return;
 
     // Access neighbors to warm up cache
-    for (const [level, neighbors] of node.connections.entries()) {
+    for (const [, neighbors] of node.connections.entries()) {
       for (const neighborId of neighbors) {
         // Just accessing the node is enough to prefetch
         this.nodes.get(neighborId);
@@ -730,7 +639,7 @@ export class HNSWIndex {
     }
 
     const similarity = dotProduct / denominator;
-    return 1 - similarity;
+    return Math.max(0, 1 - similarity); // Rounding can take a similarity past 1
   }
 
   /**
@@ -757,7 +666,7 @@ export class HNSWIndex {
     }
 
     const similarity = dotProduct / denominator;
-    return 1 - similarity;
+    return Math.max(0, 1 - similarity); // Rounding can take a similarity past 1
   }
 
   /**
@@ -767,8 +676,14 @@ export class HNSWIndex {
     const node = this.nodes.get(id);
     if (!node) return false;
 
-    // Remove all connections
+    // Remove all connections, and link the neighbors to each other: the only way from one to
+    // another may have been through this node.
     for (const [level, neighbors] of node.connections.entries()) {
+      const former = [...neighbors].filter(n => n !== id && this.nodes.has(n));
+      for (let i = 1; i < former.length; i++) {
+        this.addConnection(former[i - 1], former[i], level);
+      }
+
       for (const neighborId of neighbors) {
         const neighborNode = this.nodes.get(neighborId);
         if (neighborNode) {
@@ -785,13 +700,14 @@ export class HNSWIndex {
 
     // Update entry point if needed
     if (this.entryPoint === id) {
-      this.entryPoint =
-        this.nodes.size > 0 ? Array.from(this.nodes.keys())[0] : null;
-      if (this.entryPoint === null) {
-        this.maxLevel = -1;
-      } else {
-        const newMaxNode = this.nodes.get(this.entryPoint)!;
-        this.maxLevel = newMaxNode.maxLevel;
+      // The search starts at the top level, so the entry point must be there.
+      this.entryPoint = null;
+      this.maxLevel = -1;
+      for (const [other, { maxLevel }] of this.nodes) {
+        if (maxLevel > this.maxLevel) {
+          this.entryPoint = other;
+          this.maxLevel = maxLevel;
+        }
       }
     }
 
@@ -814,8 +730,7 @@ export class HNSWIndex {
   private searchLayer(
     level: number,
     query: Float32Array,
-    entry: string,
-    ef: number
+    entry: string
   ): string {
     let current = entry;
     const currentNode = this.nodes.get(current)!;
@@ -863,48 +778,68 @@ export class HNSWIndex {
     query: Float32Array,
     entry: string,
     k: number
-  ): Array<{ id: string; distance: number }> {
-    const candidates = new Map<string, number>();
+  ): SearchResult[] {
+    return this.searchBeam(level, query, entry, Math.max(this.efConstruction, k)).slice(0, k);
+  }
+
+  /**
+   * SEARCH-LAYER of the HNSW paper (Malkov and Yashunin, algorithm 2)
+   *
+   * Follows the connections of the nearest node not yet looked at, until none of them can
+   * improve the `ef` nearest nodes found.
+   *
+   * @returns At most `ef` nodes, nearest first
+   */
+  private searchBeam(
+    level: number,
+    query: Float32Array,
+    entry: string,
+    ef: number
+  ): SearchResult[] {
+    const distanceTo = (id: string): number => {
+      const node = this.nodes.get(id)!;
+      this.stats.totalDistanceCalcs++;
+      return this.simdDistanceFunc(
+        query,
+        node.isQuantized && node.originalVector ? node.originalVector : node.vector
+      );
+    };
+
+    const nearest: Array<SearchResult & { expanded: boolean }> = [
+      { id: entry, distance: distanceTo(entry), expanded: false },
+    ];
     const visited = new Set<string>([entry]);
 
-    const entryNode = this.nodes.get(entry)!;
-    const entryVector = entryNode.isQuantized && entryNode.originalVector
-      ? entryNode.originalVector
-      : entryNode.vector;
-    const entryDist = this.simdDistanceFunc(query, entryVector);
-    candidates.set(entry, entryDist);
+    // Whatever comes before `next` has been expanded
+    for (let next = 0; next < nearest.length; ) {
+      if (nearest[next].expanded) {
+        next++;
+        continue;
+      }
+      nearest[next].expanded = true;
 
-    const W = new Set<string>([entry]);
+      const neighbors = this.nodes.get(nearest[next].id)!.connections.get(level) ?? [];
+      for (const id of neighbors) {
+        if (visited.has(id) || !this.nodes.has(id)) continue;
+        visited.add(id);
 
-    while (W.size > 0 && candidates.size < k * 2) {
-      const current = W.values().next().value;
-      if (!current) break;
-      W.delete(current);
+        const distance = distanceTo(id);
+        if (nearest.length >= ef && distance >= nearest[nearest.length - 1].distance) continue;
 
-      const node = this.nodes.get(current)!;
-      const neighbors = node.connections.get(level) || new Set();
-
-      for (const neighborId of neighbors) {
-        if (visited.has(neighborId)) continue;
-        visited.add(neighborId);
-
-        const neighborNode = this.nodes.get(neighborId);
-        if (!neighborNode) continue;
-
-        const neighborVector = neighborNode.isQuantized && neighborNode.originalVector
-          ? neighborNode.originalVector
-          : neighborNode.vector;
-
-        const dist = this.simdDistanceFunc(query, neighborVector);
-        candidates.set(neighborId, dist);
-        W.add(neighborId);
+        let low = 0;
+        let high = nearest.length;
+        while (low < high) {
+          const middle = (low + high) >> 1;
+          if (nearest[middle].distance <= distance) low = middle + 1;
+          else high = middle;
+        }
+        nearest.splice(low, 0, { id, distance, expanded: false });
+        if (nearest.length > ef) nearest.pop();
+        if (low < next) next = low;
       }
     }
 
-    return Array.from(candidates.entries())
-      .map(([id, distance]) => ({ id, distance }))
-      .sort((a, b) => a.distance - b.distance)
-      .slice(0, k);
+    return nearest.map(({ id, distance }) => ({ id, distance }));
   }
 
   /**
@@ -937,9 +872,11 @@ export class HNSWIndex {
     const connections = node.connections.get(level);
     if (!connections) return;
 
-    if (connections.size <= this.M) return;
+    // The bottom level holds every node, and gets twice the connections, as in the paper
+    const limit = level === 0 ? this.M * 2 : this.M;
+    if (connections.size <= limit) return;
 
-    // Keep only M closest connections
+    // Keep only the closest connections
     const nodeVector = node.isQuantized && node.originalVector
       ? node.originalVector
       : node.vector;
@@ -960,9 +897,9 @@ export class HNSWIndex {
 
     connectionDistances.sort((a, b) => a.dist - b.dist);
 
-    // Clear and re-add only M closest
+    // Clear and re-add only the closest
     connections.clear();
-    for (let i = 0; i < Math.min(this.M, connectionDistances.length); i++) {
+    for (let i = 0; i < Math.min(limit, connectionDistances.length); i++) {
       connections.add(connectionDistances[i].id);
     }
   }

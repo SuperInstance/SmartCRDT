@@ -101,7 +101,7 @@ export class PatternLearner {
    * @returns Pattern learning result
    */
   async learnFromLogs(queryLogs: QueryLogEntry[]): Promise<PatternLearningResult> {
-    const startTime = Date.now();
+    const startTime = performance.now();
 
     // Clear previous learning
     this.patternCache.clear();
@@ -109,7 +109,7 @@ export class PatternLearner {
     this.sequentialPatterns = [];
 
     // Step 1: Frequency analysis
-    const frequencyPatterns = await this.analyzeFrequency(queryLogs);
+    await this.analyzeFrequency(queryLogs);
 
     // Step 2: Temporal analysis (if enabled)
     if (this.config.enableTemporalAnalysis) {
@@ -126,7 +126,7 @@ export class PatternLearner {
       await this.clusterPatterns();
     }
 
-    const duration = Date.now() - startTime;
+    const duration = performance.now() - startTime;
 
     // Convert to array and sort by frequency
     const topPatterns = Array.from(this.patternCache.values())
@@ -278,7 +278,7 @@ export class PatternLearner {
     }
 
     // Extract sequences from each session
-    for (const [sessionId, sessionLogs] of sessionMap.entries()) {
+    for (const [, sessionLogs] of sessionMap.entries()) {
       sessionLogs.sort((a, b) => a.timestamp - b.timestamp);
 
       for (let i = 0; i < sessionLogs.length - 1; i++) {

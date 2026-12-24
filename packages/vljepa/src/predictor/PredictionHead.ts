@@ -327,7 +327,7 @@ export class PredictionHead {
     }
 
     // Hidden layers
-    let currentDim = hiddenDim;
+    const currentDim = hiddenDim;
     for (let i = 0; i < numHiddenLayers - 1; i++) {
       this.layers.push(new DenseLayer(currentDim, hiddenDim, true, seed));
       if (useLayerNorm) {

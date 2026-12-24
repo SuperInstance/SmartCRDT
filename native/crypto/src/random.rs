@@ -3,7 +3,7 @@
 //! Cryptographically secure random number generation.
 
 use superinstance_native_core::CoreResult;
-use rand::RngCore;
+use rand::{Rng, RngCore};
 
 /// Generate random bytes
 pub fn secure_random(length: usize) -> CoreResult<Vec<u8>> {

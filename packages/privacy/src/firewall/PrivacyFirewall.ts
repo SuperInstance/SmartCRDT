@@ -454,7 +454,8 @@ export class PrivacyFirewall {
       action: {
         type: "allow",
       },
-      priority: 10,
+      // Above the rules that keep data from the cloud, which say nothing about this machine
+      priority: 110,
       enabled: true,
     },
   ];
@@ -468,9 +469,7 @@ export class PrivacyFirewall {
 
     // Initialize with default rules
     if (this.config.enableDefaultRules) {
-      for (const rule of PrivacyFirewall.DEFAULT_RULES) {
-        this.rules.set(rule.id, rule);
-      }
+      this.addDefaultRules();
     }
 
     // Add custom rules
@@ -528,7 +527,7 @@ export class PrivacyFirewall {
       reason: "No matching rules - default deny",
       confidence: 0.5,
       matchedRules,
-      finalDestination: destination,
+      finalDestination: "local", // Denied means stay local
     };
   }
 
@@ -566,7 +565,7 @@ export class PrivacyFirewall {
       );
     }
 
-    this.rules.set(rule.id, rule);
+    this.rules.set(rule.id, { ...rule });
   }
 
   /**
@@ -666,6 +665,11 @@ export class PrivacyFirewall {
    */
   resetToDefaults(): void {
     this.rules.clear();
+    this.addDefaultRules();
+  }
+
+  /** Copies, as enableRule and others change them: one firewall must not change the rest. */
+  private addDefaultRules(): void {
     for (const rule of PrivacyFirewall.DEFAULT_RULES) {
       this.rules.set(rule.id, { ...rule });
     }
@@ -701,13 +705,14 @@ export class PrivacyFirewall {
       case "destination":
         return destination === condition.value;
 
-      case "constraint":
+      case "constraint": {
         // Check if constraint key exists and matches value
         if (!constraints) {
           return false;
         }
         const constraintValue = constraints[condition.key];
         return constraintValue === condition.value;
+      }
 
       default:
         return false;

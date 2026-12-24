@@ -11,12 +11,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Native module compilation for performance-critical operations (Rust FFI)
 - Real embedding service integration with OpenAI and Ollama adapters
 - Comprehensive test suite for all packages
+- Python: `ORMap.get_all` to see concurrent values, and `to_dict`/`from_dict` on `ORMap` and `GSet`
+- Python: guide in `docs/python-crdts.md` and a runnable partition example in `examples/python/partition.py`
 
 ### Changed
 - Improved module resolution across all packages
 - Enhanced TypeScript configuration for better type checking
 
 ### Fixed
+- **Python `ORMap` replicas could disagree for good.** After concurrent `put`s to one key, `get` returned whichever value
+  had been merged last, so two replicas holding the same data read different values. The winner is now the same everywhere.
+- **Python `LWWRegister`** did not converge when timestamp and node id were both equal. The value now breaks the tie.
 - Ongoing fixes for P0 TODO items
 - Improved error handling in core components
 

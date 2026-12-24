@@ -135,70 +135,70 @@ describe("OllamaAdapterError", () => {
 
   describe("fromAxiosError", () => {
     it("should map ECONNREFUSED to connectionRefused", () => {
-      const axiosError = {
+      const httpError = {
         code: "ECONNREFUSED",
         config: { baseURL: "http://localhost:11434" },
       };
       const error = OllamaAdapterError.fromAxiosError(
         "Ollama",
         "generate",
-        axiosError as any
+        httpError as any
       );
 
       expect(error.isConnectionRefused()).toBe(true);
     });
 
     it("should map ETIMEDOUT to timeout", () => {
-      const axiosError = {
+      const httpError = {
         code: "ETIMEDOUT",
         config: { timeout: 30000 },
       };
       const error = OllamaAdapterError.fromAxiosError(
         "Ollama",
         "generate",
-        axiosError as any
+        httpError as any
       );
 
       expect(error.isTimeout()).toBe(true);
     });
 
     it("should map 404 to modelNotFound", () => {
-      const axiosError = {
+      const httpError = {
         response: { status: 404 },
         config: { data: { model: "llama2" } },
       };
       const error = OllamaAdapterError.fromAxiosError(
         "Ollama",
         "generate",
-        axiosError as any
+        httpError as any
       );
 
       expect(error.isModelNotFound()).toBe(true);
     });
 
     it("should map 500 to internalError", () => {
-      const axiosError = {
+      const httpError = {
         response: { status: 500 },
         message: "Internal error",
       };
       const error = OllamaAdapterError.fromAxiosError(
         "Ollama",
         "generate",
-        axiosError as any
+        httpError as any
       );
 
       expect(error.code).toBe(OllamaErrorCode.INTERNAL_ERROR);
     });
 
     it("should map 4xx to invalidRequest", () => {
-      const axiosError = {
+      const httpError = {
         response: { status: 400 },
         message: "Bad request",
       };
       const error = OllamaAdapterError.fromAxiosError(
         "Ollama",
         "generate",
-        axiosError as any
+        httpError as any
       );
 
       expect(error.code).toBe(OllamaErrorCode.INVALID_REQUEST);

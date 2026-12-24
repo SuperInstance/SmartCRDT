@@ -8,7 +8,7 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { CapabilityDiscoveryService } from "../CapabilityDiscoveryService.js";
 import { OllamaAdapter } from "../../adapters/OllamaAdapter.js";
-import axios from "axios";
+import http from "../../http.js";
 
 const OLLAMA_TEST_ENABLED = process.env.OLLAMA_TEST === "true";
 const OLLAMA_BASE_URL = process.env.OLLAMA_BASE_URL || "http://localhost:11434";
@@ -21,7 +21,7 @@ describe.runIf(OLLAMA_TEST_ENABLED)("CapabilityDiscoveryService Integration", ()
   beforeAll(async () => {
     // Check if Ollama is running
     try {
-      const response = await axios.get(`${OLLAMA_BASE_URL}/api/tags`);
+      const response = await http.get(`${OLLAMA_BASE_URL}/api/tags`);
       availableModels = response.data.models?.map((m: { name: string }) => m.name) || [];
 
       if (availableModels.length === 0) {

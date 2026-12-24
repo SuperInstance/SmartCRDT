@@ -22,6 +22,12 @@ class ORMap(Generic[K, V]):
     values that have been observed, so concurrent add-remove pairs resolve
     in favor of the add (add-wins semantics).
 
+    Values put concurrently on different replicas are all kept. Every replica
+    reads the same one of them, the one with the highest dot (so the highest
+    node id), whatever order the merges happened in. ``get_all`` returns the
+    rest, for a caller that would rather settle a conflict itself; a later
+    ``put`` replaces them all.
+
     Example:
         >>> m1 = ORMap()
         >>> m2 = ORMap()
@@ -42,11 +48,10 @@ class ORMap(Generic[K, V]):
     def put(self, key: K, value: V, node: str) -> None:
         """Insert or update *key* with *value* on behalf of *node*."""
         dot = f"{node}:{uuid.uuid4()}"
-        # Remove existing visible entries (record them as tombstoned)
-        if key in self._entries:
-            for existing_dot, _ in self._entries[key]:
-                self._tombstones.setdefault(key, set()).add(existing_dot)
-        self._entries.setdefault(key, []).append((dot, value))
+        # Replace the visible entries (record them as tombstoned)
+        for existing_dot, _ in self._entries.get(key, []):
+            self._tombstones.setdefault(key, set()).add(existing_dot)
+        self._entries[key] = [(dot, value)]
 
     def remove(self, key: K) -> None:
         """Remove *key* by tombstoning all observed dots for it."""
@@ -61,8 +66,19 @@ class ORMap(Generic[K, V]):
         """Get the value for *key*, or None if absent / removed."""
         if key not in self._entries or not self._entries[key]:
             return None
-        # Return the value of the latest visible entry
-        return self._entries[key][-1][1]
+        return self._winner(key)
+
+    def get_all(self, key: K) -> List[V]:
+        """Every value *key* holds, the one ``get`` returns first.
+
+        More than one means replicas wrote concurrently.
+        """
+        entries = sorted(self._entries.get(key, []), key=lambda e: e[0], reverse=True)
+        return [value for _, value in entries]
+
+    def _winner(self, key: K) -> V:
+        # By dot, not by position: position depends on the order of merges.
+        return max(self._entries[key], key=lambda e: e[0])[1]
 
     def keys(self) -> Set[K]:
         """Active keys."""
@@ -73,7 +89,7 @@ class ORMap(Generic[K, V]):
         result: List[Tuple[K, V]] = []
         for key, entries in self._entries.items():
             if entries:
-                result.append((key, entries[-1][1]))
+                result.append((key, self._winner(key)))
         return result
 
     @property
@@ -113,6 +129,22 @@ class ORMap(Generic[K, V]):
         result = copy.deepcopy(self)
         result.merge(other)
         return result
+
+    # -- serialization -----------------------------------------------------
+
+    def to_dict(self) -> Dict[str, Any]:
+        """Plain data for JSON. Keys and values must themselves be JSON types."""
+        return {
+            "entries": [[k, [[d, v] for d, v in e]] for k, e in self._entries.items()],
+            "tombstones": [[k, sorted(dots)] for k, dots in self._tombstones.items()],
+        }
+
+    @classmethod
+    def from_dict(cls, data: Dict[str, Any]) -> ORMap:
+        return cls(
+            _entries={k: [(d, v) for d, v in e] for k, e in data["entries"]},
+            _tombstones={k: set(dots) for k, dots in data["tombstones"]},
+        )
 
     # -- dunder ------------------------------------------------------------
 

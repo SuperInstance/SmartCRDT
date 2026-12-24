@@ -191,7 +191,7 @@ describe('ObjectPermanence', () => {
   describe('Velocity Estimation', () => {
     it('should estimate velocity from trajectory', () => {
       // Add multiple positions
-      let timestamp = Date.now();
+      const timestamp = Date.now();
       for (let i = 0; i < 5; i++) {
         const snapshot = createSnapshot({ x: i, y: 0, z: 0 });
         snapshot.timestamp = timestamp + i * 100;
@@ -311,7 +311,7 @@ describe('ObjectPermanence', () => {
 
   describe('Trajectory Update', () => {
     it('should update trajectory on each observation', () => {
-      let timestamp = Date.now();
+      const timestamp = Date.now();
       for (let i = 0; i < 3; i++) {
         const snapshot = createSnapshot({ x: i, y: 0, z: 0 });
         snapshot.timestamp = timestamp + i * 100;
@@ -323,7 +323,7 @@ describe('ObjectPermanence', () => {
     });
 
     it('should limit trajectory history', () => {
-      let timestamp = Date.now();
+      const timestamp = Date.now();
 
       // Add 150 positions (more than max of 100)
       for (let i = 0; i < 150; i++) {

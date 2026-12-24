@@ -8,28 +8,10 @@
  * - General ZKP patterns
  */
 
-import {
-  ZKPSystem,
-  ProofGenerator,
-  ProofVerifier,
-} from "./index.js";
-import {
-  RouterProofGenerator,
-  RouterProofVerifier,
-  generateRoutingProof,
-  createRoutingProof,
-} from "./RouterZKP.js";
-import {
-  RangeProof,
-  proveAgeRange,
-  proveScoreRange,
-} from "./RangeProof.js";
-import {
-  SetMembershipProof,
-  proveEmailOnAllowlist,
-  proveCredentialValid,
-  proveUserInGroup,
-} from "./SetMembershipProof.js";
+import { ProofGenerator, ProofVerifier } from "./index.js";
+import { RouterProofGenerator, RouterProofVerifier, createRoutingProof } from "./RouterZKP.js";
+import { proveAgeRange, proveScoreRange } from "./RangeProof.js";
+import { proveEmailOnAllowlist, proveCredentialValid, proveUserInGroup } from "./SetMembershipProof.js";
 
 // ============================================================================
 // EXAMPLE 1: ROUTING DECISION PROOFS
@@ -126,9 +108,6 @@ export async function example2_ageVerification() {
   console.log(`  Proof type: ${proof.type}`);
   console.log(`  Range: [${proof.statement.publicInputs.min}, ${proof.statement.publicInputs.max}]`);
   console.log(`  Value commitment: ${proof.proofData.valueCommitment.value.substring(0, 16)}...`);
-
-  // Verifier can check the proof
-  const rangeProof = new RangeProof();
   const verifier = new (await import("./RangeProof.js")).RangeProofVerifier();
   const result = await verifier.verify(proof);
 
@@ -457,7 +436,6 @@ export async function example10_integratedWorkflow() {
   const complexity = 0.92; // High complexity
   const route: "local" | "cloud" = "cloud";
   const threshold = 0.6;
-  const confidence = 0.88;
 
   console.log("User query:", userQuery);
   console.log(`Complexity: ${complexity.toFixed(2)} → Route: ${route}`);

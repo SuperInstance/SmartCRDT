@@ -813,7 +813,7 @@ export class SyncProtocol {
    */
   private async handleSyncResponse(response: SyncResponse): Promise<void> {
     // Decompress if needed
-    let operations = response.operations;
+    const operations = response.operations;
 
     if (response.compression && response.compression !== CompressionType.NONE) {
       // Operations would be decompressed here
@@ -888,7 +888,7 @@ export class SyncProtocol {
    */
   private async handleSnapshot(message: SnapshotMessage): Promise<void> {
     // Decompress if needed
-    let snapshot = message.snapshot;
+    const snapshot = message.snapshot;
 
     if (message.compression && message.compression !== CompressionType.NONE) {
       // Decompress snapshot
