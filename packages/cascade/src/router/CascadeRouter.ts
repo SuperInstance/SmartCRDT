@@ -207,7 +207,6 @@
 import type {
   RouteDecision,
   RouterConfig,
-  SystemState,
   QueryContext,
   RouteFeedback,
   RefinedQuery,
@@ -222,17 +221,8 @@ import {
 } from "../psychology/MotivationEncoder.js";
 import { QueryRefiner } from "../refiner/QueryRefiner.js";
 import { CostAwareRouter } from "./CostAwareRouter.js";
-import {
-  SemanticCache,
-  type CacheHit,
-  type CacheMiss,
-} from "../refiner/SemanticCache.js";
-import {
-  ShadowLogger,
-  createShadowLogger,
-  type ShadowLoggerConfig,
-  type ShadowLogEntry,
-} from "../shadow/index.js";
+import { SemanticCache, type CacheHit } from "../refiner/SemanticCache.js";
+import { ShadowLogger, createShadowLogger, type ShadowLogEntry } from "../shadow/index.js";
 import {
   OllamaHealthChecker,
   createOllamaHealthChecker,
@@ -242,13 +232,7 @@ import {
   FallbackManager,
   createFallbackManager,
 } from "./FallbackManager.js";
-import type {
-  FallbackStrategy,
-  FallbackResult,
-  RouteDecisionWithFallback,
-  FallbackTrigger,
-  FallbackManagerConfig,
-} from "@lsi/protocol";
+import type { RouteDecisionWithFallback } from "@lsi/protocol";
 
 /**
  * CascadeRouter - Main router with emotional intelligence
@@ -457,8 +441,6 @@ export class CascadeRouter {
       return this.route(query, context);
     }
 
-    const timestamp = context?.timestamp || Date.now();
-
     // Stage 0: Refine query (static + semantic analysis)
     let refinedQuery: RefinedQuery | null = null;
     if (this.enableRefiner) {
@@ -549,8 +531,8 @@ export class CascadeRouter {
    */
   private calculateBaseRoute(
     complexity: ReturnType<ComplexityScorer["score"]>,
-    query: string,
-    context?: QueryContext
+    _query: string,
+    _context?: QueryContext
   ): RouteDecision {
     const threshold = this.config.complexityThreshold ?? 0.6;
 
@@ -856,8 +838,6 @@ export class CascadeRouter {
         },
       };
     }
-
-    const timestamp = context?.timestamp || Date.now();
 
     // Stage 0: Refine query (static + semantic analysis)
     let refinedQuery: RefinedQuery | null = null;

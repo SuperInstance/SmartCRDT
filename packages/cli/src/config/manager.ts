@@ -307,7 +307,7 @@ export class ConfigManager {
       }
 
       return totalSize;
-    } catch (error) {
+    } catch  {
       return 0;
     }
   }

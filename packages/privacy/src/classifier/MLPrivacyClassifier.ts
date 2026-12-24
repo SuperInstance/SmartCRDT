@@ -257,7 +257,7 @@ export class FeatureExtractor {
     }
 
     // Phone pattern
-    if (/^[\d\s\-\+\(\)]+$/.test(text) && /\d{3}/.test(text)) {
+    if (/^[\d\s\-+()]+$/.test(text) && /\d{3}/.test(text)) {
       patterns.set('phone_like', 1);
     }
 
@@ -267,12 +267,12 @@ export class FeatureExtractor {
     }
 
     // Credit card pattern
-    if (/^\d{4}[\s\-]?\d{4}[\s\-]?\d{4}[\s\-]?\d{4}$/.test(text)) {
+    if (/^\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}$/.test(text)) {
       patterns.set('cc_pattern', 1);
     }
 
     // Date pattern
-    if (/^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}$/.test(text)) {
+    if (/^\d{1,2}[/-]\d{1,2}[/-]\d{2,4}$/.test(text)) {
       patterns.set('date_pattern', 1);
     }
 
@@ -285,7 +285,7 @@ export class FeatureExtractor {
   private extractStatistics(text: string): FeatureVector['stats'] {
     const digits = (text.match(/\d/g) || []).length;
     const upper = (text.match(/[A-Z]/g) || []).length;
-    const special = (text.match(/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/g) || []).length;
+    const special = (text.match(/[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/g) || []).length;
 
     return {
       length: text.length,
@@ -534,7 +534,6 @@ export class LightweightPIIModel {
       for (const sample of samples) {
         // Extract features from sample
         const extractor = new FeatureExtractor();
-        const features = extractor.extractDocumentFeatures(sample.text);
 
         for (const label of sample.labels) {
           const spanFeatures = extractor.extractFeatures(
@@ -587,10 +586,6 @@ export class LightweightPIIModel {
     targetIdx: number,
     learningRate: number
   ): void {
-    // Simplified gradient computation
-    // In production, use proper backpropagation with automatic differentiation
-
-    const input = this.featuresToVector(features);
 
     // Output gradient
     const outputGrad = probabilities.map((p, i) => p - (i === targetIdx ? 1 : 0));

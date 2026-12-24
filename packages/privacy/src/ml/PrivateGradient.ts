@@ -283,7 +283,7 @@ export class PrivateGradient {
     // Compute total privacy cost (sum of per-parameter costs)
     const privacy_cost: PrivacyCost = {
       epsilon: sensitivities.reduce(
-        (sum, s) => sum + 1 / this.config.noise_multiplier,
+        (sum, _s) => sum + 1 / this.config.noise_multiplier,
         0
       ),
       delta: this.dp.get_delta() / 1000,

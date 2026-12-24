@@ -705,13 +705,14 @@ export class PrivacyFirewall {
       case "destination":
         return destination === condition.value;
 
-      case "constraint":
+      case "constraint": {
         // Check if constraint key exists and matches value
         if (!constraints) {
           return false;
         }
         const constraintValue = constraints[condition.key];
         return constraintValue === condition.value;
+      }
 
       default:
         return false;

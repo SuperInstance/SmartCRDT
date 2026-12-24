@@ -144,7 +144,7 @@ function formatTable(components: any[], verbose?: boolean, installedOnly?: boole
 /**
  * Format as JSON
  */
-function formatJson(components: any[]): void {
+function formatJson(components: unknown[]): void {
   console.log(JSON.stringify(components, null, 2));
 }
 
@@ -213,7 +213,7 @@ export async function listInstalledCommand(options: ListOptions = {}): Promise<v
 /**
  * List available updates
  */
-export async function listUpdatesCommand(options: ListOptions = {}): Promise<void> {
+export async function listUpdatesCommand(_options: ListOptions = {}): Promise<void> {
   const configManager = new ConfigManager();
   const config = await configManager.load();
 

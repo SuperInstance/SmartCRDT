@@ -30,16 +30,6 @@ import chalk from 'chalk';
 import { getGlobalRegistry } from '@lsi/registry';
 import { ConfigManager } from '@lsi/config';
 import { ComponentManager } from '@lsi/manager';
-import { DependencyResolver } from '@lsi/resolver';
-
-// ============================================================================
-// TYPES
-// ============================================================================
-
-interface CliOptions {
-  debug?: boolean;
-  quiet?: boolean;
-}
 
 interface ComponentOptions {
   version?: string;
@@ -61,7 +51,7 @@ class CliError extends Error {
   constructor(
     message: string,
     public code?: string,
-    public details?: any
+    public details?: unknown
   ) {
     super(message);
     this.name = 'CliError';
@@ -464,7 +454,7 @@ async function installApp(
 async function runApp(
   appName: string,
   args: string[],
-  options: {
+  _options: {
     debug?: boolean;
   }
 ): Promise<void> {
@@ -571,13 +561,13 @@ async function getConfig(key: string, options: ConfigOptions): Promise<void> {
 /**
  * Set config value
  */
-async function setConfig(key: string, value: string, options: ConfigOptions): Promise<void> {
+async function setConfig(key: string, value: string, _options: ConfigOptions): Promise<void> {
   try {
     const configManager = new ConfigManager();
     await configManager.load();
 
     // Try to parse as JSON, fallback to string
-    let parsedValue: any;
+    let parsedValue: unknown;
     try {
       parsedValue = JSON.parse(value);
     } catch {
@@ -765,7 +755,7 @@ function createProgram(): Command {
     .command('run <app>')
     .description('Run installed app')
     .argument('[args...]', 'Arguments to pass to app')
-    .action(async (app, args, options) => {
+    .action(async (app, args, _options) => {
       try {
         await runApp(app, args, { debug: program.opts().debug });
       } catch (error) {

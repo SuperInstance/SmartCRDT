@@ -285,7 +285,7 @@ export class CohereAdapter {
                   onChunk(parsed.text, false);
                 }
               }
-            } catch (e) {
+            } catch  {
               // Ignore parse errors for non-JSON lines
             }
           }
@@ -535,7 +535,7 @@ export class CohereAdapter {
    */
   getConfig(): Omit<CohereAdapterConfig, "apiKey"> & { apiKey: string };
   getConfig(): CohereAdapterConfig;
-  getConfig(): any {
+  getConfig(): unknown {
     return {
       ...this.config,
       apiKey: this.config.apiKey ? "***REDACTED***" : "",

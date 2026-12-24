@@ -50,10 +50,13 @@
 import type { ConfigValidator } from "../config/ConfigBuilder.js";
 
 // Simple EventEmitter implementation for portability
-class EventEmitter {
-  private events: Map<string | symbol, Set<Function>> = new Map();
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- each event has arguments of its own
+type Listener = (...args: any[]) => void;
 
-  on(event: string | symbol, listener: Function): this {
+class EventEmitter {
+  private events: Map<string | symbol, Set<Listener>> = new Map();
+
+  on(event: string | symbol, listener: Listener): this {
     if (!this.events.has(event)) {
       this.events.set(event, new Set());
     }
@@ -61,7 +64,7 @@ class EventEmitter {
     return this;
   }
 
-  off(event: string | symbol, listener: Function): this {
+  off(event: string | symbol, listener: Listener): this {
     const listeners = this.events.get(event);
     if (listeners) {
       listeners.delete(listener);
@@ -69,7 +72,7 @@ class EventEmitter {
     return this;
   }
 
-  once(event: string | symbol, listener: Function): this {
+  once(event: string | symbol, listener: Listener): this {
     const onceWrapper = (...args: unknown[]) => {
       this.off(event, onceWrapper);
       listener(...args);
@@ -452,7 +455,7 @@ export abstract class BaseManager<
 /**
  * Convenience function to create a manager instance
  */
-export function createManager<T extends BaseManager<any, any, any>>(
+export function createManager<T extends BaseManager<Record<string, unknown>, any, Record<string, unknown>>>(
   ManagerClass: new (...args: unknown[]) => T,
   ...args: unknown[]
 ): T {

@@ -13,7 +13,7 @@ export interface ValidationResult {
   /** Error message if validation failed */
   error?: string;
   /** Parsed value (if applicable) */
-  parsedValue?: any;
+  parsedValue?: unknown;
 }
 
 /**
@@ -53,7 +53,7 @@ export function validateConfig(key: string, value: string): ValidationResult {
   switch (key) {
     case "cache.enabled":
     case "privacy.enabled":
-    case "logging.shadowEnabled":
+    case "logging.shadowEnabled": {
       const boolVal = value.toLowerCase();
       if (boolVal === "true" || boolVal === "1") {
         return { valid: true, parsedValue: true };
@@ -64,8 +64,9 @@ export function validateConfig(key: string, value: string): ValidationResult {
         valid: false,
         error: `Invalid value for ${key}. Must be true or false`,
       };
+    }
 
-    case "privacy.epsilon":
+    case "privacy.epsilon": {
       const epsilon = parseFloat(value);
       if (isNaN(epsilon)) {
         return { valid: false, error: "Epsilon must be a number" };
@@ -77,8 +78,9 @@ export function validateConfig(key: string, value: string): ValidationResult {
         };
       }
       return { valid: true, parsedValue: epsilon };
+    }
 
-    case "router.complexityThreshold":
+    case "router.complexityThreshold": {
       const threshold = parseFloat(value);
       if (isNaN(threshold)) {
         return { valid: false, error: "Threshold must be a number" };
@@ -90,8 +92,9 @@ export function validateConfig(key: string, value: string): ValidationResult {
         };
       }
       return { valid: true, parsedValue: threshold };
+    }
 
-    case "cache.maxSize":
+    case "cache.maxSize": {
       const size = parseInt(value, 10);
       if (isNaN(size) || size < 0) {
         return {
@@ -100,8 +103,9 @@ export function validateConfig(key: string, value: string): ValidationResult {
         };
       }
       return { valid: true, parsedValue: size };
+    }
 
-    case "cache.ttl":
+    case "cache.ttl": {
       const ttl = parseInt(value, 10);
       if (isNaN(ttl) || ttl < 0) {
         return {
@@ -110,6 +114,7 @@ export function validateConfig(key: string, value: string): ValidationResult {
         };
       }
       return { valid: true, parsedValue: ttl };
+    }
 
     default:
       // Unknown config key, pass through as string

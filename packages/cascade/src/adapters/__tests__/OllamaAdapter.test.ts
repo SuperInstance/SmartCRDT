@@ -207,6 +207,7 @@ describe("OllamaAdapter", () => {
 
       // Use promise with timers to simulate retry delays
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
 
       // Advance timers for retries
       await vi.runAllTimersAsync();
@@ -229,6 +230,7 @@ describe("OllamaAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       await expect(promise).rejects.toThrow();
@@ -250,6 +252,7 @@ describe("OllamaAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       // Should retry 3 times then throw
@@ -272,6 +275,7 @@ describe("OllamaAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       // Should retry 3 times then throw

@@ -334,7 +334,7 @@ async function exportLogs(pattern?: string, includeMetadata?: boolean): Promise<
             response: logEntry.response,
             component: logEntry.component,
           });
-        } catch (parseError) {
+        } catch  {
           // Skip malformed log entries
         }
       }

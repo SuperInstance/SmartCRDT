@@ -17,12 +17,7 @@
 import type { CartridgeManifest } from "@lsi/protocol";
 import type { VMError } from "./SecureVM.js";
 import { WASMSandboxEnhanced } from "./WASMSandboxEnhanced.js";
-import {
-  CartridgeVMBridge,
-  SandboxedCartridge,
-  ResourceQuota,
-  CartridgeResult,
-} from "./CartridgeVMBridge.js";
+import { CartridgeVMBridge, SandboxedCartridge, ResourceQuota } from "./CartridgeVMBridge.js";
 import { VMErrorCode } from "./SecureVM.js";
 
 /**
@@ -267,7 +262,7 @@ export class SandboxedCartridgeExecutor {
   async load(
     manifest: CartridgeManifest,
     wasmModule: ArrayBuffer,
-    signature?: string
+    _signature?: string
   ): Promise<string> {
     const cartridgeId = `${manifest.id}@${manifest.version}`;
 
@@ -626,7 +621,6 @@ export class SandboxedCartridgeExecutor {
     } catch {
       // Pause/resume failed, try reload
       try {
-        const manifest = state.manifest;
         // Note: We would need the original wasmModule here
         // For now, mark as error
         state.state = "error";

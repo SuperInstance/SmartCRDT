@@ -6,7 +6,6 @@
 
 import { Command } from 'commander';
 import fs from 'fs/promises';
-import path from 'path';
 import { execSync } from 'child_process';
 import semver from 'semver';
 
@@ -403,8 +402,8 @@ function generateJSONChangelog(
  */
 async function appendToExistingChangelog(
   outputPath: string,
-  fromRef: string,
-  toRef: string
+  _fromRef: string,
+  _toRef: string
 ): Promise<void> {
   try {
     const existingContent = await fs.readFile(outputPath, 'utf-8');
@@ -427,7 +426,7 @@ async function appendToExistingChangelog(
 
     console.log('✓ Appended to existing changelog');
 
-  } catch (error) {
+  } catch  {
     console.log('⚠ Could not append to existing changelog (file might not exist)');
   }
 }

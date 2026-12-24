@@ -135,7 +135,6 @@ export class StatsTracker<T extends Record<string, number>> {
    * Set a stat value
    */
   set<K extends keyof T>(key: K, value: T[K]): void {
-    const oldValue = this.stats[key];
     this.stats[key] = value;
 
     // Update metadata

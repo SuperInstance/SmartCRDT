@@ -7,10 +7,7 @@
 
 import { ComponentRegistry } from '@lsi/registry';
 import { ConfigManager } from '@lsi/config';
-import {
-  createComponentNotFoundError,
-  createComponentNotInstalledError,
-} from '../utils/errors.js';
+import { createComponentNotFoundError } from '../utils/errors.js';
 import chalk from 'chalk';
 import { formatBytes } from '../utils/progress.js';
 
@@ -282,7 +279,7 @@ function formatStability(stability: string): string {
 /**
  * Format as JSON
  */
-function formatJson(info: any, manifest: any, installed: any): void {
+function formatJson(info: unknown, manifest: unknown, installed: unknown): void {
   const output = {
     info,
     manifest,
@@ -367,7 +364,7 @@ export async function infoVerifyCommand(
 
     console.log('');
 
-  } catch (error) {
+  } catch  {
     throw createComponentNotFoundError(
       componentName,
       (await registry.list()).map(c => c.name)

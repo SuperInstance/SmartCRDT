@@ -17,11 +17,8 @@ import type {
   ZKPProofType,
   Commitment,
 } from "./types.js";
-import {
-  AGGREGATION_CONSTANTS,
-  ZKP_ERROR_CODES,
-} from "./constants.js";
-import { hashToField, generateProofId, generateStatementId } from "./utils.js";
+import { AGGREGATION_CONSTANTS } from "./constants.js";
+import { hashToField, generateProofId } from "./utils.js";
 
 // ============================================================================
 // AGGREGATION TYPES
@@ -503,7 +500,6 @@ export class AggregatedProofVerifier {
     allProofsValid: boolean;
     reason?: string;
   }> {
-    const startTime = performance.now();
 
     try {
       // Verify aggregated proof structure

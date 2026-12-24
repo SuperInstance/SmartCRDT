@@ -6,23 +6,15 @@
  */
 
 import type {
-  SecureVM,
-  ResourceLimits,
-  ResourceUsage,
   ExecutionRequest,
   ExecutionResult,
-  VMState,
   VMSnapshot,
   VMMessage,
   VerificationResult,
   VMErrorCode,
 } from "./SecureVM.js";
-import { WASMSandbox, WASMConfig, ConsoleOutput } from "./WASMSandbox.js";
-import {
-  DEFAULT_RESOURCE_LIMITS,
-  createVMError,
-  canExecute,
-} from "./SecureVM.js";
+import { WASMSandbox, WASMConfig } from "./WASMSandbox.js";
+import { createVMError } from "./SecureVM.js";
 import { CodeSigner, Signature } from "./CodeSigner.js";
 
 /**
@@ -434,7 +426,7 @@ export class WASMSandboxEnhanced extends WASMSandbox {
 
     try {
       // Get WASM memory buffer
-      const wasmMemory = (this as any).wasmMemory as
+      const wasmMemory = (this as Record<string, unknown>).wasmMemory as
         | WebAssembly.Memory
         | undefined;
       if (!wasmMemory) {
@@ -488,7 +480,7 @@ export class WASMSandboxEnhanced extends WASMSandbox {
     }
 
     // Check for unexpected exports (potential escape)
-    const instance = (this as any).wasmInstance as
+    const instance = (this as Record<string, unknown>).wasmInstance as
       | WebAssembly.Instance
       | undefined;
     if (instance) {

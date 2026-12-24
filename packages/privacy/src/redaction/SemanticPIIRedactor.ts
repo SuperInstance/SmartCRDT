@@ -190,12 +190,12 @@ export class SemanticPIIRedactor {
 
     // API keys: API_KEY: abc123def456
     [PIIType.API_KEY]: [
-      /\b(api[_-]?key|apikey|api[_-]secret|access[_-]?token)\s*[:=]?\s*[a-zA-Z0-9_\-]{20,64}\b/gi,
+      /\b(api[_-]?key|apikey|api[_-]secret|access[_-]?token)\s*[:=]?\s*[a-zA-Z0-9_-]{20,64}\b/gi,
     ],
 
     // URLs: https://api.example.com
     [PIIType.URL]: [
-      /\b(?:https?:\/\/)?[\w\-]+(\.[\w\-]+)+[\w\-\.,@?^=%&:/~\+#]*[\w\-\@?^=%&/~\+#]?\b/gi,
+      /\b(?:https?:\/\/)?[\w-]+(\.[\w-]+)+[\w\-.,@?^=%&:/~+#]*[\w\-@?^=%&/~+#]?\b/gi,
     ],
 
     // Custom patterns: User-defined regex patterns
@@ -402,7 +402,7 @@ export class SemanticPIIRedactor {
   private calculateConfidence(
     type: PIIType,
     text: string,
-    match: RegExpExecArray
+    _match: RegExpExecArray
   ): number {
     // Default confidence
     let confidence = 0.85;
@@ -487,7 +487,7 @@ export class SemanticPIIRedactor {
     const value = instance.value;
 
     switch (instance.type) {
-      case PIIType.EMAIL:
+      case PIIType.EMAIL: {
         // j***@example.com
         const emailParts = value.split("@");
         if (emailParts.length === 2) {
@@ -498,8 +498,9 @@ export class SemanticPIIRedactor {
           return `${maskedLocal}@${domain}`;
         }
         return value.charAt(0) + "*".repeat(value.length - 1);
+      }
 
-      case PIIType.PHONE:
+      case PIIType.PHONE: {
         // Mask all digits except last 4
         const phoneDigits = value.replace(/\D/g, "");
         if (phoneDigits.length >= 7) {
@@ -514,30 +515,34 @@ export class SemanticPIIRedactor {
         }
         // Simple fallback: mask all but last 4 digits
         return value.replace(/\d(?=.*\d{4})/g, "*");
+      }
 
-      case PIIType.CREDIT_CARD:
+      case PIIType.CREDIT_CARD: {
         // 4111-****-****-1111
         const groups = value.replace(/\D/g, "").match(/.{1,4}/g) || [];
         if (groups.length === 4) {
           return `${groups[0]}-****-****-${groups[3]}`;
         }
         return value.replace(/\d(?=.{4})/g, "*");
+      }
 
-      case PIIType.SSN:
+      case PIIType.SSN: {
         // ***-**-6789
         const ssnParts = value.replace(/\D/g, "");
         if (ssnParts.length === 9) {
           return `***-**-${ssnParts.substring(5)}`;
         }
         return "*".repeat(value.length);
+      }
 
-      case PIIType.IP_ADDRESS:
+      case PIIType.IP_ADDRESS: {
         // 192.***.*.1
         const octets = value.split(".");
         if (octets.length === 4) {
           return `${octets[0]}.***.*.${octets[3]}`;
         }
         return value;
+      }
 
       default:
         // Generic: first 2 chars + asterisks

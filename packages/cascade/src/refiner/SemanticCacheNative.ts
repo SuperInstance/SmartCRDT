@@ -14,6 +14,7 @@
  * @module SemanticCacheNative
  */
 
+import { createRequire } from "node:module";
 import type {
   SemanticCacheEntry,
   RefinedQuery,
@@ -81,7 +82,7 @@ let nativeLoadError: Error | null = null;
 try {
   // Try to load the native module
   // This will be available after: npm run build:native:release
-  const nativeModule = require("../../../../native/ffi/index.js");
+  const nativeModule = createRequire(import.meta.url)("../../../../native/ffi/index.js");
   nativeCache = new nativeModule.NativeSemanticCache({
     max_size: 1000,
     similarity_threshold: 0.85,

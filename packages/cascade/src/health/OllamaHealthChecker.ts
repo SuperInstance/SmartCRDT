@@ -314,7 +314,7 @@ export class OllamaHealthChecker {
       );
 
       return { available: defaultModelAvailable, models };
-    } catch (error) {
+    } catch  {
       return { available: false, models: [] };
     }
   }
@@ -344,7 +344,7 @@ export class OllamaHealthChecker {
         responseTime: Date.now() - startTime,
         modelLoaded: true,
       };
-    } catch (error) {
+    } catch  {
       // Model not loaded is OK, just means first request will be slower
       return {
         responseTime: Date.now() - startTime,
@@ -378,7 +378,7 @@ export class OllamaHealthChecker {
       }
 
       return null;
-    } catch (error) {
+    } catch  {
       // Stats endpoint may not be available, that's OK
       return null;
     }

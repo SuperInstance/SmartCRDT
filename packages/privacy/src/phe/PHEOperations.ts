@@ -26,13 +26,7 @@
  */
 
 import { modPow, modulo } from "./modular.js";
-import {
-  PHE,
-  EncryptedEmbedding,
-  PaillierPublicKey,
-  PaillierPrivateKey,
-  DEFAULT_PRECISION,
-} from "../phe.js";
+import { PHE, EncryptedEmbedding, PaillierPrivateKey } from "../phe.js";
 
 /**
  * Operation result metadata
@@ -327,7 +321,6 @@ export class PHEOperations {
     config?: BatchConfig
   ): Promise<OperationResult<EncryptedEmbedding>> {
     const startTime = Date.now();
-    const batchSize = config?.batchSize ?? 100;
 
     try {
       if (embeddings.length === 0) {
@@ -645,7 +638,7 @@ export class PHEOperations {
         encrypted: false, // Required decryption
         duration,
       };
-    } catch (error) {
+    } catch  {
       return {
         result: 0,
         encrypted: false,

@@ -210,15 +210,13 @@ export interface VersionHandshake {
  * - Extensions
  */
 export class ProtocolValidator {
-  constructor(options?: {
+  constructor(_options?: {
     /** Enable strict validation (fail on warnings) */
     strictMode?: boolean;
     /** Allow unknown fields in objects */
     allowUnknownFields?: boolean;
   }) {
-    // Options stored for future use
-    options?.strictMode;
-    options?.allowUnknownFields;
+    // Neither option does anything yet
   }
 
   // ========================================================================

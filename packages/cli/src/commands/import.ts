@@ -78,7 +78,7 @@ async function executeImport(file: string, _options: ImportOptions): Promise<voi
     // Check if file exists
     try {
       await fs.access(file);
-    } catch (error) {
+    } catch  {
       logger.error(`File not found: ${file}`);
       process.exit(1);
     }

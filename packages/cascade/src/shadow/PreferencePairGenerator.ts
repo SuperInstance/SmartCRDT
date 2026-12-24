@@ -134,7 +134,7 @@ export class PreferencePairGenerator {
 
     // For each query with multiple responses, generate pairs
     const queryEntries = Array.from(queryGroups.entries());
-    for (const [normalizedQuery, entries] of queryEntries) {
+    for (const [, entries] of queryEntries) {
       if (entries.length < 2) {
         continue; // Need at least 2 responses to compare
       }

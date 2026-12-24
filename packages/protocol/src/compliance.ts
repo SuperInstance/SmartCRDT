@@ -708,7 +708,7 @@ export class ProtocolComplianceChecker {
         }
         break;
 
-      case "enum":
+      case "enum": {
         const enumDef = def as EnumDefinition;
         const enumValues = Object.values(enumDef.values);
         // Either one of its values, or the enum itself
@@ -730,6 +730,7 @@ export class ProtocolComplianceChecker {
           });
         }
         break;
+      }
 
       case "type":
         // Type aliases are hard to verify at runtime

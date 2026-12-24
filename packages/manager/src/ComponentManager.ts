@@ -14,7 +14,6 @@
 import { spawn, ChildProcess } from 'child_process';
 import fs from 'fs-extra';
 import * as path from 'path';
-import * as os from 'os';
 import * as crypto from 'crypto';
 import { v4 as uuidv4 } from 'uuid';
 import semver from 'semver';
@@ -252,7 +251,7 @@ export class ComponentStateDatabase {
           this.state.set(`${name}@${version}`, state);
         }
       }
-    } catch (error) {
+    } catch  {
       // File doesn't exist yet, start with empty state
       this.state.clear();
     }
@@ -353,7 +352,7 @@ export class ComponentLockManager {
         const handle = await fs.open(lockPath, 'wx');
         this.locks.set(name, handle);
         return true;
-      } catch (error) {
+      } catch  {
         // Lock exists, check if stale
         try {
           const stats = await fs.stat(lockPath);
@@ -965,7 +964,7 @@ export class ComponentManager {
         state.status = 'failed';
         await this.pull(name, state.version);
         issuesFixed.push('Checksum mismatch fixed');
-      } catch (error) {
+      } catch  {
         remainingIssues.push('Failed to re-download component');
       }
     }
@@ -975,7 +974,7 @@ export class ComponentManager {
       try {
         await this.installDependencies(state.dependencies);
         issuesFixed.push('Dependencies fixed');
-      } catch (error) {
+      } catch  {
         remainingIssues.push('Failed to install dependencies');
       }
     }
@@ -985,7 +984,7 @@ export class ComponentManager {
       try {
         await this.configureComponent(name, state.version);
         issuesFixed.push('Configuration restored');
-      } catch (error) {
+      } catch  {
         remainingIssues.push('Failed to restore configuration');
       }
     }

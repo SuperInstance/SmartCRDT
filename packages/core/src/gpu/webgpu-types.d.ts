@@ -213,9 +213,7 @@ interface GPUComputePassEncoder {
   end(): void;
 }
 
-interface GPURenderPassEncoder {
-  // Add render pass methods as needed
-}
+type GPURenderPassEncoder = object;
 
 interface GPUCommandBuffer {
   readonly label: string | null;
@@ -441,7 +439,7 @@ export const enum GPUVertexFormat {
   "sint16x4" = "sint16x4",
   "unorm16x2" = "unorm16x2",
   "unorm16x4" = "unorm16x4",
-  "snorm16x2" = "snorm16x4",
+  "snorm16x2" = "snorm16x2",
   "snorm16x4" = "snorm16x4",
   "float16x2" = "float16x2",
   "float16x4" = "float16x4",
@@ -489,14 +487,14 @@ export type GPUTextureSampleType = GPUTextureSampleType;
 export type GPUStorageTextureAccess = GPUStorageTextureAccess;
 export type GPUMapMode = GPUMapMode;
 export type GPUShaderStage = GPUShaderStage;
-export type GPUPrimitiveState = any;
-export type GPUDepthStencilState = any;
-export type GPUColorTargetState = any;
-export type GPUVertexBufferLayout = any;
-export type GPUImageCopyBuffer = any;
-export type GPUImageCopyTexture = any;
-export type GPUCommandBufferDescriptor = any;
-export type GPUComputePassDescriptor = any;
-export type GPURenderPassDescriptor = any;
-export type GPUImageDataLayout = any;
+export type GPUPrimitiveState = unknown;
+export type GPUDepthStencilState = unknown;
+export type GPUColorTargetState = unknown;
+export type GPUVertexBufferLayout = unknown;
+export type GPUImageCopyBuffer = unknown;
+export type GPUImageCopyTexture = unknown;
+export type GPUCommandBufferDescriptor = unknown;
+export type GPUComputePassDescriptor = unknown;
+export type GPURenderPassDescriptor = unknown;
+export type GPUImageDataLayout = unknown;
 export type GPUPipelineStatisticName = GPUPipelineStatisticName;

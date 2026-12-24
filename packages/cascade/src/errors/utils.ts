@@ -176,10 +176,10 @@ export async function withGracefulDegradation<T>(
   } catch (primaryError) {
     try {
       return await fallbackFn();
-    } catch (fallbackError) {
+    } catch  {
       try {
         return await degradedFn();
-      } catch (degradedError) {
+      } catch  {
         // All failed, throw primary error
         throw primaryError;
       }

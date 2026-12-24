@@ -309,7 +309,7 @@ export class OpenAIAdapter {
                   onChunk(delta, false);
                 }
               }
-            } catch (e) {
+            } catch  {
               // Ignore parse errors for non-JSON lines
             }
           }
@@ -576,7 +576,7 @@ export class OpenAIAdapter {
    */
   getConfig(): Omit<OpenAIAdapterConfig, "apiKey"> & { apiKey: string };
   getConfig(): OpenAIAdapterConfig;
-  getConfig(): any {
+  getConfig(): unknown {
     return {
       ...this.config,
       apiKey: this.config.apiKey ? "***REDACTED***" : "",

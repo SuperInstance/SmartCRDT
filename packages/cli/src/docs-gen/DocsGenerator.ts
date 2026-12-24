@@ -5,7 +5,7 @@
  * from command definitions and help system.
  */
 
-import { CommandDefinition, ComponentHelp, HelpSystem } from '../help/index.js';
+import { CommandDefinition, HelpSystem } from '../help/index.js';
 
 /**
  * Markdown generation options
@@ -147,7 +147,7 @@ export class DocsGenerator {
    * Generate HTML documentation for a command
    */
   generateHTML(command: CommandDefinition, options: HTMLOptions = {}): string {
-    const { includeStyles = true, includeSearch = false } = options;
+    const { includeStyles = true } = options;
 
     const html: string[] = [];
 

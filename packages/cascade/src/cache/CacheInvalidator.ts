@@ -28,26 +28,18 @@
 import { SemanticCache } from "../refiner/SemanticCache.js";
 import type { SemanticCacheEntry } from "../types.js";
 import type {
-  CacheInvalidationStrategy as ProtocolInvalidationStrategy,
-  CacheInvalidationTrigger,
   CacheEntryMetadata,
   InvalidationResult as ProtocolInvalidationResult,
   InvalidationEntry as ProtocolInvalidationEntry,
   InvalidationConfig,
-  TTLInvalidationConfig,
   SlidingExpirationConfig,
   SemanticDriftConfig,
   TagInvalidationConfig,
   DependencyInvalidationConfig,
-  LRUInvalidationConfig,
-  LFUInvalidationConfig,
   FIFOInvalidationConfig,
-  AdaptiveInvalidationConfig,
   CacheInvalidationPolicy,
   PolicyEvaluationContext,
   PolicyEvaluationResult,
-  InvalidationStatistics,
-  CacheInvalidationEvent,
 } from "@lsi/protocol";
 
 /**
@@ -399,7 +391,6 @@ export class CacheInvalidator {
 
     const now = Date.now();
     const window = config.window;
-    const minResetInterval = config.minResetInterval ?? 1000;
     const maxInvalidations = config.maxInvalidations ?? Infinity;
 
     for (const [key, entry] of this.getCacheEntries()) {

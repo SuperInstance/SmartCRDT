@@ -11,11 +11,7 @@ import {
   ThermalIntegration,
   createThermalIntegration,
 } from "./ThermalIntegration.js";
-import type {
-  HardwareState,
-  HardwareCapabilities,
-  ResourceType,
-} from "./HardwareState.js";
+import type { HardwareState, ResourceType } from "./HardwareState.js";
 import { assessCapabilities } from "./HardwareState.js";
 
 /**
@@ -375,7 +371,7 @@ export class HardwareAwareDispatcher {
   private selectLocalResource(
     query: RefinedQuery,
     state: HardwareState,
-    constraints: DispatchConstraints
+    _constraints: DispatchConstraints
   ): ResourceSpec | undefined {
     const capabilities = assessCapabilities(state);
 

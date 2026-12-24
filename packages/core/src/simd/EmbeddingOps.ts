@@ -560,7 +560,7 @@ export class EmbeddingOps {
   async pca(
     embeddings: Float32Array[],
     targetDim: number,
-    config?: Partial<PCAConfig>
+    _config?: Partial<PCAConfig>
   ): Promise<PCAResult> {
     const N = embeddings.length;
     const D = embeddings[0].length;
@@ -602,7 +602,6 @@ export class EmbeddingOps {
     batchSize: number = 1000
   ): Promise<Float32Array[]> {
     const N = embeddings.length;
-    const D = embeddings[0].length;
 
     // Process in batches
     const batches: Float32Array[][] = [];

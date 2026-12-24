@@ -387,7 +387,6 @@ export class RedisMetricsStore {
 
     // Dynamic import to avoid hard dependency
     try {
-      // @ts-ignore - Optional dependency
       const { createClient } = await import("redis");
       this.redis = createClient({
         socket: {

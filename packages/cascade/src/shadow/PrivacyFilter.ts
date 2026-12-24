@@ -364,9 +364,10 @@ export class PrivacyFilter {
     detectedPII: PIIDetection[]
   ): string {
     switch (sensitivity) {
-      case DataSensitivity.SOVEREIGN:
+      case DataSensitivity.SOVEREIGN: {
         const piiTypes = [...new Set(detectedPII.map(p => p.type))];
         return `Contains SOVEREIGN data: user's personal information with ${piiTypes.join(", ")}. Never log.`;
+      }
 
       case DataSensitivity.SENSITIVE:
         return `Contains SENSITIVE data: ${detectedPII.length} PII instances detected. Log with redaction.`;

@@ -66,13 +66,15 @@ export async function routeByTier(
   switch (tier) {
     case "quick":
       return routers.quick.route(request, context as any);
-    case "standard":
+    case "standard": {
       const decision = await routers.standard.route(request, context);
       return { ...decision, tier: "standard" as const };
+    }
     case "enterprise":
       return routers.enterprise.route(request, context as any);
-    default:
+    default: {
       const _exhaustive: never = tier;
       throw new Error(`Unknown tier: ${_exhaustive}`);
+    }
   }
 }

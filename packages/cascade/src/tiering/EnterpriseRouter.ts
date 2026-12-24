@@ -35,11 +35,6 @@ interface RoutingRule {
   action: Partial<RouteDecision>;
 }
 
-interface BatchProcessingResult {
-  decisions: RoutingDecision[];
-  processingTime: number;
-}
-
 /**
  * EnterpriseRouter - High-volume advanced routing
  */
@@ -173,7 +168,6 @@ export class EnterpriseRouter implements TierRouter {
   async routeBatch(
     requests: Array<{ request: string; context?: QueryContext }>
   ): Promise<RoutingDecision[]> {
-    const startTime = performance.now();
 
     // Process all requests
     const decisions = await Promise.all(
@@ -181,8 +175,6 @@ export class EnterpriseRouter implements TierRouter {
         this.route(request, context as any)
       )
     );
-
-    const processingTime = performance.now() - startTime;
     this.stats.batchProcessed += requests.length;
 
     return decisions;
@@ -275,7 +267,7 @@ export class EnterpriseRouter implements TierRouter {
   /**
    * Check if router can handle request
    */
-  canHandle(request: string): boolean {
+  canHandle(_request: string): boolean {
     return true; // Enterprise router handles everything
   }
 
@@ -323,7 +315,7 @@ export class EnterpriseRouter implements TierRouter {
       return null;
     }
 
-    return this.route(next.request, next.context as any);
+    return this.route(next.request, next.context as Record<string, unknown>);
   }
 
   /**

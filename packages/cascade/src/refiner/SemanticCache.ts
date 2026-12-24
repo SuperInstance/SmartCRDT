@@ -20,12 +20,7 @@
  * ```
  */
 
-import type {
-  SemanticCacheEntry,
-  RefinedQuery,
-  SemanticFeatures,
-  QueryType,
-} from "../types.js";
+import type { SemanticCacheEntry, RefinedQuery, QueryType } from "../types.js";
 import {
   HNSWIndex,
   type HNSWConfig,
@@ -375,7 +370,12 @@ export class SemanticCache {
     this.lruList.push(cacheKey);
 
     // Update embedding index
-    if (semanticFeatures && semanticFeatures.embedding.length > 0) {
+    // (an embedding with a NaN in it is like nothing, so only the exact query finds this entry)
+    if (
+      semanticFeatures &&
+      semanticFeatures.embedding.length > 0 &&
+      semanticFeatures.embedding.every(Number.isFinite)
+    ) {
       this.updateEmbeddingIndex(cacheKey, original, semanticFeatures.embedding);
 
       // Also add to HNSW index if enabled
@@ -685,10 +685,6 @@ export class SemanticCache {
     const totalMisses = this.stats.misses;
     const totalRequests = totalHits + totalMisses;
     const hitRate = totalRequests > 0 ? totalHits / totalRequests : 0;
-
-    // Calculate similarity distribution
-    const avgSimilarity =
-      totalHits > 0 ? this.stats.similaritySum / totalHits : 0;
     const similarityDistribution = {
       high: 0, // > 0.95
       medium: 0, // 0.85 - 0.95

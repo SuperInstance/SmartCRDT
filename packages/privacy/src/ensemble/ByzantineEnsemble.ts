@@ -20,7 +20,7 @@ import {
   type IndividualResponse,
   type VotingResult,
 } from "./VotingMechanism.js";
-import { FaultDetector, type FaultReport } from "./FaultDetector.js";
+import { FaultDetector } from "./FaultDetector.js";
 
 /**
  * Voting mechanism types

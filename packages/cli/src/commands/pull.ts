@@ -8,7 +8,7 @@
 import { ComponentRegistry } from '@lsi/registry';
 import { ComponentManager } from '@lsi/manager';
 import { ConfigManager } from '@lsi/config';
-import { createSpinner, success, createDownloadBar, formatBytes } from '../utils/progress.js';
+import { createSpinner, success, formatBytes } from '../utils/progress.js';
 import {
   createComponentNotFoundError,
   createDownloadFailedError,
@@ -70,7 +70,7 @@ export async function pullCommand(
     let componentInfo;
     try {
       componentInfo = await registry.info(componentName);
-    } catch (error) {
+    } catch  {
       spinner.fail(`Component ${componentName} not found`);
       throw createComponentNotFoundError(
         componentName,
@@ -116,7 +116,7 @@ export async function pullCommand(
     const downloadSpinner = createSpinner('Downloading component...');
     downloadSpinner.start();
 
-    const archivePath = await registry.download(componentName, {
+    await registry.download(componentName, {
       version: options.version,
       force: options.force,
       on_progress: (progress) => {
@@ -237,9 +237,6 @@ export async function pullAll(options: PullOptions = {}): Promise<void> {
       local_path: config.components_path,
     });
     await registry.initialize();
-
-    // Get installed components
-    const installed = await registry.listInstalled();
 
     // Check for updates
     const updates = await registry.checkUpdates();

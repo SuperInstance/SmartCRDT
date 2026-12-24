@@ -226,7 +226,7 @@ async function preMigrationChecks(config: MigrationConfig): Promise<void> {
   // Check if backup directory exists
   try {
     await fs.mkdir(config.backupDir, { recursive: true });
-  } catch (error) {
+  } catch  {
     throw new Error(`Cannot create backup directory: ${config.backupDir}`);
   }
 
@@ -435,7 +435,7 @@ async function updateDependencies(config: MigrationConfig): Promise<void> {
   try {
     execSync('npm install', { stdio: 'inherit' });
     console.log('✓ Dependencies updated\n');
-  } catch (error) {
+  } catch  {
     throw new Error('Failed to update dependencies');
   }
 }
@@ -490,7 +490,7 @@ async function generateMigrationPlan(from: string, to: string, outputPath: strin
 /**
  * Validate migration readiness
  */
-async function validateMigration(from: string | undefined, to: string | undefined): Promise<void> {
+async function validateMigration(_from: string | undefined, _to: string | undefined): Promise<void> {
   console.log('Validating migration readiness...\n');
 
   const issues: string[] = [];

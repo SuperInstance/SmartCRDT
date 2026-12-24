@@ -163,7 +163,7 @@ export class OllamaModelFingerprinter {
     }
 
     // Family + size match
-    for (const [modelId, capability] of knownCapabilities.entries()) {
+    for (const [, capability] of knownCapabilities.entries()) {
       if (capability.family === fingerprint.family &&
           capability.parameterSize === fingerprint.parameterSize) {
         // Check if quantization is compatible
@@ -186,7 +186,7 @@ export class OllamaModelFingerprinter {
     }
 
     // Family match only
-    for (const [modelId, capability] of knownCapabilities.entries()) {
+    for (const [, capability] of knownCapabilities.entries()) {
       if (capability.family === fingerprint.family) {
         return {
           matched: true,

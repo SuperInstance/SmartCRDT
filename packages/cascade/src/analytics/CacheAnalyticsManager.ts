@@ -20,8 +20,6 @@
 import type {
   CacheAnalyticsConfig,
   CacheMetricsSnapshot,
-  AnomalyDetectionResult,
-  OptimizationSummary,
   DashboardData,
   CacheAnalyticsReport,
   ReportConfig,
@@ -176,14 +174,14 @@ export class CacheAnalyticsManager {
   /**
    * Get latest anomalies
    */
-  getAnomalies(limit?: number): any[] {
+  getAnomalies(limit?: number): unknown[] {
     return limit ? this.latestAnomalies.slice(0, limit) : this.latestAnomalies;
   }
 
   /**
    * Get latest recommendations
    */
-  getRecommendations(limit?: number): any[] {
+  getRecommendations(limit?: number): unknown[] {
     return limit
       ? this.latestRecommendations.slice(0, limit)
       : this.latestRecommendations;

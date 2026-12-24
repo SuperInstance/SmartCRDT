@@ -96,7 +96,6 @@ export class FallbackManager {
     currentRoute: "local" | "cloud" | "hybrid",
     error: Error
   ): Promise<FallbackDecision> {
-    const startTime = Date.now();
 
     // Classify the error
     const classification = this.classifyErrorInternal(error);

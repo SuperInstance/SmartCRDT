@@ -306,7 +306,7 @@ export class TrainingDataGenerator {
     samples: TrainingSample[],
     trainRatio: number = 0.7,
     valRatio: number = 0.15,
-    testRatio: number = 0.15
+    _testRatio: number = 0.15
   ): {
     train: TrainingSample[];
     val: TrainingSample[];
@@ -447,7 +447,7 @@ export class TrainingDataGenerator {
   /**
    * Shuffle words (preserving PII spans)
    */
-  private shuffleWords(text: string, seed: number): string {
+  private shuffleWords(text: string, _seed: number): string {
     // Simple implementation: just shuffle non-PII words
     // In production, this should be more sophisticated
     return text; // Placeholder

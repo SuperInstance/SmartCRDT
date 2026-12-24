@@ -9,7 +9,7 @@
  * - Domain specificity
  */
 
-import type { QueryContext, SystemState } from "../types.js";
+import type { QueryContext } from "../types.js";
 
 export interface ComplexityScore {
   /** Overall complexity (0-1) */
@@ -115,7 +115,7 @@ export class ComplexityScorer {
    * @param context - Additional query context
    * @returns ComplexityScore with detailed breakdown
    */
-  score(query: string, context?: QueryContext): ComplexityScore {
+  score(query: string, _context?: QueryContext): ComplexityScore {
     const lowerQuery = query.toLowerCase();
 
     // Text length contribution (0-0.3)

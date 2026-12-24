@@ -38,7 +38,7 @@ type CompositionType = CompType;
  */
 export class PrivacyBudgetTracker implements IPrivacyBudgetTracker {
   private _budget: PrivacyBudget;
-  private _compositionType: any;
+  private _compositionType: unknown;
   private _history: PrivacyCost[];
   private readonly trackHistory: boolean;
   private readonly maxHistoryLength: number;
@@ -180,7 +180,7 @@ export class PrivacyBudgetTracker implements IPrivacyBudgetTracker {
    * @param costs - Privacy costs to compose
    * @param compositionType - Composition theorem (uses default if not specified)
    */
-  compose(costs: PrivacyCost[], compositionType?: any): CompositionResult {
+  compose(costs: PrivacyCost[], compositionType?: unknown): CompositionResult {
     const type = compositionType ?? this._compositionType;
 
     switch (type) {

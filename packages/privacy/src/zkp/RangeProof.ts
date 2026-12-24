@@ -14,16 +14,12 @@ import type {
   ZKPWitness,
   Commitment,
 } from "./types.js";
-import {
-  RANGE_PROOF_CONSTANTS,
-  ZKP_ERROR_CODES,
-} from "./constants.js";
+import { RANGE_PROOF_CONSTANTS } from "./constants.js";
 import { ProofGenerator } from "./ProofGenerator.js";
 import { ProofVerifier } from "./ProofVerifier.js";
 import {
   computeCommitment,
   hashToField,
-  generateProofId,
   generateStatementId,
   generateWitnessId,
 } from "./utils.js";
@@ -249,7 +245,7 @@ export class RangeProof {
     value: number,
     min: number,
     max: number,
-    inclusive: boolean
+    _inclusive: boolean
   ): void {
     if (!Number.isFinite(value)) {
       throw new Error("Value must be a finite number");

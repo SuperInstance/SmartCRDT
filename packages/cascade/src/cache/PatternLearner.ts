@@ -109,7 +109,7 @@ export class PatternLearner {
     this.sequentialPatterns = [];
 
     // Step 1: Frequency analysis
-    const frequencyPatterns = await this.analyzeFrequency(queryLogs);
+    await this.analyzeFrequency(queryLogs);
 
     // Step 2: Temporal analysis (if enabled)
     if (this.config.enableTemporalAnalysis) {
@@ -278,7 +278,7 @@ export class PatternLearner {
     }
 
     // Extract sequences from each session
-    for (const [sessionId, sessionLogs] of sessionMap.entries()) {
+    for (const [, sessionLogs] of sessionMap.entries()) {
       sessionLogs.sort((a, b) => a.timestamp - b.timestamp);
 
       for (let i = 0; i < sessionLogs.length - 1; i++) {

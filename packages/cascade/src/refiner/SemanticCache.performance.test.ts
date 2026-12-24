@@ -25,7 +25,7 @@ import type {
 function createMockEmbedding(seed: number): number[] {
   const embedding = new Float32Array(768);
   for (let i = 0; i < 768; i++) {
-    embedding[i] = Math.sin(seed * i * 1234.5678);
+    embedding[i] = Math.sin((seed + 1) * i * 1234.5678); // seed 0 would be all zeros
   }
   const norm = Math.sqrt(embedding.reduce((sum, v) => sum + v * v, 0));
   return Array.from(embedding.map(v => v / norm));

@@ -7,11 +7,8 @@
 import type {
   PrivacyLevel,
   RouterConfig as ProtocolRouterConfig,
-  CacheConfig,
   SystemState as BaseSystemState,
-  BaseResult,
   FallbackStrategy,
-  FallbackManagerConfig,
 } from "@lsi/protocol";
 
 // ============================================================================

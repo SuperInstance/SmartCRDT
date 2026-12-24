@@ -152,7 +152,11 @@ describe('with a server', () => {
       most = Math.max(most, ++active);
       setTimeout(() => {
         active--;
-        request.url === '/3' ? response.writeHead(404).end() : send(request, response);
+        if (request.url === '/3') {
+          response.writeHead(404).end();
+        } else {
+          send(request, response);
+        }
       }, 10);
     };
 

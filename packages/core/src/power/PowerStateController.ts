@@ -259,7 +259,7 @@ export class PowerStateController extends EventEmitter {
           this.platform.has_privileges = false;
         }
       }
-    } catch (error) {
+    } catch  {
       this.platform.has_privileges = false;
     }
   }
@@ -447,7 +447,7 @@ export class PowerStateController extends EventEmitter {
         current,
         governor: "ondemand",
       };
-    } catch (error) {
+    } catch  {
       return this.get_default_frequencies();
     }
   }
@@ -465,7 +465,7 @@ export class PowerStateController extends EventEmitter {
         current,
         governor: "ondemand",
       };
-    } catch (error) {
+    } catch  {
       return this.get_default_frequencies();
     }
   }
@@ -540,7 +540,6 @@ export class PowerStateController extends EventEmitter {
    * Get the current governor
    */
   get_governor(): Governor {
-    const freqs = this.get_cpu_frequencies();
     // Sync method returns cached value
     return this.currentState.c_state as Governor;
   }

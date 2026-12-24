@@ -22,7 +22,6 @@ enum IntentCategory {
 }
 
 import {
-  ALL_TEMPLATES,
   QueryTemplate,
   QUERY_TEMPLATES,
   COMMAND_TEMPLATES,

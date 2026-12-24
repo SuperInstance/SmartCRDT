@@ -386,10 +386,8 @@ describe('ConfigManager', () => {
       currentConfig.registry_url = 'https://updated.com';
       await fs.writeFile(testConfigPath, YAML.stringify(currentConfig));
 
-      // Wait for file watcher to detect change
-      await new Promise(resolve => setTimeout(resolve, 100));
-
-      expect(callback).toHaveBeenCalled();
+      await vi.waitFor(() => expect(callback).toHaveBeenCalled(), 5000);
+      await manager.unwatch();
     }, 10000);
 
     it('should unwatch configuration', async () => {

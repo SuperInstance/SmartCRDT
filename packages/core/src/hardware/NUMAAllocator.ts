@@ -12,7 +12,7 @@
  * @module hardware/NUMAAllocator
  */
 
-import type { NUMATopology, NUMANode, NUMAStats } from "./NUMATopology.js";
+import type { NUMATopology } from "./NUMATopology.js";
 
 /**
  * NUMA allocation request
@@ -372,7 +372,7 @@ export class NUMAMemoryManager {
         this.allocateOnNode(toAlloc, nodeId);
         actualNodes.push(nodeId);
         allocated += toAlloc;
-      } catch (e) {
+      } catch  {
         // Skip this node if allocation fails
         continue;
       }
@@ -596,7 +596,7 @@ export class NUMACPUScheduler {
    * @param task Task to place
    * @returns Best node ID
    */
-  private selectBestNode(task: NUMATask): number {
+  private selectBestNode(_task: NUMATask): number {
     let bestNode = 0;
     let bestScore = -1;
 
@@ -891,7 +891,7 @@ export class NUMAAllocator {
    * @param request Allocation request
    * @returns Selected node ID
    */
-  private selectNodePack(request: AllocationRequest): number {
+  private selectNodePack(_request: AllocationRequest): number {
     let bestNode = 0;
     let mostAllocations = -1;
 
@@ -915,7 +915,7 @@ export class NUMAAllocator {
    * @param request Allocation request
    * @returns Selected node ID
    */
-  private selectNodeSpread(request: AllocationRequest): number {
+  private selectNodeSpread(_request: AllocationRequest): number {
     let bestNode = 0;
     let fewestAllocations = Infinity;
 
@@ -939,7 +939,7 @@ export class NUMAAllocator {
    * @param request Allocation request
    * @returns Selected node ID
    */
-  private selectNodeBalanced(request: AllocationRequest): number {
+  private selectNodeBalanced(_request: AllocationRequest): number {
     // Calculate score for each node
     const scores = this.topology.nodes.map((node, i) => {
       const memoryUsage = node.memory.used / node.memory.total;
@@ -1032,7 +1032,7 @@ export class NUMAAllocator {
   private estimatePerformance(
     nodeId: number,
     cpus: number[],
-    memoryBytes: number
+    _memoryBytes: number
   ): { estimatedLatency: number; estimatedBandwidth: number } {
     const config = this.config;
 
@@ -1062,7 +1062,7 @@ export class NUMAAllocator {
   private generateReasoning(
     request: AllocationRequest,
     nodeId: number,
-    cpus: number[]
+    _cpus: number[]
   ): string {
     const parts: string[] = [];
 

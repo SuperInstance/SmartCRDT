@@ -244,7 +244,7 @@ export class QueryRefiner {
    */
   private async analyzeSemantic(
     query: string,
-    staticFeatures: StaticFeatures
+    _staticFeatures: StaticFeatures
   ): Promise<SemanticFeatures> {
     const embeddingDim = this.config?.embeddingDim ?? 1536;
 
@@ -291,7 +291,7 @@ export class QueryRefiner {
   /**
    * Detect query type from patterns
    */
-  private detectQueryType(query: string, lowerQuery: string): QueryType {
+  private detectQueryType(query: string, _lowerQuery: string): QueryType {
     // Question patterns
     if (
       /^(what|how|why|when|where|who|which|whose|can|could|would|should|is|are|do|does|did)\b/i.test(
@@ -648,7 +648,7 @@ export class QueryRefiner {
   /**
    * Track query for semantic cache
    */
-  private trackQuery(query: string, timestamp: number): void {
+  private trackQuery(query: string, _timestamp: number): void {
     // Track frequency
     const current = this.queryHistory.get(query) || 0;
     this.queryHistory.set(query, current + 1);

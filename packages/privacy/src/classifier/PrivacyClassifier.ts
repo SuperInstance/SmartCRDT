@@ -496,7 +496,7 @@ export class PrivacyClassifier implements PrivacyClassifierInterface {
         }
         return 0.7;
 
-      case PIIType.DATE_OF_BIRTH:
+      case PIIType.DATE_OF_BIRTH: {
         // Check for reasonable date ranges
         const dobMatch = value.match(/(\d{4})/);
         if (dobMatch) {
@@ -506,6 +506,7 @@ export class PrivacyClassifier implements PrivacyClassifierInterface {
           }
         }
         return 0.6;
+      }
 
       case PIIType.NAME:
         // Two capitalized words in a row are often not a name

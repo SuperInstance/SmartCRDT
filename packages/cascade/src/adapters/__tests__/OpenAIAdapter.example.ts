@@ -16,7 +16,7 @@ async function basicExample() {
   const adapter = new OpenAIAdapter();
 
   // Or specify API key and model explicitly
-  const adapter2 = new OpenAIAdapter("sk-...", "gpt-4");
+  // const adapter = new OpenAIAdapter("sk-...", "gpt-4");
 
   // Process a simple prompt
   const result = await adapter.process("What is 2+2?");
