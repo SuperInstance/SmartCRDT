@@ -64,10 +64,25 @@ for months behind a green or an ignored test.
 - The offline embedder has no notion of meaning. Two texts are the same to it or have nothing to do with each other. Offline
   embeddings that were stored before 24 December 2026 do not match new ones; clear such a cache.
 
+### Network
+
+- Requests go through Node's own `fetch` since 24 December 2026, and not through axios. It does not read `HTTP_PROXY` by itself: behind a
+  proxy, start a recent Node with `NODE_USE_ENV_PROXY=1`. It also refuses a few ports that browsers refuse, such as 6000.
+
 ### Hardware
 
 - The NUMA strategies in `core` ignore what they are asked for.
 - The native cache in `cascade` falls back to TypeScript, always, because [the binding does not compile](charts/native.md).
+
+### Fleets of agents (`fleet-collab`)
+
+- **The HTTP server asks nobody who they are.** Whoever reaches it can replace all data. It listens to this machine only unless it is
+  given another address; put something in front of it that checks before you do that.
+- A replica that lost its data must come back under a new name. Under the old one it counts from zero, and the others keep the
+  higher number, so what it counts is lost until it catches up.
+- Two agents can claim one task while their replicas cannot see each other. The later claim wins when they meet, and the other has
+  worked in vain. That cannot be avoided without asking everybody first; keep tasks harmless to do twice.
+- What was removed from a set is remembered for ever, so a set with much coming and going keeps growing.
 
 ### Style
 
@@ -116,6 +131,20 @@ dimensions.
 - One vector with a `NaN` in it spoiled every later search of the index.
 - Three cache warmers warmed nothing, and the native cache stored nothing.
 - Every hit in the cache changed the cached decision, since callers were given the object itself.
+
+**Replicas, state and statistics** (found on the way from experimental to required, with all tests passing)
+
+- `fleet-collab`: replicas disagreed for good after two writes within one millisecond. A change made on a machine whose clock was
+  behind was lost. Two replicas that counted for one agent overwrote each other's count. Marking an agent as silent recorded that it
+  had just been heard from. The server listened on every network and could be told by anybody to replace all data.
+- `state`: a path such as `__proto__.x` changed every object in the program. Two different dates counted as equal, so changing one
+  told nobody. Setting a key to `undefined` replaced the whole state with the name of the key. Clearing it cleared everything
+  that the web site had stored.
+- `vljepa-abtesting`: the effect had the wrong sign, so every clear improvement was reported as underpowered. "Fisher's exact test"
+  was another test, the bootstrap made up its data and knew two p-values, and the t-test was wrong for small samples. All of it is
+  now compared with SciPy. Measurements that arrived during a save were lost, and nothing could win where less is better.
+- `cascade`: when a streamed answer arrived in pieces, whatever was cut in the middle of a line was dropped without a word.
+- `core`: without the package `systeminformation`, the hardware monitor described an invented machine with four idle cores.
 
 **Things that stopped or destroyed**
 

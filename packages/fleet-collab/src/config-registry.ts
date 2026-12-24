@@ -102,12 +102,12 @@ export class ConfigRegistry {
     this.config.merge(other.config);
   }
 
-  exportState(): Record<string, unknown> {
+  exportState(): ReturnType<LWWMap['toJSON']> {
     return this.config.toJSON();
   }
 
-  importState(data: Record<string, unknown>): void {
-    this.config = LWWMap.fromJSON(data as any);
+  importState(data: ReturnType<LWWMap['toJSON']>): void {
+    this.config = LWWMap.fromJSON(data);
   }
 
   // ------------------------------------------------------------------
@@ -121,7 +121,7 @@ export class ConfigRegistry {
 
   private emit(event: CollabEvent): void {
     for (const l of this.listeners) {
-      try { l(event); } catch (_) { /* swallow */ }
+      try { l(event); } catch { /* swallow */ }
     }
   }
 }

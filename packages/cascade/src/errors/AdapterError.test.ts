@@ -8,7 +8,7 @@ import {
   ErrorSeverity,
   RecoveryStrategy,
 } from "./AdapterError.js";
-import axios from "axios";
+import http from "../http.js";
 
 describe("AdapterError", () => {
   describe("constructor", () => {
@@ -145,9 +145,9 @@ describe("AdapterError", () => {
   });
 
   describe("fromAxiosError", () => {
-    it("should create error from Axios error with status code", () => {
-      const axiosError = {
-        isAxiosError: true,
+    it("should create error from HTTP error with status code", () => {
+      const httpError = {
+        isHttpError: true,
         code: "ERR_CODE",
         message: "HTTP error",
         response: {
@@ -162,7 +162,7 @@ describe("AdapterError", () => {
       const error = AdapterError.fromAxiosError(
         "TestAdapter",
         "testOp",
-        axiosError as any
+        httpError as any
       );
 
       expect(error).toBeInstanceOf(AdapterError);
@@ -173,19 +173,19 @@ describe("AdapterError", () => {
 
     it("should mark 4xx errors as non-retryable except 408 and 429", () => {
       const error400 = AdapterError.fromAxiosError("A", "B", {
-        isAxiosError: true,
+        isHttpError: true,
         response: { status: 400 },
       } as any);
       expect(error400.retryable).toBe(false);
 
       const error408 = AdapterError.fromAxiosError("A", "B", {
-        isAxiosError: true,
+        isHttpError: true,
         response: { status: 408 },
       } as any);
       expect(error408.retryable).toBe(true);
 
       const error429 = AdapterError.fromAxiosError("A", "B", {
-        isAxiosError: true,
+        isHttpError: true,
         response: { status: 429 },
       } as any);
       expect(error429.retryable).toBe(true);
@@ -193,7 +193,7 @@ describe("AdapterError", () => {
 
     it("should mark 5xx errors as retryable", () => {
       const error500 = AdapterError.fromAxiosError("A", "B", {
-        isAxiosError: true,
+        isHttpError: true,
         response: { status: 500 },
       } as any);
       expect(error500.retryable).toBe(true);
@@ -201,7 +201,7 @@ describe("AdapterError", () => {
 
     it("should mark network errors as retryable", () => {
       const error = AdapterError.fromAxiosError("A", "B", {
-        isAxiosError: true,
+        isHttpError: true,
         code: "ECONNREFUSED",
       } as any);
       expect(error.retryable).toBe(true);

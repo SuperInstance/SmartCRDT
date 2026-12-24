@@ -5,7 +5,6 @@
  * Base class for all state management in Aequor Platform
  */
 
-import { EventEmitter } from "eventemitter3";
 import type {
   StateChangeEvent,
   StateListener,
@@ -13,7 +12,7 @@ import type {
   StateManagerConfig,
   StateSnapshot,
 } from "./types.js";
-import { deepClone, deepEqual } from "../utils/index.js";
+import { deepClone, deepEqual, deepFreeze, deepMerge, setByPath } from "../utils/index.js";
 
 /**
  * Generic State Manager
@@ -44,7 +43,6 @@ import { deepClone, deepEqual } from "../utils/index.js";
 export class StateManager<T extends Record<string, unknown>> {
   protected state: T;
   protected config: Required<StateManagerConfig>;
-  protected emitter: EventEmitter;
   protected listeners: Map<string, Set<StateListener<T>>>;
   protected initialState: T;
   protected changeHistory: StateChangeEvent<T>[];
@@ -61,7 +59,6 @@ export class StateManager<T extends Record<string, unknown>> {
       maxHistory: config.maxHistory ?? 100,
       persistenceKey: config.persistenceKey ?? "state",
     };
-    this.emitter = new EventEmitter();
     this.listeners = new Map();
     this.changeHistory = [];
 
@@ -107,7 +104,8 @@ export class StateManager<T extends Record<string, unknown>> {
    */
   set(path: string, value: unknown): void;
 
-  set(arg1: any, arg2?: any): void {
+  set(...args: unknown[]): void {
+    const [arg1, arg2] = args;
     const previous = this.getState();
     let newState: T;
 
@@ -115,13 +113,13 @@ export class StateManager<T extends Record<string, unknown>> {
       // Path-based update
       newState = this.setNestedValue(this.state, arg1, arg2);
       this.updateState(newState, previous, arg1);
-    } else if (arg2 !== undefined) {
-      // Single key update
-      newState = { ...this.state, [arg1]: deepClone(arg2) };
+    } else if (args.length > 1) {
+      // Single key update, also to `undefined`
+      newState = { ...this.state, [arg1 as string]: deepClone(arg2) };
       this.updateState(newState, previous, arg1 as string);
     } else {
       // Full state replace
-      newState = deepClone(arg1);
+      newState = deepClone(arg1 as T);
       this.updateState(newState, previous);
     }
   }
@@ -174,9 +172,9 @@ export class StateManager<T extends Record<string, unknown>> {
    */
   subscribe(path: string, listener: StateListener<unknown>): Unsubscribe;
 
-  subscribe(arg1: any, arg2?: any): Unsubscribe {
-    const key = typeof arg1 === "function" ? "*" : arg1;
-    const listener = typeof arg1 === "function" ? arg1 : arg2;
+  subscribe(arg1: unknown, arg2?: unknown): Unsubscribe {
+    const key = typeof arg1 === "function" ? "*" : String(arg1);
+    const listener = (typeof arg1 === "function" ? arg1 : arg2) as StateListener<T>;
 
     if (!this.listeners.has(key)) {
       this.listeners.set(key, new Set());
@@ -258,7 +256,6 @@ export class StateManager<T extends Record<string, unknown>> {
    */
   destroy(): void {
     this.listeners.clear();
-    this.emitter.removeAllListeners();
     this.changeHistory = [];
   }
 
@@ -333,9 +330,6 @@ export class StateManager<T extends Record<string, unknown>> {
         }
       }
     }
-
-    // Also emit via EventEmitter
-    this.emitter.emit("change", event);
   }
 
   /**
@@ -356,75 +350,21 @@ export class StateManager<T extends Record<string, unknown>> {
    * Set nested value by path (immutable)
    */
   protected setNestedValue(obj: T, path: string, value: unknown): T {
-    const keys = path.split(".");
-    const lastKey = keys.pop()!;
-
-    const result = deepClone(obj) as T;
-    let current: Record<string, unknown> = result as Record<string, unknown>;
-
-    for (const key of keys) {
-      if (!(key in current) || typeof current[key] !== "object") {
-        current[key] = {};
-      }
-      current = current[key] as Record<string, unknown>;
-    }
-
-    current[lastKey] = value;
-
-    return result;
+    return setByPath(obj, path, value);
   }
 
   /**
    * Deep merge two objects
    */
   protected deepMerge(base: T, update: Partial<T>): T {
-    const result = { ...base };
-
-    for (const [key, value] of Object.entries(update)) {
-      const baseValue = result[key];
-
-      if (
-        value &&
-        typeof value === "object" &&
-        !Array.isArray(value) &&
-        baseValue &&
-        typeof baseValue === "object" &&
-        !Array.isArray(baseValue)
-      ) {
-        result[key] = this.deepMerge(
-          baseValue as Record<string, unknown>,
-          value as Partial<Record<string, unknown>>
-        ) as T[Extract<keyof T, string>];
-      } else {
-        result[key] = deepClone(value) as T[Extract<keyof T, string>];
-      }
-    }
-
-    return result;
+    return deepMerge(base, deepClone(update));
   }
 
   /**
    * Deep freeze an object
    */
   protected deepFreeze(obj: T): T {
-    if (obj === null || obj === undefined) {
-      return obj;
-    }
-
-    const type = typeof obj;
-    if (type !== "object") {
-      return obj;
-    }
-
-    Object.freeze(obj);
-
-    for (const value of Object.values(obj)) {
-      if (value && typeof value === "object" && !Object.isFrozen(value)) {
-        this.deepFreeze(value);
-      }
-    }
-
-    return obj;
+    return deepFreeze(obj);
   }
 
   /**

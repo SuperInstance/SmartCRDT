@@ -4,15 +4,13 @@
  * @version 1.0.0
  */
 
-import type { A2UIResponse, A2UIEvent } from "@lsi/protocol";
+import type { A2UIResponse } from "@lsi/protocol";
 import type {
+  A2UIEvent,
   A2UIConfig,
   Experiment,
-  Variant,
   AllocationResult,
   MetricValue,
-  ConversionData,
-  EngagementData,
   EventStorage,
 } from "../types.js";
 
@@ -419,7 +417,7 @@ export class UIVariantGenerator {
             } else if (mod.property === "style") {
               component.style = { ...component.style, ...mod.value };
             } else {
-              (component as any)[mod.property] = mod.value;
+              Object.assign(component, { [mod.property]: mod.value });
             }
           }
         }

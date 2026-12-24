@@ -48,6 +48,15 @@
     },
     {
       "path": "./packages/cli"
+    },
+    {
+      "path": "./packages/state"
+    },
+    {
+      "path": "./packages/vljepa-abtesting"
+    },
+    {
+      "path": "./packages/fleet-collab"
     }
   ]
 }

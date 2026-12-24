@@ -12,7 +12,7 @@ import {
   ErrorSeverity,
   RecoveryStrategy,
 } from "./AdapterError.js";
-import type { AxiosError } from "axios";
+import type { HttpError } from "../http.js";
 
 /**
  * OpenAI-specific error codes
@@ -379,21 +379,21 @@ export class OpenAIAdapterError extends AdapterError {
   }
 
   /**
-   * Create OpenAIAdapterError from Axios error
+   * Create OpenAIAdapterError from HTTP error
    * Overrides base class method to provide OpenAI-specific error handling
    */
   static fromAxiosError(
     adapterName: string,
     operation: string,
-    axiosError: AxiosError<unknown>
+    httpError: HttpError<unknown>
   ): OpenAIAdapterError {
-    const statusCode = axiosError.response?.status;
-    const responseData = axiosError.response?.data as
+    const statusCode = httpError.response?.status;
+    const responseData = httpError.response?.data as
       | OpenAIErrorResponse
       | undefined;
 
     // Extract request ID from headers
-    const headers = axiosError.response?.headers as
+    const headers = httpError.response?.headers as
       | Record<string, string>
       | undefined;
     const requestIdHeader = headers?.["x-request-id"];
@@ -418,7 +418,7 @@ export class OpenAIAdapterError extends AdapterError {
     };
 
     // Extract error message from response
-    const errorMessage = responseData?.error?.message || axiosError.message;
+    const errorMessage = responseData?.error?.message || httpError.message;
     const errorCode = responseData?.error?.code;
     const errorParam = responseData?.error?.param;
 
@@ -438,7 +438,7 @@ export class OpenAIAdapterError extends AdapterError {
             checkApiKey: true,
           },
         },
-        axiosError
+        httpError
       );
     }
 
@@ -459,7 +459,7 @@ export class OpenAIAdapterError extends AdapterError {
               checkApiKey: true,
             },
           },
-          axiosError
+          httpError
         );
       }
       return new OpenAIAdapterError(
@@ -477,7 +477,7 @@ export class OpenAIAdapterError extends AdapterError {
             rateLimit: rateLimitInfo,
           },
         },
-        axiosError
+        httpError
       );
     }
 
@@ -497,7 +497,7 @@ export class OpenAIAdapterError extends AdapterError {
             alternativeModel: "gpt-3.5-turbo",
           },
         },
-        axiosError
+        httpError
       );
     }
 
@@ -517,7 +517,7 @@ export class OpenAIAdapterError extends AdapterError {
               contentFiltered: true,
             },
           },
-          axiosError
+          httpError
         );
       }
       if (errorCode === "context_length_exceeded") {
@@ -538,7 +538,7 @@ export class OpenAIAdapterError extends AdapterError {
               actualLength: 0,
             },
           },
-          axiosError
+          httpError
         );
       }
       return new OpenAIAdapterError(
@@ -553,7 +553,7 @@ export class OpenAIAdapterError extends AdapterError {
           statusCode: 400,
           context: { param: errorParam },
         },
-        axiosError
+        httpError
       );
     }
 
@@ -572,14 +572,14 @@ export class OpenAIAdapterError extends AdapterError {
             waitTime: 2000,
           },
         },
-        axiosError
+        httpError
       );
     }
 
     // Network errors
-    if (axiosError.code === "ETIMEDOUT" || axiosError.code === "ECONNABORTED") {
+    if (httpError.code === "ETIMEDOUT" || httpError.code === "ECONNABORTED") {
       const timeout = parseInt(
-        axiosError.config?.timeout?.toString() || "30000"
+        httpError.config?.timeout?.toString() || "30000"
       );
       return new OpenAIAdapterError(
         operation,
@@ -594,14 +594,14 @@ export class OpenAIAdapterError extends AdapterError {
             waitTime: Math.min(timeout * 2, 30000),
           },
         },
-        axiosError
+        httpError
       );
     }
 
-    if (axiosError.code === "ECONNREFUSED" || axiosError.code === "ENOTFOUND") {
+    if (httpError.code === "ECONNREFUSED" || httpError.code === "ENOTFOUND") {
       return new OpenAIAdapterError(
         "connect",
-        `Network error: ${axiosError.message}`,
+        `Network error: ${httpError.message}`,
         OpenAIErrorCode.NETWORK_ERROR,
         {
           ...baseContext,
@@ -612,7 +612,7 @@ export class OpenAIAdapterError extends AdapterError {
             waitTime: 5000,
           },
         },
-        axiosError
+        httpError
       );
     }
 
@@ -627,7 +627,7 @@ export class OpenAIAdapterError extends AdapterError {
         recovery: RecoveryStrategy.ABORT,
         retryable: false,
       },
-      axiosError
+      httpError
     );
   }
 

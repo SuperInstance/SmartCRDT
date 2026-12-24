@@ -10,21 +10,21 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
-import axios from "axios";
+import http from "../../http.js";
 import {
   OllamaHealthChecker,
   createOllamaHealthChecker,
 } from "../OllamaHealthChecker";
 import type { OllamaHealthCheckConfig } from "@lsi/protocol";
 
-// Mock axios
-vi.mock("axios");
+// Mock http
+vi.mock("../../http.js");
 
 describe("OllamaHealthChecker", () => {
   let checker: OllamaHealthChecker;
-  let mockAxiosInstance: any;
+  let mockClient: any;
 
-  const mockAxios = axios as unknown as {
+  const mockHttp = http as unknown as {
     create: ReturnType<typeof vi.fn>;
   };
 
@@ -44,12 +44,12 @@ describe("OllamaHealthChecker", () => {
   beforeEach(() => {
     vi.clearAllMocks();
 
-    mockAxiosInstance = {
+    mockClient = {
       get: vi.fn(),
       post: vi.fn(),
       defaults: {},
     };
-    mockAxios.create.mockReturnValue(mockAxiosInstance);
+    mockHttp.create.mockReturnValue(mockClient);
 
     checker = new OllamaHealthChecker(defaultConfig);
   });
@@ -60,11 +60,11 @@ describe("OllamaHealthChecker", () => {
 
   describe("Daemon Connectivity", () => {
     it("should detect healthy daemon", async () => {
-      mockAxiosInstance.get.mockResolvedValue({
+      mockClient.get.mockResolvedValue({
         headers: { "x-ollama-version": "1.2.3" },
         data: { models: [{ name: "llama2" }] },
       });
-      mockAxiosInstance.post.mockResolvedValue({});
+      mockClient.post.mockResolvedValue({});
 
       const result = await checker.checkHealth();
 
@@ -75,7 +75,7 @@ describe("OllamaHealthChecker", () => {
     });
 
     it("should detect daemon not running (ECONNREFUSED)", async () => {
-      mockAxiosInstance.get.mockRejectedValue({
+      mockClient.get.mockRejectedValue({
         code: "ECONNREFUSED",
         message: "Connection refused",
       });
@@ -88,7 +88,7 @@ describe("OllamaHealthChecker", () => {
     });
 
     it("should detect daemon timeout (ETIMEDOUT)", async () => {
-      mockAxiosInstance.get.mockRejectedValue({
+      mockClient.get.mockRejectedValue({
         code: "ETIMEDOUT",
         message: "Connection timeout",
       });
@@ -103,11 +103,11 @@ describe("OllamaHealthChecker", () => {
 
   describe("Model Availability", () => {
     it("should detect default model available", async () => {
-      mockAxiosInstance.get.mockResolvedValue({
+      mockClient.get.mockResolvedValue({
         headers: { "x-ollama-version": "1.2.3" },
         data: { models: [{ name: "llama2:latest" }, { name: "qwen2.5:3b" }] },
       });
-      mockAxiosInstance.post.mockResolvedValue({});
+      mockClient.post.mockResolvedValue({});
 
       const result = await checker.checkHealth();
 
@@ -117,11 +117,11 @@ describe("OllamaHealthChecker", () => {
     });
 
     it("should detect default model unavailable", async () => {
-      mockAxiosInstance.get.mockResolvedValue({
+      mockClient.get.mockResolvedValue({
         headers: { "x-ollama-version": "1.2.3" },
         data: { models: [{ name: "qwen2.5:3b" }] },
       });
-      mockAxiosInstance.post.mockResolvedValue({});
+      mockClient.post.mockResolvedValue({});
 
       const result = await checker.checkHealth();
 
@@ -134,11 +134,11 @@ describe("OllamaHealthChecker", () => {
       const config = { ...defaultConfig, enableModelCheck: false };
       const checkerNoModelCheck = new OllamaHealthChecker(config);
 
-      mockAxiosInstance.get.mockResolvedValue({
+      mockClient.get.mockResolvedValue({
         headers: { "x-ollama-version": "1.2.3" },
         data: { models: [] },
       });
-      mockAxiosInstance.post.mockResolvedValue({});
+      mockClient.post.mockResolvedValue({});
 
       const result = await checkerNoModelCheck.checkHealth();
 
@@ -148,11 +148,11 @@ describe("OllamaHealthChecker", () => {
 
   describe("Performance Metrics", () => {
     it("should measure response time accurately", async () => {
-      mockAxiosInstance.get.mockResolvedValue({
+      mockClient.get.mockResolvedValue({
         headers: { "x-ollama-version": "1.2.3" },
         data: { models: [{ name: "llama2" }] },
       });
-      mockAxiosInstance.post.mockImplementation(async () => {
+      mockClient.post.mockImplementation(async () => {
         await new Promise(resolve => setTimeout(resolve, 100));
         return {};
       });
@@ -167,11 +167,11 @@ describe("OllamaHealthChecker", () => {
       const config = { ...defaultConfig, maxResponseTime: 100 };
       const slowChecker = new OllamaHealthChecker(config);
 
-      mockAxiosInstance.get.mockResolvedValue({
+      mockClient.get.mockResolvedValue({
         headers: { "x-ollama-version": "1.2.3" },
         data: { models: [{ name: "llama2" }] },
       });
-      mockAxiosInstance.post.mockImplementation(async () => {
+      mockClient.post.mockImplementation(async () => {
         await new Promise(resolve => setTimeout(resolve, 250));
         return {};
       });
@@ -189,11 +189,11 @@ describe("OllamaHealthChecker", () => {
       const config = { ...defaultConfig, enableResourceMonitoring: false };
       const noResourceChecker = new OllamaHealthChecker(config);
 
-      mockAxiosInstance.get.mockResolvedValue({
+      mockClient.get.mockResolvedValue({
         headers: { "x-ollama-version": "1.2.3" },
         data: { models: [{ name: "llama2" }] },
       });
-      mockAxiosInstance.post.mockResolvedValue({});
+      mockClient.post.mockResolvedValue({});
 
       const result = await noResourceChecker.checkHealth();
 
@@ -204,11 +204,11 @@ describe("OllamaHealthChecker", () => {
 
   describe("Health Score Calculation", () => {
     it("should calculate high score for healthy system", async () => {
-      mockAxiosInstance.get.mockResolvedValue({
+      mockClient.get.mockResolvedValue({
         headers: { "x-ollama-version": "1.2.3" },
         data: { models: [{ name: "llama2" }] },
       });
-      mockAxiosInstance.post.mockImplementation(async () => {
+      mockClient.post.mockImplementation(async () => {
         await new Promise(resolve => setTimeout(resolve, 50));
         return {};
       });
@@ -223,11 +223,11 @@ describe("OllamaHealthChecker", () => {
       const config = { ...defaultConfig, maxResponseTime: 100 };
       const degradedChecker = new OllamaHealthChecker(config);
 
-      mockAxiosInstance.get.mockResolvedValue({
+      mockClient.get.mockResolvedValue({
         headers: { "x-ollama-version": "1.2.3" },
         data: { models: [{ name: "llama2" }] },
       });
-      mockAxiosInstance.post.mockImplementation(async () => {
+      mockClient.post.mockImplementation(async () => {
         await new Promise(resolve => setTimeout(resolve, 300));
         return {};
       });
@@ -240,7 +240,7 @@ describe("OllamaHealthChecker", () => {
     });
 
     it("should calculate low score for unhealthy system", async () => {
-      mockAxiosInstance.get.mockRejectedValue({
+      mockClient.get.mockRejectedValue({
         code: "ECONNREFUSED",
         message: "Connection refused",
       });
@@ -254,45 +254,45 @@ describe("OllamaHealthChecker", () => {
 
   describe("Cache TTL Behavior", () => {
     it("should use cached result within TTL", async () => {
-      mockAxiosInstance.get.mockResolvedValue({
+      mockClient.get.mockResolvedValue({
         headers: { "x-ollama-version": "1.2.3" },
         data: { models: [{ name: "llama2" }] },
       });
-      mockAxiosInstance.post.mockResolvedValue({});
+      mockClient.post.mockResolvedValue({});
 
       await checker.checkHealth();
-      const callCount = mockAxiosInstance.get.mock.calls.length;
+      const callCount = mockClient.get.mock.calls.length;
 
       await checker.checkHealth();
-      expect(mockAxiosInstance.get.mock.calls.length).toBe(callCount);
+      expect(mockClient.get.mock.calls.length).toBe(callCount);
     });
 
     it("quickCheck should return cached result immediately", async () => {
-      mockAxiosInstance.get.mockResolvedValue({
+      mockClient.get.mockResolvedValue({
         headers: { "x-ollama-version": "1.2.3" },
         data: { models: [{ name: "llama2" }] },
       });
-      mockAxiosInstance.post.mockResolvedValue({});
+      mockClient.post.mockResolvedValue({});
 
       await checker.checkHealth();
-      const callCount = mockAxiosInstance.get.mock.calls.length;
+      const callCount = mockClient.get.mock.calls.length;
 
       await checker.quickCheck();
-      expect(mockAxiosInstance.get.mock.calls.length).toBe(callCount);
+      expect(mockClient.get.mock.calls.length).toBe(callCount);
     });
 
     it("forceCheck should bypass cache", async () => {
-      mockAxiosInstance.get.mockResolvedValue({
+      mockClient.get.mockResolvedValue({
         headers: { "x-ollama-version": "1.2.3" },
         data: { models: [{ name: "llama2" }] },
       });
-      mockAxiosInstance.post.mockResolvedValue({});
+      mockClient.post.mockResolvedValue({});
 
       await checker.checkHealth();
-      const callCount = mockAxiosInstance.get.mock.calls.length;
+      const callCount = mockClient.get.mock.calls.length;
 
       await checker.forceCheck();
-      expect(mockAxiosInstance.get.mock.calls.length).toBeGreaterThan(callCount);
+      expect(mockClient.get.mock.calls.length).toBeGreaterThan(callCount);
     });
   });
 

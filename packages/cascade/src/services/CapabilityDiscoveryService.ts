@@ -33,7 +33,7 @@ import type {
   OllamaModel,
 } from "@lsi/protocol";
 import { OllamaAdapter } from "../adapters/OllamaAdapter.js";
-import axios from "axios";
+import http from "../http.js";
 import { PARAMETER_SIZE } from "./OllamaModelFingerprinter.js";
 
 /**
@@ -540,7 +540,7 @@ export class CapabilityDiscoveryService {
    * Fetch all available models from Ollama
    */
   private async fetchAvailableModels(): Promise<OllamaModel[]> {
-    const response = await axios.get(`${this.baseURL}/api/tags`);
+    const response = await http.get<{ models?: OllamaModel[] }>(`${this.baseURL}/api/tags`);
     return response.data.models || [];
   }
 
@@ -550,7 +550,7 @@ export class CapabilityDiscoveryService {
   private async fetchModelMetadata(modelId: string): Promise<Record<string, unknown>> {
     try {
       // Try to get model info via /api/show
-      const response = await axios.post(`${this.baseURL}/api/show`, {
+      const response = await http.post<Record<string, unknown> | undefined>(`${this.baseURL}/api/show`, {
         name: modelId,
       });
       return response.data || {};

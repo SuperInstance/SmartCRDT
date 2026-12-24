@@ -22,6 +22,7 @@ import {
   calculateConfidence,
   recommendAction,
 } from "./HardwareState.js";
+import * as readings from "./readings.js";
 
 // Dynamic import for systeminformation (optional dependency)
 let si: any = null;
@@ -145,12 +146,7 @@ export class HardwareMonitor {
    * Capture a snapshot of current hardware state
    */
   async captureState(): Promise<HardwareState> {
-    const si = await loadSystemInformation();
-
-    if (!si) {
-      // Return mock state when systeminformation is not available
-      return this.getMockState();
-    }
+    const si = (await loadSystemInformation()) ?? readings;
 
     const [cpuData, memData, tempData, networkData] = await Promise.all([
       si.currentLoad(),
@@ -288,45 +284,6 @@ export class HardwareMonitor {
   }
 
   /**
-   * Get mock hardware state (when systeminformation is not available)
-   */
-  private getMockState(): HardwareState {
-    return {
-      cpu: {
-        usage: 0.3,
-        temperature: 50,
-        availableCores: 4,
-        totalCores: 4,
-        frequency: 3000,
-        loadAverage: [0.3],
-      },
-      memory: {
-        used: 4000,
-        total: 16000,
-        available: 12000,
-        usageRatio: 0.25,
-        cached: 1000,
-        buffers: 500,
-      },
-      thermal: {
-        cpu: 50,
-        critical: false,
-        zone: "normal",
-        timeInZone: 0,
-      },
-      network: {
-        latency: 10,
-        available: true,
-        type: "ethernet",
-      },
-      timestamp: Date.now(),
-      canProcessLocal: true,
-      recommendedAction: "local",
-      confidence: 1.0,
-    };
-  }
-
-  /**
    * Get network statistics
    */
   private async getNetworkStats(): Promise<{
@@ -340,7 +297,7 @@ export class HardwareMonitor {
 
     const si = await loadSystemInformation();
     if (!si) {
-      return { latency: 10, available: true, type: "unknown" };
+      return { latency: 0, available: readings.isOnline(), type: "unknown" };
     }
 
     try {

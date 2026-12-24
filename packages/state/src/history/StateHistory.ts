@@ -108,7 +108,7 @@ export class StateHistory<T> {
   /**
    * Undo to previous state
    */
-  undo(currentState: T): T | null {
+  undo(_currentState?: T): T | null {
     if (this.past.length === 0) {
       return null;
     }
@@ -128,7 +128,7 @@ export class StateHistory<T> {
   /**
    * Redo to next state
    */
-  redo(currentState: T): T | null {
+  redo(_currentState?: T): T | null {
     if (this.future.length === 0) {
       return null;
     }

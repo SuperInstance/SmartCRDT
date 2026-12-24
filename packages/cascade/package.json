@@ -21,10 +21,24 @@
   "dependencies": {
     "@lsi/embeddings": "1.0.0",
     "@lsi/protocol": "1.0.0",
-    "@lsi/utils": "1.0.0",
+    "@lsi/utils": "1.0.0"
+  },
+  "license": "MIT",
+  "devDependencies": {
     "axios": "^1.7.7",
     "ioredis": "^5.4.1",
     "redis": "^4.7.0"
   },
-  "license": "MIT"
+  "peerDependencies": {
+    "ioredis": "^5.4.1",
+    "redis": "^4.7.0"
+  },
+  "peerDependenciesMeta": {
+    "ioredis": {
+      "optional": true
+    },
+    "redis": {
+      "optional": true
+    }
+  }
 }

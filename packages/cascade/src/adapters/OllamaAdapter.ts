@@ -5,7 +5,7 @@
  * It supports retry logic, health checks, and environment variable configuration.
  */
 
-import axios, { AxiosError, AxiosInstance } from "axios";
+import http, { type HttpClient, type HttpError } from "../http.js";
 import type {
   RoutingDecision,
   ProcessResult,
@@ -53,7 +53,7 @@ const DEFAULT_CONFIG: Omit<OllamaAdapterConfig, "defaultModel"> = {
  * ```
  */
 export class OllamaAdapter {
-  private axiosInstance: AxiosInstance;
+  private client: HttpClient;
   private config: OllamaAdapterConfig;
   private rateLimiter: RateLimiter | null;
 
@@ -86,8 +86,8 @@ export class OllamaAdapter {
     // Initialize rate limiter
     this.rateLimiter = rateLimiter ?? null;
 
-    // Create axios instance with defaults
-    this.axiosInstance = axios.create({
+    // Create HTTP client with defaults
+    this.client = http.create({
       baseURL: this.config.baseURL,
       timeout: this.config.timeout,
       headers: {
@@ -150,7 +150,7 @@ export class OllamaAdapter {
 
       // Execute with retry logic
       const response = await this.withRetry(async () => {
-        const result = await this.axiosInstance.post<OllamaGenerateResponse>(
+        const result = await this.client.post<OllamaGenerateResponse>(
           "/api/generate",
           request
         );
@@ -235,7 +235,7 @@ export class OllamaAdapter {
   async checkHealth(): Promise<AdapterHealthCheckResult> {
     try {
       const result =
-        await this.axiosInstance.get<OllamaTagsResponse>("/api/tags");
+        await this.client.get<OllamaTagsResponse>("/api/tags");
       const response = result.data;
 
       const models = response.models.map((m: { name: string }) => m.name);
@@ -298,7 +298,7 @@ export class OllamaAdapter {
    * @returns True if error should not be retried
    */
   private isNonRetryableError(error: unknown): boolean {
-    if (axios.isAxiosError(error)) {
+    if (http.isHttpError(error)) {
       const status = error.response?.status;
       // Don't retry client errors (4xx) except 408 and 429
       // These are user errors (bad model, bad request) that won't be fixed by retrying
@@ -335,10 +335,10 @@ export class OllamaAdapter {
       return error;
     }
 
-    if (axios.isAxiosError(error)) {
-      const axiosError = error as AxiosError;
+    if (http.isHttpError(error)) {
+      const httpError = error as HttpError;
 
-      if (axiosError.code === "ECONNREFUSED") {
+      if (httpError.code === "ECONNREFUSED") {
         return new OllamaAdapterError(
           `Ollama service unreachable at ${this.config.baseURL}. Is Ollama running?`,
           "ECONNREFUSED",
@@ -347,8 +347,8 @@ export class OllamaAdapter {
       }
 
       if (
-        axiosError.code === "ETIMEDOUT" ||
-        axiosError.code === "ECONNABORTED"
+        httpError.code === "ETIMEDOUT" ||
+        httpError.code === "ECONNABORTED"
       ) {
         return new OllamaAdapterError(
           `Request timeout after ${this.config.timeout}ms`,
@@ -357,7 +357,7 @@ export class OllamaAdapter {
         );
       }
 
-      if (axiosError.response?.status === 404) {
+      if (httpError.response?.status === 404) {
         return new OllamaAdapterError(
           `Model not found: ${this.config.defaultModel}`,
           "MODEL_NOT_FOUND",
@@ -365,7 +365,7 @@ export class OllamaAdapter {
         );
       }
 
-      if (axiosError.response?.status === 500) {
+      if (httpError.response?.status === 500) {
         return new OllamaAdapterError(
           "Ollama internal server error",
           "INTERNAL_ERROR",
@@ -374,7 +374,7 @@ export class OllamaAdapter {
       }
 
       return new OllamaAdapterError(
-        `HTTP ${axiosError.response?.status}: ${axiosError.message}`,
+        `HTTP ${httpError.response?.status}: ${httpError.message}`,
         "HTTP_ERROR",
         error
       );
@@ -422,14 +422,14 @@ export class OllamaAdapter {
       ...config,
     };
 
-    // Update axios instance if timeout changed
+    // Update HTTP client if timeout changed
     if (config.timeout !== undefined) {
-      this.axiosInstance.defaults.timeout = config.timeout;
+      this.client.defaults.timeout = config.timeout;
     }
 
-    // Update axios instance if baseURL changed
+    // Update HTTP client if baseURL changed
     if (config.baseURL !== undefined) {
-      this.axiosInstance.defaults.baseURL = config.baseURL;
+      this.client.defaults.baseURL = config.baseURL;
     }
   }
 

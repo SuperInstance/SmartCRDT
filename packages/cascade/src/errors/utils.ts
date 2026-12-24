@@ -6,7 +6,7 @@
  * @packageDocumentation
  */
 
-import type { AxiosError } from "axios";
+import type { HttpError } from "../http.js";
 import { AdapterError } from "./AdapterError.js";
 import { OllamaAdapterError } from "./OllamaAdapterError.js";
 import { OpenAIAdapterError } from "./OpenAIAdapterError.js";
@@ -374,29 +374,29 @@ export function sanitizeForLogging(
 }
 
 /**
- * Parse Axios error into appropriate adapter error
+ * Parse HTTP error into appropriate adapter error
  */
 export function parseAxiosError(
   adapterName: "Ollama" | "OpenAI" | "Embedding",
   operation: string,
-  axiosError: AxiosError<unknown>
+  httpError: HttpError<unknown>
 ): AdapterError {
   switch (adapterName) {
     case "Ollama":
       return OllamaAdapterError.fromAxiosError(
         adapterName,
         operation,
-        axiosError
+        httpError
       );
     case "OpenAI":
       return OpenAIAdapterError.fromAxiosError(
         adapterName,
         operation,
-        axiosError
+        httpError
       );
     case "Embedding":
-      return EmbeddingError.fromAxiosError(adapterName, operation, axiosError);
+      return EmbeddingError.fromAxiosError(adapterName, operation, httpError);
     default:
-      return AdapterError.fromAxiosError(adapterName, operation, axiosError);
+      return AdapterError.fromAxiosError(adapterName, operation, httpError);
   }
 }

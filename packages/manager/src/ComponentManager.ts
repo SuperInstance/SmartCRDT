@@ -15,10 +15,8 @@ import { spawn, ChildProcess } from 'child_process';
 import fs from 'fs-extra';
 import * as path from 'path';
 import * as crypto from 'crypto';
-import { v4 as uuidv4 } from 'uuid';
 import semver from 'semver';
 import YAML from 'yaml';
-import axios from 'axios';
 import { DownloadManager, createDefaultDownloadConfig } from './DownloadManager.js';
 import * as tar from 'tar';
 
@@ -636,7 +634,7 @@ export class ComponentManager {
     });
 
     // Track process
-    const processId = uuidv4();
+    const processId = crypto.randomUUID();
     this.runningProcesses.set(processId, { name, process: childProcess });
 
     // Handle process exit
@@ -1033,10 +1031,8 @@ export class ComponentManager {
       ? `${this.config.registry_url}/components/${name}/${version}/manifest.yaml`
       : `${this.config.registry_url}/components/${name}/manifest.yaml`;
 
-    const response = await axios.get(url, { timeout: this.config.timeout });
-    const manifest = (
-      typeof response.data === 'string' ? YAML.parse(response.data) : response.data
-    ) as ComponentManifest;
+    // JSON is YAML too
+    const manifest = YAML.parse(await this.fetchText(url)) as ComponentManifest;
     for (const field of ['name', 'version', 'checksum', 'download_url'] as const) {
       if (!manifest?.[field]) {
         throw new Error(`The manifest of ${name} has no ${field}`);
@@ -1156,8 +1152,15 @@ export class ComponentManager {
    */
   private async listVersions(name: string): Promise<string[]> {
     const url = `${this.config.registry_url}/components/${name}/versions`;
-    const response = await axios.get(url, { timeout: this.config.timeout });
-    return response.data.versions as string[];
+    return (JSON.parse(await this.fetchText(url)) as { versions: string[] }).versions;
+  }
+
+  private async fetchText(url: string): Promise<string> {
+    const response = await fetch(url, { signal: AbortSignal.timeout(this.config.timeout) });
+    if (!response.ok) {
+      throw new Error(`${url}: status ${response.status}`);
+    }
+    return response.text();
   }
 
   /**

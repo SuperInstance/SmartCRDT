@@ -8,11 +8,9 @@ import type {
   Experiment,
   DashboardConfig,
   DashboardData,
-  ChartType,
   ChartData,
   ChartDataPoint,
   Alert,
-  AlertType,
   WinnerResult,
   Recommendation,
   MetricSummary,
@@ -32,6 +30,8 @@ export class Dashboard {
   private config: DashboardConfig;
   private alerts: Alert[] = [];
   private listeners: Set<(data: DashboardData) => void> = new Set();
+  /** For each experiment that was asked for: what was found last, and how to look again */
+  private shown = new Map<string, { data: DashboardData; again: () => Promise<DashboardData> }>();
   private refreshTimer?: ReturnType<typeof setInterval>;
 
   constructor(config?: Partial<DashboardConfig>) {
@@ -83,7 +83,7 @@ export class Dashboard {
       winner = await getWinner();
     }
 
-    return {
+    const data: DashboardData = {
       experiment,
       metrics,
       charts,
@@ -91,6 +91,11 @@ export class Dashboard {
       winner,
       timestamp: Date.now(),
     };
+    this.shown.set(experiment.id, {
+      data,
+      again: () => this.generateDashboardData(experiment, getMetrics, getWinner),
+    });
+    return data;
   }
 
   /**
@@ -339,9 +344,9 @@ export class Dashboard {
       clearInterval(this.refreshTimer);
     }
 
-    this.refreshTimer = setInterval(() => {
-      this.notifyListeners();
-    }, this.config.refreshInterval);
+    this.refreshTimer = setInterval(() => void this.refresh(), this.config.refreshInterval);
+    // Does not keep a program running that has nothing else to do
+    (this.refreshTimer as { unref?: () => void }).unref?.();
   }
 
   /**
@@ -360,6 +365,7 @@ export class Dashboard {
   destroy(): void {
     this.stopAutoRefresh();
     this.listeners.clear();
+    this.shown.clear();
     this.alerts = [];
   }
 
@@ -368,11 +374,22 @@ export class Dashboard {
   // ============================================================================
 
   /**
-   * Notify all listeners
+   * Look again, and tell the listeners. An experiment that cannot be read keeps what was shown
+   */
+  private async refresh(): Promise<void> {
+    if (this.listeners.size === 0) return;
+    await Promise.allSettled([...this.shown.values()].map(({ again }) => again()));
+    this.notifyListeners();
+  }
+
+  /**
+   * Give every listener the last data of each experiment that was asked for, with its alerts of now
    */
   private notifyListeners(): void {
-    // Subclasses should implement actual data fetching
-    // This is a placeholder for the notification mechanism
+    for (const [id, { data }] of this.shown) {
+      const current = { ...data, alerts: this.getRecentAlerts(id) };
+      this.listeners.forEach(listener => listener(current));
+    }
   }
 
   /**
@@ -446,7 +463,7 @@ export class ExperimentReportGenerator {
       status = "needs_more_data";
     } else if (winner && winner.confidence > 0.95) {
       status = "significant_winner_found";
-    } else if (totalParticipants >= experiment.targetSampleSize) {
+    } else if (totalParticipants >= (experiment.targetSampleSize ?? experiment.minSampleSize)) {
       status = "ready_to_conclude";
     } else {
       status = "inconclusive";
@@ -550,7 +567,9 @@ export class WinnerDetermination {
     }
 
     let bestVariant = control.id;
-    let bestValue = controlMetric.mean;
+    // For a time to load or a rate of failures, less is better
+    const direction =
+      experiment.metrics.find(({ id }) => id === primaryMetric)?.higherIsBetter === false ? -1 : 1;
     let confidence = 0;
     let lift = 0;
     const reasoning: string[] = [];
@@ -570,11 +589,10 @@ export class WinnerDetermination {
 
       if (testResult && testResult.significant) {
         const variantLift =
-          ((metric.mean - controlMetric.mean) / controlMetric.mean) * 100;
+          ((direction * (metric.mean - controlMetric.mean)) / Math.abs(controlMetric.mean)) * 100;
 
         if (variantLift > lift) {
           bestVariant = variant.id;
-          bestValue = metric.mean;
           lift = variantLift;
           confidence = 1 - testResult.pValue;
 

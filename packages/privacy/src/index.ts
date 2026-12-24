@@ -38,6 +38,7 @@ export type {
 } from "./training/index.js";
 
 // Redaction
+export { PIIDetector } from "./privacy/PrivacyClassifier.js";
 export { SemanticPIIRedactor, RedactionStrategy } from "./redaction/index.js";
 export { RedactionAdditionProtocol, DEFAULT_RAP_CONFIG } from "./redaction/RedactionAdditionProtocolImpl.js";
 export type { RedactionAdditionProtocolConfig } from "./redaction/RedactionAdditionProtocolImpl.js";
