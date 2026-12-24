@@ -279,19 +279,13 @@ export class SAMLServiceProvider {
 
   /**
    * Verify SAML response signature
+   *
+   * Not written yet, so every response is refused. Until this checks the XML signature
+   * against the identity provider's certificate (xml-crypto does that), accepting one would
+   * let anybody sign in as anybody: a response is only text that the browser brings along.
    */
-  private async verifySignature(samlResponse: any): Promise<boolean> {
-    const samlConfig = this.config.providerConfig as SAMLProviderConfig;
-
-    // In production, verify XML signature using proper crypto library
-    // This is a simplified implementation
-    try {
-      // Verify signature using IdP certificate
-      // Implementation would use xmlcrypto or similar library
-      return true; // Placeholder
-    } catch (error) {
-      return false;
-    }
+  private async verifySignature(_samlResponse: unknown): Promise<boolean> {
+    return false;
   }
 
   /**
