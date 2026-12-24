@@ -101,3 +101,13 @@ dimensions.
 - Watching a configuration file that was deleted created it anew with the defaults.
 - Automatic recovery of an application had no end.
 - An identifier in an import could name a path outside the directory of the cache.
+
+**Tests that passed by luck**
+
+- A test of `config` passed only where an earlier run had left files in `~/.aequor`, and the tests of the command line
+  overwrote the settings of whoever ran them. Every run now gets an empty home directory (`vitest.config.ts`).
+- One test of the Laplacian noise failed about one time in six: the average of 100 samples was held to a limit of 0.2 and
+  varies by 0.14. Work out how much a statistic varies before choosing its limit.
+- Two tests read the clock twice and expected the same millisecond, and one expected the machine to be idle.
+- All of these passed for whoever wrote them. Running the tests three times while other work kept both cores busy found them
+  within minutes. Do that before calling a test reliable.

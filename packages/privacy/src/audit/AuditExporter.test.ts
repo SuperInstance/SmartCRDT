@@ -342,7 +342,7 @@ describe("AuditExporter", () => {
     });
 
     it("should filter events by time range", async () => {
-      const now = Date.now();
+      const now = testEvents[0].timestamp as number;
       const result = await exporter.export(testEvents, {
         format: "JSON",
         filter: {

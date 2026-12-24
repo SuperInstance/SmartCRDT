@@ -1,4 +1,6 @@
-import { existsSync } from 'node:fs';
+import { existsSync, mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vitest/config';
 
@@ -23,6 +25,13 @@ function workspaceSource(): Plugin {
     },
   };
 }
+
+// The tests get a home directory of their own. Several packages keep settings and components in
+// the user's, and testing them would change those, or pass because of what an earlier run left.
+const home = mkdtempSync(join(tmpdir(), 'vitest-home-'));
+process.env.HOME = process.env.USERPROFILE = home;
+delete process.env.XDG_CONFIG_HOME;
+process.on('exit', () => rmSync(home, { recursive: true, force: true }));
 
 export default defineConfig({
   plugins: [workspaceSource()],

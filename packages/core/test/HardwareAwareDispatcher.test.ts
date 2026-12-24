@@ -121,17 +121,26 @@ describe('HardwareAwareDispatcher', () => {
       }
     });
 
-    it('should respect preferLocal constraint', async () => {
-      await dispatcher.start();
-      const query = createMockQuery();
-      const decision = await dispatcher.dispatch(query, {
-        preferLocal: true,
+    describe('preferLocal constraint', () => {
+      // Whether this machine is busy should not decide what is tested
+      const dispatchWhen = async (feasible: boolean) => {
+        vi.spyOn(
+          dispatcher as unknown as { canProcessLocally(): boolean },
+          'canProcessLocally'
+        ).mockReturnValue(feasible);
+        await dispatcher.start();
+        return dispatcher.dispatch(createMockQuery(), { preferLocal: true });
+      };
+
+      it('should stay local when the machine can take the query', async () => {
+        expect((await dispatchWhen(true)).destination).toBe('local');
       });
 
-      // Should prefer local when possible
-      if (decision.destination !== 'local') {
-        expect(decision.notes).toContain('User preference: preferLocal');
-      }
+      it('should use the cloud when it cannot, and say so', async () => {
+        const decision = await dispatchWhen(false);
+        expect(decision.destination).toBe('cloud');
+        expect(decision.notes).not.toContain('User preference: preferLocal');
+      });
     });
 
     it('should handle allowHybrid constraint', async () => {

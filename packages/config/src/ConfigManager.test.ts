@@ -319,6 +319,10 @@ describe('ConfigManager', () => {
 
   describe('Component Configuration', () => {
     it('should load component configuration', async () => {
+      await fs.writeFile(
+        testConfigPath,
+        YAML.stringify({ components_path: path.join(testCacheDir, 'components') })
+      );
       const manager = new ConfigManager(testConfigPath);
       await manager.load();
 

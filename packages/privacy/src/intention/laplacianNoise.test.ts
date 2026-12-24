@@ -27,14 +27,16 @@ describe("laplacianNoise", () => {
     const sensitivity = 1.0;
 
     // Generate multiple samples to check distribution
-    const samples = Array.from({ length: 100 }, () =>
+    const samples = Array.from({ length: 20_000 }, () =>
       laplacianNoise(epsilon, sensitivity)
     );
+    const average = (values: number[]) =>
+      values.reduce((sum, x) => sum + x, 0) / values.length;
 
-    // Laplacian distribution with scale = 1/1 = 1.0
-    // Mean should be close to 0
-    const mean = samples.reduce((sum, x) => sum + x, 0) / samples.length;
-    expect(Math.abs(mean)).toBeLessThan(0.2); // Relaxed tolerance for small sample size
+    // With scale 1/1 the values average 0, and their sizes 1. Both averages of this many
+    // samples vary by at most 0.01, so chance alone does not get near the limit.
+    expect(Math.abs(average(samples))).toBeLessThan(0.06);
+    expect(Math.abs(average(samples.map(Math.abs)) - 1)).toBeLessThan(0.06);
 
     // Check some sample values are non-zero (noise should be applied)
     expect(samples.some(x => Math.abs(x) > 0.01)).toBe(true);

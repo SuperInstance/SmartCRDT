@@ -335,7 +335,7 @@ describe("PHEUtils", () => {
 
       expect(result).toBe("result");
       expect(metrics.operation).toBe("test-operation");
-      expect(metrics.duration).toBeGreaterThanOrEqual(10);
+      expect(metrics.duration).toBeGreaterThanOrEqual(9); // Rounded to milliseconds
       expect(metrics.timestamp).toBeDefined();
     });
   });
