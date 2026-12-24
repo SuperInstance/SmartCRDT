@@ -214,7 +214,7 @@ export function canProcessLocally(
   state: HardwareState,
   options: HardwareStateOptions = DEFAULT_HARDWARE_STATE_OPTIONS
 ): boolean {
-  const { thermalThresholds, memoryThreshold, cpuThreshold } = {
+  const { memoryThreshold, cpuThreshold } = {
     ...DEFAULT_HARDWARE_STATE_OPTIONS,
     ...options,
   };

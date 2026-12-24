@@ -23,21 +23,13 @@
  *   superinstance config list          - List all config
  */
 
+import { once } from 'events';
+import type { ChildProcess } from 'child_process';
 import { Command } from 'commander';
 import chalk from 'chalk';
 import { getGlobalRegistry } from '@lsi/registry';
 import { ConfigManager } from '@lsi/config';
 import { ComponentManager } from '@lsi/manager';
-import { DependencyResolver } from '@lsi/resolver';
-
-// ============================================================================
-// TYPES
-// ============================================================================
-
-interface CliOptions {
-  debug?: boolean;
-  quiet?: boolean;
-}
 
 interface ComponentOptions {
   version?: string;
@@ -59,11 +51,24 @@ class CliError extends Error {
   constructor(
     message: string,
     public code?: string,
-    public details?: any
+    public details?: unknown
   ) {
     super(message);
     this.name = 'CliError';
   }
+}
+
+/** A component manager with the user's settings and the saved state. */
+async function createManager(): Promise<ComponentManager> {
+  const manager = new ComponentManager(await new ConfigManager().load());
+  await manager.initialize();
+  return manager;
+}
+
+/** Waits for a process to end. A signal gives null. */
+async function exitCode(child: ChildProcess): Promise<number | null> {
+  const [code] = await once(child, 'exit');
+  return code;
 }
 
 function handleError(error: unknown, debug: boolean = false): void {
@@ -99,7 +104,6 @@ async function pullComponent(
 ): Promise<void> {
   try {
     const registry = await getGlobalRegistry();
-    const manager = new ComponentManager();
 
     // Show what we're pulling
     if (!options.quiet) {
@@ -224,7 +228,7 @@ async function runComponent(
   }
 ): Promise<void> {
   try {
-    const manager = new ComponentManager();
+    const manager = await createManager();
 
     // Check if component is installed
     const installed = await manager.list();
@@ -240,15 +244,14 @@ async function runComponent(
     // Run the component
     console.log(chalk.cyan(`Running ${componentName}...`));
 
-    const result = await manager.run(componentName, {
-      args,
+    const child = await manager.run(componentName, args, {
       cwd: options.cwd,
       env: options.env,
       timeout: options.timeout,
     });
 
     if (!options.detach) {
-      console.log(chalk.green(`✔ ${componentName} exited with code ${result.exitCode}`));
+      console.log(chalk.green(`✔ ${componentName} exited with code ${await exitCode(child)}`));
     }
   } catch (error) {
     throw new CliError(`Failed to run component: ${componentName}`, 'RUN_FAILED', error);
@@ -284,8 +287,8 @@ async function showComponentInfo(
     console.log(`${chalk.bold('Type:')}        ${manifest.type}`);
     console.log(`${chalk.bold('Language:')}    ${manifest.language}`);
 
-    if (manifest.author) {
-      console.log(`${chalk.bold('Author:')}      ${manifest.author}`);
+    if (manifest.authors && manifest.authors.length > 0) {
+      console.log(`${chalk.bold('Authors:')}     ${manifest.authors.map((a) => a.name).join(', ')}`);
     }
 
     if (manifest.keywords && manifest.keywords.length > 0) {
@@ -420,7 +423,6 @@ async function installApp(
     console.log(chalk.cyan(`Installing app: ${appName}`));
 
     const registry = await getGlobalRegistry();
-    const manager = new ComponentManager();
 
     // Get app manifest
     const appManifest = await registry.get(`app-${appName}`);
@@ -452,17 +454,17 @@ async function installApp(
 async function runApp(
   appName: string,
   args: string[],
-  options: {
+  _options: {
     debug?: boolean;
   }
 ): Promise<void> {
   try {
     console.log(chalk.cyan(`Running app: ${appName}`));
 
-    const manager = new ComponentManager();
-    const result = await manager.run(`app-${appName}`, { args });
+    const manager = await createManager();
+    const child = await manager.run(`app-${appName}`, args);
 
-    console.log(chalk.green(`✔ App exited with code ${result.exitCode}`));
+    console.log(chalk.green(`✔ App exited with code ${await exitCode(child)}`));
   } catch (error) {
     throw new CliError(`Failed to run app: ${appName}`, 'APP_RUN_FAILED', error);
   }
@@ -559,13 +561,13 @@ async function getConfig(key: string, options: ConfigOptions): Promise<void> {
 /**
  * Set config value
  */
-async function setConfig(key: string, value: string, options: ConfigOptions): Promise<void> {
+async function setConfig(key: string, value: string, _options: ConfigOptions): Promise<void> {
   try {
     const configManager = new ConfigManager();
     await configManager.load();
 
     // Try to parse as JSON, fallback to string
-    let parsedValue: any;
+    let parsedValue: unknown;
     try {
       parsedValue = JSON.parse(value);
     } catch {
@@ -753,7 +755,7 @@ function createProgram(): Command {
     .command('run <app>')
     .description('Run installed app')
     .argument('[args...]', 'Arguments to pass to app')
-    .action(async (app, args, options) => {
+    .action(async (app, args, _options) => {
       try {
         await runApp(app, args, { debug: program.opts().debug });
       } catch (error) {

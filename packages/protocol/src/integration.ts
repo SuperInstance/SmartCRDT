@@ -127,7 +127,7 @@ export interface CurriculumStage {
   /** Learning rate for this stage */
   learningRate: number;
   /** Custom curriculum data for this stage */
-  curriculumData?: any;
+  curriculumData?: unknown;
   /** Prerequisites (stage IDs) */
   prerequisites?: string[];
 }
@@ -415,20 +415,20 @@ export interface IContextPlane {
   /**
    * Store knowledge item
    */
-  storeKnowledge(item: { key: string; value: any }): Promise<void>;
+  storeKnowledge(item: { key: string; value: unknown }): Promise<void>;
 
   /**
    * Retrieve knowledge by key
    */
   retrieveKnowledge(
     key: string
-  ): Promise<{ key: string; value: any } | undefined>;
+  ): Promise<{ key: string; value: unknown } | undefined>;
 
   /**
    * Retrieve context for a query
    */
   retrieveContext(options: { query: string }): Promise<{
-    knowledge: any[];
+    knowledge: unknown[];
     embeddings: number[][];
   }>;
 
@@ -440,12 +440,12 @@ export interface IContextPlane {
   /**
    * Extract detailed domain classification from text
    */
-  extractDomainClassification(text: string): Promise<any>;
+  extractDomainClassification(text: string): Promise<unknown>;
 
   /**
    * Tag knowledge entry with domains
    */
-  tagWithDomain(entry: any): Promise<any>;
+  tagWithDomain(entry: unknown): Promise<unknown>;
 
   /**
    * Build embedding for text
@@ -582,10 +582,10 @@ export interface ILucidDreamer {
  */
 export interface ISuperInstanceConfig {
   contextPlane?: {
-    knowledgeStore?: any;
+    knowledgeStore?: unknown;
   };
   intentionPlane?: {
-    router?: any;
+    router?: unknown;
     enableReasoning?: boolean;
   };
   lucidDreamer?: {
@@ -615,7 +615,7 @@ export interface ISuperInstance {
   query(query: string): Promise<{
     content: string;
     error?: string;
-    metadata?: any;
+    metadata?: unknown;
   }>;
 
   /**

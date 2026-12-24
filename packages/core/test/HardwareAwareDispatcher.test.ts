@@ -121,17 +121,26 @@ describe('HardwareAwareDispatcher', () => {
       }
     });
 
-    it('should respect preferLocal constraint', async () => {
-      await dispatcher.start();
-      const query = createMockQuery();
-      const decision = await dispatcher.dispatch(query, {
-        preferLocal: true,
+    describe('preferLocal constraint', () => {
+      // Whether this machine is busy should not decide what is tested
+      const dispatchWhen = async (feasible: boolean) => {
+        vi.spyOn(
+          dispatcher as unknown as { canProcessLocally(): boolean },
+          'canProcessLocally'
+        ).mockReturnValue(feasible);
+        await dispatcher.start();
+        return dispatcher.dispatch(createMockQuery(), { preferLocal: true });
+      };
+
+      it('should stay local when the machine can take the query', async () => {
+        expect((await dispatchWhen(true)).destination).toBe('local');
       });
 
-      // Should prefer local when possible
-      if (decision.destination !== 'local') {
-        expect(decision.notes).toContain('User preference: preferLocal');
-      }
+      it('should use the cloud when it cannot, and say so', async () => {
+        const decision = await dispatchWhen(false);
+        expect(decision.destination).toBe('cloud');
+        expect(decision.notes).not.toContain('User preference: preferLocal');
+      });
     });
 
     it('should handle allowHybrid constraint', async () => {
@@ -261,6 +270,21 @@ describe('HardwareAwareDispatcher', () => {
   });
 
   describe('resource selection', () => {
+    it('should name a resource on a machine that is busy but not too busy', async () => {
+      const state = {
+        cpu: { usage: 0.9, availableCores: 4, physicalCores: 4, loadAverage: [3, 3, 3] },
+        memory: { usageRatio: 0.5 },
+        thermal: { zone: 'normal' },
+      } as unknown as HardwareState;
+      const { selectLocalResource } = dispatcher as unknown as {
+        selectLocalResource(query: RefinedQuery, state: HardwareState, constraints: object): unknown;
+      };
+
+      expect(selectLocalResource.call(dispatcher, createMockQuery(), state, {})).toMatchObject({
+        type: 'cpu',
+      });
+    });
+
     it('should include resource spec for local processing', async () => {
       await dispatcher.start();
       const query = createMockQuery({
@@ -423,7 +447,8 @@ describe('HardwareAwareDispatcher', () => {
 
       const decision = await dispatcher.dispatch(query);
       expect(decision).toBeDefined();
-      expect(decision.estimatedCost).toBeGreaterThan(0);
+      // Local work costs nothing by default
+      expect(decision.estimatedCost).toBeGreaterThanOrEqual(0);
     });
 
     it('should handle conflicting constraints', async () => {

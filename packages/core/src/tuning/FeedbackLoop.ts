@@ -9,16 +9,8 @@
  * - Baseline management and learning
  */
 
-import {
-  PerformanceMetrics,
-  TuningHistoryEntry,
-  TunableParameter,
-} from "./AutoTuner.js";
-import {
-  AnomalyDetector,
-  AnomalyResult,
-  AnomalyReport,
-} from "./AnomalyDetector.js";
+import { PerformanceMetrics, TunableParameter } from "./AutoTuner.js";
+import { AnomalyDetector, AnomalyResult } from "./AnomalyDetector.js";
 
 /**
  * Feedback loop configuration
@@ -703,9 +695,6 @@ export class FeedbackLoop {
     if (this.baseline.length === 0) {
       return null;
     }
-
-    // Return average of baseline
-    const n = this.baseline.length;
     return {
       timestamp: Date.now(),
       performance: {

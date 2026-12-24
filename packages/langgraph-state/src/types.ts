@@ -425,7 +425,7 @@ export interface StateManager<T = unknown> {
   /**
    * Switch to branch
    */
-  switchBranch(branchId: string): void;
+  switchBranch(branchId: string): Promise<void>;
 
   /**
    * Merge branches

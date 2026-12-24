@@ -154,7 +154,7 @@ async function showCacheStats(format: string = "text"): Promise<void> {
       `  ${chalk.grey("•")} Invalidate entries: ${chalk.cyan("aequor cache invalidate <pattern>")}`
     );
     console.log(
-      `  ${chalk.grey("•")} Disable cache: ${chalk.cyan("aequor _config set cache.enabled false")}`
+      `  ${chalk.grey("•")} Disable cache: ${chalk.cyan("aequor config set cache.enabled false")}`
     );
     logger.blank();
   }

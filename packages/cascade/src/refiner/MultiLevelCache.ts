@@ -29,22 +29,6 @@ import { existsSync, mkdirSync } from "fs";
 import { join } from "path";
 
 /**
- * Cache entry with temperature tracking
- */
-interface TemperatureCacheEntry extends SemanticCacheEntry {
-  /** Temperature score (0-1, higher = hotter/more popular) */
-  temperature: number;
-  /** Level where this entry resides */
-  level: "l1" | "l2" | "l3";
-  /** Total size in bytes (approximate) */
-  size: number;
-  /** Last promotion time */
-  lastPromoted?: number;
-  /** Last demotion time */
-  lastDemoted?: number;
-}
-
-/**
  * Cache level configuration
  */
 export interface CacheLevelConfig {
@@ -78,17 +62,6 @@ export interface MultiLevelCacheConfig {
   writeThrough?: boolean;
   /** Promote on hit (move to higher level) */
   promoteOnHit?: boolean;
-}
-
-/**
- * Cache entry metadata
- */
-interface CacheMetadata {
-  level: "l1" | "l2" | "l3";
-  createdAt: number;
-  lastAccessed: number;
-  hitCount: number;
-  size: number;
 }
 
 /**

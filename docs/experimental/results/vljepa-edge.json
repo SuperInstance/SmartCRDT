@@ -1,0 +1,532 @@
+{
+ "name": "vljepa-edge",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 96,
+  "failed": 86,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Initialization > should initialize without WebGPU",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Initialization > should call progress callback during initialization",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Initialization > should track initialization stages",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Inference > should run inference with text input",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Inference > should run inference with image input",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Inference > should run inference with both inputs",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Inference > should return result with metadata",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Inference > should track latency",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Inference > should track memory usage",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Inference > should include device info",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Batch Inference > should run batch inference",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Batch Inference > should enforce batch size limit",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Batch Inference > should handle empty batch",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Caching > should cache inference results",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Caching > should clear cache",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Caching > should use different cache keys for different inputs",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Health Check > should return healthy status when initialized",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Health Check > should include memory info",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Health Check > should include model status",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Health Check > should include cache info",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Memory Management > should get current memory usage",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Memory Management > should get memory limit",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Error Handling > should handle initialization errors gracefully",
+    "message": "Error: promise rejected \"RuntimeError: Failed to initialize runtim… { …(2) }\" instead of resolving",
+    "at": "packages/vljepa-edge/test/BrowserRuntime.test.ts:281:44"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Disposal > should dispose resources",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Disposal > should clear cache on dispose",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Disposal > should terminate workers on dispose",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > WebGPU Support > should handle WebGPU unavailability gracefully",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Progress Callbacks > should report progress percentages",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Progress Callbacks > should report loaded bytes",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Configuration > should respect max batch size",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Edge Cases > should handle empty input",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Edge Cases > should handle very long input",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Edge Cases > should handle special characters",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Edge Cases > should handle unicode text",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Performance > should complete inference in reasonable time",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime > Performance > should handle rapid successive inferences",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/BrowserRuntime.test.ts",
+    "test": "BrowserRuntime Integration > should complete full workflow",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > WebGPU Detection > should detect WebGPU via capabilities",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > WebAssembly Detection > should be included in capabilities",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > Worker Detection > should include worker support in capabilities",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > IndexedDB Detection > should detect IndexedDB support",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > IndexedDB Detection > should include IndexedDB in capabilities",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > Memory Detection > should include memory in capabilities",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > CPU Detection > should include cores in capabilities",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > GPU Detection > should include GPU in capabilities when available",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > Device Profile > should generate device profile",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > Device Profile > should include profile in capabilities",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > Device Profile > should have valid tier value",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > Device Profile > should have valid recommended runtime",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > Device Profile > should have valid batch size",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > Device Profile > should have valid quantization",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > Device Profile > should have valid model size",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > Device Profile > should have performance score in valid range",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > Caching > should cache detection results",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > Caching > should clear cache",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > Best Runtime Detection > should return valid runtime",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > Profile Consistency > should have consistent profile structure",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > User Agent Detection > should include user agent in capabilities",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > User Agent Detection > should include platform in capabilities",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > Mobile Detection > should detect mobile devices via profile",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "CapabilityDetector > Integration Tests > should complete full detection flow",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "Capability Detection Standalone Functions > detectCapabilities > should return capabilities",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "Capability Detection Standalone Functions > getDeviceProfile > should return device profile",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/CapabilityDetector.test.ts",
+    "test": "Capability Detection Standalone Functions > getBestRuntime > should return valid runtime",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/EdgeDeploymentIntegration.test.ts",
+    "test": "Edge Deployment Integration > Complete Workflow > should complete full deployment workflow",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/EdgeDeploymentIntegration.test.ts",
+    "test": "Edge Deployment Integration > Complete Workflow > should handle error in workflow gracefully",
+    "message": "Error: promise rejected \"RuntimeError: Failed to initialize runtim… { …(2) }\" instead of resolving",
+    "at": "packages/vljepa-edge/test/EdgeDeploymentIntegration.test.ts:78:41"
+   },
+   {
+    "file": "packages/vljepa-edge/test/EdgeDeploymentIntegration.test.ts",
+    "test": "Edge Deployment Integration > Runtime Selection > should select appropriate runtime based on capabilities",
+    "message": "ReferenceError: window is not defined",
+    "at": "packages/vljepa-edge/src/compatibility/CapabilityDetector.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-edge/test/EdgeDeploymentIntegration.test.ts",
+    "test": "Edge Deployment Integration > Device Profile Integration > should optimize configuration based on profile",
+    "message": "TypeError: (0 , getDeviceProfile) is not a function",
+    "at": "packages/vljepa-edge/test/EdgeDeploymentIntegration.test.ts:253:29"
+   },
+   {
+    "file": "packages/vljepa-edge/test/EdgeDeploymentIntegration.test.ts",
+    "test": "Edge Deployment Integration > Device Profile Integration > should respect batch size limits",
+    "message": "TypeError: (0 , getDeviceProfile) is not a function",
+    "at": "packages/vljepa-edge/test/EdgeDeploymentIntegration.test.ts:269:29"
+   },
+   {
+    "file": "packages/vljepa-edge/test/EdgeDeploymentIntegration.test.ts",
+    "test": "Edge Deployment Integration > Memory Management Integration > should manage memory across components",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/EdgeDeploymentIntegration.test.ts",
+    "test": "Edge Deployment Integration > Cache Integration > should use cache across inference calls",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/EdgeDeploymentIntegration.test.ts",
+    "test": "Edge Deployment Integration > Health Monitoring Integration > should provide comprehensive health status",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/EdgeDeploymentIntegration.test.ts",
+    "test": "Edge Deployment Integration > Performance Tracking Integration > should track performance metrics",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/EdgeDeploymentIntegration.test.ts",
+    "test": "Edge Deployment Integration > Error Recovery Integration > should recover from errors gracefully",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/EdgeDeploymentIntegration.test.ts",
+    "test": "Edge Deployment Integration > Multi-Tenant Scenarios > should support multiple isolated sessions",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/EdgeDeploymentIntegration.test.ts",
+    "test": "Edge Deployment Integration > Resource Cleanup Integration > should properly cleanup all resources",
+    "message": "RuntimeError: Failed to initialize runtime: window is not defined",
+    "at": "packages/vljepa-edge/src/runtime/BrowserRuntime.ts:120:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/ModelManager.test.ts",
+    "test": "ModelManager > Model Loading > should load a model",
+    "message": "ModelLoadError: Failed to load model test-model: Failed to parse URL from ./models/test",
+    "at": "packages/vljepa-edge/src/managers/ModelManager.ts:149:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/ModelManager.test.ts",
+    "test": "ModelManager > Model Loading > should call progress callback during loading",
+    "message": "ModelLoadError: Failed to load model test-model: Failed to parse URL from ./models/test",
+    "at": "packages/vljepa-edge/src/managers/ModelManager.ts:149:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/ModelManager.test.ts",
+    "test": "ModelManager > Model Loading > should update model loaded status",
+    "message": "ModelLoadError: Failed to load model test-model: Failed to parse URL from ./models/test",
+    "at": "packages/vljepa-edge/src/managers/ModelManager.ts:149:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/ModelManager.test.ts",
+    "test": "ModelManager > Model Unloading > should unload a loaded model",
+    "message": "ModelLoadError: Failed to load model test-model: Failed to parse URL from ./models/test",
+    "at": "packages/vljepa-edge/src/managers/ModelManager.ts:149:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/ModelManager.test.ts",
+    "test": "ModelManager > Model Switching > should switch to a different model",
+    "message": "ModelLoadError: Failed to load model model1: Failed to parse URL from ./models/model1",
+    "at": "packages/vljepa-edge/src/managers/ModelManager.ts:149:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/ModelManager.test.ts",
+    "test": "ModelManager > Model Switching > should load model if not loaded",
+    "message": "ModelLoadError: Failed to load model model1: Failed to parse URL from ./models/model1",
+    "at": "packages/vljepa-edge/src/managers/ModelManager.ts:149:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/ModelManager.test.ts",
+    "test": "ModelManager > Current Model > should return current model after switching",
+    "message": "ModelLoadError: Failed to load model test-model: Failed to parse URL from ./models/test",
+    "at": "packages/vljepa-edge/src/managers/ModelManager.ts:149:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/ModelManager.test.ts",
+    "test": "ModelManager > Getting Models > should get loaded model instance",
+    "message": "ModelLoadError: Failed to load model test-model: Failed to parse URL from ./models/test",
+    "at": "packages/vljepa-edge/src/managers/ModelManager.ts:149:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/ModelManager.test.ts",
+    "test": "ModelManager > Memory Limits > should enforce max models limit",
+    "message": "ModelLoadError: Failed to load model model0: Failed to parse URL from ./models/model0",
+    "at": "packages/vljepa-edge/src/managers/ModelManager.ts:149:13"
+   },
+   {
+    "file": "packages/vljepa-edge/test/WebGPURuntime.test.ts",
+    "test": "WebGPURuntime > Configuration > should respect max buffer size",
+    "message": "AssertionError: expected 512 to be 536870912 // Object.is equality",
+    "at": "packages/vljepa-edge/test/WebGPURuntime.test.ts:168:21"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": []
+}

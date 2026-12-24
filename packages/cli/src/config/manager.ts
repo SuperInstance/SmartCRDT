@@ -17,9 +17,9 @@ export class ConfigManager {
   private config: AequorConfig | null = null;
   private cacheDir: string;
 
-  constructor() {
+  constructor(configPath?: string) {
     const platform = process.platform as keyof typeof CONFIG_PATHS;
-    this.configPath = CONFIG_PATHS[platform] || CONFIG_PATHS.linux;
+    this.configPath = configPath ?? CONFIG_PATHS[platform] ?? CONFIG_PATHS.linux;
     this.cacheDir = path.join(os.homedir(), ".aequor", "cache");
   }
 
@@ -128,6 +128,29 @@ export class ConfigManager {
     target[lastKey] = value;
     await this.save();
     logger.success(`Set ${path} = ${JSON.stringify(value)}`);
+  }
+
+  /**
+   * Set the values in `changes`, and keep the others
+   */
+  async merge(changes: Record<string, unknown>): Promise<void> {
+    const isObject = (value: unknown): value is Record<string, unknown> =>
+      typeof value === "object" && value !== null && !Array.isArray(value);
+    const mergeInto = (
+      old: Record<string, unknown>,
+      update: Record<string, unknown>
+    ): Record<string, unknown> => {
+      const merged = { ...old };
+      for (const [key, value] of Object.entries(update)) {
+        const before = merged[key];
+        merged[key] = isObject(before) && isObject(value) ? mergeInto(before, value) : value;
+      }
+      return merged;
+    };
+
+    const config = await this.load();
+    this.config = mergeInto({ ...config }, changes) as unknown as AequorConfig;
+    await this.save();
   }
 
   /**
@@ -284,7 +307,7 @@ export class ConfigManager {
       }
 
       return totalSize;
-    } catch (error) {
+    } catch  {
       return 0;
     }
   }

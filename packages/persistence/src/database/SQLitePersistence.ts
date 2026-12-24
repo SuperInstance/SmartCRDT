@@ -1,8 +1,8 @@
 import { open, Database, RunResult } from 'better-sqlite3';
-import { KnowledgeEntry, SearchResult } from '../types/KnowledgeEntry';
-import { VectorUtils } from '../utils/VectorUtils';
-import { DatabaseError, EntryNotFoundError } from '../utils/DatabaseError';
-import { DatabaseMigrations } from './DatabaseMigrations';
+import { KnowledgeEntry, SearchResult } from '../types/KnowledgeEntry.js';
+import { VectorUtils } from '../utils/VectorUtils.js';
+import { DatabaseError, EntryNotFoundError } from '../utils/DatabaseError.js';
+import { DatabaseMigrations } from './DatabaseMigrations.js';
 import type { VectorSearchResult } from '@lsi/protocol';
 
 export interface PersistenceOptions {

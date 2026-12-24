@@ -11,23 +11,23 @@ export type {
   RateLimiter,
   RateLimiterConfig,
   RateLimitStats,
-} from "./RateLimiter";
+} from "./RateLimiter.js";
 
-export { RateLimitError, DEFAULT_RATE_LIMIT_CONFIG } from "./RateLimiter";
+export { RateLimitError, DEFAULT_RATE_LIMIT_CONFIG } from "./RateLimiter.js";
 
 // Token bucket implementation
-export type { TokenBucketConfig } from "./TokenBucket";
+export type { TokenBucketConfig } from "./TokenBucket.js";
 export {
   TokenBucketRateLimiter,
   createTokenBucketLimiter,
-} from "./TokenBucket";
+} from "./TokenBucket.js";
 
 // Sliding window implementation
-export type { SlidingWindowConfig } from "./SlidingWindow";
+export type { SlidingWindowConfig } from "./SlidingWindow.js";
 export {
   SlidingWindowRateLimiter,
   createSlidingWindowLimiter,
-} from "./SlidingWindow";
+} from "./SlidingWindow.js";
 
 /**
  * Factory function to create a rate limiter
@@ -56,9 +56,9 @@ export {
  * });
  * ```
  */
-import { TokenBucketRateLimiter } from "./TokenBucket";
-import { SlidingWindowRateLimiter } from "./SlidingWindow";
-import type { RateLimiter, RateLimiterConfig } from "./RateLimiter";
+import { TokenBucketRateLimiter } from "./TokenBucket.js";
+import { SlidingWindowRateLimiter } from "./SlidingWindow.js";
+import type { RateLimiter, RateLimiterConfig } from "./RateLimiter.js";
 
 export function createRateLimiter(config: RateLimiterConfig): RateLimiter {
   switch (config.algorithm) {

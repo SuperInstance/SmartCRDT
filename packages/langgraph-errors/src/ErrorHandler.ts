@@ -11,7 +11,6 @@ import { TimeoutManager } from "./timeout.js";
 import { DeadLetterQueue } from "./dead-letter.js";
 import { ErrorAnalytics } from "./analytics.js";
 import type {
-  Error,
   AgentError,
   ErrorPolicy,
   RecoveryResult,

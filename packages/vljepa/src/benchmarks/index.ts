@@ -19,28 +19,28 @@ export type {
   VLMComparisonResult,
   BenchmarkSuiteResults,
   PerformanceReport,
-} from "./types";
+} from "./types.js";
 
 // Main benchmark suite
-export { VLJEPABenchmark, VLJEPAEmbeddingCache } from "./VLJEPABenchmark";
+export { VLJEPABenchmark, VLJEPAEmbeddingCache } from "./VLJEPABenchmark.js";
 
 // WebGPU benchmarking
-export { WebGPUBenchmark, checkWebGPUCompatibility } from "./WebGPUBenchmark";
+export { WebGPUBenchmark, checkWebGPUCompatibility } from "./WebGPUBenchmark.js";
 
 // Comparison benchmarking
-export { ComparisonBenchmark } from "./ComparisonBenchmark";
+export { ComparisonBenchmark } from "./ComparisonBenchmark.js";
 export type {
   VLMProfile,
   ComparisonBenchmarkConfig,
   ComparisonBenchmarkSummary,
-} from "./ComparisonBenchmark";
+} from "./ComparisonBenchmark.js";
 
 // Mock adapters for testing
 export {
   MockVLJEPAAdapter,
   MockWebGPUVLJEPAAdapter,
   MockCachedVLJEPAAdapter,
-} from "./MockVLJEPAAdapter";
+} from "./MockVLJEPAAdapter.js";
 
 // Caching strategies
 export {
@@ -48,9 +48,9 @@ export {
   VLJEPTieredCache,
   createDefaultCache,
   createTieredCache,
-} from "./CachingStrategy";
+} from "./CachingStrategy.js";
 export type {
   CacheEntry,
   CacheConfig,
   InvalidationStrategy,
-} from "./CachingStrategy";
+} from "./CachingStrategy.js";

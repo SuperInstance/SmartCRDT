@@ -1,0 +1,598 @@
+{
+ "name": "vljepa-testing",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 203,
+  "failed": 95,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vljepa-testing/test/AdditionalTests.test.ts",
+    "test": "Additional Edge Case Tests > ScaleTester Edge Cases > should handle zero scale steps",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/AdditionalTests.test.ts:204:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/AdditionalTests.test.ts",
+    "test": "Additional Edge Case Tests > ScaleTester Edge Cases > should handle zero baseline load",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/AdditionalTests.test.ts:221:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/AdditionalTests.test.ts",
+    "test": "Additional Edge Case Tests > TrafficGenerator Edge Cases > should handle negative rate",
+    "message": "RangeError: Invalid array length",
+    "at": "packages/vljepa-testing/src/utils/TrafficGenerator.ts:78:20"
+   },
+   {
+    "file": "packages/vljepa-testing/test/AdditionalTests.test.ts",
+    "test": "Additional Edge Case Tests > LatencyProfiler Edge Cases > should handle zero latency samples",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/AdditionalTests.test.ts:332:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/AdditionalTests.test.ts",
+    "test": "Additional Edge Case Tests > LatencyProfiler Edge Cases > should handle very large latency values",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/AdditionalTests.test.ts:347:16"
+   },
+   {
+    "file": "packages/vljepa-testing/test/AdditionalTests.test.ts",
+    "test": "Additional Edge Case Tests > ResourceMonitor Edge Cases > should handle zero max samples",
+    "message": "AssertionError: expected 5 to be +0 // Object.is equality",
+    "at": "packages/vljepa-testing/test/AdditionalTests.test.ts:386:32"
+   },
+   {
+    "file": "packages/vljepa-testing/test/AdditionalTests.test.ts",
+    "test": "Additional Edge Case Tests > Memory Management > should handle large sample counts without overflow",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/AdditionalTests.test.ts:538:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/AdditionalTests.test.ts",
+    "test": "Additional Edge Case Tests > Concurrent Operations > should handle multiple profilers simultaneously",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/AdditionalTests.test.ts:578:20"
+   },
+   {
+    "file": "packages/vljepa-testing/test/EnduranceTester.test.ts",
+    "test": "EnduranceTester > Endurance Test Execution > should execute short endurance test",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/EnduranceTester.test.ts:44:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/EnduranceTester.test.ts",
+    "test": "EnduranceTester > Endurance Test Execution > should collect samples throughout test",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/EnduranceTester.test.ts:61:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/EnduranceTester.test.ts",
+    "test": "EnduranceTester > Memory Leak Detection > should detect memory leaks",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/EnduranceTester.test.ts:128:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/EnduranceTester.test.ts",
+    "test": "EnduranceTester > Progress Tracking > should report progress during test",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-testing/test/EnduranceTester.test.ts:196:32"
+   },
+   {
+    "file": "packages/vljepa-testing/test/EnduranceTester.test.ts",
+    "test": "EnduranceTester > Cancellation > should cancel running test",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/EnduranceTester.test.ts:206:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/EnduranceTester.test.ts",
+    "test": "EnduranceTester > Sample Collection > should track errors",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa-testing/test/EnduranceTester.test.ts:290:32"
+   },
+   {
+    "file": "packages/vljepa-testing/test/EnduranceTester.test.ts",
+    "test": "MemoryLeakDetector > Memory Monitoring > should collect multiple snapshots",
+    "message": "AssertionError: expected 1798076910376 to be less than 1798076910376",
+    "at": "packages/vljepa-testing/test/EnduranceTester.test.ts:352:38"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Recording Samples > should record latency sample",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:33:16"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Recording Samples > should record multiple samples",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:45:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Recording Samples > should not record when tracking disabled",
+    "message": "TypeError: disabledProfiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:59:24"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Recording Samples > should trim samples exceeding max",
+    "message": "TypeError: smallMaxProfiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:73:26"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Latency Metrics > should calculate metrics from samples",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:88:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Latency Metrics > should calculate percentiles correctly",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:118:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Latency Metrics > should calculate standard deviation",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:134:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Histogram > should generate histogram",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:151:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Histogram > should calculate histogram statistics",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:167:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Outlier Detection > should detect outliers",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:187:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Outlier Detection > should classify outlier severity",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:210:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Outlier Detection > should calculate z-score for outliers",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:234:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Trend Analysis > should detect improving trend",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:258:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Trend Analysis > should detect degrading trend",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:273:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Trend Analysis > should detect stable trend",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:288:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Trend Analysis > should calculate trend strength",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:303:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Trend Analysis > should analyze variability",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:318:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Trend Analysis > should find dominant percentile",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:333:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Recommendations > should generate recommendations for degrading latency",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:350:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Recommendations > should generate recommendations for high variability",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:365:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Recommendations > should recommend healthy when stable",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:380:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Time Series > should track time series",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:401:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Time Series > should calculate time series metrics",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:416:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "LatencyProfiler > Reset > should reset profiler",
+    "message": "TypeError: profiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:439:18"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "ThroughputTester > Throughput Testing > should test throughput by size",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:471:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "ThroughputTester > Throughput Testing > should test latency vs throughput",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:485:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "ThroughputTester > Throughput Testing > should find optimal concurrency",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:499:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "ThroughputTester > Throughput Testing > should identify bottleneck",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:512:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LatencyProfiler.test.ts",
+    "test": "ResourceMonitor > Resource Reports > should generate report",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-testing/test/LatencyProfiler.test.ts:616:31"
+   },
+   {
+    "file": "packages/vljepa-testing/test/LoadTester.test.ts",
+    "test": "RampStrategy > StepRampStrategy > should increase in discrete steps",
+    "message": "AssertionError: expected 25 to be 50 // Object.is equality",
+    "at": "packages/vljepa-testing/test/LoadTester.test.ts:392:21"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "ScaleTester > Horizontal Scaling > should test horizontal scaling up",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:37:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "ScaleTester > Horizontal Scaling > should test horizontal scaling down",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:57:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "ScaleTester > Horizontal Scaling > should record scaling curve",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:75:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "ScaleTester > Scalability Analysis > should identify linear scalability",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:101:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "ScaleTester > Scalability Analysis > should calculate scaling factor",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:129:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "ScaleTester > Scalability Analysis > should find optimal configuration",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:146:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "ScaleTester > Scalability Analysis > should calculate efficiency",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:165:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "ScaleTester > Cost Analysis > should measure cost per request when enabled",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:184:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "ScaleTester > Cost Analysis > should skip cost measurement when disabled",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:202:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "ScaleTester > Performance Metrics > should measure baseline performance",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:221:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "ScaleTester > Performance Metrics > should measure performance at each scale",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:240:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "VerticalScaler > Vertical Scaling > should test vertical scaling",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:284:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "AutoScaler > Auto-scaling Tests > should test auto-scaling behavior",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:401:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "AutoScaler > Auto-scaling Tests > should track scaling events",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:418:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "AutoScaler > Auto-scaling Tests > should measure scaling latency",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:439:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "AutoScaler > Auto-scaling Tests > should detect oscillations",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:456:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "AutoScaler > Auto-scaling Tests > should count overshoots",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:472:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "AutoScaler > Auto-scaling Tests > should generate recommendation",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:489:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScaleTester.test.ts",
+    "test": "AutoScaler > Average Response Time > should measure average response time",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/ScaleTester.test.ts:508:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScenarioBuilder.test.ts",
+    "test": "ScenarioBuilder > Scenario Execution > should handle failed assertions",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-testing/test/ScenarioBuilder.test.ts:223:46"
+   },
+   {
+    "file": "packages/vljepa-testing/test/ScenarioBuilder.test.ts",
+    "test": "ScenarioBuilder > Actions > should handle traffic change actions",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa-testing/test/ScenarioBuilder.test.ts:377:40"
+   },
+   {
+    "file": "packages/vljepa-testing/test/StressTester.test.ts",
+    "test": "StressTester > Finding Breaking Point > should find breaking point",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/StressTester.test.ts:31:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/StressTester.test.ts",
+    "test": "StressTester > Finding Breaking Point > should record load points",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/StressTester.test.ts:49:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/StressTester.test.ts",
+    "test": "StressTester > Finding Breaking Point > should detect high error rate as breaking point",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/StressTester.test.ts:67:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/StressTester.test.ts",
+    "test": "StressTester > Finding Breaking Point > should detect high latency as breaking point",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/StressTester.test.ts:94:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/StressTester.test.ts",
+    "test": "StressTester > Spike Testing > should test spike handling",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/StressTester.test.ts:120:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/StressTester.test.ts",
+    "test": "StressTester > Spike Testing > should handle spike magnitude correctly",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/StressTester.test.ts:137:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/StressTester.test.ts",
+    "test": "StressTester > Recovery Testing > should test recovery when enabled",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/StressTester.test.ts:156:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/StressTester.test.ts",
+    "test": "StressTester > Recovery Testing > should skip recovery when disabled",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/StressTester.test.ts:178:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/StressTester.test.ts",
+    "test": "StressTester > Failure Classification > should classify catastrophic failure",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/StressTester.test.ts:197:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/StressTester.test.ts",
+    "test": "StressTester > Failure Classification > should classify timeout failure",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/StressTester.test.ts:219:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/StressTester.test.ts",
+    "test": "StressTester > Performance Curve > should record degradation curve",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/StressTester.test.ts:243:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/StressTester.test.ts",
+    "test": "StressTester > Performance Curve > should track resource usage in curve",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/StressTester.test.ts:261:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/StressTester.test.ts",
+    "test": "StressTester > Load Points > should record detailed metrics per load point",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/StressTester.test.ts:283:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/StressTester.test.ts",
+    "test": "StressTester > Load Points > should calculate error rate correctly",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/StressTester.test.ts:308:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/StressTester.test.ts",
+    "test": "StressTester > Health Checks > should use health checks during test",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/StressTester.test.ts:337:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/StressTester.test.ts",
+    "test": "StressTester > Health Checks > should handle health check failures",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/StressTester.test.ts:360:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/StressTester.test.ts",
+    "test": "StressTester > Edge Cases > should handle zero max load",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/StressTester.test.ts:381:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/StressTester.test.ts",
+    "test": "StressTester > Edge Cases > should handle very small increment",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/StressTester.test.ts:398:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/TestingIntegration.test.ts",
+    "test": "Integration Tests > Load + Stress Integration > should combine load and stress tests",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/TestingIntegration.test.ts:48:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/TestingIntegration.test.ts",
+    "test": "Integration Tests > Scenario + Latency Profiler Integration > should profile latency during scenario execution",
+    "message": "TypeError: latencyProfiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/TestingIntegration.test.ts:234:25"
+   },
+   {
+    "file": "packages/vljepa-testing/test/TestingIntegration.test.ts",
+    "test": "Integration Tests > Scenario + Latency Profiler Integration > should detect outliers in scenario execution",
+    "message": "TypeError: latencyProfiler.recordSample is not a function",
+    "at": "packages/vljepa-testing/test/TestingIntegration.test.ts:263:25"
+   },
+   {
+    "file": "packages/vljepa-testing/test/TestingIntegration.test.ts",
+    "test": "Integration Tests > Traffic + Load Testing Integration > should test bursty traffic patterns",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-testing/test/TestingIntegration.test.ts:318:40"
+   },
+   {
+    "file": "packages/vljepa-testing/test/TestingIntegration.test.ts",
+    "test": "Integration Tests > Resource + Scale Testing Integration > should monitor resources during scaling",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/TestingIntegration.test.ts:338:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/TestingIntegration.test.ts",
+    "test": "Integration Tests > Resource + Scale Testing Integration > should correlate resource usage with scaling",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/TestingIntegration.test.ts:373:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/TestingIntegration.test.ts",
+    "test": "Integration Tests > Multi-Stage Workflows > should run complete test workflow",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/TestingIntegration.test.ts:412:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/TestingIntegration.test.ts",
+    "test": "Integration Tests > Configuration Validation > should validate configurations are compatible",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-testing/test/TestingIntegration.test.ts:554:5"
+   },
+   {
+    "file": "packages/vljepa-testing/test/TrafficGenerator.test.ts",
+    "test": "TrafficGenerator > Bursty Traffic > should calculate average burst size",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-testing/test/TrafficGenerator.test.ts:110:42"
+   },
+   {
+    "file": "packages/vljepa-testing/test/TrafficGenerator.test.ts",
+    "test": "TrafficGenerator > Traffic Statistics > should calculate requests per second",
+    "message": "AssertionError: expected 99.6 to be close to 100, received difference is 0.4000000000000057, but expected 0.05",
+    "at": "packages/vljepa-testing/test/TrafficGenerator.test.ts:324:47"
+   },
+   {
+    "file": "packages/vljepa-testing/test/TrafficGenerator.test.ts",
+    "test": "TrafficGenerator > Edge Cases > should handle very low rate",
+    "message": "AssertionError: expected 12 to be less than 10",
+    "at": "packages/vljepa-testing/test/TrafficGenerator.test.ts:454:39"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/vljepa-testing/src/reporters/SLAReporter.ts:105 TS2339 Property 'resolved' does not exist on type 'SLAViolation'.",
+  "packages/vljepa-testing/src/reporters/SLAReporter.ts:287 TS2339 Property 'resolved' does not exist on type 'SLAViolation'.",
+  "packages/vljepa-testing/src/reporters/SLAReporter.ts:287 TS2339 Property 'resolvedAt' does not exist on type 'SLAViolation'.",
+  "packages/vljepa-testing/src/reporters/SLAReporter.ts:287 TS2339 Property 'resolvedAt' does not exist on type 'SLAViolation'.",
+  "packages/vljepa-testing/src/reporters/SLAReporter.ts:308 TS2339 Property 'resolved' does not exist on type 'SLAViolation'.",
+  "packages/vljepa-testing/src/reporters/SLAReporter.ts:315 TS2339 Property 'resolved' does not exist on type 'SLAViolation'.",
+  "packages/vljepa-testing/src/reporters/SLAReporter.ts:322 TS2339 Property 'resolved' does not exist on type 'SLAViolation'.",
+  "packages/vljepa-testing/src/scalability/ScaleTester.ts:115 TS2353 Object literal may only specify known properties, and 'optimalConfig' does not exist in type 'ScaleTestResult'.",
+  "packages/vljepa-testing/src/scalability/ScaleTester.ts:117 TS2339 Property 'efficiency' does not exist on type 'OptimalConfig'.",
+  "packages/vljepa-testing/src/scenarios/ScenarioBuilder.ts:265 TS2322 Type 'string[] | undefined' is not assignable to type 'string[]'.   Type 'undefined' is not assignable to type 'string[]'.",
+  "packages/vljepa-testing/src/stress/BreakageTester.ts:121 TS2353 Object literal may only specify known properties, and 'success' does not exist in type 'BreakageTestResult'."
+ ]
+}

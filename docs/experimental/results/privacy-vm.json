@@ -1,0 +1,88 @@
+{
+ "name": "privacy-vm",
+ "measured": "2026-12-24",
+ "commit": "0a70394-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 170,
+  "failed": 12,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/privacy/src/vm/vm-integration.test.ts",
+    "test": "CartridgeVMBridge > load_cartridge > should verify code signature when enabled",
+    "message": "Error: promise resolved \"{ id: 'test-4@1.0.0', …(8) }\" instead of rejecting",
+    "at": "packages/privacy/src/vm/vm-integration.test.ts:194:27"
+   },
+   {
+    "file": "packages/privacy/src/vm/vm-integration.test.ts",
+    "test": "CartridgeVMBridge > execute_method > should execute a cartridge method successfully",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/privacy/src/vm/vm-integration.test.ts:221:30"
+   },
+   {
+    "file": "packages/privacy/src/vm/vm-integration.test.ts",
+    "test": "CartridgeVMBridge > execute_method > should return error for non-existent method",
+    "message": "AssertionError: expected 'INVALID_STATE' to be 'FUNCTION_NOT_FOUND' // Object.is equality",
+    "at": "packages/privacy/src/vm/vm-integration.test.ts:246:34"
+   },
+   {
+    "file": "packages/privacy/src/vm/vm-integration.test.ts",
+    "test": "CartridgeVMBridge > execute_method > should track execution statistics",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/privacy/src/vm/vm-integration.test.ts:259:44"
+   },
+   {
+    "file": "packages/privacy/src/vm/vm-integration.test.ts",
+    "test": "SandboxedCartridgeExecutor > initialize > should initialize a loaded cartridge",
+    "message": "Error: Init failed: No WebAssembly module loaded",
+    "at": "packages/privacy/src/vm/SandboxedCartridgeExecutor.ts:333:17"
+   },
+   {
+    "file": "packages/privacy/src/vm/vm-integration.test.ts",
+    "test": "SandboxedCartridgeExecutor > execute > should execute a cartridge method",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/privacy/src/vm/vm-integration.test.ts:490:32"
+   },
+   {
+    "file": "packages/privacy/src/vm/vm-integration.test.ts",
+    "test": "SandboxedCartridgeExecutor > execute > should track execution statistics",
+    "message": "AssertionError: expected 1 to be 2 // Object.is equality",
+    "at": "packages/privacy/src/vm/vm-integration.test.ts:552:38"
+   },
+   {
+    "file": "packages/privacy/src/vm/vm-integration.test.ts",
+    "test": "SandboxedCartridgeExecutor > handle_sandbox_error > should handle out of memory error",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/privacy/src/vm/vm-integration.test.ts:641:34"
+   },
+   {
+    "file": "packages/privacy/src/vm/vm-integration.test.ts",
+    "test": "SandboxedCartridgeExecutor > error recovery > should retry recoverable errors",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/privacy/src/vm/vm-integration.test.ts:696:32"
+   },
+   {
+    "file": "packages/privacy/src/vm/vm-integration.test.ts",
+    "test": "SandboxedCartridgeExecutor > concurrent execution > should respect max concurrent limit",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/privacy/src/vm/vm-integration.test.ts:732:45"
+   },
+   {
+    "file": "packages/privacy/src/vm/vm-integration.test.ts",
+    "test": "Integration scenarios > should complete full cartridge lifecycle",
+    "message": "Error: Init failed: No WebAssembly module loaded",
+    "at": "packages/privacy/src/vm/SandboxedCartridgeExecutor.ts:333:17"
+   },
+   {
+    "file": "packages/privacy/src/vm/vm-integration.test.ts",
+    "test": "Integration scenarios > should handle multiple cartridges",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/privacy/src/vm/vm-integration.test.ts:835:43"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": []
+}

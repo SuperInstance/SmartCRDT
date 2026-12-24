@@ -1,0 +1,89 @@
+{
+ "name": "vljepa-analytics",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 125,
+  "failed": 7,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vljepa-analytics/test/AlertManager.test.ts",
+    "test": "AlertManager > rule management > should update rule",
+    "message": "AssertionError: expected \"vi.fn()\" to be called at least once",
+    "at": "packages/vljepa-analytics/test/AlertManager.test.ts:184:24"
+   },
+   {
+    "file": "packages/vljepa-analytics/test/EventCollector.test.ts",
+    "test": "EventCollector > error handling > should handle tracking before initialization",
+    "message": "AssertionError: expected '' to be truthy",
+    "at": "packages/vljepa-analytics/test/EventCollector.test.ts:216:18"
+   },
+   {
+    "file": "packages/vljepa-analytics/test/EventCollector.test.ts",
+    "test": "EventCollector > error handling > should handle flush errors gracefully",
+    "message": "Error: Flush failed",
+    "at": "packages/vljepa-analytics/test/EventCollector.test.ts:224:15"
+   },
+   {
+    "file": "packages/vljepa-analytics/test/InsightGenerator.test.ts",
+    "test": "InsightGenerator > trend detection > should detect stable trend",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-analytics/test/InsightGenerator.test.ts:79:37"
+   },
+   {
+    "file": "packages/vljepa-analytics/test/InsightGenerator.test.ts",
+    "test": "InsightGenerator > insight management > should dismiss insight",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-analytics/test/InsightGenerator.test.ts:212:42"
+   },
+   {
+    "file": "packages/vljepa-analytics/test/PersonalizationDashboard.test.ts",
+    "test": "PersonalizationDashboard > metrics calculation > should calculate accuracy",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-analytics/test/PersonalizationDashboard.test.ts:36:32"
+   },
+   {
+    "file": "packages/vljepa-analytics/test/PersonalizationDashboard.test.ts",
+    "test": "PersonalizationDashboard > edge cases > should handle single data point",
+    "message": "AssertionError: expected +0 to be 1 // Object.is equality",
+    "at": "packages/vljepa-analytics/test/PersonalizationDashboard.test.ts:196:32"
+   }
+  ],
+  "unloadable": [
+   {
+    "file": "packages/vljepa-analytics/test/AnalyticsAPI.test.ts",
+    "message": "Cannot find package 'supertest' imported from packages/vljepa-analytics/test/AnalyticsAPI.test.ts"
+   },
+   {
+    "file": "packages/vljepa-analytics/test/AnalyticsIntegration.test.ts",
+    "message": "Cannot find package 'ws' imported from packages/vljepa-analytics/src/api/WebSocketAPI.ts"
+   }
+  ],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/vljepa-analytics/src/api/AnalyticsAPI.ts:73 TS7030 Not all code paths return a value.",
+  "packages/vljepa-analytics/src/api/AnalyticsAPI.ts:99 TS7030 Not all code paths return a value.",
+  "packages/vljepa-analytics/src/api/GraphQLAPI.ts:5 TS2307 Cannot find module 'graphql-yoga' or its corresponding type declarations.",
+  "packages/vljepa-analytics/src/api/WebSocketAPI.ts:5 TS2307 Cannot find module 'ws' or its corresponding type declarations.",
+  "packages/vljepa-analytics/src/api/WebSocketAPI.ts:52 TS7006 Parameter 'error' implicitly has an 'any' type.",
+  "packages/vljepa-analytics/src/api/WebSocketAPI.ts:73 TS2678 Type '\"subscribe\"' is not comparable to type '\"alert\" | \"metric\" | \"event\" | \"insight\" | \"dashboard_update\"'.",
+  "packages/vljepa-analytics/src/api/WebSocketAPI.ts:76 TS2678 Type '\"unsubscribe\"' is not comparable to type '\"alert\" | \"metric\" | \"event\" | \"insight\" | \"dashboard_update\"'.",
+  "packages/vljepa-analytics/src/api/WebSocketAPI.ts:79 TS2678 Type '\"ping\"' is not comparable to type '\"alert\" | \"metric\" | \"event\" | \"insight\" | \"dashboard_update\"'.",
+  "packages/vljepa-analytics/src/dashboards/ExperimentDashboard.ts:188 TS2339 Property 'uplift' does not exist on type '{ id: string; participants: number; conversions: number; conversionRate: number; confidence: number; significance: number; }'.",
+  "packages/vljepa-analytics/src/dashboards/ExperimentDashboard.ts:194 TS2339 Property 'improvement' does not exist on type '{ id: string; participants: number; conversions: number; conversionRate: number; confidence: number; significance: number; }'.",
+  "packages/vljepa-analytics/src/dashboards/ExperimentDashboard.ts:203 TS2339 Property 'uplift' does not exist on type '{ id: string; participants: number; conversions: number; conversionRate: number; confidence: number; significance: number; }'.",
+  "packages/vljepa-analytics/src/dashboards/ExperimentDashboard.ts:203 TS2339 Property 'uplift' does not exist on type '{ id: string; participants: number; conversions: number; conversionRate: number; confidence: number; significance: number; }'.",
+  "packages/vljepa-analytics/src/exports/ReportGenerator.ts:30 TS2741 Property 'filters' is missing in type '{ id: string; name: string; description: string; dashboardId: string; dateRange: DateRange; format: ExportFormat; createdAt: number; createdBy: string; }' but re",
+  "packages/vljepa-analytics/src/insights/InsightGenerator.ts:179 TS2353 Object literal may only specify known properties, and 'expected' does not exist in type 'InsightData'.",
+  "packages/vljepa-analytics/src/insights/InsightGenerator.ts:218 TS2353 Object literal may only specify known properties, and 'expected' does not exist in type 'InsightData'.",
+  "packages/vljepa-analytics/src/insights/RecommendationEngine.ts:80 TS2339 Property 'expected' does not exist on type 'InsightData'.",
+  "packages/vljepa-analytics/src/insights/TrendAnalyzer.ts:85 TS2365 Operator '<' cannot be applied to types 'number' and 'string'.",
+  "packages/vljepa-analytics/src/insights/TrendAnalyzer.ts:85 TS2367 This comparison appears to be unintentional because the types 'boolean' and 'string' have no overlap.",
+  "packages/vljepa-analytics/src/processors/Aggregator.ts:23 TS2322 Type 'unknown[]' is not assignable to type '{ timestamp: number; value: number; dimensions?: Record<string, string> | undefined; }[]'.   Type 'unknown' is not assignable to type '{ timestamp: number; ",
+  "packages/vljepa-analytics/src/visualizations/ChartRenderer.ts:252 TS2349 This expression is not callable.   Not all constituents of type 'number | { (callbackfn: (previousValue: number, currentValue: number, currentIndex: number, array: number[]) => number): number; (callb",
+  "packages/vljepa-analytics/src/visualizations/ChartRenderer.ts:273 TS2352 Conversion of type 'number[] | Record<string, number>' to type 'number[][]' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression "
+ ]
+}

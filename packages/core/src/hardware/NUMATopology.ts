@@ -13,6 +13,7 @@
  * @module hardware/NUMATopology
  */
 
+import * as os from "os";
 import { exec } from "child_process";
 import { promisify } from "util";
 
@@ -381,7 +382,7 @@ export class NUMATopologyDetector {
         .split(/\s+/)
         .map(d => parseInt(d, 10));
       return distances;
-    } catch (error) {
+    } catch  {
       // Default distances: 10 for local, 20 for remote
       const distances: number[] = [];
       for (let i = 0; i < numNodes; i++) {
@@ -497,21 +498,20 @@ export class NUMATopologyDetector {
    * @returns UMA topology
    */
   private createUMATopology(): NUMATopology {
-    const os = require("os");
     const cpus = os.cpus();
     const totalMem = os.totalmem();
     const freeMem = os.freemem();
 
     const node: NUMANode = {
       nodeId: 0,
-      cpus: cpus.map((_: any, i: number) => i),
+      cpus: cpus.map((_: unknown, i: number) => i),
       memory: {
         total: totalMem,
         free: freeMem,
         used: totalMem - freeMem,
       },
       distances: [10],
-      localCPUs: cpus.map((_: any, i: number) => i),
+      localCPUs: cpus.map((_: unknown, i: number) => i),
     };
 
     return this.createTopologyObject([node], "UMA");

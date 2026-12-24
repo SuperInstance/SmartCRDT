@@ -3,23 +3,22 @@
  * @module @lsi/fleet-collab/fleet-state
  *
  * Tracks who's working on what, last seen times, capabilities, and agent status.
- * Uses LWW-Map per agent + OR-Set for membership.
+ * Uses an LWW-Map: an agent that was removed is back when it reports again.
  */
 
 import {
   FleetMember, AgentId, AgentStatus,
   type CollabEvent, CollabEventType, type EventListener, type FleetSummary,
 } from './types.js';
-import { LWWMap, ORSet } from './crdt-primitives.js';
+import { LWWMap } from './crdt-primitives.js';
 import { GCounter } from './crdt-primitives.js';
-import { TaskStatus } from './types.js';
+
+type Serialized = ReturnType<LWWMap['toJSON']>;
 
 export class FleetState {
   /** agentId -> LWWRegister<FleetMember> */
   private members: LWWMap = new LWWMap();
-  /** OR-Set of active agent IDs for membership tracking */
-  private membership: ORSet<string> = new ORSet();
-  /** G-Counter: total heartbeats received per agent */
+  /** G-Counter: heartbeats that each replica received */
   private heartbeats: GCounter = new GCounter();
   private listeners: Set<EventListener> = new Set();
   private replicaId: AgentId;
@@ -44,8 +43,7 @@ export class FleetState {
     };
 
     this.members.set(agentId, member, this.replicaId);
-    this.membership.add(agentId, this.replicaId);
-    this.heartbeats.increment(agentId);
+    this.heartbeats.increment(this.replicaId);
 
     const isNew = !existing;
     if (isNew) {
@@ -70,14 +68,13 @@ export class FleetState {
       ...(opts?.currentTask !== undefined ? { currentTask: opts.currentTask } : {}),
     };
     this.members.set(agentId, member, this.replicaId);
-    this.heartbeats.increment(agentId);
+    this.heartbeats.increment(this.replicaId);
     return member;
   }
 
   /** Remove an agent from the fleet */
   removeAgent(agentId: AgentId): void {
     this.members.delete(agentId, this.replicaId);
-    this.membership.remove(agentId);
     this.emit({ type: CollabEventType.AGENT_LEFT, agentId, timestamp: Date.now(), payload: {} });
   }
 
@@ -87,8 +84,10 @@ export class FleetState {
     const evicted: string[] = [];
     for (const m of this.getMembers()) {
       if (now - m.lastSeen > thresholdMs && m.status !== AgentStatus.OFFLINE) {
-        const updated = this.updateAgent(m.agentId, { status: AgentStatus.OFFLINE });
-        if (updated.status === AgentStatus.OFFLINE) evicted.push(m.agentId);
+        // Not `updateAgent`: nobody has heard from it
+        this.members.set(m.agentId, { ...m, status: AgentStatus.OFFLINE }, this.replicaId);
+        this.emit({ type: CollabEventType.AGENT_STATUS_CHANGED, agentId: m.agentId, timestamp: now, payload: { oldStatus: m.status, newStatus: AgentStatus.OFFLINE } });
+        evicted.push(m.agentId);
       }
     }
     return evicted;
@@ -132,11 +131,11 @@ export class FleetState {
 
   /** Check membership */
   isMember(agentId: AgentId): boolean {
-    return this.membership.has(agentId);
+    return this.members.has(agentId);
   }
 
   getMemberCount(): number {
-    return this.membership.size();
+    return this.members.size();
   }
 
   /** Get total heartbeat count */
@@ -145,10 +144,10 @@ export class FleetState {
   }
 
   /** Generate a summary of the fleet state */
-  getSummary(taskInfo?: { totalTasks: number; pendingTasks: number; inProgressTasks: number; completedTasks: number }): FleetSummary {
+  getSummary(taskInfo?: Partial<FleetSummary>): FleetSummary {
     const members = this.getMembers();
     const onlineCount = members.filter(m => m.status === AgentStatus.ONLINE || m.status === AgentStatus.IDLE).length;
-    const busyCount = members.filter(m => m.status === AgentStatus.BUSY || m.status === AgentStatus.IN_PROGRESS).length;
+    const busyCount = members.filter(m => m.status === AgentStatus.BUSY).length;
     const idleCount = members.filter(m => m.status === AgentStatus.IDLE).length;
 
     return {
@@ -160,8 +159,8 @@ export class FleetState {
       pendingTasks: taskInfo?.pendingTasks || 0,
       inProgressTasks: taskInfo?.inProgressTasks || 0,
       completedTasks: taskInfo?.completedTasks || 0,
-      totalKnowledgeEntries: 0,
-      metricsCount: 0,
+      totalKnowledgeEntries: taskInfo?.totalKnowledgeEntries || 0,
+      metricsCount: taskInfo?.metricsCount || 0,
     };
   }
 
@@ -171,22 +170,19 @@ export class FleetState {
 
   merge(other: FleetState): void {
     this.members.merge(other.members);
-    this.membership.merge(other.membership);
     this.heartbeats.merge(other.heartbeats);
   }
 
-  exportState(): { members: Record<string, unknown>; membership: unknown; heartbeats: unknown } {
+  exportState(): { members: Serialized; heartbeats: Record<string, number> } {
     return {
       members: this.members.toJSON(),
-      membership: this.membership.toJSON(),
       heartbeats: this.heartbeats.toJSON(),
     };
   }
 
-  importState(data: { members: Record<string, unknown>; membership: unknown; heartbeats: unknown }): void {
-    this.members = LWWMap.fromJSON(data.members as any);
-    this.membership = ORSet.fromJSON(data.membership as any);
-    this.heartbeats = GCounter.fromJSON(data.heartbeats as any);
+  importState(data: { members: Serialized; heartbeats: Record<string, number> }): void {
+    this.members = LWWMap.fromJSON(data.members);
+    this.heartbeats = GCounter.fromJSON(data.heartbeats);
   }
 
   // ------------------------------------------------------------------
@@ -200,7 +196,7 @@ export class FleetState {
 
   private emit(event: CollabEvent): void {
     for (const l of this.listeners) {
-      try { l(event); } catch (_) { /* swallow */ }
+      try { l(event); } catch { /* swallow */ }
     }
   }
 }

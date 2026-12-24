@@ -40,8 +40,8 @@ export interface Adapter {
     error?: string;
     status?: string;
   }>;
-  getConfig(): any;
-  updateConfig(config: any): void;
+  getConfig(): unknown;
+  updateConfig(config: unknown): void;
 }
 
 /**
@@ -57,7 +57,7 @@ export interface AdapterFactoryConfig {
   /** Base URL (optional, for custom endpoints) */
   baseURL?: string;
   /** Additional provider-specific config */
-  config?: any;
+  config?: Record<string, unknown>;
 }
 
 /**

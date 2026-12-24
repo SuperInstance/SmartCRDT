@@ -14,7 +14,6 @@
  * @module hardware/integration-tests
  */
 
-} from "@lsi/core/dist/hardware/NUMAAllocator.js";
 import {
   HardwareMonitor,
   ThermalManager,

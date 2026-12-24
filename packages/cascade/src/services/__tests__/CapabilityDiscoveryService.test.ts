@@ -12,10 +12,10 @@ import type {
   CapabilityDiscoveryResult,
   ModelIntentType,
 } from "@lsi/protocol";
-import axios from "axios";
+import http from "../../http.js";
 
-// Mock axios
-vi.mock("axios");
+// Mock http
+vi.mock("../../http.js");
 
 describe("CapabilityDiscoveryService", () => {
   let service: CapabilityDiscoveryService;
@@ -43,8 +43,8 @@ describe("CapabilityDiscoveryService", () => {
       logging: { enabled: false },
     });
 
-    // Mock axios responses
-    vi.mocked(axios.get).mockResolvedValue({
+    // Mock http responses
+    vi.mocked(http.get).mockResolvedValue({
       data: {
         models: [
           {
@@ -85,7 +85,7 @@ describe("CapabilityDiscoveryService", () => {
       },
     });
 
-    vi.mocked(axios.post).mockResolvedValue({
+    vi.mocked(http.post).mockResolvedValue({
       data: {
         license: "MIT",
         modelfile: "FROM llama3:8b",
@@ -165,8 +165,8 @@ describe("CapabilityDiscoveryService", () => {
     });
 
     it("should handle discovery errors gracefully", async () => {
-      // Mock axios to throw error
-      vi.mocked(axios.get).mockRejectedValue(new Error("Ollama unreachable"));
+      // Mock http to throw error
+      vi.mocked(http.get).mockRejectedValue(new Error("Ollama unreachable"));
 
       const result = await service.discoverAll();
 

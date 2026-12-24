@@ -133,12 +133,12 @@ export class KnowledgeBase {
     return this.entries.size();
   }
 
-  exportState(): Record<string, unknown> {
+  exportState(): ReturnType<LWWMap['toJSON']> {
     return this.entries.toJSON();
   }
 
-  importState(data: Record<string, unknown>): void {
-    this.entries = LWWMap.fromJSON(data as any);
+  importState(data: ReturnType<LWWMap['toJSON']>): void {
+    this.entries = LWWMap.fromJSON(data);
   }
 
   // ------------------------------------------------------------------
@@ -152,7 +152,7 @@ export class KnowledgeBase {
 
   private emit(event: CollabEvent): void {
     for (const l of this.listeners) {
-      try { l(event); } catch (_) { /* swallow */ }
+      try { l(event); } catch { /* swallow */ }
     }
   }
 }

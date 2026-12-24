@@ -1105,11 +1105,13 @@ export function createDefaultSecurityPolicy(): SecurityPolicy {
  * @returns Component catalog entry
  */
 export function createCatalogEntry(
-  entry: Omit<ComponentCatalogEntry, "security">
+  entry: Omit<ComponentCatalogEntry, "security"> & {
+    security?: Partial<SecurityPolicy>;
+  }
 ): ComponentCatalogEntry {
   return {
     ...entry,
-    security: createDefaultSecurityPolicy(),
+    security: { ...createDefaultSecurityPolicy(), ...entry.security },
   };
 }
 

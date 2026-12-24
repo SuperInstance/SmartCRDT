@@ -10,7 +10,7 @@ import {
   Task, TaskStatus, TaskPriority, AgentId,
   type CollabEvent, CollabEventType, type EventListener,
 } from './types.js';
-import { LWWMap, LWWRegister } from './crdt-primitives.js';
+import { LWWMap } from './crdt-primitives.js';
 
 export class TaskBoard {
   /** Key: taskId, Value: LWWRegister<Task> */
@@ -192,13 +192,13 @@ export class TaskBoard {
   }
 
   /** Export full state for network sync */
-  exportState(): Record<string, unknown> {
+  exportState(): ReturnType<LWWMap['toJSON']> {
     return this.tasks.toJSON();
   }
 
   /** Import state from another replica */
-  importState(data: Record<string, unknown>): void {
-    this.tasks = LWWMap.fromJSON(data as any);
+  importState(data: ReturnType<LWWMap['toJSON']>): void {
+    this.tasks = LWWMap.fromJSON(data);
   }
 
   // ------------------------------------------------------------------
@@ -212,7 +212,7 @@ export class TaskBoard {
 
   private emit(event: CollabEvent): void {
     for (const l of this.listeners) {
-      try { l(event); } catch (_) { /* swallow listener errors */ }
+      try { l(event); } catch { /* swallow listener errors */ }
     }
   }
 }

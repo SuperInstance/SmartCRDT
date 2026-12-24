@@ -359,7 +359,6 @@ export class BatteryManager extends EventEmitter {
           : duration.value * 3600000;
 
     const now = Date.now();
-    const future = now + durationMs;
 
     // Use recent history to predict
     const recentHistory = this.powerHistory.slice(-100);
@@ -377,7 +376,6 @@ export class BatteryManager extends EventEmitter {
 
     // Calculate average discharge rate
     let totalDischarge = 0;
-    let totalTime = 0;
 
     for (let i = 1; i < recentHistory.length; i++) {
       const prev = recentHistory[i - 1];
@@ -387,7 +385,6 @@ export class BatteryManager extends EventEmitter {
 
       if (timeDiff > 0) {
         totalDischarge += levelDiff / timeDiff; // % per second
-        totalTime += timeDiff;
       }
     }
 
@@ -794,7 +791,7 @@ export class BatteryManager extends EventEmitter {
       }
     } else if (this.platform === "win32") {
       try {
-        const { stdout } = await execAsync("powercfg /getactivescheme");
+        await execAsync("powercfg /getactivescheme");
         // Windows doesn't make this as straightforward
         return "ac";
       } catch {

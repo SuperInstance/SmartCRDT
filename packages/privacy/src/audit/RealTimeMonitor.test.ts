@@ -432,7 +432,7 @@ describe("RealTimeMonitor", () => {
       const metrics = monitor.getCurrentMetrics();
 
       expect(metrics.topPIITypes.length).toBeGreaterThan(0);
-      expect(metrics.topPIITypes[0].type).toBe("EMAIL"); // Most common
+      expect(metrics.topPIITypes[0].type).toBe(PIIType.EMAIL); // Most common
     });
   });
 

@@ -7,7 +7,7 @@
  * @packageDocumentation
  */
 
-import { SIMDOptimizer, SIMDOperation } from "./SIMDOptimizer.js";
+import { SIMDOptimizer } from "./SIMDOptimizer.js";
 
 /**
  * Batch comparison result

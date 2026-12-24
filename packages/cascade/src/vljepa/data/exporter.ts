@@ -7,21 +7,7 @@
  * @package vljepa/data
  */
 
-import { GeneratedQuery } from "./generator";
-
-// Local IntentCategory enum to avoid module resolution issues
-// TODO: Use @lsi/protocol import when package is properly set up
-enum IntentCategory {
-  QUERY = "query",
-  COMMAND = "command",
-  CONVERSATION = "conversation",
-  CODE_GENERATION = "code_generation",
-  ANALYSIS = "analysis",
-  CREATIVE = "creative",
-  DEBUGGING = "debugging",
-  SYSTEM = "system",
-  UNKNOWN = "unknown",
-}
+import { GeneratedQuery } from "./generator.js";
 
 /**
  * Training example format
@@ -173,7 +159,7 @@ export class DataExporter {
     queries: GeneratedQuery[],
     trainRatio: number,
     valRatio: number,
-    testRatio: number
+    _testRatio: number
   ): DatasetSplit {
     // Group queries by intent
     const byIntent = new Map<string, GeneratedQuery[]>();
@@ -191,7 +177,7 @@ export class DataExporter {
     const test: GeneratedQuery[] = [];
 
     // Split each intent group
-    for (const [intent, intentQueries] of byIntent) {
+    for (const [, intentQueries] of byIntent) {
       const shuffled = this.shuffle(intentQueries);
       const total = shuffled.length;
 
@@ -217,7 +203,7 @@ export class DataExporter {
     queries: GeneratedQuery[],
     trainRatio: number,
     valRatio: number,
-    testRatio: number
+    _testRatio: number
   ): DatasetSplit {
     const shuffled = this.shuffle(queries);
     const total = shuffled.length;
@@ -326,13 +312,13 @@ export class DataExporter {
   private async writeFile(path: string, content: string): Promise<void> {
     try {
       // Try Deno first
-      // @ts-ignore - Deno API
+      // @ts-expect-error - Deno API
       if (typeof Deno !== "undefined" && Deno.writeTextFile) {
-        // @ts-ignore
+        // @ts-expect-error - Deno API
         await Deno.writeTextFile(path, content);
         return;
       }
-    } catch (e) {
+    } catch  {
       // Fall through to Node.js
     }
 

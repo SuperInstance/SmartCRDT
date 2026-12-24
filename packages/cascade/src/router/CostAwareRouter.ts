@@ -68,7 +68,7 @@ export class CostAwareRouter {
   route(
     query: string,
     complexity: number = 0.5,
-    context?: QueryContext
+    _context?: QueryContext
   ): CostAwareRoutingResult {
     // Estimate tokens
     const tokenEstimate = this.tokenEstimator.estimate(query);

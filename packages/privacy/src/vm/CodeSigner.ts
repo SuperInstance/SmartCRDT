@@ -291,7 +291,7 @@ export class CodeSigner {
             `Key ID mismatch: expected ${expectedKeyId}, got ${signature.keyId}`
           );
         }
-      } catch (e) {
+      } catch  {
         // If we can't export for keyId comparison, just note it in warnings
         warnings.push("Could not verify key ID match");
       }

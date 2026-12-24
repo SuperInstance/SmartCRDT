@@ -7,6 +7,6 @@
  * @package vljepa/data
  */
 
-export * from "./templates";
-export * from "./generator";
-export * from "./exporter";
+export * from "./templates.js";
+export * from "./generator.js";
+export * from "./exporter.js";

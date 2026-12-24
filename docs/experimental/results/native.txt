@@ -1,0 +1,46 @@
+## core
+      1 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+      1 test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+      1 test result::tests::test_ffi_result_err ... ok
+      1 test result::tests::test_ffi_result_ok ... ok
+      1 test result::tests::test_from_core_result ... ok
+## crypto
+      1 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+      1 test result: ok. 25 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.03s
+## crdt
+      1 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+      1 test result: ok. 33 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+## embeddings
+      1 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+      1 test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+## ffi
+      3 error: cannot find attribute `napi` in this scope
+      1 error: could not compile `superinstance-native-ffi` (lib test) due to 64 previous errors; 3 warnings emitted
+      1 error: could not compile `superinstance-native-ffi` (lib) due to 64 previous errors; 3 warnings emitted
+      1 error: environment variable `PROFILE` not defined at compile time
+      1 error: environment variable `RUSTC` not defined at compile time
+      1 error: environment variable `TARGET` not defined at compile time
+      3 error[E0277]: the trait bound `Value: FromNapiValue` is not satisfied
+      2 error[E0277]: the trait bound `Value: ToNapiValue` is not satisfied
+      5 error[E0277]: the trait bound `Vec<f32>: FromNapiValue` is not satisfied
+      1 error[E0277]: the trait bound `[u8; 12]: FromNapiRef` is not satisfied
+      2 error[E0277]: the trait bound `[u8; 32]: FromNapiRef` is not satisfied
+      3 error[E0277]: the trait bound `f32: FromNapiValue` is not satisfied
+      5 error[E0277]: the trait bound `u64: FromNapiValue` is not satisfied
+      6 error[E0277]: the trait bound `u64: ToNapiValue` is not satisfied
+     11 error[E0277]: the trait bound `usize: FromNapiValue` is not satisfied
+     12 error[E0277]: the trait bound `usize: ToNapiValue` is not satisfied
+      1 error[E0425]: cannot find function `batch_normalize` in crate `superinstance_native_embeddings`
+      1 error[E0432]: unresolved import `core::memory`
+      1 error[E0432]: unresolved import `core::types`
+      1 error[E0432]: unresolved import `superinstance_native_core::SimilarityMetric`
+      1 error[E0432]: unresolved imports `superinstance_native_crypto::generate_key`, `superinstance_native_crypto::generate_nonce`
+      1 error[E0432]: unresolved imports `superinstance_native_embeddings::VectorSearch`, `superinstance_native_embeddings::SearchResult`, `superinstance_native_embeddings::ProductQuantizer`, `superinstance_native_embeddings::QuantizationConfig`
+      1 error[E0433]: cannot find module or crate `uuid` in this scope
+      1 error[E0583]: file not found for module `hnsw`
+## python
+      1 error: failed to run custom build command for `pyo3-ffi v0.20.3`
+  error: the configured Python interpreter version (3.13) is newer than PyO3's maximum supported version (3.12)
+## wasm
+      1 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+      1 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

@@ -28,7 +28,7 @@ type ParameterApplicator = (
 export class ParameterController {
   private parameters: Map<string, TunableParameter>;
   private applicators: Map<ParameterCategory, ParameterApplicator[]>;
-  private systemValues: Map<string, any>;
+  private systemValues: Map<string, unknown>;
 
   constructor() {
     this.parameters = new Map();
@@ -349,14 +349,14 @@ export class ParameterController {
   /**
    * Get system value
    */
-  getSystemValue(name: string): any {
+  getSystemValue(name: string): unknown {
     return this.systemValues.get(name);
   }
 
   /**
    * Get all system values
    */
-  getAllSystemValues(): Map<string, any> {
+  getAllSystemValues(): Map<string, unknown> {
     return new Map(this.systemValues);
   }
 

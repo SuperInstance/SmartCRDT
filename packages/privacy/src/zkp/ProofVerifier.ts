@@ -14,19 +14,12 @@ import type {
   Opening,
 } from "./types.js";
 import {
-  DEFAULT_ZKP_CONFIG,
-  ZKP_ERROR_CODES,
-} from "./constants.js";
-import {
   validateProofFormat,
   checkProofFreshness,
   getProofAge,
   verifyCommitment,
   generateVerificationId,
-  measureTime,
 } from "./utils.js";
-import { ZKPVerificationError } from "./types.js";
-import { ZKPSystem } from "./ZKPSystem.js";
 
 // ============================================================================
 // DEFAULT VERIFIER CONFIG
@@ -235,7 +228,7 @@ export class ProofVerifier {
       proofData.witnessCommitments) as Record<string, Commitment>;
 
     // Basic commitment format validation
-    for (const [key, commitment] of Object.entries(commitments)) {
+    for (const [, commitment] of Object.entries(commitments)) {
       if (!commitment.value || !commitment.commitmentId) {
         return false;
       }

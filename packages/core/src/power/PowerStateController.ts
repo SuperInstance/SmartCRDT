@@ -12,6 +12,7 @@
  * @module power
  */
 
+import * as os from "os";
 import { EventEmitter } from "events";
 import { exec } from "child_process";
 import { promisify } from "util";
@@ -230,7 +231,7 @@ export class PowerStateController extends EventEmitter {
   private detect_platform(): PlatformInfo {
     const platform = process.platform;
     const has_sysfs = platform === "linux";
-    const cpu_count = require("os").cpus().length;
+    const cpu_count = os.cpus().length;
 
     return {
       platform,
@@ -258,7 +259,7 @@ export class PowerStateController extends EventEmitter {
           this.platform.has_privileges = false;
         }
       }
-    } catch (error) {
+    } catch  {
       this.platform.has_privileges = false;
     }
   }
@@ -381,7 +382,7 @@ export class PowerStateController extends EventEmitter {
     }
 
     // Fallback: use os.cpus()
-    const cpus = require("os").cpus();
+    const cpus = os.cpus();
     return {
       min: 800000,
       max: cpus[0]?.speed * 1000 || 3000000,
@@ -446,7 +447,7 @@ export class PowerStateController extends EventEmitter {
         current,
         governor: "ondemand",
       };
-    } catch (error) {
+    } catch  {
       return this.get_default_frequencies();
     }
   }
@@ -464,7 +465,7 @@ export class PowerStateController extends EventEmitter {
         current,
         governor: "ondemand",
       };
-    } catch (error) {
+    } catch  {
       return this.get_default_frequencies();
     }
   }
@@ -473,7 +474,7 @@ export class PowerStateController extends EventEmitter {
    * Get default frequency values
    */
   private get_default_frequencies(): CpuFrequencies {
-    const cpus = require("os").cpus();
+    const cpus = os.cpus();
     const speed = (cpus[0]?.speed || 2000) * 1000;
     return {
       min: Math.round(speed * 0.4),
@@ -539,7 +540,6 @@ export class PowerStateController extends EventEmitter {
    * Get the current governor
    */
   get_governor(): Governor {
-    const freqs = this.get_cpu_frequencies();
     // Sync method returns cached value
     return this.currentState.c_state as Governor;
   }

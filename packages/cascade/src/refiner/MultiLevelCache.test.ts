@@ -56,6 +56,11 @@ describe("MultiLevelCache", () => {
     }
   });
 
+  const oneHot = (i: number, dim: number) =>
+    Array.from({ length: dim }, (_, d) => (d === i % dim ? 1 : 0));
+
+  // Each query points in a direction of its own, so that none is similar to another.
+  let direction = 0;
   function createRefinedQuery(query: string, cacheKey: string): RefinedQuery {
     return {
       cacheKey,
@@ -81,8 +86,8 @@ describe("MultiLevelCache", () => {
         domainKeywords: [],
       },
       semanticFeatures: {
-        embedding: Array.from({ length: 10 }, () => Math.random()),
-        embeddingDim: 10,
+        embedding: oneHot(direction++, 64),
+        embeddingDim: 64,
         similarQueries: [],
         cluster: null,
         semanticComplexity: 0.5,

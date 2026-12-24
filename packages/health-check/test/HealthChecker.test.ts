@@ -169,7 +169,7 @@ describe('HealthChecker', () => {
 
       await checker.checkWorker('worker-1');
       await checker.checkWorker('worker-1');
-      let health = checker.getWorker('worker-1');
+      const health = checker.getWorker('worker-1');
       expect(health?.consecutiveSuccesses).toBe(2);
     });
 

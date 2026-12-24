@@ -15,39 +15,39 @@ export {
   AdapterError,
   ErrorSeverity,
   RecoveryStrategy,
-} from "./AdapterError";
-export type { ErrorContext, AdapterErrorContext } from "./AdapterError";
+} from "./AdapterError.js";
+export type { ErrorContext, AdapterErrorContext } from "./AdapterError.js";
 
 // Adapter-specific errors
-export { OllamaAdapterError, OllamaErrorCode } from "./OllamaAdapterError";
-export type { OllamaRecoveryInfo } from "./OllamaAdapterError";
+export { OllamaAdapterError, OllamaErrorCode } from "./OllamaAdapterError.js";
+export type { OllamaRecoveryInfo } from "./OllamaAdapterError.js";
 
-export { OpenAIAdapterError, OpenAIErrorCode } from "./OpenAIAdapterError";
+export { OpenAIAdapterError, OpenAIErrorCode } from "./OpenAIAdapterError.js";
 export type {
   OpenAIErrorResponse,
   RateLimitInfo,
   OpenAIRecoveryInfo,
-} from "./OpenAIAdapterError";
+} from "./OpenAIAdapterError.js";
 
-export { EmbeddingError, EmbeddingErrorCode } from "./EmbeddingError";
+export { EmbeddingError, EmbeddingErrorCode } from "./EmbeddingError.js";
 export type {
   EmbeddingMetadata,
   EmbeddingRecoveryInfo,
-} from "./EmbeddingError";
+} from "./EmbeddingError.js";
 
 // Other errors
-export { ValidationError, ValidationErrorCode } from "./ValidationError";
+export { ValidationError, ValidationErrorCode } from "./ValidationError.js";
 export type {
   FieldValidationError,
   ValidationResult,
-} from "./ValidationError";
+} from "./ValidationError.js";
 
-export { RateLimitError, RateLimitErrorCode } from "./RateLimitError";
+export { RateLimitError, RateLimitErrorCode } from "./RateLimitError.js";
 export type {
   RateLimitQuota,
   RateLimitDetails,
   RetryStrategy,
-} from "./RateLimitError";
+} from "./RateLimitError.js";
 
 // Utility functions
-export * from "./utils";
+export * from "./utils.js";

@@ -338,21 +338,15 @@ describe("IntentEncoder", () => {
 
   describe("noise calibration", () => {
     it("should generate less noise with higher epsilon", async () => {
-      const resultsLowEps = await encoder.encodeBatch(["query 1", "query 2"], 0.1);
-      const resultsHighEps = await encoder.encodeBatch(["query 3", "query 4"], 10.0);
-
-      // Calculate variance as proxy for noise magnitude
-      const calculateVariance = (vector: Float32Array) => {
-        const mean = vector.reduce((sum, val) => sum + val, 0) / vector.length;
-        const variance = vector.reduce((sum, val) => sum + Math.pow(val - mean, 2), 0) / vector.length;
-        return variance;
+      // Vectors are normalized after the noise, so their variance says nothing about it.
+      // What it does to the likeness of a query with itself does.
+      const likeness = async (epsilon: number) => {
+        const [a, b] = await encoder.encodeBatch(["same query", "same query"], epsilon);
+        return cosineSimilarity(a, b);
       };
 
-      const varianceLowEps = resultsLowEps.reduce((sum, r) => sum + calculateVariance(r.vector), 0) / resultsLowEps.length;
-      const varianceHighEps = resultsHighEps.reduce((sum, r) => sum + calculateVariance(r.vector), 0) / resultsHighEps.length;
-
-      // Lower epsilon should result in higher variance (more noise)
-      expect(varianceLowEps).toBeGreaterThan(varianceHighEps);
+      expect(await likeness(0.1)).toBeLessThan(0.3);
+      expect(await likeness(4)).toBeGreaterThan(0.3);
     });
 
     it("should maintain L2 normalization after noise addition", async () => {
@@ -407,6 +401,11 @@ describe("IntentEncoder", () => {
       await limitedEncoder.encode("query 1");
       await limitedEncoder.encode("query 2");
       expect(limitedEncoder.isPrivacyBudgetExceeded()).toBe(true);
+
+      // And the third not
+      await expect(limitedEncoder.encode("query 3")).rejects.toThrow("Privacy budget exceeded");
+      limitedEncoder.resetPrivacyBudget();
+      await expect(limitedEncoder.encode("query 3")).resolves.toBeDefined();
 
       await limitedEncoder.shutdown();
     });

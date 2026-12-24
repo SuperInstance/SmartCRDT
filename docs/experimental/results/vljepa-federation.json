@@ -1,0 +1,295 @@
+{
+ "name": "vljepa-federation",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 154,
+  "failed": 43,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vljepa-federation/test/FederationHost.test.ts",
+    "test": "FederationHost > module loading > should load module from remote",
+    "message": "FederationError: Remote container not found: remote1",
+    "at": "packages/vljepa-federation/src/federation/FederationHost.ts:139:13"
+   },
+   {
+    "file": "packages/vljepa-federation/test/FederationHost.test.ts",
+    "test": "FederationHost > module loading > should get module info",
+    "message": "FederationError: Remote container not found: remote1",
+    "at": "packages/vljepa-federation/src/federation/FederationHost.ts:139:13"
+   },
+   {
+    "file": "packages/vljepa-federation/test/FederationHost.test.ts",
+    "test": "FederationHost > module loading > should get all loaded modules",
+    "message": "FederationError: Remote container not found: remote1",
+    "at": "packages/vljepa-federation/src/federation/FederationHost.ts:139:13"
+   },
+   {
+    "file": "packages/vljepa-federation/test/FederationHost.test.ts",
+    "test": "FederationHost > module loading > should unload module",
+    "message": "FederationError: Remote container not found: remote1",
+    "at": "packages/vljepa-federation/src/federation/FederationHost.ts:139:13"
+   },
+   {
+    "file": "packages/vljepa-federation/test/FederationHost.test.ts",
+    "test": "FederationHost > clear modules > should clear all modules",
+    "message": "FederationError: Remote container not found: remote1",
+    "at": "packages/vljepa-federation/src/federation/FederationHost.ts:139:13"
+   },
+   {
+    "file": "packages/vljepa-federation/test/FederationIntegration.test.ts",
+    "test": "end-to-end scenarios > should load remote module with caching",
+    "message": "TypeError: cache.getCached is not a function",
+    "at": "packages/vljepa-federation/test/FederationIntegration.test.ts:295:26"
+   },
+   {
+    "file": "packages/vljepa-federation/test/FederationIntegration.test.ts",
+    "test": "end-to-end scenarios > should handle shared dependencies across modules",
+    "message": "AssertionError: expected undefined to be { Object (createElement) } // Object.is equality",
+    "at": "packages/vljepa-federation/test/FederationIntegration.test.ts:338:23"
+   },
+   {
+    "file": "packages/vljepa-federation/test/FederationIntegration.test.ts",
+    "test": "end-to-end scenarios > should handle hot swap with state preservation",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/FederationIntegration.test.ts:345:23"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > initialization > should create with default config",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > initialization > should create with custom config",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > initialization > should get config",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > module swapping > should swap module successfully",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > module swapping > should handle swap with container",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > module swapping > should rollback on error",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > module swapping > should not rollback when disabled",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > state preservation > should capture state",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > state preservation > should restore state",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > state preservation > should handle state preservation disabled",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > transitions > should handle instant transition",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > transitions > should handle fade transition",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > transitions > should handle slide transition",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > swap history > should track swap history",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > swap history > should clear swap history",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > swap history > should track failed swaps",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > active swaps > should track active swaps",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > active swaps > should prevent concurrent swaps",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > file watching > should start watching module",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > file watching > should stop watching module",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > file watching > should stop all watching",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > config updates > should update config",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > config updates > should preserve other config values on update",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > captured states > should get captured states",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > captured states > should clear captured states",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > edge cases > should handle missing container",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > edge cases > should handle rapid swaps",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper > edge cases > should handle swap with no module info",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:32:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/HotSwapper.test.ts",
+    "test": "HotSwapper integration > should work with real DOM elements",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa-federation/test/HotSwapper.test.ts:343:23"
+   },
+   {
+    "file": "packages/vljepa-federation/test/ModuleLoader.test.ts",
+    "test": "ModuleLoader > initialization > should create with custom config",
+    "message": "TypeError: customLoader.getConfig is not a function",
+    "at": "packages/vljepa-federation/test/ModuleLoader.test.ts:48:27"
+   },
+   {
+    "file": "packages/vljepa-federation/test/ModuleLoader.test.ts",
+    "test": "ModuleLoader > initialization > should get config",
+    "message": "TypeError: loader.getConfig is not a function",
+    "at": "packages/vljepa-federation/test/ModuleLoader.test.ts:52:29"
+   },
+   {
+    "file": "packages/vljepa-federation/test/ModuleLoader.test.ts",
+    "test": "ModuleLoader > error handling > should use fallback after max retries",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa-federation/test/ModuleLoader.test.ts:138:5"
+   },
+   {
+    "file": "packages/vljepa-federation/test/SharedDeps.test.ts",
+    "test": "SharedDeps > singleton management > should get singleton",
+    "message": "AssertionError: expected undefined to be { Object (createElement) } // Object.is equality",
+    "at": "packages/vljepa-federation/test/SharedDeps.test.ts:118:25"
+   },
+   {
+    "file": "packages/vljepa-federation/test/SharedDeps.test.ts",
+    "test": "SharedDeps > singleton management > should get all singletons",
+    "message": "AssertionError: expected 0 to be greater than or equal to 2",
+    "at": "packages/vljepa-federation/test/SharedDeps.test.ts:138:24"
+   },
+   {
+    "file": "packages/vljepa-federation/test/VersionManager.test.ts",
+    "test": "VersionManager > version resolution > should resolve exact version",
+    "message": "AssertionError: expected '2.0.0' to be '1.0.0' // Object.is equality",
+    "at": "packages/vljepa-federation/test/VersionManager.test.ts:123:35"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/vljepa-federation/src/federation/VersionResolver.ts:253 TS2322 Type 'ReleaseType | null' is not assignable to type '\"major\" | \"minor\" | \"patch\" | null'.   Type '\"premajor\"' is not assignable to type '\"major\" | \"minor\" | \"patch\" | null'.",
+  "packages/vljepa-federation/src/hotswap/HotSwapper.ts:289 TS2345 Argument of type 'ModuleInfo' is not assignable to parameter of type 'HTMLElement'.   Type 'ModuleInfo' is missing the following properties from type 'HTMLElement': accessKey, accessKeyLabel, autocapi",
+  "packages/vljepa-federation/src/hotswap/StatePreserver.ts:242 TS2339 Property 'elements' does not exist on type 'Element'.",
+  "packages/vljepa-federation/src/index.ts:18 TS2300 Duplicate identifier 'FederationError'.",
+  "packages/vljepa-federation/src/index.ts:19 TS2300 Duplicate identifier 'ModuleLoadError'.",
+  "packages/vljepa-federation/src/index.ts:20 TS2300 Duplicate identifier 'VersionConflictError'.",
+  "packages/vljepa-federation/src/index.ts:21 TS2300 Duplicate identifier 'HotSwapError'.",
+  "packages/vljepa-federation/src/index.ts:175 TS2300 Duplicate identifier 'FederationError'.",
+  "packages/vljepa-federation/src/index.ts:176 TS2300 Duplicate identifier 'ModuleLoadError'.",
+  "packages/vljepa-federation/src/index.ts:177 TS2300 Duplicate identifier 'VersionConflictError'.",
+  "packages/vljepa-federation/src/index.ts:178 TS2300 Duplicate identifier 'HotSwapError'.",
+  "packages/vljepa-federation/src/manifest/ManifestLoader.ts:232 TS2683 'this' implicitly has type 'any' because it does not have a type annotation.",
+  "packages/vljepa-federation/src/plugins/A2UIPlugin.ts:72 TS7030 Not all code paths return a value.",
+  "packages/vljepa-federation/src/plugins/FederationPlugin.ts:35 TS2322 Type '{ key: string; requiredVersion: string; strictVersion: boolean | undefined; singleton: boolean | undefined; }[]' is not assignable to type 'SharedDependency[]'.   Type '{ key: string; requiredVe",
+  "packages/vljepa-federation/src/plugins/FederationPlugin.ts:72 TS2345 Argument of type 'ModuleNode | undefined' is not assignable to parameter of type 'ModuleNode'.   Type 'undefined' is not assignable to type 'ModuleNode'.",
+  "packages/vljepa-federation/src/plugins/FederationPlugin.ts:96 TS7030 Not all code paths return a value.",
+  "packages/vljepa-federation/src/plugins/VLJEPAPPlugin.ts:82 TS7030 Not all code paths return a value.",
+  "packages/vljepa-federation/src/runtime/ModuleRegistry.ts:269 TS2683 'this' implicitly has type 'any' because it does not have a type annotation.",
+  "packages/vljepa-federation/src/runtime/VersionManager.ts:260 TS2322 Type 'ReleaseType | null' is not assignable to type '\"major\" | \"minor\" | \"patch\" | null'.   Type '\"premajor\"' is not assignable to type '\"major\" | \"minor\" | \"patch\" | null'.",
+  "packages/vljepa-federation/src/sharing/DepOptimizer.ts:149 TS2322 Type 'boolean | undefined' is not assignable to type 'boolean'.   Type 'undefined' is not assignable to type 'boolean'."
+ ]
+}

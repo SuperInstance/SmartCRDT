@@ -20,12 +20,10 @@
 
 import type { CartridgeManifest } from "@lsi/protocol";
 import type {
-  SecureVM,
   ResourceLimits,
   ResourceUsage,
   ExecutionRequest,
   ExecutionResult,
-  VMMessage,
   VerificationResult,
 } from "./SecureVM.js";
 import {
@@ -34,11 +32,6 @@ import {
 } from "./WASMSandboxEnhanced.js";
 import { CodeSigner, Signature } from "./CodeSigner.js";
 import { ResourceMonitor, ResourceExhaustion } from "./ResourceMonitor.js";
-import {
-  createVMError,
-  VMErrorCode,
-  DEFAULT_RESOURCE_LIMITS,
-} from "./SecureVM.js";
 
 /**
  * Cartridge VM configuration

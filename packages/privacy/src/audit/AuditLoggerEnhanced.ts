@@ -16,17 +16,7 @@
 import { createHash, randomBytes } from "crypto";
 import { promises as fs } from "fs";
 import { EventEmitter } from "events";
-import {
-  PrivacyLevel,
-  type PrivacyAuditEvent,
-  type PIIType,
-  type PrivacyClassification,
-  type FirewallDecision,
-} from "@lsi/protocol";
-import type {
-  AuditLogFilter,
-  ComplianceReport as BaseComplianceReport,
-} from "./AuditLogger.js";
+import { PrivacyLevel, type PrivacyAuditEvent, type PIIType } from "@lsi/protocol";
 
 // Re-export PrivacyLevel for use in code
 export { PrivacyLevel } from "@lsi/protocol";

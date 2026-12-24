@@ -64,7 +64,7 @@ impl<T> SafeArray<T> {
 
     /// Convert to Vec
     pub fn into_vec(mut self) -> Vec<T> {
-        ALLOCATION_COUNT.fetch_sub(1, Ordering::SeqCst);
+        // Dropping `self` lowers the allocation count.
         // Use std::mem::take to avoid moving out of Drop type
         std::mem::take(&mut self.data)
     }
@@ -74,18 +74,19 @@ impl<T> SafeArray<T> {
     /// # Safety
     ///
     /// The caller must ensure the pointer is eventually freed using `SafeArray::from_raw`.
-    pub fn leak(self) -> *mut T {
-        let ptr = self.data.as_ptr() as *mut T;
-        let len = self.data.len();
+    pub fn leak(mut self) -> *mut T {
+        // `from_raw` is given only the length, so the allocation must be exactly that long.
+        let data = std::mem::take(&mut self.data).into_boxed_slice();
         std::mem::forget(self);
-        ptr
+        Box::into_raw(data) as *mut T
     }
 
     /// Recreate from a raw pointer (reclaim ownership)
     ///
     /// # Safety
     ///
-    /// The pointer must have been created by `SafeArray::leak` and not yet freed.
+    /// The pointer must have been created by `SafeArray::leak` and not yet freed, and `len` must
+    /// be the length of that array.
     pub unsafe fn from_raw(ptr: *mut T, len: usize) -> Self {
         let data = Vec::from_raw_parts(ptr, len, len);
         Self { data }
@@ -197,7 +198,9 @@ impl<T> FFIArray<T> {
     ///
     /// Must be called exactly once per FFIArray.
     pub unsafe fn into_vec(self) -> Vec<T> {
-        Vec::from_raw_parts(self.data, self.len, self.capacity)
+        // The Vec owns the memory now, so `drop` must not free it as well.
+        let this = std::mem::ManuallyDrop::new(self);
+        Vec::from_raw_parts(this.data, this.len, this.capacity)
     }
 
     /// Get pointer to data
@@ -242,6 +245,16 @@ mod tests {
             let arr2 = SafeArray::from_raw(ptr, 3);
             assert_eq!(arr2.as_slice(), &[1, 2, 3]);
         }
+    }
+
+    #[test]
+    fn test_safe_array_leak_with_spare_capacity() {
+        let mut data = Vec::with_capacity(100);
+        data.extend([1, 2, 3]);
+        let ptr = SafeArray::new(data).leak();
+
+        let arr = unsafe { SafeArray::from_raw(ptr, 3) };
+        assert_eq!(arr.into_vec(), vec![1, 2, 3]);
     }
 
     #[test]

@@ -1,0 +1,32 @@
+{
+ "name": "langgraph",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 0,
+  "failed": 0,
+  "skipped": 0,
+  "failures": [],
+  "unloadable": [
+   {
+    "file": "packages/langgraph/src/langgraph.test.ts",
+    "message": "Cannot find package '@langchain/langgraph' imported from packages/langgraph/src/graphs/AequorGraph.ts"
+   }
+  ],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/langgraph/src/checkpoints/index.ts:7 TS2307 Cannot find module '../state/index.js' or its corresponding type declarations.",
+  "packages/langgraph/src/checkpoints/index.ts:11 TS2307 Cannot find module '@langchain/langgraph' or its corresponding type declarations.",
+  "packages/langgraph/src/graphs/AequorGraph.ts:235 TS2307 Cannot find module '@langchain/langgraph' or its corresponding type declarations.",
+  "packages/langgraph/src/graphs/AequorGraph.ts:236 TS2307 Cannot find module '@langchain/core/runnables' or its corresponding type declarations.",
+  "packages/langgraph/src/graphs/AequorGraph.ts:237 TS2307 Cannot find module '../state/index.js' or its corresponding type declarations.",
+  "packages/langgraph/src/graphs/AequorGraph.ts:238 TS2305 Module '\"../index.js\"' has no exported member 'CompiledGraph'.",
+  "packages/langgraph/src/nodes/applyPrivacy.ts:7 TS2307 Cannot find module '../state/index.js' or its corresponding type declarations.",
+  "packages/langgraph/src/nodes/encodeIntent.ts:103 TS2307 Cannot find module '../state/index.js' or its corresponding type declarations.",
+  "packages/langgraph/src/nodes/generateResponse.ts:7 TS2307 Cannot find module '../state/index.js' or its corresponding type declarations.",
+  "packages/langgraph/src/nodes/generateUI.ts:7 TS2307 Cannot find module '../state/index.js' or its corresponding type declarations.",
+  "packages/langgraph/src/nodes/routeQuery.ts:141 TS2307 Cannot find module '../state/index.js' or its corresponding type declarations."
+ ]
+}

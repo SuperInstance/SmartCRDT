@@ -1,0 +1,322 @@
+{
+ "name": "vljepa-transfer",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 202,
+  "failed": 44,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vljepa-transfer/test/AngularAdapter.test.ts",
+    "test": "AngularAdapter > Default Configuration > should parse Angular signals",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-transfer/test/AngularAdapter.test.ts:81:38"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/AngularAdapter.test.ts",
+    "test": "AngularAdapter > Template Conversion > should convert self-closing tags",
+    "message": "AssertionError: expected '<Button ></Button>' to contain '<Button></Button>'",
+    "at": "packages/vljepa-transfer/test/AngularAdapter.test.ts:220:22"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/AngularAdapter.test.ts",
+    "test": "AngularAdapter > Template Conversion > should convert Array.map to *ngFor",
+    "message": "AssertionError: expected '{{items.map(item => <Item ></Item>)}}' to contain '*ngFor'",
+    "at": "packages/vljepa-transfer/test/AngularAdapter.test.ts:226:22"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/AngularAdapter.test.ts",
+    "test": "AngularAdapter > Signals Support > should convert useState to signal",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-transfer/test/AngularAdapter.test.ts:246:28"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/AngularAdapter.test.ts",
+    "test": "AngularAdapter > Signals Support > should parse signal inputs",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-transfer/test/AngularAdapter.test.ts:260:60"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/AngularAdapter.test.ts",
+    "test": "AngularAdapter > Traditional Angular > should generate NgModule",
+    "message": "AssertionError: expected 'import { NgModule } from \\'@angular/c…' to contain 'BrowserModule'",
+    "at": "packages/vljepa-transfer/test/AngularAdapter.test.ts:310:22"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/AngularAdapter.test.ts",
+    "test": "AngularAdapter > Feature Detection > should detect RxJS",
+    "message": "AssertionError: expected [] to include 'rxjs'",
+    "at": "packages/vljepa-transfer/test/AngularAdapter.test.ts:358:36"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/AngularAdapter.test.ts",
+    "test": "AngularAdapter > Feature Detection > should detect async pipe",
+    "message": "AssertionError: expected [ 'structural-directives' ] to include 'async-pipe'",
+    "at": "packages/vljepa-transfer/test/AngularAdapter.test.ts:376:36"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/AngularAdapter.test.ts",
+    "test": "AngularAdapter > Component Mapping > should map React Button to mat-button",
+    "message": "TypeError: adapter.mapComponentToFlutterWidget is not a function",
+    "at": "packages/vljepa-transfer/test/AngularAdapter.test.ts:407:60"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/AngularAdapter.test.ts",
+    "test": "AngularAdapter > Component Mapping > should map React props to Angular inputs",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-transfer/test/AngularAdapter.test.ts:415:30"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/ComponentMapping.test.ts",
+    "test": "ComponentMapping > ComponentMappingRegistry > should return undefined for non-existent mapping",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa-transfer/test/ComponentMapping.test.ts:45:23"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/FlutterAdapter.test.ts",
+    "test": "FlutterAdapter > Default Configuration > should generate Flutter widget",
+    "message": "AssertionError: expected 'class TestButtonWidget extends Statef…' to contain 'extends StatelessWidget'",
+    "at": "packages/vljepa-transfer/test/FlutterAdapter.test.ts:101:34"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/FlutterAdapter.test.ts",
+    "test": "FlutterAdapter > Type Mapping > should map boolean to Bool",
+    "message": "AssertionError: expected 'bool' to be 'Bool' // Object.is equality",
+    "at": "packages/vljepa-transfer/test/FlutterAdapter.test.ts:250:24"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/FlutterAdapter.test.ts",
+    "test": "FlutterAdapter > Type Mapping > should infer Dart type from value",
+    "message": "AssertionError: expected 'bool' to be 'Bool' // Object.is equality",
+    "at": "packages/vljepa-transfer/test/FlutterAdapter.test.ts:267:46"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/FrameworkAdapter.test.ts",
+    "test": "FrameworkAdapter > BaseFrameworkAdapter > should generate style correctly",
+    "message": "AssertionError: expected '.test { color: red; }' to contain 'font-size: 14px'",
+    "at": "packages/vljepa-transfer/test/FrameworkAdapter.test.ts:133:25"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/FrameworkAdapter.test.ts",
+    "test": "FrameworkAdapter > BaseFrameworkAdapter > should validate code correctly",
+    "message": "AssertionError: expected true to be false // Object.is equality",
+    "at": "packages/vljepa-transfer/test/FrameworkAdapter.test.ts:148:56"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/TransferIntegration.test.ts",
+    "test": "Transfer Learning Integration > React to Vue Workflow > should convert React component to Vue",
+    "message": "AssertionError: expected 'interface ButtonProps {{ \\n          …' not to contain 'onClick'",
+    "at": "packages/vljepa-transfer/test/TransferIntegration.test.ts:50:36"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/TransferIntegration.test.ts",
+    "test": "Transfer Learning Integration > React to Vue Workflow > should map React props to Vue props",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-transfer/test/TransferIntegration.test.ts:64:28"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/TransferIntegration.test.ts",
+    "test": "Transfer Learning Integration > React to Vue Workflow > should convert React state to Vue ref",
+    "message": "TypeError: props.map is not a function",
+    "at": "packages/vljepa-transfer/src/adapters/VueAdapter.ts:618:30"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/TransferIntegration.test.ts",
+    "test": "Transfer Learning Integration > React to Angular Workflow > should convert React hooks to Angular signals",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-transfer/test/TransferIntegration.test.ts:111:28"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/TransferIntegration.test.ts",
+    "test": "Transfer Learning Integration > React to Flutter Workflow > should map React types to Dart types",
+    "message": "AssertionError: expected 'bool' to be 'Bool' // Object.is equality",
+    "at": "packages/vljepa-transfer/test/TransferIntegration.test.ts:150:56"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/TransferIntegration.test.ts",
+    "test": "Transfer Learning Integration > React to Svelte Workflow > should convert React component to Svelte",
+    "message": "AssertionError: expected '<script lang=\"ts\">\\n\\n\\n</script>' to contain 'export let'",
+    "at": "packages/vljepa-transfer/test/TransferIntegration.test.ts:182:33"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/TransferIntegration.test.ts",
+    "test": "Transfer Learning Integration > React to Svelte Workflow > should convert React state to Svelte runes (v5)",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-transfer/test/TransferIntegration.test.ts:194:28"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/TransferIntegration.test.ts",
+    "test": "Transfer Learning Integration > React to Svelte Workflow > should convert React state to reactive statements (v4)",
+    "message": "AssertionError: expected '<script lang=\"ts\">\\n\\n\\n</script>' to contain 'let'",
+    "at": "packages/vljepa-transfer/test/TransferIntegration.test.ts:205:22"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/TransferIntegration.test.ts",
+    "test": "Transfer Learning Integration > Transfer Training Integration > should fine-tune on specific components",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa-transfer/src/training/TransferTrainer.ts:256:9"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/TransferIntegration.test.ts",
+    "test": "Transfer Learning Integration > End-to-End Conversion Workflow > should convert full React component to Vue",
+    "message": "ReferenceError: reactCode is not defined",
+    "at": "packages/vljepa-transfer/test/TransferIntegration.test.ts:449:54"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/TransferIntegration.test.ts",
+    "test": "Transfer Learning Integration > End-to-End Conversion Workflow > should convert full React component to Flutter",
+    "message": "AssertionError: expected 'import \\'package:flutter/material.dar…' to contain 'ElevatedButton'",
+    "at": "packages/vljepa-transfer/test/TransferIntegration.test.ts:507:34"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/TransferTrainer.test.ts",
+    "test": "TransferTrainer > Training > should train model on dataset",
+    "message": "AssertionError: expected \"vi.fn()\" to be called at least once",
+    "at": "packages/vljepa-transfer/test/TransferTrainer.test.ts:124:36"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/TransferTrainer.test.ts",
+    "test": "TransferTrainer > Training > should split dataset into train/validation",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-transfer/test/TransferTrainer.test.ts:146:32"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/TransferTrainer.test.ts",
+    "test": "TransferTrainer > Data Augmentation > should not augment data if disabled",
+    "message": "AssertionError: expected 2 to be 1 // Object.is equality",
+    "at": "packages/vljepa-transfer/test/TransferTrainer.test.ts:193:32"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/TransferTrainer.test.ts",
+    "test": "TransferTrainer > Fine-tuning > should fine-tune model on specific components",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa-transfer/src/training/TransferTrainer.ts:256:9"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/TransferTrainer.test.ts",
+    "test": "TransferTrainer > Domain Adaptation > should adapt domain between frameworks",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa-transfer/src/training/TransferTrainer.ts:286:9"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/TransferTrainer.test.ts",
+    "test": "TransferTrainer > Checkpointing > should save checkpoint at intervals",
+    "message": "AssertionError: expected \"saveCheckpoint\" to be called at least once",
+    "at": "packages/vljepa-transfer/test/TransferTrainer.test.ts:450:29"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/TransferTrainer.test.ts",
+    "test": "TransferTrainer > Progress Tracking > should call onBatchEnd callback",
+    "message": "AssertionError: expected \"vi.fn()\" to be called at least once",
+    "at": "packages/vljepa-transfer/test/TransferTrainer.test.ts:467:26"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/VueAdapter.test.ts",
+    "test": "VueAdapter > Default Configuration > should parse Vue SFC correctly",
+    "message": "AssertionError: expected [ 'reactivity' ] to include 'composition-api'",
+    "at": "packages/vljepa-transfer/test/VueAdapter.test.ts:45:36"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/VueAdapter.test.ts",
+    "test": "VueAdapter > Default Configuration > should convert React hooks to Vue script",
+    "message": "TypeError: props.map is not a function",
+    "at": "packages/vljepa-transfer/src/adapters/VueAdapter.ts:618:30"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/VueAdapter.test.ts",
+    "test": "VueAdapter > Default Configuration > should parse Vue props",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-transfer/test/VueAdapter.test.ts:130:38"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/VueAdapter.test.ts",
+    "test": "VueAdapter > Default Configuration > should parse Vue state",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-transfer/test/VueAdapter.test.ts:144:38"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/VueAdapter.test.ts",
+    "test": "VueAdapter > Default Configuration > should parse Vue events",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-transfer/test/VueAdapter.test.ts:158:39"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/VueAdapter.test.ts",
+    "test": "VueAdapter > Vue 2 Options API > should convert to Options API format",
+    "message": "TypeError: props.map is not a function",
+    "at": "packages/vljepa-transfer/src/adapters/VueAdapter.ts:618:30"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/VueAdapter.test.ts",
+    "test": "VueAdapter > Component Mapping > should map React props to Vue props",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-transfer/test/VueAdapter.test.ts:242:30"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/VueAdapter.test.ts",
+    "test": "VueAdapter > Template Conversion > should convert self-closing tags",
+    "message": "AssertionError: expected '<Button ></Button>' to contain '<Button></Button>'",
+    "at": "packages/vljepa-transfer/test/VueAdapter.test.ts:270:22"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/VueAdapter.test.ts",
+    "test": "VueAdapter > Feature Detection > should detect composition API",
+    "message": "AssertionError: expected [ 'reactivity' ] to include 'composition-api'",
+    "at": "packages/vljepa-transfer/test/VueAdapter.test.ts:324:36"
+   },
+   {
+    "file": "packages/vljepa-transfer/test/VueAdapter.test.ts",
+    "test": "VueAdapter > Feature Detection > should detect Suspense",
+    "message": "AssertionError: expected [] to include 'suspense'",
+    "at": "packages/vljepa-transfer/test/VueAdapter.test.ts:380:36"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/vljepa-transfer/src/adapters/VueAdapter.ts:34 TS2415 Class 'VueAdapter' incorrectly extends base class 'BaseFrameworkAdapter'.   Property 'parseProps' is private in type 'VueAdapter' but not in type 'BaseFrameworkAdapter'.",
+  "packages/vljepa-transfer/src/datasets/FrameworkDataset.ts:5 TS2395 Individual declarations in merged declaration 'FrameworkDataset' must be all exported or all local.",
+  "packages/vljepa-transfer/src/datasets/FrameworkDataset.ts:5 TS2440 Import declaration conflicts with local declaration of 'FrameworkDataset'.",
+  "packages/vljepa-transfer/src/datasets/FrameworkDataset.ts:7 TS2395 Individual declarations in merged declaration 'FrameworkDataset' must be all exported or all local.",
+  "packages/vljepa-transfer/src/index.ts:28 TS2300 Duplicate identifier 'VueAdapterConfig'.",
+  "packages/vljepa-transfer/src/index.ts:28 TS2459 Module '\"./adapters/VueAdapter.js\"' declares 'VueAdapterConfig' locally, but it is not exported.",
+  "packages/vljepa-transfer/src/index.ts:31 TS2300 Duplicate identifier 'AngularAdapterConfig'.",
+  "packages/vljepa-transfer/src/index.ts:31 TS2724 '\"./adapters/AngularAdapter.js\"' has no exported member named 'AngularAdapterConfig'. Did you mean 'AngularAdapter'?",
+  "packages/vljepa-transfer/src/index.ts:35 TS2300 Duplicate identifier 'FlutterAdapterConfig'.",
+  "packages/vljepa-transfer/src/index.ts:35 TS2724 '\"./adapters/FlutterAdapter.js\"' has no exported member named 'FlutterAdapterConfig'. Did you mean 'FlutterAdapter'?",
+  "packages/vljepa-transfer/src/index.ts:39 TS2300 Duplicate identifier 'SvelteAdapterConfig'.",
+  "packages/vljepa-transfer/src/index.ts:39 TS2724 '\"./adapters/SvelteAdapter.js\"' has no exported member named 'SvelteAdapterConfig'. Did you mean 'SvelteAdapter'?",
+  "packages/vljepa-transfer/src/index.ts:43 TS2300 Duplicate identifier 'SwiftUIAdapterConfig'.",
+  "packages/vljepa-transfer/src/index.ts:43 TS2724 '\"./adapters/SwiftUIAdapter.js\"' has no exported member named 'SwiftUIAdapterConfig'. Did you mean 'SwiftUIAdapter'?",
+  "packages/vljepa-transfer/src/index.ts:77 TS2300 Duplicate identifier 'TransferEvaluation'.",
+  "packages/vljepa-transfer/src/index.ts:77 TS2724 '\"./evaluation/TransferEvaluator.js\"' has no exported member named 'TransferEvaluation'. Did you mean 'TransferEvaluator'?",
+  "packages/vljepa-transfer/src/index.ts:78 TS2300 Duplicate identifier 'ClassMetrics'.",
+  "packages/vljepa-transfer/src/index.ts:78 TS2305 Module '\"./evaluation/TransferEvaluator.js\"' has no exported member 'ClassMetrics'.",
+  "packages/vljepa-transfer/src/index.ts:88 TS2300 Duplicate identifier 'CompatibilityReport'.",
+  "packages/vljepa-transfer/src/index.ts:88 TS2459 Module '\"./evaluation/CompatibilityChecker.js\"' declares 'CompatibilityReport' locally, but it is not exported.",
+  "packages/vljepa-transfer/src/index.ts:89 TS2300 Duplicate identifier 'CompatibilityIssue'.",
+  "packages/vljepa-transfer/src/index.ts:89 TS2305 Module '\"./evaluation/CompatibilityChecker.js\"' has no exported member 'CompatibilityIssue'.",
+  "packages/vljepa-transfer/src/index.ts:97 TS2300 Duplicate identifier 'FrameworkDataset'.",
+  "packages/vljepa-transfer/src/index.ts:120 TS2300 Duplicate identifier 'StyleMapping'.",
+  "packages/vljepa-transfer/src/index.ts:189 TS2300 Duplicate identifier 'StyleMapping'.",
+  "packages/vljepa-transfer/src/index.ts:201 TS2300 Duplicate identifier 'FrameworkDataset'.",
+  "packages/vljepa-transfer/src/index.ts:207 TS2300 Duplicate identifier 'TransferEvaluation'.",
+  "packages/vljepa-transfer/src/index.ts:208 TS2300 Duplicate identifier 'ClassMetrics'.",
+  "packages/vljepa-transfer/src/index.ts:209 TS2300 Duplicate identifier 'CompatibilityReport'.",
+  "packages/vljepa-transfer/src/index.ts:210 TS2300 Duplicate identifier 'CompatibilityIssue'.",
+  "packages/vljepa-transfer/src/index.ts:213 TS2300 Duplicate identifier 'VueAdapterConfig'.",
+  "packages/vljepa-transfer/src/index.ts:214 TS2300 Duplicate identifier 'AngularAdapterConfig'.",
+  "packages/vljepa-transfer/src/index.ts:215 TS2300 Duplicate identifier 'FlutterAdapterConfig'.",
+  "packages/vljepa-transfer/src/index.ts:216 TS2300 Duplicate identifier 'SvelteAdapterConfig'.",
+  "packages/vljepa-transfer/src/index.ts:217 TS2300 Duplicate identifier 'SwiftUIAdapterConfig'.",
+  "packages/vljepa-transfer/src/index.ts:296 TS2694 Namespace '\"packages/vljepa-transfer/src/adapters/FrameworkAdapter\"' has no exported member 'FrameworkAdapter'.",
+  "packages/vljepa-transfer/src/index.ts:320 TS2694 Namespace '\"packages/vljepa-transfer/src/types\"' has no exported member 'TransferLearningConfig'.",
+  "packages/vljepa-transfer/src/utils/types.ts:22 TS2322 Type '{ string: string; number: string; boolean: string; any: string; }' is not assignable to type 'string'.",
+  "packages/vljepa-transfer/src/utils/types.ts:28 TS2322 Type '{ string: string; number: string; boolean: string; any: string; }' is not assignable to type 'string'.",
+  "packages/vljepa-transfer/src/utils/types.ts:34 TS2322 Type '{ string: string; number: string; boolean: string; any: string; }' is not assignable to type 'string'.",
+  "packages/vljepa-transfer/src/utils/types.ts:43 TS7015 Element implicitly has an 'any' type because index expression is not of type 'number'."
+ ]
+}

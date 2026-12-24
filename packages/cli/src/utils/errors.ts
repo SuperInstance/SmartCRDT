@@ -6,7 +6,7 @@
  */
 
 import chalk from 'chalk';
-import { RegistryError, RegistryErrorCode } from '@lsi/registry/types';
+import { RegistryError, RegistryErrorCode } from '@lsi/registry';
 import os from 'os';
 
 // ============================================================================

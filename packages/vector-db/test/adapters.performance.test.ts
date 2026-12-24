@@ -275,7 +275,7 @@ function compareBenchmarks(
 }
 
 describe("Vector Database Performance Tests", () => {
-  let adapters: Array<{ name: string; adapter: IVectorDatabaseAdapter }> = [];
+  const adapters: Array<{ name: string; adapter: IVectorDatabaseAdapter }> = [];
 
   beforeAll(async () => {
     // Initialize in-memory adapter

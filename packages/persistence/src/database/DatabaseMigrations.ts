@@ -1,5 +1,5 @@
 import { open, Database } from 'better-sqlite3';
-import { DatabaseError } from '../utils/DatabaseError';
+import { DatabaseError } from '../utils/DatabaseError.js';
 
 export interface Migration {
   version: number;

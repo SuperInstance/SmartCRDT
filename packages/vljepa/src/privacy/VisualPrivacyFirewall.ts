@@ -26,8 +26,8 @@
 import {
   VisualPrivacyClassification,
   PrivacyElement,
-} from "./VisualPrivacyClassifier";
-import { RedactionResult } from "./EmbeddingRedactionProtocol";
+} from "./VisualPrivacyClassifier.js";
+import { RedactionResult } from "./EmbeddingRedactionProtocol.js";
 
 /**
  * Firewall action

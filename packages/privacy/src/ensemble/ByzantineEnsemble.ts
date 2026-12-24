@@ -20,7 +20,7 @@ import {
   type IndividualResponse,
   type VotingResult,
 } from "./VotingMechanism.js";
-import { FaultDetector, type FaultReport } from "./FaultDetector.js";
+import { FaultDetector } from "./FaultDetector.js";
 
 /**
  * Voting mechanism types
@@ -234,7 +234,7 @@ export class ByzantineEnsemble {
    * @returns Ensemble response with aggregated result
    */
   async query(request: EnsembleRequest): Promise<EnsembleResponse> {
-    const startTime = Date.now();
+    const startTime = performance.now();
 
     // Determine which models to query
     const modelIds = request.modelIds || Array.from(this.models.keys());
@@ -311,7 +311,7 @@ export class ByzantineEnsemble {
       }
     }
 
-    const totalLatency = Date.now() - startTime;
+    const totalLatency = performance.now() - startTime;
 
     // Update reputations based on voting
     this.updateReputations(individualResponses, votingResult);
@@ -405,7 +405,7 @@ export class ByzantineEnsemble {
           };
         }
 
-        const startTime = Date.now();
+        const startTime = performance.now();
 
         try {
           const result = await Promise.race([
@@ -413,7 +413,7 @@ export class ByzantineEnsemble {
             this.timeoutAfter(this.config.queryTimeout),
           ]);
 
-          const latency = Date.now() - startTime;
+          const latency = performance.now() - startTime;
 
           return {
             modelId,
@@ -422,7 +422,7 @@ export class ByzantineEnsemble {
             latency,
           };
         } catch (error) {
-          const latency = Date.now() - startTime;
+          const latency = performance.now() - startTime;
           return {
             modelId,
             response: "",

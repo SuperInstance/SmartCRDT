@@ -37,7 +37,7 @@
  * @packageDocumentation
  */
 
-import { BoundingBox, VisualPIIType } from "./VisualPrivacyAnalyzer";
+import { BoundingBox, VisualPIIType } from "./VisualPrivacyAnalyzer.js";
 
 /**
  * Redaction strategy to apply

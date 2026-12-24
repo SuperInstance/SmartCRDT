@@ -51,7 +51,14 @@
  * @packageDocumentation
  */
 
-import { randomBytes, randomInt } from "crypto";
+import { generatePrime, randomBytes } from "crypto";
+import { promisify } from "util";
+import { modPow, modulo } from "./phe/modular.js";
+
+const randomPrime = promisify(generatePrime) as unknown as (
+  bits: number,
+  options: { bigint: true }
+) => Promise<bigint>;
 
 /**
  * Bit length for the Paillier modulus n
@@ -72,10 +79,10 @@ export const DEFAULT_PRECISION = 1000000; // 10^6 = 6 decimal places
 /**
  * Maximum safe integer value before encryption
  *
- * Ensures we don't overflow during homomorphic operations.
- * For n ≈ 2^2048, this is approximately 2^1024.
+ * The largest integer that a number holds exactly. n is so much larger that a sum
+ * would need more than 2^1990 of these to overflow.
  */
-export const MAX_SAFE_VALUE = BigInt(2) ** BigInt(1024) - BigInt(1);
+export const MAX_SAFE_VALUE = BigInt(Number.MAX_SAFE_INTEGER);
 
 /**
  * Paillier public key
@@ -169,6 +176,19 @@ export interface PHEStats {
   decryptionTime: number;
 }
 
+interface CrtConstants {
+  p: bigint;
+  q: bigint;
+  p2: bigint;
+  q2: bigint;
+  hp: bigint;
+  hq: bigint;
+  qInverse: bigint;
+}
+
+/** Computed once for each private key */
+const crtConstants = new WeakMap<PaillierPrivateKey, CrtConstants | null>();
+
 /**
  * PHE class - Partially Homomorphic Encryption using Paillier
  *
@@ -225,10 +245,10 @@ export class PHE {
     const bits = keySize ?? this.config.keySize;
 
     // Generate two large primes
-    // For Paillier, we need p and q such that gcd(p*q, (p-1)*(q-1)) = 1
-    // This is satisfied when gcd(p, q) = 1 and both are safe primes
-    const p = await this.generateSafePrime(bits / 2);
-    const q = await this.generateSafePrime(bits / 2);
+    // For Paillier, we need p and q such that gcd(p*q, (p-1)*(q-1)) = 1,
+    // which holds for two different primes of the same length
+    const p = await randomPrime(bits / 2, { bigint: true });
+    const q = await randomPrime(bits / 2, { bigint: true });
 
     // Ensure p != q
     if (p === q) {
@@ -246,7 +266,7 @@ export class PHE {
 
     // Compute μ = (L(g^λ mod n²))^(-1) mod n
     // For g = n + 1, this simplifies significantly
-    const gLambda = this.modPow(g, lambda, n2);
+    const gLambda = modPow(g, lambda, n2);
     const l = this.L(gLambda, n);
     const mu = this.modInverse(l, n);
 
@@ -279,8 +299,8 @@ export class PHE {
       // Convert float to fixed-point integer
       const scaled = Math.round(embedding[i] * this.config.precision);
 
-      // Handle negative values
-      const m = BigInt(signedToUnsigned(scaled));
+      // A negative value -x is n - x, so that sums and products come out right
+      const m = modulo(BigInt(scaled), publicKey.n);
 
       // Encrypt
       const c = this.encryptScalar(m, publicKey);
@@ -310,8 +330,12 @@ export class PHE {
     const r = this.randomNonce(publicKey.n);
 
     // c = g^m * r^n mod n²
-    const gm = this.modPow(publicKey.g, m, publicKey.n2);
-    const rn = this.modPow(r, publicKey.n, publicKey.n2);
+    // (n + 1)^m is 1 + mn, as every further term is a multiple of n²
+    const gm =
+      publicKey.g === publicKey.n + 1n
+        ? (1n + m * publicKey.n) % publicKey.n2
+        : modPow(publicKey.g, m, publicKey.n2);
+    const rn = modPow(r, publicKey.n, publicKey.n2);
     const c = (gm * rn) % publicKey.n2;
 
     return c;
@@ -325,7 +349,7 @@ export class PHE {
    * @returns Ciphertext
    */
   encryptNumber(m: number, publicKey: PaillierPublicKey): bigint {
-    return this.encryptScalar(BigInt(m), publicKey);
+    return this.encryptScalar(modulo(BigInt(m), publicKey.n), publicKey);
   }
 
   /**
@@ -353,8 +377,8 @@ export class PHE {
       const m = this.decryptScalar(c, privateKey);
 
       // Convert back to signed float
-      const signed = unsignedToSigned(m);
-      result[i] = signed / encrypted.precision;
+      const signed = m > privateKey.n / 2n ? m - privateKey.n : m;
+      result[i] = Number(signed) / encrypted.precision;
     }
 
     this.stats.decryptions++;
@@ -371,8 +395,17 @@ export class PHE {
    * @returns Plaintext integer
    */
   decryptScalar(c: bigint, privateKey: PaillierPrivateKey): bigint {
+    const crt = this.crtOf(privateKey);
+    if (crt) {
+      // The same answer from two powers of half the size, modulo p and modulo q
+      const { p, q } = crt;
+      const mp = (this.L(modPow(c, p - 1n, crt.p2), p) * crt.hp) % p;
+      const mq = (this.L(modPow(c, q - 1n, crt.q2), q) * crt.hq) % q;
+      return mq + q * modulo((mp - mq) * crt.qInverse, p);
+    }
+
     // m = L(c^λ mod n²) * μ mod n
-    const cLambda = this.modPow(c, privateKey.lambda, privateKey.n2);
+    const cLambda = modPow(c, privateKey.lambda, privateKey.n2);
     const l = this.L(cLambda, privateKey.n);
     const m = (l * privateKey.mu) % privateKey.n;
 
@@ -425,13 +458,13 @@ export class PHE {
    * @returns Encrypted scaled embedding
    */
   scalarMultiply(encrypted: EncryptedEmbedding, scalar: number): EncryptedEmbedding {
-    const k = BigInt(scalar);
+    const k = modulo(BigInt(scalar), encrypted.publicKey.n);
 
     const result: bigint[] = [];
 
     for (let i = 0; i < encrypted.values.length; i++) {
       // Enc(a)^k = Enc(k * a)
-      const scaled = this.modPow(encrypted.values[i], k, encrypted.publicKey.n2);
+      const scaled = modPow(encrypted.values[i], k, encrypted.publicKey.n2);
       result.push(scaled);
     }
 
@@ -504,83 +537,6 @@ export class PHE {
   }
 
   /**
-   * Generate a safe prime
-   *
-   * A safe prime is of the form 2p + 1 where p is also prime.
-   * This ensures additional security properties.
-   *
-   * @param bits - Bit length
-   * @returns Safe prime
-   */
-  private async generateSafePrime(bits: number): Promise<bigint> {
-    while (true) {
-      // Generate candidate prime
-      const bytes = Math.ceil(bits / 8);
-      const buffer = randomBytes(bytes);
-
-      // Set high bit to ensure correct bit length
-      const bufArray = Array.from(buffer);
-      bufArray[0] |= 0x80;
-
-      // Set low bit to ensure odd
-      bufArray[bytes - 1] |= 0x01;
-
-      let candidate = BigInt('0x' + Buffer.from(bufArray).toString('hex'));
-
-      // Ensure it's actually prime
-      if (await this.isProbablyPrime(candidate)) {
-        return candidate;
-      }
-    }
-  }
-
-  /**
-   * Miller-Rabin primality test
-   *
-   * @param n - Number to test
-   * @param k - Number of iterations (default: 40)
-   * @returns True if probably prime
-   */
-  private async isProbablyPrime(n: bigint, k: number = 40): Promise<boolean> {
-    if (n < BigInt(2)) return false;
-    if (n === BigInt(2) || n === BigInt(3)) return true;
-    if (n % BigInt(2) === BigInt(0)) return false;
-
-    // Write n - 1 as 2^r * d
-    let r = BigInt(0);
-    let d = n - BigInt(1);
-    while (d % BigInt(2) === BigInt(0)) {
-      d /= BigInt(2);
-      r++;
-    }
-
-    // Witness loop
-    for (let i = 0; i < k; i++) {
-      const a = this.randomBig(n - BigInt(4)) + BigInt(2);
-      let x = this.modPow(a, d, n);
-
-      if (x === BigInt(1) || x === n - BigInt(1)) {
-        continue;
-      }
-
-      let composite = true;
-      for (let j = BigInt(0); j < r - BigInt(1); j++) {
-        x = (x * x) % n;
-        if (x === n - BigInt(1)) {
-          composite = false;
-          break;
-        }
-      }
-
-      if (composite) {
-        return false;
-      }
-    }
-
-    return true;
-  }
-
-  /**
    * Generate random nonce for encryption
    *
    * @param n - Modulus
@@ -597,50 +553,41 @@ export class PHE {
    * @returns Random bigint
    */
   private randomBig(max: bigint): bigint {
-    const bytes = [];
-    let temp = max;
+    const length = Math.ceil(max.toString(16).length / 2);
 
-    while (temp > BigInt(0)) {
-      bytes.push(Number(temp & BigInt(0xff)));
-      temp >>= BigInt(8);
-    }
-
-    const buffer = randomBytes(bytes.length);
-
-    let result = BigInt('0x' + buffer.toString('hex'));
-
-    // Ensure result < max
-    while (result >= max) {
-      result = result % max;
-    }
+    // Draw again when it is too large: a remainder would favor the small numbers
+    let result: bigint;
+    do {
+      result = BigInt("0x" + randomBytes(length).toString("hex"));
+    } while (result >= max);
 
     return result;
   }
 
   /**
-   * Modular exponentiation
+   * The constants for decryption by the Chinese remainder theorem
    *
-   * Computes (base^exp) mod mod efficiently using binary exponentiation.
-   *
-   * @param base - Base
-   * @param exp - Exponent
-   * @param mod - Modulus
-   * @returns (base^exp) mod mod
+   * @returns null for a key without its primes, or whose g is not n + 1
    */
-  private modPow(base: bigint, exp: bigint, mod: bigint): bigint {
-    let result = BigInt(1);
-    let b = base % mod;
-    let e = exp;
-
-    while (e > BigInt(0)) {
-      if (e % BigInt(2) === BigInt(1)) {
-        result = (result * b) % mod;
-      }
-      e >>= BigInt(1);
-      b = (b * b) % mod;
+  private crtOf(key: PaillierPrivateKey): CrtConstants | null {
+    let crt = crtConstants.get(key);
+    if (crt === undefined) {
+      const { p, q, n, lambda, mu } = key;
+      crt =
+        p && q && p * q === n && (lambda * mu) % n === 1n
+          ? {
+              p,
+              q,
+              p2: p * p,
+              q2: q * q,
+              hp: this.modInverse(modulo(-q, p), p),
+              hq: this.modInverse(modulo(-p, q), q),
+              qInverse: this.modInverse(q % p, p),
+            }
+          : null;
+      crtConstants.set(key, crt);
     }
-
-    return result;
+    return crt;
   }
 
   /**
@@ -761,7 +708,7 @@ export class PHE {
         throw new Error(`Invalid value at dimension ${i}: ${embedding[i]}`);
       }
 
-      if (Math.abs(embedding[i]) > MAX_SAFE_VALUE / BigInt(this.config.precision)) {
+      if (Math.abs(embedding[i]) * this.config.precision > MAX_SAFE_VALUE) {
         throw new Error(`Value too large at dimension ${i}: ${embedding[i]}`);
       }
     }
@@ -792,37 +739,6 @@ export class PHE {
       throw new Error('Key mismatch: public and private keys do not match');
     }
   }
-}
-
-/**
- * Convert signed integer to unsigned representation
- *
- * Uses two's complement style encoding for negative numbers.
- *
- * @param x - Signed integer
- * @returns Unsigned representation
- */
-function signedToUnsigned(x: number): bigint {
-  if (x >= 0) {
-    return BigInt(x);
-  }
-  // For negative numbers, add 2^53 to make them positive
-  // (using 53 bits as safe integer range)
-  return BigInt(x) + BigInt(2) ** BigInt(53);
-}
-
-/**
- * Convert unsigned representation to signed integer
- *
- * @param x - Unsigned representation
- * @returns Signed integer
- */
-function unsignedToSigned(x: bigint): number {
-  const maxSafe = BigInt(2) ** BigInt(53);
-  if (x > maxSafe / BigInt(2)) {
-    return Number(x - maxSafe);
-  }
-  return Number(x);
 }
 
 /**
@@ -971,7 +887,7 @@ export function deserializePrivateKey(json: string): PaillierPrivateKey {
 export function serializeEncryptedEmbedding(embedding: EncryptedEmbedding): string {
   return JSON.stringify({
     values: embedding.values.map((v) => v.toString(16)),
-    publicKey: embedding.publicKey,
+    publicKey: JSON.parse(serializePublicKey(embedding.publicKey)),
     dimensions: embedding.dimensions,
     precision: embedding.precision,
   });
@@ -987,7 +903,7 @@ export function deserializeEncryptedEmbedding(json: string): EncryptedEmbedding 
   const data = JSON.parse(json);
   return {
     values: data.values.map((v: string) => BigInt('0x' + v)),
-    publicKey: data.publicKey,
+    publicKey: deserializePublicKey(JSON.stringify(data.publicKey)),
     dimensions: data.dimensions,
     precision: data.precision,
   };

@@ -8,7 +8,7 @@
  * @packageDocumentation
  */
 
-import type { AxiosError } from "axios";
+import type { HttpError } from "../http.js";
 
 /**
  * Severity level of the error
@@ -245,16 +245,16 @@ export class AdapterError extends Error {
   }
 
   /**
-   * Create an AdapterError from an Axios error
+   * Create an AdapterError from an HTTP error
    * Note: Subclasses should override this method with their own specific error handling
    */
   static fromAxiosError(
     adapterName: string,
     operation: string,
-    axiosError: AxiosError<unknown>
+    httpError: HttpError<unknown>
   ): AdapterError {
-    const statusCode = axiosError.response?.status;
-    const errorCode = axiosError.code;
+    const statusCode = httpError.response?.status;
+    const errorCode = httpError.code;
 
     // Determine if retryable based on status code
     const retryable =
@@ -277,7 +277,7 @@ export class AdapterError extends Error {
     return new this(
       adapterName,
       operation,
-      axiosError.message,
+      httpError.message,
       errorCode || "HTTP_ERROR",
       {
         statusCode,
@@ -285,8 +285,8 @@ export class AdapterError extends Error {
         severity,
         recovery: retryable ? RecoveryStrategy.RETRY : RecoveryStrategy.ABORT,
         requestDetails: {
-          url: axiosError.config?.url,
-          method: axiosError.config?.method?.toUpperCase(),
+          url: httpError.config?.url,
+          method: httpError.config?.method?.toUpperCase(),
         },
         networkError: errorCode
           ? {
@@ -294,7 +294,7 @@ export class AdapterError extends Error {
             }
           : undefined,
       },
-      axiosError
+      httpError
     ) as AdapterError;
   }
 }

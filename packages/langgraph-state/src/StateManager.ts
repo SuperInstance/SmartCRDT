@@ -40,6 +40,8 @@ import {
   cloneState,
   deepMerge,
 } from "./types.js";
+import { MemoryPersistence } from "./persistence.js";
+import { StateValidator } from "./validation.js";
 
 /**
  * In-memory state storage per scope
@@ -160,7 +162,6 @@ export class AdvancedStateManager<
    */
   private createPersistenceBackend(): import("./persistence.js").StatePersistenceBackend {
     // Use in-memory persistence by default
-    const { MemoryPersistence } = require("./persistence.js");
     return new MemoryPersistence();
   }
 
@@ -612,7 +613,7 @@ export class AdvancedStateManager<
   /**
    * Switch to branch
    */
-  public switchBranch(branchId: string): void {
+  public async switchBranch(branchId: string): Promise<void> {
     const branch = this.branches.get(branchId);
     if (!branch) {
       throw new Error(`Branch not found: ${branchId}`);
@@ -706,7 +707,6 @@ export class AdvancedStateManager<
    */
   public validate(state?: T): StateValidation {
     const stateToValidate = state !== undefined ? state : this.state;
-    const { StateValidator } = require("./validation.js");
     const validator = new StateValidator();
 
     return validator.validate(stateToValidate);

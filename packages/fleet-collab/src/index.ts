@@ -45,7 +45,7 @@ export { ConfigRegistry } from './config-registry.js';
 export { MembershipRegistry, type MembershipInfo } from './membership.js';
 
 // Unified store
-export { FleetCollabStore } from './crdt-store.js';
+export { FleetCollabStore, type FleetExport } from './crdt-store.js';
 
 // HTTP API
 export { FleetHttpApi, type HttpApiOptions } from './api.js';

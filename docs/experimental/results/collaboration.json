@@ -1,0 +1,76 @@
+{
+ "name": "collaboration",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 111,
+  "failed": 10,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/collaboration/src/presence.test.ts",
+    "test": "PresenceManager > Typing Indicators > should auto-clear typing after timeout",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/collaboration/src/presence.test.ts:140:5"
+   },
+   {
+    "file": "packages/collaboration/src/presence.test.ts",
+    "test": "PresenceManager > User Queries > should get users in document",
+    "message": "AssertionError: expected [ { userId: 'user-2', …(4) } ] to have a length of 2 but got 1",
+    "at": "packages/collaboration/src/presence.test.ts:384:24"
+   },
+   {
+    "file": "packages/collaboration/src/presence.test.ts",
+    "test": "PresenceManager > Activity Timeouts > should mark user as offline after longer timeout",
+    "message": "Error: A function to advance timers was called but the timers APIs are not mocked. Call `vi.useFakeTimers()` in the test file first.",
+    "at": "packages/collaboration/src/presence.test.ts:463:10"
+   },
+   {
+    "file": "packages/collaboration/src/presence.test.ts",
+    "test": "PresenceManager > Activity Timeouts > should reset idle timer on activity",
+    "message": "Error: A function to advance timers was called but the timers APIs are not mocked. Call `vi.useFakeTimers()` in the test file first.",
+    "at": "packages/collaboration/src/presence.test.ts:472:10"
+   },
+   {
+    "file": "packages/collaboration/src/sync.test.ts",
+    "test": "CompressionUtil > deflate compression > should compress repetitive data efficiently",
+    "message": "AssertionError: expected '\\ufffd\\nA\\ufffd\\nB' to be 'AAAAAAAAAABBBBBBBBBB' // Object.is equality",
+    "at": "packages/collaboration/src/sync.test.ts:173:28"
+   },
+   {
+    "file": "packages/collaboration/src/sync.test.ts",
+    "test": "SyncProtocol > handshake > should handle protocol version mismatch",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/collaboration/src/sync.test.ts:341:29"
+   },
+   {
+    "file": "packages/collaboration/src/sync.test.ts",
+    "test": "SyncProtocol > incremental sync > should filter operations by version",
+    "message": "AssertionError: expected 20 to be less than or equal to 10",
+    "at": "packages/collaboration/src/sync.test.ts:371:42"
+   },
+   {
+    "file": "packages/collaboration/src/sync.test.ts",
+    "test": "SyncProtocol > sync request > should send sync request",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/collaboration/src/sync.test.ts:404:31"
+   },
+   {
+    "file": "packages/collaboration/src/sync.test.ts",
+    "test": "Reconciliation > operation merge > should resolve conflicts during merge",
+    "message": "AssertionError: expected 3 to be 1 // Object.is equality",
+    "at": "packages/collaboration/src/sync.test.ts:568:32"
+   },
+   {
+    "file": "packages/collaboration/src/sync.test.ts",
+    "test": "Recovery > disconnect recovery > should respect max retry limit",
+    "message": "AssertionError: expected true to be false // Object.is equality",
+    "at": "packages/collaboration/src/sync.test.ts:633:28"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": []
+}

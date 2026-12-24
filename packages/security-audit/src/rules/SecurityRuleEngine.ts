@@ -388,7 +388,7 @@ export class SecurityRuleEngine {
       regex.lastIndex = 0;
 
       const lines = content.split("\n");
-      let globalLineIndex = 0;
+      const globalLineIndex = 0;
 
       while ((match = regex.exec(content)) !== null) {
         // Calculate line and column

@@ -22,7 +22,6 @@ enum IntentCategory {
 }
 
 import {
-  ALL_TEMPLATES,
   QueryTemplate,
   QUERY_TEMPLATES,
   COMMAND_TEMPLATES,
@@ -33,7 +32,7 @@ import {
   DEBUGGING_TEMPLATES,
   LEARNING_TEMPLATES,
   OPTIMIZATION_TEMPLATES,
-} from "./templates";
+} from "./templates.js";
 
 /**
  * Generated query with metadata

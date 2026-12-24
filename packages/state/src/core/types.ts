@@ -78,7 +78,7 @@ export interface StateSnapshot<T> {
 /**
  * State diff result
  */
-export interface StateDiff<T = unknown> {
+export interface StateDiff {
   /** Paths that were added */
   added: string[];
   /** Paths that were updated */

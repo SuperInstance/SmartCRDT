@@ -37,7 +37,7 @@ describe('PrivacyFirewall - Rule Evaluation', () => {
       destination: 'cloud',
     };
 
-    const decision = await firewall.evaluate(context);
+    const decision = firewall.evaluateWithContext(context);
 
     expect(decision.action).toBe('deny');
     expect(decision.finalDestination).toBe('local');
@@ -55,7 +55,7 @@ describe('PrivacyFirewall - Rule Evaluation', () => {
       destination: 'local',
     };
 
-    const decision = await firewall.evaluate(context);
+    const decision = firewall.evaluateWithContext(context);
 
     expect(decision.action).toBe('allow');
   });
@@ -72,7 +72,7 @@ describe('PrivacyFirewall - Rule Evaluation', () => {
       destination: 'cloud',
     };
 
-    const decision = await firewall.evaluate(context);
+    const decision = firewall.evaluateWithContext(context);
 
     expect(decision.action).toBe('redact');
     expect(decision.redactionStrategy).toBeDefined();
@@ -95,8 +95,8 @@ describe('PrivacyFirewall - Rule Evaluation', () => {
       destination: 'local',
     };
 
-    const cloudDecision = await firewall.evaluate(cloudContext);
-    const localDecision = await firewall.evaluate(localContext);
+    const cloudDecision = firewall.evaluateWithContext(cloudContext);
+    const localDecision = firewall.evaluateWithContext(localContext);
 
     expect(cloudDecision.action).toBe('allow');
     expect(localDecision.action).toBe('allow');
@@ -140,7 +140,7 @@ describe('PrivacyFirewall - Rule Evaluation', () => {
       destination: 'cloud',
     };
 
-    const decision = await customFirewall.evaluate(context);
+    const decision = customFirewall.evaluateWithContext(context);
 
     // High priority rule should match
     expect(decision.matchedRules).toContain('high-priority');
@@ -175,9 +175,9 @@ describe('PrivacyFirewall - Rule Evaluation', () => {
       destination: 'cloud',
     };
 
-    const decision = await customFirewall.evaluate(context);
+    const decision = customFirewall.evaluateWithContext(context);
 
-    expect(decision.action).not.toBe('deny');
+    expect(decision.reason).not.toBe('Should not apply');
     expect(decision.matchedRules).not.toContain('disabled-rule');
   });
 
@@ -197,10 +197,11 @@ describe('PrivacyFirewall - Rule Evaluation', () => {
       destination: 'cloud',
     };
 
-    const decision = await customFirewall.evaluate(context);
+    const decision = customFirewall.evaluateWithContext(context);
 
-    // Default action when no rules match should be allow
-    expect(decision.action).toBe('allow');
+    // Nothing says that it may go to the cloud, so it stays
+    expect(decision.action).toBe('deny');
+    expect(decision.finalDestination).toBe('local');
     expect(decision.matchedRules).toEqual([]);
   });
 });
@@ -234,7 +235,7 @@ describe('PrivacyFirewall - Custom Rules', () => {
       destination: 'local',
     };
 
-    const decision = await firewall.evaluate(context);
+    const decision = firewall.evaluateWithContext(context);
 
     expect(decision.matchedRules).toContain('custom-1');
   });
@@ -268,7 +269,7 @@ describe('PrivacyFirewall - Custom Rules', () => {
       destination: 'local',
     };
 
-    const decision = await firewall.evaluate(context);
+    const decision = firewall.evaluateWithContext(context);
 
     expect(decision.matchedRules).not.toContain('removable');
   });
@@ -358,7 +359,7 @@ describe('PrivacyFirewall - Context Evaluation', () => {
       destination: 'cloud',
     };
 
-    const decision = await firewall.evaluate(context);
+    const decision = firewall.evaluateWithContext(context);
 
     expect(decision.action).toBe('redact');
   });
@@ -375,7 +376,7 @@ describe('PrivacyFirewall - Context Evaluation', () => {
       destination: 'cloud',
     };
 
-    const decision = await firewall.evaluate(context);
+    const decision = firewall.evaluateWithContext(context);
 
     // Should still work with low confidence
     expect(decision.action).toBeDefined();
@@ -398,8 +399,8 @@ describe('PrivacyFirewall - Context Evaluation', () => {
       destination: 'local',
     };
 
-    const cloudDecision = await firewall.evaluate(cloudContext);
-    const localDecision = await firewall.evaluate(localContext);
+    const cloudDecision = firewall.evaluateWithContext(cloudContext);
+    const localDecision = firewall.evaluateWithContext(localContext);
 
     expect(cloudDecision.action).not.toBe(localDecision.action);
   });
@@ -420,7 +421,7 @@ describe('PrivacyFirewall - Context Evaluation', () => {
       },
     };
 
-    const decision = await firewall.evaluate(context);
+    const decision = firewall.evaluateWithContext(context);
 
     expect(decision).toBeDefined();
   });
@@ -443,10 +444,10 @@ describe('PrivacyFirewall - Edge Cases', () => {
       destination: 'cloud',
     };
 
-    const decision = await firewall.evaluate(context);
+    const decision = firewall.evaluateWithContext(context);
 
-    // Default to allow when no rules
-    expect(decision.action).toBe('allow');
+    expect(decision.action).toBe('deny');
+    expect(decision.finalDestination).toBe('local');
   });
 
   it('should handle conflicting rules', async () => {
@@ -485,7 +486,7 @@ describe('PrivacyFirewall - Edge Cases', () => {
       destination: 'cloud',
     };
 
-    const decision = await firewall.evaluate(context);
+    const decision = firewall.evaluateWithContext(context);
 
     // Higher priority (deny) should win
     expect(decision.action).toBe('deny');
@@ -527,7 +528,7 @@ describe('PrivacyFirewall - Edge Cases', () => {
       destination: 'cloud',
     };
 
-    const decision = await firewall.evaluate(context);
+    const decision = firewall.evaluateWithContext(context);
 
     // Both rules could match, but first matching wins
     expect(decision.matchedRules.length).toBeGreaterThanOrEqual(1);
@@ -560,7 +561,7 @@ describe('PrivacyFirewall - Edge Cases', () => {
       destination: 'cloud',
     };
 
-    const decision = await firewall.evaluate(context);
+    const decision = firewall.evaluateWithContext(context);
 
     expect(decision.action).toBe('redirect');
     expect(decision.finalDestination).toBe('local');
@@ -593,7 +594,7 @@ describe('PrivacyFirewall - Edge Cases', () => {
       destination: 'cloud',
     };
 
-    const decision = await firewall.evaluate(context);
+    const decision = firewall.evaluateWithContext(context);
 
     expect(decision.action).toBe('redact');
   });
@@ -626,13 +627,23 @@ describe('PrivacyFirewall - Edge Cases', () => {
       constraints: { requireLocal: true },
     };
 
-    const decision = await firewall.evaluate(context);
+    const decision = firewall.evaluateWithContext(context);
 
     expect(decision.action).toBe('redirect');
   });
 });
 
 describe('PrivacyFirewall - Rule Management', () => {
+  it('should not change the rules of another firewall', () => {
+    const one = new PrivacyFirewall();
+    const other = new PrivacyFirewall();
+    one.disableRule('sovereign-block');
+    one.updateRulePriority('ssn-block-cloud', 1);
+
+    expect(other.getRule('sovereign-block')?.enabled).toBe(true);
+    expect(new PrivacyFirewall().getRule('ssn-block-cloud')?.priority).toBe(95);
+  });
+
   let firewall: PrivacyFirewall;
 
   beforeEach(() => {
@@ -654,7 +665,7 @@ describe('PrivacyFirewall - Rule Management', () => {
 
     firewall.addRule(rule);
 
-    const rules = firewall.listRules();
+    const rules = firewall.getRules();
 
     expect(rules).toContainEqual(rule);
   });
@@ -703,6 +714,6 @@ describe('PrivacyFirewall - Rule Management', () => {
     }
 
     // Should have 3 rules
-    expect(firewall.listRules().length).toBe(3);
+    expect(firewall.getRules().length).toBe(3);
   });
 });

@@ -38,6 +38,7 @@ export type {
 } from "./training/index.js";
 
 // Redaction
+export { PIIDetector } from "./privacy/PrivacyClassifier.js";
 export { SemanticPIIRedactor, RedactionStrategy } from "./redaction/index.js";
 export { RedactionAdditionProtocol, DEFAULT_RAP_CONFIG } from "./redaction/RedactionAdditionProtocolImpl.js";
 export type { RedactionAdditionProtocolConfig } from "./redaction/RedactionAdditionProtocolImpl.js";
@@ -239,7 +240,7 @@ export {
   DEFAULT_KEY_SIZE,
   DEFAULT_PRECISION,
   MAX_SAFE_VALUE,
-} from "./phe/index";
+} from "./phe/index.js";
 
 export type {
   PaillierPublicKey,
@@ -269,7 +270,7 @@ export type {
   KeyComparisonResult,
   PerformanceMetrics,
   SecurityCheckResult,
-} from "./phe/index";
+} from "./phe/index.js";
 
 // Zero Knowledge Proofs for verifiable computation without revealing data
 export {

@@ -8,7 +8,7 @@
 import inquirer from 'inquirer';
 import chalk from 'chalk';
 import { execSync } from 'child_process';
-import ora, { Ora } from 'ora';
+import ora from 'ora';
 
 /**
  * Tutorial step interface
@@ -204,7 +204,7 @@ export class TutorialSystem {
     console.log(`${step.description}\n`);
 
     switch (step.action) {
-      case 'explain':
+      case 'explain': {
         const cont = await inquirer.prompt([
           {
             type: 'confirm',
@@ -214,6 +214,7 @@ export class TutorialSystem {
           },
         ]);
         return cont.continue;
+      }
 
       case 'command':
         if (step.command) {
@@ -227,12 +228,12 @@ export class TutorialSystem {
           ]);
 
           if (run.run) {
+            const spinner = ora('Running command...').start();
             try {
-              const spinner = ora('Running command...').start();
               const output = execSync(step.command, { encoding: 'utf-8', cwd: process.cwd() });
               spinner.succeed('Command completed');
               console.log(output);
-            } catch (error: any) {
+            } catch (error: unknown) {
               spinner.fail('Command failed');
               console.log(chalk.red(`Error: ${(error as Error).message}`));
 

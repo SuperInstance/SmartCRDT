@@ -9,6 +9,8 @@
 import { AgentId } from './types.js';
 import { GCounter, PNCounter } from './crdt-primitives.js';
 
+const VIA = '\u0000';
+
 export interface MetricSnapshot {
   name: string;
   total: number;
@@ -60,14 +62,17 @@ export class MetricsAggregator {
     counter.decrement(this.replicaId, amount);
   }
 
-  /** Record an increment from another agent (for when forwarding) */
+  /**
+   * Record an increment from another agent (for when forwarding). It is counted under both names:
+   * two replicas that forward for one agent would otherwise overwrite each other's count.
+   */
   recordIncrement(name: string, agentId: AgentId, amount: number = 1): void {
     let counter = this.gCounters.get(name);
     if (!counter) {
       counter = new GCounter();
       this.gCounters.set(name, counter);
     }
-    counter.increment(agentId, amount);
+    counter.increment(agentId === this.replicaId ? agentId : `${agentId}${VIA}${this.replicaId}`, amount);
   }
 
   // ------------------------------------------------------------------
@@ -88,11 +93,12 @@ export class MetricsAggregator {
   getGPerAgent(name: string): Record<string, number> {
     const counter = this.gCounters.get(name);
     if (!counter) return {};
-    const result: Record<string, number> = {};
+    const result = new Map<string, number>();
     for (const node of counter.getNodes()) {
-      result[node] = counter.getNodeCount(node);
+      const agent = node.split(VIA)[0];
+      result.set(agent, (result.get(agent) ?? 0) + counter.getNodeCount(node));
     }
-    return result;
+    return Object.fromEntries(result);
   }
 
   /** Get positive/negative breakdown for a PN-Counter */
@@ -168,11 +174,9 @@ export class MetricsAggregator {
 
   /** Export all state */
   exportState(): { gCounters: Record<string, unknown>; pnCounters: Record<string, unknown> } {
-    const gc: Record<string, unknown> = {};
-    for (const [k, v] of this.gCounters) gc[k] = v.toJSON();
-    const pn: Record<string, unknown> = {};
-    for (const [k, v] of this.pnCounters) pn[k] = v.toJSON();
-    return { gCounters: gc, pnCounters: pn };
+    const plain = (counters: Map<string, GCounter | PNCounter>) =>
+      Object.fromEntries([...counters].map(([name, counter]) => [name, counter.toJSON()]));
+    return { gCounters: plain(this.gCounters), pnCounters: plain(this.pnCounters) };
   }
 
   /** Import state */

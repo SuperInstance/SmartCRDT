@@ -479,7 +479,7 @@ export class ModuleLoader {
       strategy?: LoadStrategy;
     }
   ): Promise<LoadedModule> {
-    const { timeout, retries, signal, version, strategy } = options;
+    const { timeout, retries, signal } = options;
     let lastError: Error | undefined;
 
     for (let attempt = 0; attempt <= retries; attempt++) {
@@ -623,13 +623,13 @@ export class ModuleLoader {
 
     // Check if already loaded
     if (document.querySelector(`script[src="${url}"]`)) {
-      return (window as any)[manifest.name];
+      return (window as unknown as Record<string, unknown>)[manifest.name];
     }
 
     // Load script
     await this.loadScript(url);
 
-    return (window as any)[manifest.name];
+    return (window as unknown as Record<string, unknown>)[manifest.name];
   }
 
   /**
@@ -656,7 +656,7 @@ export class ModuleLoader {
     const scriptUrl = `${url}/remoteEntry.js`;
 
     // Check if already loaded
-    if ((window as any)[scope]) {
+    if ((window as unknown as Record<string, unknown>)[scope]) {
       return;
     }
 

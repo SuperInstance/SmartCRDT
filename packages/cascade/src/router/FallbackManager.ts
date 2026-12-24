@@ -30,9 +30,8 @@ import type {
   FallbackManagerConfig,
   FallbackTrigger,
   RouteDecisionWithFallback,
-  classifyError,
-  createDefaultFallbackStrategy,
 } from "@lsi/protocol";
+import { classifyError, createDefaultFallbackStrategy } from "@lsi/protocol";
 import {
   CircuitBreaker,
   createCircuitBreaker,
@@ -97,7 +96,6 @@ export class FallbackManager {
     currentRoute: "local" | "cloud" | "hybrid",
     error: Error
   ): Promise<FallbackDecision> {
-    const startTime = Date.now();
 
     // Classify the error
     const classification = this.classifyErrorInternal(error);
@@ -180,8 +178,6 @@ export class FallbackManager {
       strategy.targetBackend
     );
 
-    const fallbackTime = Date.now() - startTime;
-
     return {
       shouldFallback: true,
       targetRoute: strategy.targetBackend,
@@ -189,6 +185,7 @@ export class FallbackManager {
       confidence: this.calculateFallbackConfidence(classification, strategy),
       estimatedSuccessRate,
       recommendedDelay,
+      retry: classification.retry,
     };
   }
 
@@ -206,8 +203,13 @@ export class FallbackManager {
     trigger: FallbackTrigger,
     fn: () => Promise<T>
   ): Promise<FallbackResult & { result?: T }> {
-    const startTime = Date.now();
+    const startTime = performance.now();
     const attempts = this.state.fallbackDepth + 1;
+
+    // This fallback happens because the original route failed. Enough of those open its circuit.
+    if (originalRoute !== targetRoute) {
+      this.circuitBreakers.get(originalRoute)?.recordFailure();
+    }
 
     try {
       // Update state
@@ -224,7 +226,10 @@ export class FallbackManager {
         result = await fn();
       }
 
-      const fallbackTime = Date.now() - startTime;
+      const fallbackTime = performance.now() - startTime;
+
+      // It worked, so the next error starts a new chain.
+      this.state.fallbackDepth = 0;
 
       // Record successful fallback
       this.recordFallback({
@@ -251,7 +256,7 @@ export class FallbackManager {
         result,
       };
     } catch (error) {
-      const fallbackTime = Date.now() - startTime;
+      const fallbackTime = performance.now() - startTime;
 
       // Record failed fallback
       this.recordFallback({
@@ -474,8 +479,6 @@ export class FallbackManager {
     retry: boolean;
     retryDelay?: number;
   } {
-    // Import classifyError dynamically to avoid circular dependency
-    const { classifyError } = require("@lsi/protocol");
     return classifyError(error);
   }
 
@@ -619,13 +622,12 @@ export class FallbackManager {
 export function createFallbackManager(
   config?: Partial<FallbackManagerConfig>
 ): FallbackManager {
-  const { createDefaultFallbackStrategy } = require("@lsi/protocol");
-
   return new FallbackManager({
-    defaultStrategy: createDefaultFallbackStrategy(),
     enableAdaptive: true,
     enableMetrics: true,
     maxFallbackDepth: 3,
     ...config,
+    // After the spread: CascadeRouter passes undefined when no strategy is set.
+    defaultStrategy: config?.defaultStrategy ?? createDefaultFallbackStrategy(),
   });
 }

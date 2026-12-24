@@ -26,12 +26,15 @@ detect_shell() {
         case "$SHELL" in
             */bash)
                 echo "bash"
+                return
                 ;;
             */zsh)
                 echo "zsh"
+                return
                 ;;
             */fish)
                 echo "fish"
+                return
                 ;;
         esac
     fi

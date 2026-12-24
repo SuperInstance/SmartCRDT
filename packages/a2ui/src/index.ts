@@ -11,6 +11,12 @@
  * @license Apache-2.0
  */
 
+import type { A2UIAgentConfig, GenerationOptions, StreamingContext } from "./agents/A2UIAgent.js";
+import type { ComponentSelectorConfig } from "./agents/ComponentSelector.js";
+import type { UIRequirementAnalyzerConfig } from "./agents/UIRequirementAnalyzer.js";
+import type { IntentBasedUIOptions, IntentEncoderBridgeConfig, IntentToUIContext } from "./integration/IntentEncoderBridge.js";
+import type { IntentDimension, IntentPattern, MappingContext, UIRequirementHistory, UserProfile } from "./integration/IntentToUIMapper.js";
+
 // ============================================================================
 // RENDERER EXPORTS
 // ============================================================================

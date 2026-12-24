@@ -1,0 +1,194 @@
+{
+ "name": "vljepa-curriculum",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 227,
+  "failed": 24,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumIntegration.test.ts",
+    "test": "Curriculum Integration > Scheduler and Stages Integration > should progress through all stages",
+    "message": "TypeError: Cannot read properties of undefined (reading 'epochs')",
+    "at": "packages/vljepa-curriculum/src/schedulers/AdaptiveController.ts:139:41"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumIntegration.test.ts",
+    "test": "Curriculum Integration > Scheduler and Stages Integration > should track stage completion times",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-curriculum/test/CurriculumIntegration.test.ts:97:34"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumIntegration.test.ts",
+    "test": "Curriculum Integration > Trainer Integration > should train with curriculum examples",
+    "message": "TypeError: stages[0].dataGenerator.generate is not a function",
+    "at": "packages/vljepa-curriculum/test/CurriculumIntegration.test.ts:107:54"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumIntegration.test.ts",
+    "test": "Curriculum Integration > Trainer Integration > should evaluate stage progress",
+    "message": "TypeError: stages[0].dataGenerator.generate is not a function",
+    "at": "packages/vljepa-curriculum/test/CurriculumIntegration.test.ts:116:54"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumIntegration.test.ts",
+    "test": "Curriculum Integration > Progress Monitoring > should detect loss stability",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-curriculum/test/CurriculumIntegration.test.ts:166:39"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumIntegration.test.ts",
+    "test": "Curriculum Integration > Transition Decisions > should decide to transition when mastered",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-curriculum/test/CurriculumIntegration.test.ts:278:41"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumIntegration.test.ts",
+    "test": "Curriculum Integration > Full Training Pipeline > should run simplified training pipeline",
+    "message": "TypeError: stages[0].dataGenerator.generate is not a function",
+    "at": "packages/vljepa-curriculum/test/CurriculumIntegration.test.ts:487:54"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumIntegration.test.ts",
+    "test": "Curriculum Integration > Example Generation > should generate examples from all stages",
+    "message": "TypeError: stage.dataGenerator.generate is not a function",
+    "at": "packages/vljepa-curriculum/test/CurriculumIntegration.test.ts:526:52"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumIntegration.test.ts",
+    "test": "Curriculum Integration > Stage Progression > should respect prerequisites",
+    "message": "Error: promise resolved \"undefined\" instead of rejecting",
+    "at": "packages/vljepa-curriculum/test/CurriculumIntegration.test.ts:556:44"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumScheduler.test.ts",
+    "test": "CurriculumScheduler > Stage Management > should not start stage without prerequisites",
+    "message": "Error: promise resolved \"undefined\" instead of rejecting",
+    "at": "packages/vljepa-curriculum/test/CurriculumScheduler.test.ts:57:44"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumScheduler.test.ts",
+    "test": "CurriculumScheduler > Stage Management > should update stage progress",
+    "message": "AssertionError: expected +0 to be 5 // Object.is equality",
+    "at": "packages/vljepa-curriculum/test/CurriculumScheduler.test.ts:73:48"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumScheduler.test.ts",
+    "test": "CurriculumScheduler > Stage Management > should complete stage when mastered",
+    "message": "TypeError: Cannot read properties of undefined (reading 'epochs')",
+    "at": "packages/vljepa-curriculum/src/schedulers/AdaptiveController.ts:139:41"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumScheduler.test.ts",
+    "test": "CurriculumScheduler > Progress Tracking > should track overall mastery",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-curriculum/test/CurriculumScheduler.test.ts:118:39"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumScheduler.test.ts",
+    "test": "CurriculumScheduler > Progress Tracking > should track time spent",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-curriculum/test/CurriculumScheduler.test.ts:134:35"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumScheduler.test.ts",
+    "test": "CurriculumScheduler > Transition Logic > should transition when mastery threshold met",
+    "message": "TypeError: Cannot read properties of undefined (reading 'epochs')",
+    "at": "packages/vljepa-curriculum/src/schedulers/AdaptiveController.ts:139:41"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumScheduler.test.ts",
+    "test": "CurriculumScheduler > Transition Logic > should not transition with insufficient epochs",
+    "message": "TypeError: Cannot read properties of undefined (reading 'epochs')",
+    "at": "packages/vljepa-curriculum/src/schedulers/AdaptiveController.ts:139:41"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumScheduler.test.ts",
+    "test": "CurriculumScheduler > Stage Completion > should mark curriculum as completed",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa-curriculum/test/CurriculumScheduler.test.ts:353:30"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumScheduler.test.ts",
+    "test": "CurriculumScheduler > Stage Completion > should calculate correct overall mastery",
+    "message": "TypeError: Cannot read properties of undefined (reading 'epochs')",
+    "at": "packages/vljepa-curriculum/src/schedulers/AdaptiveController.ts:139:41"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/CurriculumScheduler.test.ts",
+    "test": "CurriculumScheduler > Edge Cases > should handle rapid progress updates",
+    "message": "TypeError: Cannot read properties of undefined (reading 'epochs')",
+    "at": "packages/vljepa-curriculum/src/schedulers/AdaptiveController.ts:139:41"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/JEPATrainer.test.ts",
+    "test": "JEPATrainer > Loss Calculation > should calculate embedding loss",
+    "message": "Error: Invalid Chai property: toBeFinite",
+    "at": "packages/vljepa-curriculum/test/JEPATrainer.test.ts:143:26"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/JEPATrainer.test.ts",
+    "test": "JEPATrainer > Edge Cases > should handle empty batch",
+    "message": "AssertionError: expected NaN to be +0 // Object.is equality",
+    "at": "packages/vljepa-curriculum/test/JEPATrainer.test.ts:412:27"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/Stage1Basic.test.ts",
+    "test": "Stage1Basic > Concept Generation > should generate color concepts",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-curriculum/test/Stage1Basic.test.ts:50:36"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/Stage1Basic.test.ts",
+    "test": "Stage1Basic > Mastery Assessment > should not master high loss stage",
+    "message": "AssertionError: expected true to be false // Object.is equality",
+    "at": "packages/vljepa-curriculum/test/Stage1Basic.test.ts:216:43"
+   },
+   {
+    "file": "packages/vljepa-curriculum/test/Stage3Layouts.test.ts",
+    "test": "Stage3Layouts > Component Placement > should have valid positions",
+    "message": "AssertionError: expected -28.888888888888886 to be greater than or equal to 0",
+    "at": "packages/vljepa-curriculum/test/Stage3Layouts.test.ts:119:35"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/vljepa-curriculum/src/evaluators/TransitionDecider.ts:39 TS2339 Property 'config' does not exist on type 'StageProgress'.",
+  "packages/vljepa-curriculum/src/evaluators/TransitionDecider.ts:41 TS2339 Property 'config' does not exist on type 'StageProgress'.",
+  "packages/vljepa-curriculum/src/evaluators/TransitionDecider.ts:44 TS2339 Property 'config' does not exist on type 'StageProgress'.",
+  "packages/vljepa-curriculum/src/evaluators/TransitionDecider.ts:45 TS2339 Property 'config' does not exist on type 'StageProgress'.",
+  "packages/vljepa-curriculum/src/evaluators/TransitionDecider.ts:75 TS2339 Property 'config' does not exist on type 'StageProgress'.",
+  "packages/vljepa-curriculum/src/evaluators/TransitionDecider.ts:92 TS2339 Property 'config' does not exist on type 'StageProgress'.",
+  "packages/vljepa-curriculum/src/evaluators/TransitionDecider.ts:96 TS2339 Property 'config' does not exist on type 'StageProgress'.",
+  "packages/vljepa-curriculum/src/evaluators/TransitionDecider.ts:161 TS2339 Property 'config' does not exist on type 'StageProgress'.",
+  "packages/vljepa-curriculum/src/evaluators/TransitionDecider.ts:173 TS2339 Property 'config' does not exist on type 'StageProgress'.",
+  "packages/vljepa-curriculum/src/evaluators/TransitionDecider.ts:176 TS2339 Property 'config' does not exist on type 'StageProgress'.",
+  "packages/vljepa-curriculum/src/samplers/ReplayBuffer.ts:183 TS2588 Cannot assign to 'totalPriority' because it is a constant.",
+  "packages/vljepa-curriculum/src/schedulers/AdaptiveController.ts:139 TS2339 Property 'config' does not exist on type 'StageProgress'.",
+  "packages/vljepa-curriculum/src/schedulers/AdaptiveController.ts:155 TS2339 Property 'config' does not exist on type 'StageProgress'.",
+  "packages/vljepa-curriculum/src/schedulers/AdaptiveController.ts:156 TS2339 Property 'config' does not exist on type 'StageProgress'.",
+  "packages/vljepa-curriculum/src/schedulers/AdaptiveController.ts:165 TS2339 Property 'config' does not exist on type 'StageProgress'.",
+  "packages/vljepa-curriculum/src/schedulers/AdaptiveController.ts:166 TS2339 Property 'config' does not exist on type 'StageProgress'.",
+  "packages/vljepa-curriculum/src/schedulers/AdaptiveController.ts:243 TS2339 Property 'config' does not exist on type 'StageProgress'.",
+  "packages/vljepa-curriculum/src/schedulers/AdaptiveController.ts:254 TS2339 Property 'config' does not exist on type 'StageProgress'.",
+  "packages/vljepa-curriculum/src/schedulers/CurriculumScheduler.ts:381 TS2339 Property 'config' does not exist on type 'StageProgress'.",
+  "packages/vljepa-curriculum/src/stages/Stage1Basic.ts:42 TS2322 Type '\"very_easy\"' is not assignable to type 'StageDifficulty.VERY_EASY'.",
+  "packages/vljepa-curriculum/src/stages/Stage2Components.ts:44 TS2322 Type '\"easy\"' is not assignable to type 'StageDifficulty.EASY'.",
+  "packages/vljepa-curriculum/src/stages/Stage3Layouts.ts:49 TS2322 Type '\"medium\"' is not assignable to type 'StageDifficulty.MEDIUM'.",
+  "packages/vljepa-curriculum/src/stages/Stage3Layouts.ts:278 TS2739 Type '{ button: { width: number; height: number; }; input: { width: number; height: number; }; card: { width: number; height: number; }; select: { width: number; height: number; }; checkbox: { width: ",
+  "packages/vljepa-curriculum/src/stages/Stage3Layouts.ts:682 TS2739 Type '{ button: { bg: number[]; border: number[]; text: number[]; }; input: { bg: number[]; border: number[]; text: number[]; }; card: { bg: number[]; border: number[]; text: number[]; }; select: { bg",
+  "packages/vljepa-curriculum/src/stages/Stage4Applications.ts:45 TS2322 Type '\"hard\"' is not assignable to type 'StageDifficulty.HARD'.",
+  "packages/vljepa-curriculum/src/utils/CurriculumBuilder.ts:33 TS2739 Type 'Stage1Basic' is missing the following properties from type 'DataGenerator': generate, getProgress, reset",
+  "packages/vljepa-curriculum/src/utils/CurriculumBuilder.ts:34 TS2741 Property 'batchEvaluate' is missing in type 'Stage1Basic' but required in type 'StageEvaluator'.",
+  "packages/vljepa-curriculum/src/utils/CurriculumBuilder.ts:50 TS2739 Type 'Stage2Components' is missing the following properties from type 'DataGenerator': generate, getProgress, reset",
+  "packages/vljepa-curriculum/src/utils/CurriculumBuilder.ts:51 TS2741 Property 'batchEvaluate' is missing in type 'Stage2Components' but required in type 'StageEvaluator'.",
+  "packages/vljepa-curriculum/src/utils/CurriculumBuilder.ts:67 TS2739 Type 'Stage3Layouts' is missing the following properties from type 'DataGenerator': generate, getProgress, reset",
+  "packages/vljepa-curriculum/src/utils/CurriculumBuilder.ts:68 TS2741 Property 'batchEvaluate' is missing in type 'Stage3Layouts' but required in type 'StageEvaluator'.",
+  "packages/vljepa-curriculum/src/utils/CurriculumBuilder.ts:84 TS2739 Type 'Stage4Applications' is missing the following properties from type 'DataGenerator': generate, getProgress, reset",
+  "packages/vljepa-curriculum/src/utils/CurriculumBuilder.ts:85 TS2741 Property 'batchEvaluate' is missing in type 'Stage4Applications' but required in type 'StageEvaluator'."
+ ]
+}

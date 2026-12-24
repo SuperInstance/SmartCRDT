@@ -104,7 +104,7 @@ export class SemanticPIIRedactor {
    */
   private static readonly DEFAULT_PATTERNS: Record<PIIType, RegExp[]> = {
     // Email addresses: user@domain.tld
-    [PIIType.EMAIL]: [/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/gi],
+    [PIIType.EMAIL]: [/(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.\p{L}{2,}/gu],
 
     // Phone numbers: (123) 456-7890, 123-456-7890, +1-123-456-7890
     [PIIType.PHONE]: [
@@ -190,12 +190,12 @@ export class SemanticPIIRedactor {
 
     // API keys: API_KEY: abc123def456
     [PIIType.API_KEY]: [
-      /\b(api[_-]?key|apikey|api[_-]secret|access[_-]?token)\s*[:=]?\s*[a-zA-Z0-9_\-]{20,64}\b/gi,
+      /\b(api[_-]?key|apikey|api[_-]secret|access[_-]?token)\s*[:=]?\s*[a-zA-Z0-9_-]{20,64}\b/gi,
     ],
 
     // URLs: https://api.example.com
     [PIIType.URL]: [
-      /\b(?:https?:\/\/)?[\w\-]+(\.[\w\-]+)+[\w\-\.,@?^=%&:/~\+#]*[\w\-\@?^=%&/~\+#]?\b/gi,
+      /\b(?:https?:\/\/)?[\w-]+(\.[\w-]+)+[\w\-.,@?^=%&:/~+#]*[\w\-@?^=%&/~+#]?\b/gi,
     ],
 
     // Custom patterns: User-defined regex patterns
@@ -222,7 +222,7 @@ export class SemanticPIIRedactor {
     [PIIType.PASSWORD]: [/\b(password|pwd|pass)\b/i],
     [PIIType.LICENSE_PLATE]: [/\b(vehicle|car|license)\b/i],
     [PIIType.PASSPORT]: [/\b(passport|passport\s+number|passport\s+id)\b/i],
-    [PIIType.DRIVERS_LICENSE]: [/\b(driver'?s\s*license|dl|license\s*number)\b/i],
+    [PIIType.DRIVERS_LICENSE]: [/\b(driver'?s?\s*license|dl|license\s*number)\b/i],
   };
 
   constructor(config: SemanticPIIRedactorConfig = {}) {
@@ -402,7 +402,7 @@ export class SemanticPIIRedactor {
   private calculateConfidence(
     type: PIIType,
     text: string,
-    match: RegExpExecArray
+    _match: RegExpExecArray
   ): number {
     // Default confidence
     let confidence = 0.85;
@@ -420,6 +420,11 @@ export class SemanticPIIRedactor {
       } else {
         confidence = 0.75; // Moderate confidence without context
       }
+    }
+
+    // Nothing else looks like an address, while the same text also passes for a URL
+    if (type === PIIType.EMAIL) {
+      confidence = Math.max(confidence, 0.9);
     }
 
     // Adjust confidence based on PII type
@@ -482,7 +487,7 @@ export class SemanticPIIRedactor {
     const value = instance.value;
 
     switch (instance.type) {
-      case PIIType.EMAIL:
+      case PIIType.EMAIL: {
         // j***@example.com
         const emailParts = value.split("@");
         if (emailParts.length === 2) {
@@ -493,8 +498,9 @@ export class SemanticPIIRedactor {
           return `${maskedLocal}@${domain}`;
         }
         return value.charAt(0) + "*".repeat(value.length - 1);
+      }
 
-      case PIIType.PHONE:
+      case PIIType.PHONE: {
         // Mask all digits except last 4
         const phoneDigits = value.replace(/\D/g, "");
         if (phoneDigits.length >= 7) {
@@ -509,30 +515,34 @@ export class SemanticPIIRedactor {
         }
         // Simple fallback: mask all but last 4 digits
         return value.replace(/\d(?=.*\d{4})/g, "*");
+      }
 
-      case PIIType.CREDIT_CARD:
+      case PIIType.CREDIT_CARD: {
         // 4111-****-****-1111
         const groups = value.replace(/\D/g, "").match(/.{1,4}/g) || [];
         if (groups.length === 4) {
           return `${groups[0]}-****-****-${groups[3]}`;
         }
         return value.replace(/\d(?=.{4})/g, "*");
+      }
 
-      case PIIType.SSN:
+      case PIIType.SSN: {
         // ***-**-6789
         const ssnParts = value.replace(/\D/g, "");
         if (ssnParts.length === 9) {
           return `***-**-${ssnParts.substring(5)}`;
         }
         return "*".repeat(value.length);
+      }
 
-      case PIIType.IP_ADDRESS:
+      case PIIType.IP_ADDRESS: {
         // 192.***.*.1
         const octets = value.split(".");
         if (octets.length === 4) {
           return `${octets[0]}.***.*.${octets[3]}`;
         }
         return value;
+      }
 
       default:
         // Generic: first 2 chars + asterisks
@@ -546,7 +556,9 @@ export class SemanticPIIRedactor {
   /**
    * Remove overlapping PII instances
    *
-   * When multiple detections overlap, keep the one with highest confidence.
+   * When multiple detections overlap, keep the longest, as a shorter one leaves the rest
+   * readable: an email address must not become `john@[REDACTED_URL]`. Of two of the same
+   * length, keep the one with the highest confidence.
    *
    * @param instances - All detected instances
    * @returns Non-overlapping instances
@@ -556,13 +568,12 @@ export class SemanticPIIRedactor {
       return [];
     }
 
-    // Sort by start position, then by confidence (descending)
-    const sorted = [...instances].sort((a, b) => {
-      if (a.start !== b.start) {
-        return a.start - b.start;
-      }
-      return b.confidence - a.confidence;
-    });
+    const sorted = [...instances].sort(
+      (a, b) =>
+        b.end - b.start - (a.end - a.start) ||
+        b.confidence - a.confidence ||
+        a.start - b.start
+    );
 
     const nonOverlapping: PIIInstance[] = [];
 

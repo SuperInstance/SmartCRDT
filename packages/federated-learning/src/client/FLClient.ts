@@ -35,6 +35,7 @@ import {
   type RoundId,
 } from "../protocol.js";
 import { DifferentialPrivacy, PrivateGradient, PrivateGradientConfig } from "@lsi/privacy";
+import { isPrivacySufficient } from "../protocol.js";
 
 /**
  * Default client configuration

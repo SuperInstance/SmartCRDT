@@ -405,12 +405,12 @@ describe("AuditLogger", () => {
         query: 'query with "quotes" and, commas',
         decision: createMockDecision(),
         destination: "cloud",
-        sessionId: "session-1",
+        sessionId: 'session "1", again',
         metadata: {} as Record<string, unknown>,
       });
 
       const csv = logger.exportEventsCSV();
-      expect(csv).toContain('"');
+      expect(csv).toContain('"session ""1"", again"');
       expect(() => JSON.parse(csv)).toThrow(); // CSV is not JSON
     });
   });
@@ -531,7 +531,7 @@ describe("AuditLogger", () => {
         end: now + 10000,
       });
 
-      expect(report.queriesByClassification[PrivacyLevel.PUBLIC]).toBe(1);
+      expect(report.queriesByClassification[PrivacyLevel.PUBLIC]).toBe(2);
       expect(report.queriesByClassification[PrivacyLevel.SOVEREIGN]).toBe(1);
       expect(report.queriesByClassification[PrivacyLevel.SENSITIVE]).toBe(1);
     });

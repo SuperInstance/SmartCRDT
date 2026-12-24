@@ -7,7 +7,7 @@
  */
 
 import { AgentId, type CollabEvent, CollabEventType, type EventListener } from './types.js';
-import { ORSet } from './crdt-primitives.js';
+import { LWWMap, ORSet } from './crdt-primitives.js';
 
 export interface MembershipInfo {
   agentId: AgentId;
@@ -17,11 +17,16 @@ export interface MembershipInfo {
   metadata: Record<string, unknown>;
 }
 
+interface MembershipState {
+  memberSet: ReturnType<ORSet<string>['toJSON']>;
+  memberData: ReturnType<LWWMap['toJSON']>;
+}
+
 export class MembershipRegistry {
   /** OR-Set of agent IDs */
   private memberSet: ORSet<string> = new ORSet();
   /** LWW data per agent */
-  private memberData: Map<string, MembershipInfo> = new Map();
+  private memberData: LWWMap = new LWWMap();
   private listeners: Set<EventListener> = new Set();
   private replicaId: AgentId;
 
@@ -39,7 +44,7 @@ export class MembershipRegistry {
       joinedAt: Date.now(),
       metadata: opts?.metadata || {},
     };
-    this.memberData.set(agentId, info);
+    this.memberData.set(agentId, info, this.replicaId);
     this.emit({ type: CollabEventType.AGENT_JOINED, agentId, timestamp: info.joinedAt, payload: { info } });
     return info;
   }
@@ -47,7 +52,7 @@ export class MembershipRegistry {
   /** Remove an agent from the fleet */
   leave(agentId: AgentId): void {
     this.memberSet.remove(agentId);
-    this.memberData.delete(agentId);
+    // The data stays: somebody else may be adding the agent again right now
     this.emit({ type: CollabEventType.AGENT_LEFT, agentId, timestamp: Date.now(), payload: {} });
   }
 
@@ -63,14 +68,14 @@ export class MembershipRegistry {
 
   /** Get membership info for an agent */
   getMemberInfo(agentId: AgentId): MembershipInfo | undefined {
-    return this.memberData.get(agentId);
+    return this.isMember(agentId) ? (this.memberData.get(agentId) as MembershipInfo | undefined) : undefined;
   }
 
   /** Get all membership info */
   getAllMemberInfo(): MembershipInfo[] {
     const result: MembershipInfo[] = [];
     for (const agentId of this.memberSet.values()) {
-      const info = this.memberData.get(agentId);
+      const info = this.getMemberInfo(agentId);
       if (info) result.push(info);
     }
     return result;
@@ -100,25 +105,19 @@ export class MembershipRegistry {
   merge(other: MembershipRegistry): void {
     // Merge OR-Set handles concurrent add/remove correctly
     this.memberSet.merge(other.memberSet);
-    // Merge member data (latest wins by joinedAt)
-    for (const [agentId, info] of other.memberData) {
-      const existing = this.memberData.get(agentId);
-      if (!existing || info.joinedAt > existing.joinedAt) {
-        this.memberData.set(agentId, info);
-      }
-    }
+    this.memberData.merge(other.memberData);
   }
 
-  exportState(): { memberSet: unknown; memberData: Record<string, MembershipInfo> } {
+  exportState(): MembershipState {
     return {
       memberSet: this.memberSet.toJSON(),
-      memberData: Object.fromEntries(this.memberData),
+      memberData: this.memberData.toJSON(),
     };
   }
 
-  importState(data: { memberSet: unknown; memberData: Record<string, MembershipInfo> }): void {
-    this.memberSet = ORSet.fromJSON(data.memberSet as any);
-    this.memberData = new Map(Object.entries(data.memberData || {}));
+  importState(data: MembershipState): void {
+    this.memberSet = ORSet.fromJSON(data.memberSet);
+    this.memberData = LWWMap.fromJSON(data.memberData);
   }
 
   // ------------------------------------------------------------------
@@ -132,7 +131,7 @@ export class MembershipRegistry {
 
   private emit(event: CollabEvent): void {
     for (const l of this.listeners) {
-      try { l(event); } catch (_) { /* swallow */ }
+      try { l(event); } catch { /* swallow */ }
     }
   }
 }

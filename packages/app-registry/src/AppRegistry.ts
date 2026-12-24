@@ -875,7 +875,7 @@ export class AppRegistry {
     }
 
     // Perform health check
-    let status: AppHealth["status"] = "healthy";
+    const status: AppHealth["status"] = "healthy";
     const issues: string[] = [];
 
     if (healthCheck) {

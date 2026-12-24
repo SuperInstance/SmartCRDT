@@ -175,8 +175,8 @@ export async function migrateAdapters(
   const batchSize = config.batchSize ?? 100;
   const continueOnError = config.continueOnError ?? false;
 
-  let migrated = 0;
-  let failed = 0;
+  const migrated = 0;
+  const failed = 0;
   const errors: Array<{ id: VectorId; error: string }> = [];
 
   // Get all namespaces

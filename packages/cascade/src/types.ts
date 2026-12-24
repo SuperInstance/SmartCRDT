@@ -5,12 +5,10 @@
  */
 
 import type {
+  PrivacyLevel,
   RouterConfig as ProtocolRouterConfig,
-  CacheConfig,
   SystemState as BaseSystemState,
-  BaseResult,
   FallbackStrategy,
-  FallbackManagerConfig,
 } from "@lsi/protocol";
 
 // ============================================================================
@@ -54,6 +52,12 @@ export interface QueryContext {
   sessionId: string;
   /** User ID (optional) */
   userId?: string;
+  /**
+   * How private the query is. A sovereign query is always routed to the local model, and its
+   * text is not sent to an embedding service, cached or logged. The router does not work this
+   * out from the text: classify the query first, for example with `@lsi/privacy`.
+   */
+  privacyLevel?: `${PrivacyLevel}`;
   /** Additional metadata */
   metadata?: Record<string, unknown>;
 }

@@ -1,0 +1,48 @@
+{
+ "name": "downloader",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 21,
+  "failed": 5,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/downloader/src/Downloader.test.ts",
+    "test": "Downloader > Extraction > should extract tar.gz archive",
+    "message": "Error: ENOENT: no such file or directory, open '/tmp/downloader-test-1798074496962/extract/archive/file1.txt'",
+    "at": "packages/downloader/src/Downloader.test.ts:124:14"
+   },
+   {
+    "file": "packages/downloader/src/Downloader.test.ts",
+    "test": "Downloader > Cache > should clean old cache entries",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/downloader/src/Downloader.test.ts:195:23"
+   },
+   {
+    "file": "packages/downloader/src/Downloader.test.ts",
+    "test": "Downloader > Retry Logic > should retry failed operations",
+    "message": "Error: Temporary failure",
+    "at": "packages/downloader/src/Downloader.test.ts:218:19"
+   },
+   {
+    "file": "packages/downloader/src/Downloader.test.ts",
+    "test": "Downloader > Retry Logic > should fail after max retries",
+    "message": "AssertionError: expected 1 to be 4 // Object.is equality",
+    "at": "packages/downloader/src/Downloader.test.ts:242:24"
+   },
+   {
+    "file": "packages/downloader/src/Downloader.test.ts",
+    "test": "Downloader > Retry Logic > should use exponential backoff",
+    "message": "AssertionError: expected [ 1798074497017 ] to have a length of 4 but got 1",
+    "at": "packages/downloader/src/Downloader.test.ts:277:26"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/downloader/src/progress.ts:68 TS2503 Cannot find namespace 'cliProgress'."
+ ]
+}

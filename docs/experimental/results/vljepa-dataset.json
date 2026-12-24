@@ -1,0 +1,277 @@
+{
+ "name": "vljepa-dataset",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 259,
+  "failed": 39,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vljepa-dataset/test/DOMExtractor.test.ts",
+    "test": "DOMExtractor > Initialization > should initialize with default config",
+    "message": "TypeError: DOMExtractor is not a constructor",
+    "at": "packages/vljepa-dataset/test/DOMExtractor.test.ts:12:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/DOMExtractor.test.ts",
+    "test": "DOMExtractor > Initialization > should initialize with custom config",
+    "message": "TypeError: DOMExtractor is not a constructor",
+    "at": "packages/vljepa-dataset/test/DOMExtractor.test.ts:18:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/DOMExtractor.test.ts",
+    "test": "DOMExtractor > Initialization > should enable style extraction",
+    "message": "TypeError: DOMExtractor is not a constructor",
+    "at": "packages/vljepa-dataset/test/DOMExtractor.test.ts:27:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/DOMExtractor.test.ts",
+    "test": "DOMExtractor > Initialization > should enable a11y extraction",
+    "message": "TypeError: DOMExtractor is not a constructor",
+    "at": "packages/vljepa-dataset/test/DOMExtractor.test.ts:33:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/DOMExtractor.test.ts",
+    "test": "DOMExtractor > Initialization > should enable component detection",
+    "message": "TypeError: DOMExtractor is not a constructor",
+    "at": "packages/vljepa-dataset/test/DOMExtractor.test.ts:39:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/DOMExtractor.test.ts",
+    "test": "DOMExtractor > Initialization > should set max depth",
+    "message": "TypeError: DOMExtractor is not a constructor",
+    "at": "packages/vljepa-dataset/test/DOMExtractor.test.ts:45:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/DOMExtractor.test.ts",
+    "test": "DOMExtractor > Initialization > should include text content",
+    "message": "TypeError: DOMExtractor is not a constructor",
+    "at": "packages/vljepa-dataset/test/DOMExtractor.test.ts:51:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/DatasetIntegration.test.ts",
+    "test": "Dataset Integration > Error Handling > should create error objects",
+    "message": "AssertionError: expected 'undefined' to be 'function' // Object.is equality",
+    "at": "packages/vljepa-dataset/test/DatasetIntegration.test.ts:234:35"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts",
+    "test": "ScreenshotCollector > Initialization > should initialize with default config",
+    "message": "TypeError: ScreenshotCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts:13:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts",
+    "test": "ScreenshotCollector > Initialization > should initialize with custom config",
+    "message": "TypeError: ScreenshotCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts:19:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts",
+    "test": "ScreenshotCollector > Initialization > should have default sources",
+    "message": "TypeError: ScreenshotCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts:28:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts",
+    "test": "ScreenshotCollector > Initialization > should have default resolutions",
+    "message": "TypeError: ScreenshotCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts:34:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts",
+    "test": "ScreenshotCollector > Initialization > should accept custom sources",
+    "message": "TypeError: ScreenshotCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts:46:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts",
+    "test": "ScreenshotCollector > Initialization > should accept custom viewports",
+    "message": "TypeError: ScreenshotCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts:57:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts",
+    "test": "ScreenshotCollector > Initialization > should support different formats",
+    "message": "TypeError: ScreenshotCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts:65:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts",
+    "test": "ScreenshotCollector > Initialization > should allow setting quality",
+    "message": "TypeError: ScreenshotCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts:73:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts",
+    "test": "ScreenshotCollector > Initialization > should allow setting delay",
+    "message": "TypeError: ScreenshotCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts:79:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts",
+    "test": "ScreenshotCollector > Source Management > should add custom source",
+    "message": "TypeError: ScreenshotCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts:87:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts",
+    "test": "ScreenshotCollector > Source Management > should add multiple sources",
+    "message": "TypeError: ScreenshotCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts:100:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts",
+    "test": "ScreenshotCollector > Source Management > should accept gallery sources",
+    "message": "TypeError: ScreenshotCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts:127:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts",
+    "test": "ScreenshotCollector > Source Management > should accept file sources",
+    "message": "TypeError: ScreenshotCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts:139:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts",
+    "test": "ScreenshotCollector > Source Management > should accept crawl sources",
+    "message": "TypeError: ScreenshotCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts:151:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts",
+    "test": "ScreenshotCollector > Viewport Management > should add custom viewport",
+    "message": "TypeError: ScreenshotCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts:159:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts",
+    "test": "ScreenshotCollector > Viewport Management > should support device scale factor",
+    "message": "TypeError: ScreenshotCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/ScreenshotCollector.test.ts:192:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/VideoCollector.test.ts",
+    "test": "VideoCollector > Initialization > should initialize with default config",
+    "message": "TypeError: VideoCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/VideoCollector.test.ts:12:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/VideoCollector.test.ts",
+    "test": "VideoCollector > Initialization > should initialize with custom config",
+    "message": "TypeError: VideoCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/VideoCollector.test.ts:18:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/VideoCollector.test.ts",
+    "test": "VideoCollector > Initialization > should set max duration",
+    "message": "TypeError: VideoCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/VideoCollector.test.ts:27:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/VideoCollector.test.ts",
+    "test": "VideoCollector > Initialization > should set fps",
+    "message": "TypeError: VideoCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/VideoCollector.test.ts:33:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/VideoCollector.test.ts",
+    "test": "VideoCollector > Initialization > should set resolution",
+    "message": "TypeError: VideoCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/VideoCollector.test.ts:39:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/VideoCollector.test.ts",
+    "test": "VideoCollector > Initialization > should configure action types",
+    "message": "TypeError: VideoCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/VideoCollector.test.ts:47:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/VideoCollector.test.ts",
+    "test": "VideoCollector > Initialization > should enable auto actions",
+    "message": "TypeError: VideoCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/VideoCollector.test.ts:55:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/VideoCollector.test.ts",
+    "test": "VideoCollector > Initialization > should set max actions per video",
+    "message": "TypeError: VideoCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/VideoCollector.test.ts:61:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/VideoCollector.test.ts",
+    "test": "VideoCollector > Video Recording > should record from URL",
+    "message": "TypeError: VideoCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/VideoCollector.test.ts:69:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/VideoCollector.test.ts",
+    "test": "VideoCollector > Video Recording > should capture initial frame",
+    "message": "TypeError: VideoCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/VideoCollector.test.ts:76:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/VideoCollector.test.ts",
+    "test": "VideoCollector > Video Recording > should capture frames at interval",
+    "message": "TypeError: VideoCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/VideoCollector.test.ts:82:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/VideoCollector.test.ts",
+    "test": "VideoCollector > Video Recording > should respect max duration",
+    "message": "TypeError: VideoCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/VideoCollector.test.ts:88:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/VideoCollector.test.ts",
+    "test": "VideoCollector > Video Recording > should handle recording errors",
+    "message": "TypeError: VideoCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/VideoCollector.test.ts:104:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/VideoCollector.test.ts",
+    "test": "VideoCollector > Action Recording > should find interactive elements",
+    "message": "TypeError: VideoCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/VideoCollector.test.ts:117:25"
+   },
+   {
+    "file": "packages/vljepa-dataset/test/VideoCollector.test.ts",
+    "test": "VideoCollector > Action Pairs > should create before/after pairs",
+    "message": "TypeError: VideoCollector is not a constructor",
+    "at": "packages/vljepa-dataset/test/VideoCollector.test.ts:202:25"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/vljepa-dataset/src/collectors/DOMExtractor.ts:133 TS7006 Parameter 'maxDepth' implicitly has an 'any' type.",
+  "packages/vljepa-dataset/src/collectors/DOMExtractor.ts:133 TS7006 Parameter 'includeText' implicitly has an 'any' type.",
+  "packages/vljepa-dataset/src/collectors/DOMExtractor.ts:254 TS2339 Property 'onclick' does not exist on type 'Element'.",
+  "packages/vljepa-dataset/src/collectors/DOMExtractor.ts:283 TS7006 Parameter 'patterns' implicitly has an 'any' type.",
+  "packages/vljepa-dataset/src/collectors/DOMExtractor.ts:290 TS7006 Parameter 'pattern' implicitly has an 'any' type.",
+  "packages/vljepa-dataset/src/collectors/DOMExtractor.ts:715 TS18048 'component.xpath' is possibly 'undefined'.",
+  "packages/vljepa-dataset/src/collectors/ScreenshotCollector.ts:155 TS2307 Cannot find module 'puppeteer' or its corresponding type declarations.",
+  "packages/vljepa-dataset/src/collectors/ScreenshotCollector.ts:157 TS2307 Cannot find module 'puppeteer' or its corresponding type declarations.",
+  "packages/vljepa-dataset/src/collectors/ScreenshotCollector.ts:160 TS2307 Cannot find module 'playwright' or its corresponding type declarations.",
+  "packages/vljepa-dataset/src/collectors/ScreenshotCollector.ts:279 TS2322 Type 'Promise<PermissionStatus> | Promise<{ state: NotificationPermission; }>' is not assignable to type 'Promise<PermissionStatus>'.   Type 'Promise<{ state: NotificationPermission; }>' is not assign",
+  "packages/vljepa-dataset/src/collectors/ScreenshotCollector.ts:462 TS2322 Type 'true | RegExpMatchArray | null' is not assignable to type 'boolean'.   Type 'null' is not assignable to type 'boolean'.",
+  "packages/vljepa-dataset/src/collectors/VideoCollector.ts:14 TS2440 Import declaration conflicts with local declaration of 'DOMElement'.",
+  "packages/vljepa-dataset/src/collectors/VideoCollector.ts:81 TS2307 Cannot find module 'puppeteer' or its corresponding type declarations.",
+  "packages/vljepa-dataset/src/collectors/VideoCollector.ts:83 TS2307 Cannot find module 'puppeteer' or its corresponding type declarations.",
+  "packages/vljepa-dataset/src/collectors/VideoCollector.ts:86 TS2307 Cannot find module 'playwright' or its corresponding type declarations.",
+  "packages/vljepa-dataset/src/collectors/VideoCollector.ts:321 TS2677 A type predicate's type must be assignable to its parameter's type.   Type 'DOMElement' is not assignable to type '{ selector: string; tagName: string; text: string; attributes: Record<string, string>",
+  "packages/vljepa-dataset/src/curators/Deduplicator.ts:42 TS2307 Cannot find module 'sharp' or its corresponding type declarations.",
+  "packages/vljepa-dataset/src/curators/Deduplicator.ts:146 TS2502 'sharp' is referenced directly or indirectly in its own type annotation.",
+  "packages/vljepa-dataset/src/curators/Deduplicator.ts:176 TS2502 'sharp' is referenced directly or indirectly in its own type annotation.",
+  "packages/vljepa-dataset/src/curators/Deduplicator.ts:203 TS2502 'sharp' is referenced directly or indirectly in its own type annotation.",
+  "packages/vljepa-dataset/src/curators/DiversitySampler.ts:66 TS2345 Argument of type 'Map<string, CollectedScreenshot[]>' is not assignable to parameter of type 'Map<string, number>'.   Type 'CollectedScreenshot[]' is not assignable to type 'number'.",
+  "packages/vljepa-dataset/src/curators/DiversitySampler.ts:98 TS2345 Argument of type 'string' is not assignable to parameter of type 'ChangeType'.",
+  "packages/vljepa-dataset/src/curators/QualityFilter.ts:45 TS2307 Cannot find module 'sharp' or its corresponding type declarations.",
+  "packages/vljepa-dataset/src/curators/QualityFilter.ts:562 TS7006 Parameter 'a' implicitly has an 'any' type.",
+  "packages/vljepa-dataset/src/curators/QualityFilter.ts:562 TS7006 Parameter 'b' implicitly has an 'any' type.",
+  "packages/vljepa-dataset/src/formatters/PairCreator.ts:88 TS2307 Cannot find module 'sharp' or its corresponding type declarations."
+ ]
+}

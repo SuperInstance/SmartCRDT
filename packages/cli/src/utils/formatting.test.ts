@@ -73,7 +73,7 @@ describe("formatting", () => {
     it("should truncate text to fit within width", () => {
       expect(truncate("hello", 10)).toBe("hello");
       expect(truncate("hello world", 8)).toBe("hello...");
-      expect(truncate("hello world", 10)).toBe("hello wor...");
+      expect(truncate("hello world", 10)).toBe("hello w...");
     });
 
     it("should use custom suffix", () => {

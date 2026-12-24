@@ -1,0 +1,103 @@
+{
+ "name": "sanitization",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 119,
+  "failed": 10,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/sanitization/src/InputSanitizer.test.ts",
+    "test": "InputSanitizer > SQL Injection Detection > should detect basic SQL injection",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/sanitization/src/InputSanitizer.test.ts:24:37"
+   },
+   {
+    "file": "packages/sanitization/src/InputSanitizer.test.ts",
+    "test": "InputSanitizer > SQL Injection Detection > should detect comment-based SQL injection",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/sanitization/src/InputSanitizer.test.ts:44:37"
+   },
+   {
+    "file": "packages/sanitization/src/InputSanitizer.test.ts",
+    "test": "InputSanitizer > XSS Detection > should detect on* event handler XSS",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/sanitization/src/InputSanitizer.test.ts:74:37"
+   },
+   {
+    "file": "packages/sanitization/src/InputSanitizer.test.ts",
+    "test": "InputSanitizer > Batch Sanitization > should sanitize multiple inputs",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/sanitization/src/InputSanitizer.test.ts:330:47"
+   },
+   {
+    "file": "packages/sanitization/src/SanitizationMiddleware.test.ts",
+    "test": "SanitizationMiddleware > handle > should sanitize string input",
+    "message": "Error: Request blocked: Threat severity HIGH exceeds allowed MEDIUM",
+    "at": "packages/sanitization/src/SanitizationMiddleware.ts:213:15"
+   },
+   {
+    "file": "packages/sanitization/src/SanitizationMiddleware.test.ts",
+    "test": "SanitizationMiddleware > handle > should sanitize object input",
+    "message": "Error: Request blocked: Critical severity threat detected",
+    "at": "packages/sanitization/src/SanitizationMiddleware.ts:213:15"
+   },
+   {
+    "file": "packages/sanitization/src/SanitizationMiddleware.test.ts",
+    "test": "SanitizationMiddleware > handle > should call threat detected callback",
+    "message": "AssertionError: expected \"vi.fn()\" to be called at least once",
+    "at": "packages/sanitization/src/SanitizationMiddleware.test.ts:189:24"
+   },
+   {
+    "file": "packages/sanitization/src/SchemaValidator.test.ts",
+    "test": "SchemaValidator > Array Validation > should validate array length constraints",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/sanitization/src/SchemaValidator.test.ts:179:58"
+   },
+   {
+    "file": "packages/sanitization/src/SchemaValidator.test.ts",
+    "test": "CommonSchemas > ipAddress schema > should validate valid IP addresses",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/sanitization/src/SchemaValidator.test.ts:385:32"
+   },
+   {
+    "file": "packages/sanitization/src/ValidationFramework.test.ts",
+    "test": "ValidationFramework > Type Validation > should validate hex colors",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/sanitization/src/ValidationFramework.test.ts:107:73"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/sanitization/src/InputSanitizer.ts:373 TS2740 Type '{}' is missing the following properties from type 'Record<InjectionType, number>': SQL_INJECTION, XSS, COMMAND_INJECTION, LDAP_INJECTION, and 6 more.",
+  "packages/sanitization/src/SchemaValidator.ts:179 TS2345 Argument of type '{ path: string; rule: string; field: string; message: string; code: string; expected?: string; actual?: string; }' is not assignable to parameter of type 'SchemaValidationError'.   T",
+  "packages/sanitization/src/SchemaValidator.ts:482 TS2304 Cannot find name 'validator'.",
+  "packages/sanitization/src/ValidationFramework.ts:234 TS2416 Property 'validate' in type 'ValidationFramework' is not assignable to the same property in base type 'IValidator'.   Type '(value: unknown, type: DataType, constraints?: ValidationConstraint | undefi",
+  "packages/sanitization/src/ValidationFramework.ts:242 TS2561 Object literal may only specify known properties, but 'isValid' does not exist in type 'ValidationResult'. Did you mean to write 'valid'?",
+  "packages/sanitization/src/ValidationFramework.ts:250 TS2345 Argument of type '{ code: ValidationErrorCode; message: string; expected: DataType; }' is not assignable to parameter of type 'ValidationError'.   Property 'field' is missing in type '{ code: Validati",
+  "packages/sanitization/src/ValidationFramework.ts:258 TS2561 Object literal may only specify known properties, but 'isValid' does not exist in type 'ValidationResult'. Did you mean to write 'valid'?",
+  "packages/sanitization/src/ValidationFramework.ts:288 TS2353 Object literal may only specify known properties, and 'value' does not exist in type 'ValidationError'.",
+  "packages/sanitization/src/ValidationFramework.ts:306 TS2561 Object literal may only specify known properties, but 'isValid' does not exist in type 'ValidationResult'. Did you mean to write 'valid'?",
+  "packages/sanitization/src/ValidationFramework.ts:316 TS2416 Property 'validateBatch' in type 'ValidationFramework' is not assignable to the same property in base type 'IValidator'.   Type '(data: Record<string, unknown>, schema: Record<string, { type: DataType",
+  "packages/sanitization/src/ValidationFramework.ts:342 TS2561 Object literal may only specify known properties, but 'isValid' does not exist in type 'ValidationResult'. Did you mean to write 'valid'?",
+  "packages/sanitization/src/ValidationFramework.ts:351 TS2416 Property 'validateSchema' in type 'ValidationFramework' is not assignable to the same property in base type 'IValidator'.   Type '(data: unknown, schema: unknown) => unknown' is not assignable to type",
+  "packages/sanitization/src/ValidationFramework.ts:390 TS2353 Object literal may only specify known properties, and 'value' does not exist in type 'ValidationError'.",
+  "packages/sanitization/src/ValidationFramework.ts:399 TS2353 Object literal may only specify known properties, and 'value' does not exist in type 'ValidationError'.",
+  "packages/sanitization/src/ValidationFramework.ts:413 TS2353 Object literal may only specify known properties, and 'value' does not exist in type 'ValidationError'.",
+  "packages/sanitization/src/ValidationFramework.ts:422 TS2353 Object literal may only specify known properties, and 'value' does not exist in type 'ValidationError'.",
+  "packages/sanitization/src/ValidationFramework.ts:438 TS2353 Object literal may only specify known properties, and 'value' does not exist in type 'ValidationError'.",
+  "packages/sanitization/src/ValidationFramework.ts:450 TS2353 Object literal may only specify known properties, and 'value' does not exist in type 'ValidationError'.",
+  "packages/sanitization/src/ValidationFramework.ts:464 TS2353 Object literal may only specify known properties, and 'value' does not exist in type 'ValidationError'.",
+  "packages/sanitization/src/ValidationFramework.ts:471 TS2353 Object literal may only specify known properties, and 'value' does not exist in type 'ValidationError'.",
+  "packages/sanitization/src/ValidationFramework.ts:506 TS2353 Object literal may only specify known properties, and 'value' does not exist in type 'ValidationWarning'.",
+  "packages/sanitization/src/ValidationFramework.ts:515 TS2353 Object literal may only specify known properties, and 'value' does not exist in type 'ValidationWarning'.",
+  "packages/sanitization/src/ValidationFramework.ts:524 TS2353 Object literal may only specify known properties, and 'value' does not exist in type 'ValidationWarning'.",
+  "packages/sanitization/src/ValidationFramework.ts:563 TS2551 Property 'isValid' does not exist on type 'ValidationResult'. Did you mean 'valid'?",
+  "packages/sanitization/src/ValidationFramework.ts:578 TS2551 Property 'isValid' does not exist on type 'ValidationResult'. Did you mean 'valid'?",
+  "packages/sanitization/src/ValidationFramework.ts:579 TS2339 Property 'sanitizedValue' does not exist on type 'ValidationResult'."
+ ]
+}

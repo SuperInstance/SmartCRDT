@@ -3,6 +3,8 @@
  */
 
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
+import { VIEWPORT_PRESETS } from '../src/types';
+import { ScreenshotCollector, ViewportSize } from '../src/collectors/ScreenshotCollector';
 
 describe('ScreenshotCollector', () => {
   describe('Initialization', () => {
@@ -165,19 +167,16 @@ describe('ScreenshotCollector', () => {
     });
 
     it('should have mobile preset', () => {
-      const { VIEWPORT_PRESETS } from '../src/types';
       expect(VIEWPORT_PRESETS.mobile).toBeDefined();
       expect(VIEWPORT_PRESETS.mobile.width).toBe(375);
     });
 
     it('should have tablet preset', () => {
-      const { VIEWPORT_PRESETS } from '../src/types';
       expect(VIEWPORT_PRESETS.tablet).toBeDefined();
       expect(VIEWPORT_PRESETS.tablet.width).toBe(768);
     });
 
     it('should have desktop preset', () => {
-      const { VIEWPORT_PRESETS } from '../src/types';
       expect(VIEWPORT_PRESETS.desktop).toBeDefined();
       expect(VIEWPORT_PRESETS.desktop.width).toBe(1920);
     });
@@ -195,7 +194,6 @@ describe('ScreenshotCollector', () => {
     });
 
     it('should mark mobile viewports', () => {
-      const { ViewportSize } from '../src/collectors/ScreenshotCollector';
       const viewport: ViewportSize = {
         width: 375,
         height: 667,
@@ -208,7 +206,6 @@ describe('ScreenshotCollector', () => {
 
   describe('Progress Tracking', () => {
     it('should track initial progress', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       const progress = collector.getProgress();
       expect(progress.total).toBe(0);
@@ -216,42 +213,36 @@ describe('ScreenshotCollector', () => {
     });
 
     it('should update progress during collection', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       // Progress would update during actual collection
       expect(collector).toBeDefined();
     });
 
     it('should track failed collections', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       const progress = collector.getProgress();
       expect(progress.failed).toBe(0);
     });
 
     it('should track skipped collections', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       const progress = collector.getProgress();
       expect(progress.skipped).toBe(0);
     });
 
     it('should calculate percentage', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       const progress = collector.getProgress();
       expect(progress.percentage).toBe(0);
     });
 
     it('should estimate remaining time', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       const progress = collector.getProgress();
       expect(progress.estimatedTimeRemaining).toBe(0);
     });
 
     it('should track batch progress', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       const progress = collector.getProgress();
       expect(progress.currentBatch).toBe(0);
@@ -260,44 +251,37 @@ describe('ScreenshotCollector', () => {
 
   describe('Error Handling', () => {
     it('should handle browser init errors', async () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       // Would test error handling in actual implementation
       expect(collector).toBeDefined();
     });
 
     it('should handle navigation errors', async () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should handle screenshot capture errors', async () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should handle timeout errors', async () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should create recoverable errors', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should include error details', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should timestamp errors', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
@@ -305,55 +289,46 @@ describe('ScreenshotCollector', () => {
 
   describe('Component Library Collection', () => {
     it('should collect from MUI', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should collect from Ant Design', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should collect from Chakra UI', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should collect from Tailwind UI', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should collect from shadcn/ui', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should follow component library links', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should limit component library pages', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should handle pagination in libraries', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should extract component metadata', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
@@ -361,61 +336,51 @@ describe('ScreenshotCollector', () => {
 
   describe('Metadata Generation', () => {
     it('should generate unique IDs', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should extract page title', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should record viewport size', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should record timestamp', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should record file size', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should record format', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should assign category', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should assign tags', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should record device pixel ratio', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
 
     it('should record user agent', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       expect(collector).toBeDefined();
     });
@@ -423,14 +388,12 @@ describe('ScreenshotCollector', () => {
 
   describe('Cleanup', () => {
     it('should clear collected screenshots', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       collector.clear();
       expect(collector).toBeDefined();
     });
 
     it('should reset progress', () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       collector.clear();
       const progress = collector.getProgress();
@@ -438,14 +401,12 @@ describe('ScreenshotCollector', () => {
     });
 
     it('should close browser', async () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       await collector.close();
       expect(collector).toBeDefined();
     });
 
     it('should handle close without init', async () => {
-      const { ScreenshotCollector } from '../src/collectors/ScreenshotCollector';
       const collector = new ScreenshotCollector();
       await collector.close();
       expect(collector).toBeDefined();

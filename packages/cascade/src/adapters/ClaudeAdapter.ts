@@ -6,7 +6,8 @@
  * environment variable configuration.
  */
 
-import axios, { AxiosError, AxiosInstance } from "axios";
+import type { Readable } from "node:stream";
+import http, { byLine, type HttpClient, type HttpError } from "../http.js";
 import type {
   RoutingDecision,
   ProcessResult,
@@ -65,7 +66,7 @@ export const CLAUDE_MODELS = {
  * ```
  */
 export class ClaudeAdapter {
-  private axiosInstance: AxiosInstance;
+  private client: HttpClient;
   private config: ClaudeAdapterConfig;
 
   /**
@@ -106,8 +107,8 @@ export class ClaudeAdapter {
       stream: config?.stream ?? DEFAULT_CONFIG.stream,
     };
 
-    // Create axios instance with defaults
-    this.axiosInstance = axios.create({
+    // Create HTTP client with defaults
+    this.client = http.create({
       baseURL: this.config.baseURL,
       timeout: this.config.timeout,
       headers: this.buildHeaders(),
@@ -156,7 +157,7 @@ export class ClaudeAdapter {
 
       // Execute with retry logic
       const response = await this.withRetry(async () => {
-        const result = await this.axiosInstance.post<ClaudeChatResponse>(
+        const result = await this.client.post<ClaudeChatResponse>(
           "/v1/messages",
           request
         );
@@ -243,18 +244,18 @@ export class ClaudeAdapter {
 
       // Execute with retry logic (for initial connection only)
       const response = await this.withRetry(async () => {
-        const result = await this.axiosInstance.post("/v1/messages", request, {
+        const result = await this.client.post<Readable>("/v1/messages", request, {
           responseType: "stream",
         });
         return result;
       });
 
       let content = "";
-      let tokensUsed = 0;
+      const tokensUsed = 0;
 
       // Process stream
       return new Promise((resolve, reject) => {
-        const stream = response.data;
+        const stream = byLine(response.data);
 
         stream.on("data", (chunk: Buffer) => {
           const lines = chunk
@@ -297,7 +298,7 @@ export class ClaudeAdapter {
                   }
                 }
               }
-            } catch (e) {
+            } catch  {
               // Ignore parse errors for non-JSON lines
             }
           }
@@ -347,7 +348,7 @@ export class ClaudeAdapter {
         max_tokens: 1,
       };
 
-      await this.axiosInstance.post<ClaudeChatResponse>(
+      await this.client.post<ClaudeChatResponse>(
         "/v1/messages",
         request
       );
@@ -414,7 +415,7 @@ export class ClaudeAdapter {
    * @returns True if error should not be retried
    */
   private isNonRetryableError(error: unknown): boolean {
-    if (axios.isAxiosError(error)) {
+    if (http.isHttpError(error)) {
       const status = error.response?.status;
 
       // Don't retry client errors (4xx) except 408, 429
@@ -466,11 +467,11 @@ export class ClaudeAdapter {
       return error;
     }
 
-    if (axios.isAxiosError(error)) {
-      const axiosError = error as AxiosError;
-      const status = axiosError.response?.status;
+    if (http.isHttpError(error)) {
+      const httpError = error as HttpError;
+      const status = httpError.response?.status;
 
-      if (axiosError.code === "ECONNREFUSED") {
+      if (httpError.code === "ECONNREFUSED") {
         return new ClaudeAdapterError(
           `Claude service unreachable at ${this.config.baseURL}`,
           "ECONNREFUSED",
@@ -479,8 +480,8 @@ export class ClaudeAdapter {
       }
 
       if (
-        axiosError.code === "ETIMEDOUT" ||
-        axiosError.code === "ECONNABORTED"
+        httpError.code === "ETIMEDOUT" ||
+        httpError.code === "ECONNABORTED"
       ) {
         return new ClaudeAdapterError(
           `Request timeout after ${this.config.timeout}ms`,
@@ -490,7 +491,7 @@ export class ClaudeAdapter {
       }
 
       // Handle Anthropic-specific errors
-      const data = axiosError.response?.data as ClaudeErrorResponse;
+      const data = httpError.response?.data as ClaudeErrorResponse;
       if (data?.error) {
         const claudeError = data.error;
         return new ClaudeAdapterError(
@@ -526,7 +527,7 @@ export class ClaudeAdapter {
       }
 
       return new ClaudeAdapterError(
-        `HTTP ${status}: ${axiosError.message}`,
+        `HTTP ${status}: ${httpError.message}`,
         "HTTP_ERROR",
         error
       );
@@ -556,7 +557,7 @@ export class ClaudeAdapter {
    */
   getConfig(): Omit<ClaudeAdapterConfig, "apiKey"> & { apiKey: string };
   getConfig(): ClaudeAdapterConfig;
-  getConfig(): any {
+  getConfig(): unknown {
     return {
       ...this.config,
       apiKey: this.config.apiKey ? "***REDACTED***" : "",
@@ -583,20 +584,20 @@ export class ClaudeAdapter {
       ...config,
     };
 
-    // Update axios instance if timeout changed
+    // Update HTTP client if timeout changed
     if (config.timeout !== undefined) {
-      this.axiosInstance.defaults.timeout = config.timeout;
+      this.client.defaults.timeout = config.timeout;
     }
 
-    // Update axios instance if baseURL changed
+    // Update HTTP client if baseURL changed
     if (config.baseURL !== undefined) {
-      this.axiosInstance.defaults.baseURL = config.baseURL;
+      this.client.defaults.baseURL = config.baseURL;
     }
 
     // Update headers if API key changed
     if (config.apiKey !== undefined) {
       const headers = this.buildHeaders();
-      Object.assign(this.axiosInstance.defaults.headers.common, headers);
+      Object.assign(this.client.defaults.headers.common, headers);
     }
   }
 }

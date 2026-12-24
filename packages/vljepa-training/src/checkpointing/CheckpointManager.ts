@@ -435,10 +435,10 @@ export class CheckpointManager {
     // Keep best N
     const bestCheckpoints = checkpoints
       .filter(c => c.type === "best")
-      .slice(this.config.keep.best);
+      .slice(0, this.config.keep.best);
 
     // Keep last N
-    const lastCheckpoints = checkpoints.slice(this.config.keep.last);
+    const lastCheckpoints = checkpoints.slice(0, this.config.keep.last);
 
     // Keep every Nth
     const epochCheckpoints = checkpoints

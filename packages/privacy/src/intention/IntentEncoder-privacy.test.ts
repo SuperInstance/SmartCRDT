@@ -47,14 +47,14 @@ describe("IntentEncoder ε-Differential Privacy", () => {
       const sensitivity = 1.0;
 
       // Generate multiple samples to check distribution
-      const samples = Array.from({ length: 100 }, () =>
+      const samples = Array.from({ length: 5000 }, () =>
         laplacianNoise(epsilon, sensitivity)
       );
 
       // Laplacian distribution with scale = 1/1 = 1.0
       // Mean should be close to 0
       const mean = samples.reduce((sum, x) => sum + x, 0) / samples.length;
-      expect(Math.abs(mean)).toBeLessThan(0.2); // Relaxed tolerance for small sample size
+      expect(Math.abs(mean)).toBeLessThan(0.2);
 
       // Check some sample values are non-zero (noise should be applied)
       expect(samples.some(x => Math.abs(x) > 0.01)).toBe(true);
@@ -62,10 +62,10 @@ describe("IntentEncoder ε-Differential Privacy", () => {
 
     it("should generate less noise with higher epsilon (weaker privacy)", () => {
       const sensitivity = 1.0;
-      const samplesLowEps = Array.from({ length: 100 }, () =>
+      const samplesLowEps = Array.from({ length: 5000 }, () =>
         laplacianNoise(0.5, sensitivity) // ε = 0.5 (strong privacy)
       );
-      const samplesHighEps = Array.from({ length: 100 }, () =>
+      const samplesHighEps = Array.from({ length: 5000 }, () =>
         laplacianNoise(2.0, sensitivity) // ε = 2.0 (weak privacy)
       );
 
@@ -79,10 +79,10 @@ describe("IntentEncoder ε-Differential Privacy", () => {
 
     it("should handle sensitivity parameter correctly", () => {
       const epsilon = 1.0;
-      const samplesLowSens = Array.from({ length: 100 }, () =>
+      const samplesLowSens = Array.from({ length: 5000 }, () =>
         laplacianNoise(epsilon, 0.5)
       );
-      const samplesHighSens = Array.from({ length: 100 }, () =>
+      const samplesHighSens = Array.from({ length: 5000 }, () =>
         laplacianNoise(epsilon, 2.0)
       );
 
@@ -222,7 +222,7 @@ describe("IntentEncoder ε-Differential Privacy", () => {
 
       // For each epsilon, generate samples and check noise magnitude
       const noiseMagnitudes = epsilons.map(epsilon => {
-        const samples = Array.from({ length: 100 }, () =>
+        const samples = Array.from({ length: 5000 }, () =>
           laplacianNoise(epsilon, sensitivity)
         );
         return samples.reduce((sum, x) => sum + Math.abs(x), 0) / samples.length;
@@ -242,7 +242,7 @@ describe("IntentEncoder ε-Differential Privacy", () => {
 
       // Generate multiple batches to ensure consistency
       const batches = Array.from({ length: 10 }, () =>
-        Array.from({ length: 100 }, () => laplacianNoise(epsilon, sensitivity))
+        Array.from({ length: 5000 }, () => laplacianNoise(epsilon, sensitivity))
       );
 
       // Each batch should have similar statistical properties
@@ -252,9 +252,9 @@ describe("IntentEncoder ε-Differential Privacy", () => {
 
       const meanOfMeans = means.reduce((sum, m) => sum + m, 0) / means.length;
 
-      // All means should be close to 0 (with relaxed tolerance for small sample sizes)
+      // All means should be close to 0
       means.forEach(mean => {
-        expect(Math.abs(mean)).toBeLessThan(0.3); // Further relaxed tolerance for adversarial testing
+        expect(Math.abs(mean)).toBeLessThan(0.2);
       });
     });
   });

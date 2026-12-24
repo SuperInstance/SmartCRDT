@@ -7,10 +7,7 @@
 
 import { ComponentRegistry } from '@lsi/registry';
 import { ConfigManager } from '@lsi/config';
-import {
-  createComponentNotFoundError,
-  createComponentNotInstalledError,
-} from '../utils/errors.js';
+import { createComponentNotFoundError } from '../utils/errors.js';
 import chalk from 'chalk';
 import { formatBytes } from '../utils/progress.js';
 
@@ -24,6 +21,8 @@ import { formatBytes } from '../utils/progress.js';
 export interface InfoOptions {
   /** Show installed version only (if installed) */
   installed?: boolean;
+  /** Show this version's details (default: latest) */
+  version?: string;
   /** Show all available versions */
   allVersions?: boolean;
   /** Output format (pretty, json) */
@@ -56,7 +55,7 @@ export async function infoCommand(
     const info = await registry.info(componentName);
 
     // Get manifest for detailed info
-    const manifest = await registry.get(componentName);
+    const manifest = await registry.get(componentName, options.version);
 
     // Check if installed
     const installed = await registry.listInstalled();
@@ -267,7 +266,7 @@ function formatStability(stability: string): string {
     case 'beta':
       return chalk.yellow(stability);
     case 'alpha':
-      return chalk.orange(stability);
+      return chalk.hex('#ff8800')(stability);
     case 'experimental':
       return chalk.red(stability);
     case 'deprecated':
@@ -280,7 +279,7 @@ function formatStability(stability: string): string {
 /**
  * Format as JSON
  */
-function formatJson(info: any, manifest: any, installed: any): void {
+function formatJson(info: unknown, manifest: unknown, installed: unknown): void {
   const output = {
     info,
     manifest,
@@ -365,7 +364,7 @@ export async function infoVerifyCommand(
 
     console.log('');
 
-  } catch (error) {
+  } catch  {
     throw createComponentNotFoundError(
       componentName,
       (await registry.list()).map(c => c.name)

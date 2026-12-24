@@ -16,7 +16,7 @@
  */
 
 import { createHash } from "crypto";
-import type { PrivacyAuditEvent, PrivacyClassification, PIIType, FirewallDecision } from "@lsi/protocol";
+import type { PrivacyAuditEvent, PIIType } from "@lsi/protocol";
 
 /**
  * Audit event types
@@ -87,14 +87,6 @@ export interface ComplianceReport {
   avgConfidence: number;
   /** Most active sessions */
   topSessions: Array<{ sessionId: string; count: number }>;
-}
-
-/**
- * PII type count
- */
-interface PIITypeCount {
-  type: PIIType;
-  count: number;
 }
 
 /**
@@ -527,7 +519,7 @@ export class AuditLogger {
     };
 
     for (const event of this.events) {
-      (eventsByType as any)[event.eventType] = ((eventsByType as any)[event.eventType] || 0) + 1;
+      (eventsByType as Record<string, unknown>)[event.eventType] = ((eventsByType as any)[event.eventType] || 0) + 1;
     }
 
     return {

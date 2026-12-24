@@ -10,7 +10,7 @@
  * - Remove apps and cleanup
  */
 
-import * as fs from "fs-extra";
+import fs from "fs-extra";
 import * as path from "path";
 import * as yaml from "yaml";
 import semver from "semver";
@@ -20,9 +20,7 @@ import { ComponentRegistry, getGlobalRegistry } from "@lsi/registry";
 import {
   AppManifest,
   AppState,
-  AppStatus,
   AppInfo,
-  InstalledApp,
   ComponentAppState,
   AppHealthStatus,
   HealthCheckResult,
@@ -33,7 +31,6 @@ import {
   AppSearchQuery,
   AppSearchResult,
   AppManagerError,
-  AppManagerErrorCode,
   AppComponentReference,
 } from "./types.js";
 
@@ -55,11 +52,14 @@ const STATE_FILENAME = "app-state.json";
  * Manages app lifecycle including pull, run, enhance, and remove operations.
  */
 export class AppManager {
-  private registry: ComponentRegistry;
+  /** Given, or the global registry once initialize() has run. */
+  private registry!: ComponentRegistry;
   private appsPath: string;
 
   constructor(registry?: ComponentRegistry) {
-    this.registry = registry;
+    if (registry) {
+      this.registry = registry;
+    }
     this.appsPath = path.join(
       process.env.HOME || process.env.USERPROFILE || "~",
       ".aequor",
@@ -161,7 +161,15 @@ export class AppManager {
           message: `Downloading component: ${component.name}@${component.version}`,
         });
 
-        if (!options.dryRun) {
+        if (options.dryRun) {
+          installedComponents.push({
+            name: component.name,
+            version: component.version,
+            status: "resolved",
+            advanced: this.isAdvancedComponent(manifest, component.name),
+            path: "", // Nothing was installed
+          });
+        } else {
           const installed = await this.registry.install(component.name, {
             version: component.version,
             skip_dependencies: options.skipDependencies,
@@ -179,7 +187,9 @@ export class AppManager {
 
       // Create app directory
       const appPath = path.join(this.appsPath, `${appName}@${manifest.metadata.version}`);
-      await fs.ensureDir(appPath);
+      if (!options.dryRun) {
+        await fs.ensureDir(appPath);
+      }
 
       // Save manifest
       const manifestPath = path.join(appPath, MANIFEST_FILENAME);
@@ -282,6 +292,11 @@ export class AppManager {
 
       // Print app info
       this.printAppInfo(manifest, appState);
+      if (appState.components.length > 0) {
+        console.log(
+          chalk.yellow("Components are marked as running only: starting them is not implemented yet.")
+        );
+      }
     } catch (error) {
       spinner.fail(chalk.red(`Failed to start app: ${appName}`));
       throw error;
@@ -348,10 +363,14 @@ export class AppManager {
     try {
       // Load app manifest
       const manifest = await this.loadAppManifest(appName);
+      const appState = await this.getAppState(appName);
+      if (!appState) {
+        throw new Error(`App is not installed: ${appName}`);
+      }
 
       if (!manifest.advanced_components || manifest.advanced_components.length === 0) {
         spinner.warn(chalk.yellow(`No advanced components available for: ${appName}`));
-        return await this.getAppState(appName);
+        return appState;
       }
 
       // Filter components to add
@@ -361,7 +380,7 @@ export class AppManager {
 
       if (componentsToAdd.length === 0) {
         spinner.warn(chalk.yellow(`No matching advanced components found`));
-        return await this.getAppState(appName);
+        return appState;
       }
 
       // Preview changes
@@ -373,7 +392,7 @@ export class AppManager {
             console.log(chalk.gray(`    ${component.description}`));
           }
         }
-        return await this.getAppState(appName);
+        return appState;
       }
 
       // Install advanced components
@@ -388,22 +407,19 @@ export class AppManager {
       }
 
       // Update app state
-      const appState = await this.getAppState(appName);
-      if (appState) {
-        for (const component of componentsToAdd) {
-          const installed = await this.registry.info(component.name);
-          appState.components.push({
-            name: component.name,
-            version: installed.current_version || installed.latest_version,
-            status: "resolved",
-            advanced: true,
-            path: "", // Will be filled by registry
-          });
-        }
-
-        const statePath = path.join(appState.path, STATE_FILENAME);
-        await fs.writeFile(statePath, JSON.stringify(appState, null, 2), "utf-8");
+      for (const component of componentsToAdd) {
+        const installed = await this.registry.info(component.name);
+        appState.components.push({
+          name: component.name,
+          version: installed.current_version || installed.latest_version,
+          status: "resolved",
+          advanced: true,
+          path: "", // Will be filled by registry
+        });
       }
+
+      const statePath = path.join(appState.path, STATE_FILENAME);
+      await fs.writeFile(statePath, JSON.stringify(appState, null, 2), "utf-8");
 
       spinner.succeed(
         chalk.green(`Enhanced app with ${componentsToAdd.length} advanced component(s):`)
@@ -446,13 +462,11 @@ export class AppManager {
         const stateExists = await fs.pathExists(statePath);
 
         let currentVersion: string | undefined;
-        let running = false;
 
         if (stateExists) {
           const stateContent = await fs.readFile(statePath, "utf-8");
           const state = JSON.parse(stateContent) as AppState;
           currentVersion = state.version;
-          running = state.status === "running";
         }
 
         apps.push({
@@ -468,7 +482,7 @@ export class AppManager {
           component_count: manifest.components.length,
           advanced_component_count: manifest.advanced_components?.length || 0,
         });
-      } catch (error) {
+      } catch  {
         // Skip invalid apps
         continue;
       }
@@ -670,7 +684,7 @@ export class AppManager {
    */
   private async resolveComponents(
     components: AppComponentReference[],
-    options: { skipDependencies?: boolean } = {}
+    _options: { skipDependencies?: boolean } = {}
   ): Promise<Array<{ name: string; version: string }>> {
     const resolved: Array<{ name: string; version: string }> = [];
 
@@ -798,7 +812,7 @@ export class AppManager {
    */
   private async startComponent(
     component: ComponentAppState,
-    config: AppManifest
+    _config: AppManifest
   ): Promise<void> {
     // In production, this would start the component
     // For now, just mark as running
@@ -836,7 +850,7 @@ export class AppManager {
   /**
    * Check if port is available
    */
-  private async isPortAvailable(port: number): Promise<boolean> {
+  private async isPortAvailable(_port: number): Promise<boolean> {
     // In production, this would check if port is actually available
     // For now, just return true
     return true;

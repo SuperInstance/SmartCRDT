@@ -21,10 +21,13 @@
  */
 
 // Simple EventEmitter implementation for portability
-class EventEmitter {
-  private events: Map<string | symbol, Set<Function>> = new Map();
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- each event has arguments of its own
+type Listener = (...args: any[]) => void;
 
-  on(event: string | symbol, listener: Function): this {
+class EventEmitter {
+  private events: Map<string | symbol, Set<Listener>> = new Map();
+
+  on(event: string | symbol, listener: Listener): this {
     if (!this.events.has(event)) {
       this.events.set(event, new Set());
     }
@@ -32,7 +35,7 @@ class EventEmitter {
     return this;
   }
 
-  off(event: string | symbol, listener: Function): this {
+  off(event: string | symbol, listener: Listener): this {
     const listeners = this.events.get(event);
     if (listeners) {
       listeners.delete(listener);
@@ -40,7 +43,7 @@ class EventEmitter {
     return this;
   }
 
-  once(event: string | symbol, listener: Function): this {
+  once(event: string | symbol, listener: Listener): this {
     const onceWrapper = (...args: unknown[]) => {
       this.off(event, onceWrapper);
       listener(...args);
@@ -140,10 +143,12 @@ export class LifecycleManager {
   private retryCount = 0;
 
   constructor(
-    hooks: LifecycleHooks = {},
-    options: LifecycleManagerOptions = {}
+    hooks: LifecycleManagerOptions = {},
+    overrides: LifecycleManagerOptions = {}
   ) {
-    this.hooks = hooks;
+    // Options and hooks may come together, as LifecycleManagerOptions has both
+    const options = { ...hooks, ...overrides };
+    this.hooks = options;
     this.options = {
       timeout: options.timeout ?? 30000,
       autoRecovery: options.autoRecovery ?? false,
@@ -358,8 +363,9 @@ export class LifecycleManager {
       this.options.autoRecovery &&
       this.retryCount < this.options.maxRetries
     ) {
-      this.retryCount++;
+      const attempt = this.retryCount + 1;
       await this.reset();
+      this.retryCount = attempt; // `reset` forgets it, and the retries would never run out
       await this.initialize();
       await this.start();
     } else {
@@ -445,8 +451,6 @@ export class LifecycleManager {
     if (!validTransitions.includes(newState)) {
       throw new Error(`Invalid state transition: ${this.state} -> ${newState}`);
     }
-
-    const oldState = this.state;
     this.state = newState;
 
     const event: LifecycleEvent = {
@@ -516,12 +520,18 @@ export class LifecycleManager {
 /**
  * Mixin to add lifecycle management to any class
  */
-export function withLifecycle<T extends new (...args: any[]) => any>(
+export function withLifecycle<T extends new (...args: any[]) => Record<string, unknown>>(
   Base: T,
   hooks: LifecycleHooks
 ): T {
   return class extends Base {
-    private _lifecycle = new LifecycleManager(hooks);
+    private _lifecycle = new LifecycleManager({
+      onInitialize: hooks.onInitialize?.bind(this),
+      onStart: hooks.onStart?.bind(this),
+      onStop: hooks.onStop?.bind(this),
+      onDispose: hooks.onDispose?.bind(this),
+      onError: hooks.onError?.bind(this),
+    });
 
     constructor(...args: any[]) {
       super(...args);

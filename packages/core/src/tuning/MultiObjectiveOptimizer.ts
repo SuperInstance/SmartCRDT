@@ -9,10 +9,6 @@
  * - Solution selection based on preferences
  */
 
-import {
-  TunableParameter as AutoTunerParameter,
-  PerformanceMetrics,
-} from "./AutoTuner.js";
 
 /**
  * Optimization objective definition
@@ -426,32 +422,36 @@ export class MultiObjectiveOptimizer {
       parameters.get("routing.complexityThreshold") || 0.7;
 
     switch (objective.name) {
-      case "latency":
+      case "latency": {
         // Lower cache size and higher similarity threshold -> lower latency
         const baseLatency = 200;
         const cacheBenefit = (cacheMaxSize / 10000) * 50;
         const similarityBenefit = (cacheSimilarity - 0.7) * 200;
         return Math.max(50, baseLatency - cacheBenefit - similarityBenefit);
+      }
 
-      case "throughput":
+      case "throughput": {
         // Higher cache size and TTL -> higher throughput
         const baseThroughput = 50;
         const cacheSizeBoost = (cacheMaxSize / 10000) * 100;
         const ttlBoost = (cacheTTL / 3600000) * 50;
         return baseThroughput + cacheSizeBoost + ttlBoost;
+      }
 
-      case "quality":
+      case "quality": {
         // Higher complexity threshold -> higher quality
         const baseQuality = 0.8;
         const complexityBoost = (routingComplexity - 0.3) * 0.3;
         return Math.min(1, baseQuality + complexityBoost);
+      }
 
-      case "cost":
+      case "cost": {
         // Higher cache size and TTL -> lower cost
         const baseCost = 0.01;
         const cacheSavings = (cacheMaxSize / 10000) * 0.005;
         const ttlSavings = (cacheTTL / 3600000) * 0.003;
         return Math.max(0.001, baseCost - cacheSavings - ttlSavings);
+      }
 
       default:
         return 0;
@@ -819,7 +819,6 @@ export class MultiObjectiveOptimizer {
     let distance = 0;
 
     for (const objective of this.objectives) {
-      const value = solution.objectives.get(objective.name) ?? 0;
 
       // Find neighbors in objective space
       const sorted = [...front].sort((a, b) => {

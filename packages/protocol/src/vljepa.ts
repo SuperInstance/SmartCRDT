@@ -251,14 +251,14 @@ export interface VLJEPAA2UIIntegration {
    */
   predictionToA2UI(
     prediction: VLJEPAPrediction
-  ): import("./a2ui").A2UIComponent[];
+  ): import("./a2ui.js").A2UIComponent[];
 
   /**
    * Generate A2UI from state delta
    * @param delta - State delta
    * @returns A2UI update
    */
-  deltaToA2UI(delta: StateDelta): import("./a2ui").A2UIUpdate;
+  deltaToA2UI(delta: StateDelta): import("./a2ui.js").A2UIUpdate;
 }
 
 /**

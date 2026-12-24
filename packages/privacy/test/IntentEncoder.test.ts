@@ -6,34 +6,18 @@
  */
 
 import { describe, it, expect, beforeEach } from 'vitest';
-import { IntentEncoder, cosineSimilarity, euclideanDistance } from '../src/intention/IntentEncoder.js';
+import type { IntentVector } from '@lsi/protocol';
+import {
+  IntentEncoder,
+  cosineSimilarity as intentSimilarity,
+  euclideanDistance as intentDistance,
+} from '../src/intention/IntentEncoder.js';
 
-// Mock OpenAI embedding service
-class MockOpenAIEmbeddingService {
-  async initialize() {
-    // Mock initialization
-  }
-
-  async embed(text: string) {
-    // Return deterministic mock embeddings based on text
-    const hash = this.simpleHash(text);
-    const embedding = new Float32Array(1536);
-    for (let i = 0; i < 1536; i++) {
-      embedding[i] = ((hash >> (i % 32)) & 0xff) / 255;
-    }
-    return embedding;
-  }
-
-  private simpleHash(str: string): number {
-    let hash = 0;
-    for (let i = 0; i < str.length; i++) {
-      const char = str.charCodeAt(i);
-      hash = ((hash << 5) - hash) + char;
-      hash = hash & hash;
-    }
-    return Math.abs(hash);
-  }
-}
+const intent = (vector: Float32Array) => ({ vector }) as IntentVector;
+const cosineSimilarity = (a: Float32Array, b: Float32Array) =>
+  intentSimilarity(intent(a), intent(b));
+const euclideanDistance = (a: Float32Array, b: Float32Array) =>
+  intentDistance(intent(a), intent(b));
 
 describe('IntentEncoder - Basic Encoding', () => {
   let encoder: IntentEncoder;
@@ -122,12 +106,10 @@ describe('IntentEncoder - Basic Encoding', () => {
     expect(intent.latency).toBeGreaterThanOrEqual(0);
   });
 
-  it('should handle empty query', async () => {
+  it('should reject an empty query', async () => {
     await encoder.initialize();
 
-    const intent = await encoder.encode('');
-
-    expect(intent.vector.length).toBe(768);
+    await expect(encoder.encode('')).rejects.toThrow('non-empty');
   });
 
   it('should handle very long query', async () => {
@@ -197,14 +179,13 @@ describe('IntentEncoder - ε-Differential Privacy', () => {
     expect(lowDiff).toBeGreaterThan(highDiff * 0.5);
   });
 
-  it('should bound sensitivity', async () => {
-    // Encoding similar queries should not produce vastly different outputs
-    const intent1 = await encoder.encode('The quick brown fox');
-    const intent2 = await encoder.encode('The quick brown cat');
-
-    // Similar queries should have relatively close embeddings
-    const similarity = cosineSimilarity(intent1.vector, intent2.vector);
-    expect(similarity).toBeGreaterThan(0);
+  it('should give vectors of length 1, whatever the query', async () => {
+    // That similar queries stay close cannot be tested here: the offline embedder knows nothing
+    // of meaning, and at ε = 1 the noise hides it from any embedder
+    for (const query of ['x', 'The quick brown fox', 'a long question '.repeat(50)]) {
+      const { vector } = await encoder.encode(query);
+      expect(Math.sqrt(vector.reduce((sum, x) => sum + x * x, 0))).toBeCloseTo(1, 4);
+    }
   });
 
   it('should prevent reconstruction', async () => {
@@ -266,12 +247,12 @@ describe('IntentEncoder - Batch Encoding', () => {
   it('should maintain consistency across batch', async () => {
     const queries = ['Query 1', 'Query 2', 'Query 3'];
 
-    const intents1 = await encoder.encodeBatch(queries);
-    const intents2 = await encoder.encodeBatch(queries);
+    const intents1 = await encoder.encodeBatch(queries, 50);
+    const intents2 = await encoder.encodeBatch(queries, 50);
 
     // Each query should get consistent encoding
     for (let i = 0; i < queries.length; i++) {
-      // Note: Due to DP noise, they won't be exactly equal, but should be close
+      // With ε = 50. At 1 the noise leaves almost nothing in common.
       const similarity = cosineSimilarity(intents1[i].vector, intents2[i].vector);
       expect(similarity).toBeGreaterThan(0.9);
     }
@@ -325,12 +306,10 @@ describe('IntentEncoder - Edge Cases', () => {
     expect(intent.vector.length).toBe(768);
   });
 
-  it('should handle query with only spaces', async () => {
+  it('should reject a query with only spaces', async () => {
     const spaceQuery = '     ';
 
-    const intent = await encoder.encode(spaceQuery);
-
-    expect(intent.vector.length).toBe(768);
+    await expect(encoder.encode(spaceQuery)).rejects.toThrow('empty');
   });
 
   it('should handle very large epsilon', async () => {
@@ -403,11 +382,10 @@ describe('Similarity Functions', () => {
     expect(distance).toBeCloseTo(0, 5);
   });
 
-  it('should handle different length vectors (error case)', () => {
+  it('should reject vectors of different lengths', () => {
     const vec1 = new Float32Array([1, 2, 3]);
     const vec2 = new Float32Array([1, 2]);
 
-    // Should handle gracefully - either throw error or use min length
-    expect(() => euclideanDistance(vec1, vec2)).not.toThrow();
+    expect(() => euclideanDistance(vec1, vec2)).toThrow('same dimension');
   });
 });

@@ -155,7 +155,7 @@ export async function runPrivacyBenchmarks(): Promise<BenchmarkResult> {
 
       // Simplified k-means (5 iterations)
       const k = 5;
-      let centroids = points.slice(0, k);
+      const centroids = points.slice(0, k);
 
       for (let iter = 0; iter < 5; iter++) {
         // Assign points to nearest centroid

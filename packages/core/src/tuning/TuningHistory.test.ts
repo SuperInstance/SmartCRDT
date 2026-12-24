@@ -148,10 +148,12 @@ describe("TuningHistory", () => {
   });
 
   describe("Retrieving History", () => {
+    const now = Date.now();
+
     beforeEach(async () => {
       // Add sample data
       await history.record({
-        timestamp: Date.now(),
+        timestamp: now,
         parameter: "cache.maxSize",
         oldValue: 1000,
         newValue: 1500,
@@ -168,7 +170,7 @@ describe("TuningHistory", () => {
       });
 
       await history.record({
-        timestamp: Date.now() + 1000,
+        timestamp: now + 1000,
         parameter: "cache.ttl",
         oldValue: 600000,
         newValue: 700000,
@@ -185,7 +187,7 @@ describe("TuningHistory", () => {
       });
 
       await history.record({
-        timestamp: Date.now() + 2000,
+        timestamp: now + 2000,
         parameter: "cache.maxSize",
         oldValue: 1500,
         newValue: 2000,
@@ -229,7 +231,6 @@ describe("TuningHistory", () => {
     });
 
     it("should get history in time range", async () => {
-      const now = Date.now();
       const range = await history.getHistoryInRange(now, now + 1500);
       expect(range.length).toBe(2);
     });

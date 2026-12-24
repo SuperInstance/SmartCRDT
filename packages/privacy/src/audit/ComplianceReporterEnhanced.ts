@@ -14,15 +14,9 @@
  * @packageDocumentation
  */
 
-import { createHash } from "crypto";
 import { promises as fs } from "fs";
 import type { EnhancedAuditEvent } from "./AuditLoggerEnhanced.js";
-import type {
-  PIIInventoryEntry,
-  DataAccessLogEntry,
-  ConsentChangeLogEntry,
-  AggregatedAnalytics,
-} from "./AuditLoggerEnhanced.js";
+import type { PIIInventoryEntry, DataAccessLogEntry, ConsentChangeLogEntry } from "./AuditLoggerEnhanced.js";
 
 /**
  * GDPR Article 30 Record of Processing Activity
@@ -611,7 +605,7 @@ export class ComplianceReporterEnhanced {
    */
   private assessHIPAA(
     events: EnhancedAuditEvent[],
-    piiInventory: PIIInventoryEntry[]
+    _piiInventory: PIIInventoryEntry[]
   ): EnhancedComplianceReport["hipaa"] {
     let score = 100;
     const administrativeSafeguards = { implemented: [] as string[], partial: [] as string[], missing: [] as string[] };
@@ -809,7 +803,7 @@ export class ComplianceReporterEnhanced {
   /**
    * Assess SOX compliance
    */
-  private assessSOX(events: EnhancedAuditEvent[]): EnhancedComplianceReport["sox"] {
+  private assessSOX(_events: EnhancedAuditEvent[]): EnhancedComplianceReport["sox"] {
     let score = 100;
 
     // Internal controls
@@ -1176,7 +1170,7 @@ export class ComplianceReporterEnhanced {
     systemName: string,
     systemOwner: string,
     events: EnhancedAuditEvent[],
-    piiInventory: PIIInventoryEntry[]
+    _piiInventory: PIIInventoryEntry[]
   ): Promise<PrivacyImpactAssessment> {
     const dataCategories = new Set<string>();
     const piiTypes = new Set<string>();

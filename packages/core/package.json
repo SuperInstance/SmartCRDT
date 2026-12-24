@@ -1,0 +1,33 @@
+{
+  "name": "@lsi/core",
+  "version": "1.0.0",
+  "description": "Hardware detection and module loading",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*/index.d.ts",
+      "default": "./dist/*/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "systeminformation": "^5.23.5"
+  },
+  "peerDependencies": {
+    "systeminformation": "^5.23.5"
+  },
+  "peerDependenciesMeta": {
+    "systeminformation": {
+      "optional": true
+    }
+  }
+}

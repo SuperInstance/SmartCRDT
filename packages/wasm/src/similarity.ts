@@ -2,8 +2,8 @@
  * Vector similarity operations
  */
 
-import type { Vector } from './types';
-import { ensureFloat32Array } from './types';
+import type { Vector } from './types.js';
+import { ensureFloat32Array } from './types.js';
 
 let wasmModule: any = null;
 

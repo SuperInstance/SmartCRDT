@@ -397,8 +397,8 @@ async function executeTrainingABTest(
 /**
  * Load shadow logs from directory
  */
-async function loadShadowLogs(shadowPath: string): Promise<any[]> {
-  const logs: any[] = [];
+async function loadShadowLogs(shadowPath: string): Promise<unknown[]> {
+  const logs: unknown[] = [];
 
   try {
     await fs.access(shadowPath);

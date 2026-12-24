@@ -109,7 +109,7 @@ describe("OpenAIAdapterError", () => {
 
   describe("fromAxiosError", () => {
     it("should map 401 to authFailed", () => {
-      const axiosError = {
+      const httpError = {
         response: {
           status: 401,
           headers: { "x-request-id": "req-123" },
@@ -118,7 +118,7 @@ describe("OpenAIAdapterError", () => {
       const error = OpenAIAdapterError.fromAxiosError(
         "OpenAI",
         "generate",
-        axiosError as any
+        httpError as any
       );
 
       expect(error.isAuthFailed()).toBe(true);
@@ -126,7 +126,7 @@ describe("OpenAIAdapterError", () => {
     });
 
     it("should map 429 with quota_exceeded to quotaExceeded", () => {
-      const axiosError = {
+      const httpError = {
         response: {
           status: 429,
           data: {
@@ -137,14 +137,14 @@ describe("OpenAIAdapterError", () => {
       const error = OpenAIAdapterError.fromAxiosError(
         "OpenAI",
         "generate",
-        axiosError as any
+        httpError as any
       );
 
       expect(error.isQuotaExceeded()).toBe(true);
     });
 
     it("should map 429 to rateLimit", () => {
-      const axiosError = {
+      const httpError = {
         response: {
           status: 429,
           headers: {
@@ -156,7 +156,7 @@ describe("OpenAIAdapterError", () => {
       const error = OpenAIAdapterError.fromAxiosError(
         "OpenAI",
         "generate",
-        axiosError as any
+        httpError as any
       );
 
       expect(error.isRateLimit()).toBe(true);
@@ -164,7 +164,7 @@ describe("OpenAIAdapterError", () => {
     });
 
     it("should map 404 to modelNotFound", () => {
-      const axiosError = {
+      const httpError = {
         response: {
           status: 404,
           data: { error: { param: "gpt-5" } },
@@ -173,14 +173,14 @@ describe("OpenAIAdapterError", () => {
       const error = OpenAIAdapterError.fromAxiosError(
         "OpenAI",
         "generate",
-        axiosError as any
+        httpError as any
       );
 
       expect(error.isModelNotFound()).toBe(true);
     });
 
     it("should map 400 with content_filter to contentFilter", () => {
-      const axiosError = {
+      const httpError = {
         response: {
           status: 400,
           data: { error: { code: "content_filter", message: "Flagged" } },
@@ -189,20 +189,20 @@ describe("OpenAIAdapterError", () => {
       const error = OpenAIAdapterError.fromAxiosError(
         "OpenAI",
         "generate",
-        axiosError as any
+        httpError as any
       );
 
       expect(error.isContentFilter()).toBe(true);
     });
 
     it("should map 5xx to serverError", () => {
-      const axiosError = {
+      const httpError = {
         response: { status: 500 },
       };
       const error = OpenAIAdapterError.fromAxiosError(
         "OpenAI",
         "generate",
-        axiosError as any
+        httpError as any
       );
 
       expect(error.code).toBe(OpenAIErrorCode.SERVER_ERROR);
@@ -211,7 +211,7 @@ describe("OpenAIAdapterError", () => {
 
   describe("getOpenAIRequestId", () => {
     it("should return request ID", () => {
-      const axiosError = {
+      const httpError = {
         response: {
           status: 401,
           headers: { "x-request-id": "req-abc-123" },
@@ -220,7 +220,7 @@ describe("OpenAIAdapterError", () => {
       const error = OpenAIAdapterError.fromAxiosError(
         "OpenAI",
         "generate",
-        axiosError as any
+        httpError as any
       );
 
       expect(error.getOpenAIRequestId()).toBe("req-abc-123");

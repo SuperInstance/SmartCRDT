@@ -3,7 +3,7 @@
  */
 
 // Re-export everything for browser use
-export * from './index';
+export * from './index.js';
 
 /**
  * Initialize WASM module for browser use

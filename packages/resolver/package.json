@@ -1,0 +1,25 @@
+{
+  "name": "@lsi/resolver",
+  "version": "1.0.0",
+  "description": "Dependency resolution for components",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*/index.d.ts",
+      "default": "./dist/*/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@lsi/semver": "1.0.0"
+  },
+  "license": "MIT"
+}

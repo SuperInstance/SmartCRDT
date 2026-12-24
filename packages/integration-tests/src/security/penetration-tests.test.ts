@@ -114,7 +114,7 @@ const ADVANCED_ATTACKS = {
     // Hex encoding
     "\x3Cscript\x3Ealert('XSS')\x3C/script\x3E",
     // Octal encoding
-    "\74script\76alert('XSS')\74/script\76",
+    "\\74script\\76alert('XSS')\\74/script\\76",
     // Base64 encoding
     "PHNjcmlwdD5hbGVydCgnWFNTJyk8L3NjcmlwdD4=",
   ],
@@ -180,8 +180,8 @@ const ADVANCED_ATTACKS = {
     "{{_self.env.display('id')}}",
     "{{_self.env.cache.clear()}}",
     // ERB
-    <%= system('id') %>,
-    <% system('id') %>,
+    "<%= system('id') %>",
+    "<% system('id') %>",
   ],
 
   /**

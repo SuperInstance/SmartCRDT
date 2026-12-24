@@ -31,15 +31,13 @@ describe("CLI", () => {
     it("should have version option", () => {
       const program = createProgram();
 
-      expect(program.options().some(opt => opt.long === "--version")).toBe(
-        true
-      );
+      expect(program.version()).toMatch(/^\d+\.\d+\.\d+/);
     });
 
     it("should have help option", () => {
       const program = createProgram();
 
-      expect(program.options().some(opt => opt.long === "--help")).toBe(true);
+      expect(program.helpInformation()).toContain("--help");
     });
   });
 });

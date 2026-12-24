@@ -65,6 +65,7 @@ const MIGRATION_RULES: Record<string, MigrationRule[]> = {
     },
     {
       type: 'import',
+      action: 'replace',
       from: 'lsi-ecosystem',
       to: '@lsi/superinstance',
       mappings: {
@@ -152,10 +153,10 @@ program
 program
   .command('apply-rule')
   .description('Apply a specific migration rule')
-  .option('--rule <type>', 'Rule type to apply')
-  .option('--file <path>', 'File to apply rule to')
+  .requiredOption('--rule <type>', 'Rule type to apply (dependency, packageJson or import)')
+  .option('--file <path>', 'Only for import rules: the one file to change')
   .action(async (options) => {
-    await applyMigrationRule(options.rule, options.file);
+    await applyRulesOfType(options.rule, options.file);
   });
 
 /**
@@ -225,7 +226,7 @@ async function preMigrationChecks(config: MigrationConfig): Promise<void> {
   // Check if backup directory exists
   try {
     await fs.mkdir(config.backupDir, { recursive: true });
-  } catch (error) {
+  } catch  {
     throw new Error(`Cannot create backup directory: ${config.backupDir}`);
   }
 
@@ -309,6 +310,29 @@ async function applyRule(rule: MigrationRule, config: MigrationConfig): Promise<
 }
 
 /**
+ * Apply every known rule of one type
+ */
+async function applyRulesOfType(type: string, file?: string): Promise<void> {
+  const rules = Object.values(MIGRATION_RULES).flat().filter(rule => rule.type === type);
+  if (rules.length === 0) {
+    throw new Error(`No migration rules of type "${type}"`);
+  }
+  if (file && type !== 'import') {
+    throw new Error('--file is only for import rules; the others change ./package.json');
+  }
+
+  for (const rule of rules) {
+    if (rule.type === 'import') {
+      await applyImportRule(rule, file ? [file] : undefined);
+    } else if (rule.type === 'dependency') {
+      await applyDependencyRule(rule);
+    } else {
+      await applyPackageJsonRule(rule);
+    }
+  }
+}
+
+/**
  * Apply dependency rule
  */
 async function applyDependencyRule(rule: MigrationRule): Promise<void> {
@@ -341,29 +365,15 @@ async function applyPackageJsonRule(rule: MigrationRule): Promise<void> {
   const pkgPath = './package.json';
   const pkg = JSON.parse(await fs.readFile(pkgPath, 'utf-8')) as PackageJson;
 
-  if (rule.action === 'add' && rule.key && rule.value) {
+  if ((rule.action === 'add' || rule.action === 'update') && rule.key && rule.value) {
     const keys = rule.key.split('.');
     let current: any = pkg;
-    for (let i = 0; i < keys.length - 1; i++) {
-      if (!current[keys[i]]) {
-        current[keys[i]] = {};
-      }
-      current = current[keys[i]];
-    }
-    current[keys[keys.length - 1]] = rule.value;
-    console.log(`  Added ${rule.key}: ${rule.value}`);
-  } else if (rule.action === 'update' && rule.key && rule.value) {
-    const keys = rule.key.split('.');
-    let current: any = pkg;
-    for (const key of keys) {
-      if (!current[key]) {
-        current[key] = {};
-      }
+    for (const key of keys.slice(0, -1)) {
+      current[key] ??= {};
       current = current[key];
     }
-    const lastKey = keys[keys.length - 1];
-    current[lastKey] = rule.value;
-    console.log(`  Updated ${rule.key}: ${rule.value}`);
+    current[keys[keys.length - 1]] = rule.value;
+    console.log(`  ${rule.action === 'add' ? 'Added' : 'Updated'} ${rule.key}: ${rule.value}`);
   }
 
   await fs.writeFile(pkgPath, JSON.stringify(pkg, null, 2));
@@ -372,14 +382,14 @@ async function applyPackageJsonRule(rule: MigrationRule): Promise<void> {
 /**
  * Apply import rule (updates source files)
  */
-async function applyImportRule(rule: MigrationRule): Promise<void> {
+async function applyImportRule(rule: MigrationRule, only?: string[]): Promise<void> {
   if (!rule.from || !rule.to) {
     console.log('  Missing from/to for import rule');
     return;
   }
 
   // Find all TypeScript/JavaScript files
-  const files = await findSourceFiles('./src');
+  const files = only ?? (await findSourceFiles('./src'));
 
   for (const file of files) {
     let content = await fs.readFile(file, 'utf-8');
@@ -425,7 +435,7 @@ async function updateDependencies(config: MigrationConfig): Promise<void> {
   try {
     execSync('npm install', { stdio: 'inherit' });
     console.log('✓ Dependencies updated\n');
-  } catch (error) {
+  } catch  {
     throw new Error('Failed to update dependencies');
   }
 }
@@ -480,7 +490,7 @@ async function generateMigrationPlan(from: string, to: string, outputPath: strin
 /**
  * Validate migration readiness
  */
-async function validateMigration(from: string | undefined, to: string | undefined): Promise<void> {
+async function validateMigration(_from: string | undefined, _to: string | undefined): Promise<void> {
   console.log('Validating migration readiness...\n');
 
   const issues: string[] = [];

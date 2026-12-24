@@ -12,12 +12,12 @@ import {
   createOllamaAdapter,
 } from "../OllamaAdapter.js";
 import type { RoutingDecision } from "@lsi/protocol";
-import type { AxiosError } from "axios";
+import type { HttpError } from "../../http.js";
 
-// Mock axios
+// Mock http
 const mockPost = vi.fn();
 const mockGet = vi.fn();
-const mockAxiosInstance = {
+const mockClient = {
   post: mockPost,
   get: mockGet,
   defaults: {
@@ -27,13 +27,13 @@ const mockAxiosInstance = {
 };
 
 // Track which errors should be treated as Axios errors
-const axiosErrorSet = new WeakSet<object>();
+const httpErrorSet = new WeakSet<object>();
 
-vi.mock("axios", () => ({
+vi.mock("../../http.js", () => ({
   default: {
-    create: vi.fn(() => mockAxiosInstance),
-    isAxiosError: (error: unknown): error is AxiosError => {
-      return axiosErrorSet.has(error as object);
+    create: vi.fn(() => mockClient),
+    isHttpError: (error: unknown): error is HttpError => {
+      return httpErrorSet.has(error as object);
     },
   },
 }));
@@ -60,7 +60,7 @@ describe("OllamaAdapter", () => {
       const defaultAdapter = new OllamaAdapter();
       const config = defaultAdapter.getConfig();
 
-      expect(config.baseUrl).toBe("http://localhost:11434");
+      expect(config.baseURL).toBe("http://localhost:11434");
       expect(config.defaultModel).toBe("llama2");
       expect(config.timeout).toBe(30000);
       expect(config.maxRetries).toBe(3);
@@ -77,7 +77,7 @@ describe("OllamaAdapter", () => {
       );
       const config = customAdapter.getConfig();
 
-      expect(config.baseUrl).toBe("http://custom:11434");
+      expect(config.baseURL).toBe("http://custom:11434");
       expect(config.defaultModel).toBe("custom-model");
       expect(config.timeout).toBe(60000);
       expect(config.maxRetries).toBe(5);
@@ -90,7 +90,7 @@ describe("OllamaAdapter", () => {
       const envAdapter = new OllamaAdapter();
       const config = envAdapter.getConfig();
 
-      expect(config.baseUrl).toBe("http://env:11434");
+      expect(config.baseURL).toBe("http://env:11434");
       expect(config.defaultModel).toBe("env-model");
 
       // Cleanup
@@ -105,7 +105,7 @@ describe("OllamaAdapter", () => {
       const argAdapter = new OllamaAdapter("http://arg:11434", "arg-model");
       const config = argAdapter.getConfig();
 
-      expect(config.baseUrl).toBe("http://arg:11434");
+      expect(config.baseURL).toBe("http://arg:11434");
       expect(config.defaultModel).toBe("arg-model");
 
       // Cleanup
@@ -207,6 +207,7 @@ describe("OllamaAdapter", () => {
 
       // Use promise with timers to simulate retry delays
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
 
       // Advance timers for retries
       await vi.runAllTimersAsync();
@@ -229,6 +230,7 @@ describe("OllamaAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       await expect(promise).rejects.toThrow();
@@ -238,7 +240,7 @@ describe("OllamaAdapter", () => {
     it("should handle connection refused error after retries", async () => {
       const connError = new Error("connect ECONNREFUSED") as any;
       connError.code = "ECONNREFUSED";
-      axiosErrorSet.add(connError);
+      httpErrorSet.add(connError);
       mockPost.mockRejectedValue(connError);
 
       const decision: RoutingDecision = {
@@ -250,6 +252,7 @@ describe("OllamaAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       // Should retry 3 times then throw
@@ -260,7 +263,7 @@ describe("OllamaAdapter", () => {
     it("should handle timeout error after retries", async () => {
       const timeoutError = new Error("timeout of 30000ms exceeded") as any;
       timeoutError.code = "ETIMEDOUT";
-      axiosErrorSet.add(timeoutError);
+      httpErrorSet.add(timeoutError);
       mockPost.mockRejectedValue(timeoutError);
 
       const decision: RoutingDecision = {
@@ -272,6 +275,7 @@ describe("OllamaAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       // Should retry 3 times then throw
@@ -284,7 +288,7 @@ describe("OllamaAdapter", () => {
         response: { status: 404 },
         message: "Not Found",
       };
-      axiosErrorSet.add(error404);
+      httpErrorSet.add(error404);
       mockPost.mockRejectedValue(error404);
 
       const decision: RoutingDecision = {
@@ -379,20 +383,20 @@ describe("OllamaAdapter", () => {
   });
 
   describe("updateConfig", () => {
-    it("should update timeout and reflect in axios", async () => {
+    it("should update timeout and reflect in http", async () => {
       adapter.updateConfig({ timeout: 60000 });
 
       const config = adapter.getConfig();
       expect(config.timeout).toBe(60000);
-      expect(mockAxiosInstance.defaults.timeout).toBe(60000);
+      expect(mockClient.defaults.timeout).toBe(60000);
     });
 
-    it("should update baseURL and reflect in axios", async () => {
-      adapter.updateConfig({ baseUrl: "http://new:11434" });
+    it("should update baseURL and reflect in http", async () => {
+      adapter.updateConfig({ baseURL: "http://new:11434" });
 
       const config = adapter.getConfig();
-      expect(config.baseUrl).toBe("http://new:11434");
-      expect(mockAxiosInstance.defaults.baseURL).toBe("http://new:11434");
+      expect(config.baseURL).toBe("http://new:11434");
+      expect(mockClient.defaults.baseURL).toBe("http://new:11434");
     });
 
     it("should update defaultModel", async () => {
@@ -423,7 +427,7 @@ describe("OllamaAdapter", () => {
       expect(factoryAdapter).toBeInstanceOf(OllamaAdapter);
 
       const config = factoryAdapter.getConfig();
-      expect(config.baseUrl).toBe("http://factory:11434");
+      expect(config.baseURL).toBe("http://factory:11434");
       expect(config.defaultModel).toBe("factory-model");
     });
   });

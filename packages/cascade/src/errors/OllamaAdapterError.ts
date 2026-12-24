@@ -12,7 +12,7 @@ import {
   ErrorSeverity,
   RecoveryStrategy,
 } from "./AdapterError.js";
-import type { AxiosError } from "axios";
+import type { HttpError } from "../http.js";
 
 /**
  * Ollama-specific error codes
@@ -270,53 +270,53 @@ export class OllamaAdapterError extends AdapterError {
   }
 
   /**
-   * Create OllamaAdapterError from Axios error
+   * Create OllamaAdapterError from HTTP error
    * Overrides base class method to provide Ollama-specific error handling
    */
   static fromAxiosError(
     adapterName: string,
     operation: string,
-    axiosError: AxiosError<unknown>
+    httpError: HttpError<unknown>
   ): OllamaAdapterError {
-    const statusCode = axiosError.response?.status;
-    const errorCode = axiosError.code;
+    const statusCode = httpError.response?.status;
+    const errorCode = httpError.code;
 
     // Map error codes to specific errors
     if (errorCode === "ECONNREFUSED") {
       return OllamaAdapterError.connectionRefused(
-        axiosError.config?.baseURL || "unknown",
-        axiosError
+        httpError.config?.baseURL || "unknown",
+        httpError
       );
     }
 
     if (errorCode === "ETIMEDOUT" || errorCode === "ECONNABORTED") {
       return OllamaAdapterError.timeout(
-        parseInt(axiosError.config?.timeout?.toString() || "30000"),
+        parseInt(httpError.config?.timeout?.toString() || "30000"),
         operation,
-        axiosError
+        httpError
       );
     }
 
     if (statusCode === 404) {
       return OllamaAdapterError.modelNotFound(
-        axiosError.config?.data?.model || "unknown",
+        (httpError.config?.data as { model?: string } | undefined)?.model || "unknown",
         [],
-        axiosError
+        httpError
       );
     }
 
     if (statusCode === 500) {
-      return OllamaAdapterError.internalError(axiosError.message, axiosError);
+      return OllamaAdapterError.internalError(httpError.message, httpError);
     }
 
     if (statusCode && statusCode >= 400 && statusCode < 500) {
-      return OllamaAdapterError.invalidRequest(axiosError.message, axiosError);
+      return OllamaAdapterError.invalidRequest(httpError.message, httpError);
     }
 
     return OllamaAdapterError.unknown(
       operation,
-      axiosError.message,
-      axiosError
+      httpError.message,
+      httpError
     );
   }
 

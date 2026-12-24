@@ -486,7 +486,7 @@ export class PrivateTrainer {
     training_data: TrainingData[],
     model: Model
   ): Promise<TrainingResult> {
-    let total_privacy_cost: PrivacyCost = { epsilon: 0, delta: 0 };
+    const total_privacy_cost: PrivacyCost = { epsilon: 0, delta: 0 };
     let final_loss = Infinity;
 
     for (let epoch = 0; epoch < this.config.max_epochs; epoch++) {
@@ -625,7 +625,7 @@ export class PrivateTrainer {
    * @returns Optimal noise multiplier
    */
   async tune_noise_multiplier(
-    validation_data: ValidationData[]
+    _validation_data: ValidationData[]
   ): Promise<NoiseMultiplierResult> {
     const multipliers = [0.5, 1.0, 2.0];
     const results: Array<{
@@ -669,7 +669,7 @@ export class PrivateTrainer {
    * @returns Optimal clipping norm
    */
   async tune_clipping_norm(
-    validation_data: ValidationData[]
+    _validation_data: ValidationData[]
   ): Promise<ClippingNormResult> {
     const norms = [0.5, 1.0, 2.0, 4.0];
     const results: Array<{ norm: number; utility: number; clip_rate: number }> =
@@ -755,7 +755,7 @@ export class PrivateTrainer {
    * @returns Curve data
    */
   async compute_privacy_utility_curve(
-    validation_data: ValidationData[]
+    _validation_data: ValidationData[]
   ): Promise<PrivacyUtilityCurve> {
     const epsilons = [0.1, 0.5, 1.0, 2.0, 5.0];
     const accuracies: number[] = [];
@@ -928,7 +928,7 @@ export class PrivateTrainer {
 
   private estimate_privacy_cost_for_batch_size(
     batch_size: number,
-    num_samples: number
+    _num_samples: number
   ): PrivacyCost {
     // Larger batches = fewer steps = lower cost
     const steps_factor = 32 / batch_size;

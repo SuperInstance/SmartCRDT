@@ -667,7 +667,7 @@ export interface BenchmarkDefinition {
   /** Description */
   description: string;
   /** Benchmark function */
-  fn: () => Promise<any> | any;
+  fn: () => Promise<unknown> | unknown;
   /** Number of iterations */
   iterations: number;
   /** Warmup iterations */

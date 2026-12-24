@@ -25,10 +25,9 @@
  */
 
 import type {
-  PrivacyLevel as PrivacyLevelEnum,
   PrivacyClassification as PrivacyClassificationType,
 } from '@lsi/protocol';
-import { PIIType } from '@lsi/protocol';
+import { PIIType, PrivacyLevel } from '@lsi/protocol';
 import { PrivacyClassifier, type SensitiveSpan } from './PrivacyClassifier.js';
 
 // ============================================================================
@@ -49,6 +48,19 @@ export enum MLPIIType {
   BIOMETRIC_DATA = 'biometric_data',
   NONE = 'none',
 }
+
+/** What the rest of the package calls the model's types */
+const TO_PII_TYPE: Record<MLPIIType, PIIType> = {
+  [MLPIIType.EMAIL_ADDRESSES]: PIIType.EMAIL,
+  [MLPIIType.PHONE_NUMBERS]: PIIType.PHONE,
+  [MLPIIType.SSN_TAX_ID]: PIIType.SSN,
+  [MLPIIType.CREDIT_CARDS]: PIIType.CREDIT_CARD,
+  [MLPIIType.ADDRESSES]: PIIType.ADDRESS,
+  [MLPIIType.MEDICAL_INFO]: PIIType.MEDICAL_RECORD,
+  [MLPIIType.FINANCIAL_INFO]: PIIType.BANK_ACCOUNT,
+  [MLPIIType.BIOMETRIC_DATA]: PIIType.CUSTOM_PATTERN,
+  [MLPIIType.NONE]: PIIType.CUSTOM_PATTERN,
+};
 
 /**
  * Feature vector for ML model
@@ -104,7 +116,7 @@ export interface TrainingSample {
     end: number;
   }[];
   /** Privacy level */
-  privacyLevel: PrivacyLevelEnum;
+  privacyLevel: PrivacyLevel;
 }
 
 /**
@@ -245,7 +257,7 @@ export class FeatureExtractor {
     }
 
     // Phone pattern
-    if (/^[\d\s\-\+\(\)]+$/.test(text) && /\d{3}/.test(text)) {
+    if (/^[\d\s\-+()]+$/.test(text) && /\d{3}/.test(text)) {
       patterns.set('phone_like', 1);
     }
 
@@ -255,12 +267,12 @@ export class FeatureExtractor {
     }
 
     // Credit card pattern
-    if (/^\d{4}[\s\-]?\d{4}[\s\-]?\d{4}[\s\-]?\d{4}$/.test(text)) {
+    if (/^\d{4}[\s-]?\d{4}[\s-]?\d{4}[\s-]?\d{4}$/.test(text)) {
       patterns.set('cc_pattern', 1);
     }
 
     // Date pattern
-    if (/^\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}$/.test(text)) {
+    if (/^\d{1,2}[/-]\d{1,2}[/-]\d{2,4}$/.test(text)) {
       patterns.set('date_pattern', 1);
     }
 
@@ -273,7 +285,7 @@ export class FeatureExtractor {
   private extractStatistics(text: string): FeatureVector['stats'] {
     const digits = (text.match(/\d/g) || []).length;
     const upper = (text.match(/[A-Z]/g) || []).length;
-    const special = (text.match(/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/g) || []).length;
+    const special = (text.match(/[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/g) || []).length;
 
     return {
       length: text.length,
@@ -522,7 +534,6 @@ export class LightweightPIIModel {
       for (const sample of samples) {
         // Extract features from sample
         const extractor = new FeatureExtractor();
-        const features = extractor.extractDocumentFeatures(sample.text);
 
         for (const label of sample.labels) {
           const spanFeatures = extractor.extractFeatures(
@@ -575,10 +586,6 @@ export class LightweightPIIModel {
     targetIdx: number,
     learningRate: number
   ): void {
-    // Simplified gradient computation
-    // In production, use proper backpropagation with automatic differentiation
-
-    const input = this.featuresToVector(features);
 
     // Output gradient
     const outputGrad = probabilities.map((p, i) => p - (i === targetIdx ? 1 : 0));
@@ -754,7 +761,7 @@ export class MLPrivacyClassifier {
     // Map ensemble results to privacy level
     if (ensemble.ensemble.length === 0) {
       return {
-        level: 'PUBLIC' as PrivacyLevelEnum,
+        level: PrivacyLevel.PUBLIC,
         confidence: 0.95,
         piiTypes: [],
         reason: 'No PII detected - safe to share',
@@ -763,16 +770,16 @@ export class MLPrivacyClassifier {
 
     // Determine privacy level based on detected types
     const hasHighRisk = ensemble.ensemble.some(span =>
-      ['SSN', 'CREDIT_CARD', 'MEDICAL_RECORD'].includes(span.type)
+      [PIIType.SSN, PIIType.CREDIT_CARD, PIIType.MEDICAL_RECORD].includes(span.type)
     );
 
     const hasMediumRisk = ensemble.ensemble.some(span =>
-      ['EMAIL', 'PHONE', 'DATE_OF_BIRTH'].includes(span.type)
+      [PIIType.EMAIL, PIIType.PHONE, PIIType.DATE_OF_BIRTH].includes(span.type)
     );
 
     if (hasHighRisk) {
       return {
-        level: 'SOVEREIGN' as PrivacyLevelEnum,
+        level: PrivacyLevel.SOVEREIGN,
         confidence: 0.98,
         piiTypes: ensemble.ensemble.map(s => s.type),
         reason: 'High-risk PII detected - apply R-A Protocol',
@@ -781,7 +788,7 @@ export class MLPrivacyClassifier {
 
     if (hasMediumRisk) {
       return {
-        level: 'SENSITIVE' as PrivacyLevelEnum,
+        level: PrivacyLevel.SENSITIVE,
         confidence: 0.85,
         piiTypes: ensemble.ensemble.map(s => s.type),
         reason: 'Medium-risk PII detected - rewrite for privacy',
@@ -789,7 +796,7 @@ export class MLPrivacyClassifier {
     }
 
     return {
-      level: 'SENSITIVE' as PrivacyLevelEnum,
+      level: PrivacyLevel.SENSITIVE,
       confidence: 0.7,
       piiTypes: ensemble.ensemble.map(s => s.type),
       reason: 'Low-risk PII detected - minor privacy concerns',
@@ -812,8 +819,11 @@ export class MLPrivacyClassifier {
       for (const features of featuresList) {
         const prediction = this.mlModel.predict(features);
 
-        // Only include confident predictions
-        if (prediction.confidence >= this.minConfidence) {
+        // Only include confident predictions of something
+        if (
+          prediction.type !== MLPIIType.NONE &&
+          prediction.confidence >= this.minConfidence
+        ) {
           mlPredictions.push(prediction);
         }
       }
@@ -823,13 +833,13 @@ export class MLPrivacyClassifier {
     const ensemble: SensitiveSpan[] = [];
 
     // Combine rule-based and ML predictions
-    const allTypes = new Set<string>();
+    const allTypes = new Set<PIIType>();
     ruleBasedSpans.forEach((s: SensitiveSpan) => allTypes.add(s.type));
-    mlPredictions.forEach((p: MLPrediction) => allTypes.add(p.type));
+    mlPredictions.forEach((p: MLPrediction) => allTypes.add(TO_PII_TYPE[p.type]));
 
     Array.from(allTypes).forEach(type => {
       const ruleSpans = ruleBasedSpans.filter((s: SensitiveSpan) => s.type === type);
-      const mlPreds = mlPredictions.filter((p: MLPrediction) => p.type === type);
+      const mlPreds = mlPredictions.filter((p: MLPrediction) => TO_PII_TYPE[p.type] === type);
 
       if (ruleSpans.length > 0 || mlPreds.length > 0) {
         // Weight confidence

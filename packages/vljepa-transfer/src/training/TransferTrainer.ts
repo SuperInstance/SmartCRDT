@@ -162,7 +162,7 @@ export class TransferTrainer {
       ? this.augmentData(trainData)
       : trainData;
 
-    let model = this.cloneModel(this.config.baseModel);
+    const model = this.cloneModel(this.config.baseModel);
     this.freezeLayers(model, this.config.freezeLayers);
 
     // Training loop

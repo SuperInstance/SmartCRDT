@@ -257,7 +257,7 @@ describe("PredictivePreloader", () => {
     });
 
     mockRouter = {
-      route: vi.fn().mockResolvedValue({
+      routeWithCache: vi.fn().mockResolvedValue({
         backend: "local",
         model: "test",
         content: "Test response",
@@ -382,11 +382,11 @@ describe("PredictivePreloader", () => {
       const count = await preloader.preload(predictions, mockCache, mockRouter);
 
       expect(count).toBe(2);
-      expect(mockRouter.route).toHaveBeenCalledTimes(2);
+      expect(mockRouter.routeWithCache).toHaveBeenCalledTimes(2);
     });
 
     it("should handle preload failures gracefully", async () => {
-      mockRouter.route.mockRejectedValueOnce(new Error("Test error"));
+      mockRouter.routeWithCache.mockRejectedValueOnce(new Error("Test error"));
 
       const predictions = [
         {

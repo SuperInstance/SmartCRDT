@@ -469,18 +469,3 @@ function formatStatus(status: string): string {
       return chalk.gray(status);
   }
 }
-
-// ============================================================================
-// EXPORTS
-// ============================================================================
-
-export {
-  createAppPullCommand,
-  createAppRunCommand,
-  createAppStopCommand,
-  createAppEnhanceCommand,
-  createAppListCommand,
-  createAppStatusCommand,
-  createAppRemoveCommand,
-  createAppSearchCommand,
-};

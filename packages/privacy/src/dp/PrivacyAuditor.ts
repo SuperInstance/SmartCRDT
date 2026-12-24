@@ -240,7 +240,7 @@ export class PrivacyAuditor {
   private verifyGuarantee(
     cost: PrivacyCost,
     mechanism: NoiseMechanismType,
-    sensitivity: number
+    _sensitivity: number
   ): PrivacyGuarantee {
     // Basic sanity checks
     if (cost.epsilon <= 0) {

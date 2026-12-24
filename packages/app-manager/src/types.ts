@@ -57,6 +57,8 @@ export interface AppComponentReference {
   version: string;
   /** Whether component is required */
   required: boolean;
+  /** What the component adds to the app */
+  description?: string;
   /** Component-specific configuration */
   configuration?: Record<string, unknown>;
 }
@@ -436,6 +438,8 @@ export interface AppSearchQuery {
  * App search result
  */
 export interface AppSearchResult {
+  /** Number of components in the app */
+  component_count: number;
   /** App name */
   name: string;
   /** App description */

@@ -100,14 +100,6 @@ export {
 // Utils
 export { TrafficGenerator } from "./utils/TrafficGenerator.js";
 
-// Convenience exports
-export {
-  createDefaultLoadTest,
-  createDefaultStressTest,
-  createDefaultEnduranceTest,
-  createDefaultScaleTest,
-} from "./defaults.js";
-
 /**
  * Create a default load test configuration
  */

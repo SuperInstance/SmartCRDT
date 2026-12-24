@@ -199,7 +199,7 @@ export class ThermalIntegration {
     thermalState: ThermalState
   ): Promise<ThermalDispatchRecommendation> {
     // Update thermal manager with new state
-    const thermalAction = this.thermalManager.updateThermalState(thermalState);
+    this.thermalManager.updateThermalState(thermalState);
 
     // Get action from controller if prediction is enabled
     let policyAction: PolicyThermalAction;
@@ -269,7 +269,7 @@ export class ThermalIntegration {
       case "proceed":
         return { type: "local", mode: "full" };
 
-      case "throttle":
+      case "throttle": {
         // Convert throttle factor to hybrid local ratio
         const localRatio = 1 - policyAction.factor;
         return {
@@ -277,6 +277,7 @@ export class ThermalIntegration {
           localRatio: Math.max(this.policy.minHybridRatio ?? 0.2, localRatio),
           reason: `Throttling by ${(policyAction.factor * 100).toFixed(0)}% due to thermal conditions`,
         };
+      }
 
       case "redirect":
         return {
@@ -304,7 +305,7 @@ export class ThermalIntegration {
    */
   private mapToDispatchAction(
     thermalAction: ThermalAction,
-    temperature: number
+    _temperature: number
   ): DispatchAction {
     switch (thermalAction.type) {
       case "proceed":
@@ -313,7 +314,7 @@ export class ThermalIntegration {
           mode: thermalAction.mode === "full" ? "full" : "reduced",
         };
 
-      case "throttle":
+      case "throttle": {
         // Convert throttle action to hybrid
         const reduction = thermalAction.reduction;
         return {
@@ -324,6 +325,7 @@ export class ThermalIntegration {
           ),
           reason: thermalAction.reason,
         };
+      }
 
       case "queue":
         return {
@@ -355,7 +357,7 @@ export class ThermalIntegration {
       case "normal":
         baseConfidence = 1.0;
         break;
-      case "throttle":
+      case "throttle": {
         // Linear decrease from 1.0 to 0.5 as temp approaches critical
         const throttleRange =
           this.policy.criticalThreshold - this.policy.throttleThreshold;
@@ -365,6 +367,7 @@ export class ThermalIntegration {
           1.0 - tempIntoThrottle / throttleRange / 2
         );
         break;
+      }
       case "critical":
         baseConfidence = 1.0; // High confidence in rejecting local processing
         break;

@@ -10,7 +10,6 @@
  */
 
 import type {
-  CacheEntryMetadata,
   CacheInvalidationStrategy,
   CacheInvalidationTrigger,
   InvalidationConfig,
@@ -31,15 +30,6 @@ import type {
   LFUInvalidationConfig,
   FIFOInvalidationConfig,
   AdaptiveInvalidationConfig,
-  isTTLConfig,
-  isSlidingConfig,
-  isSemanticDriftConfig,
-  isTagConfig,
-  isDependencyConfig,
-  isLRUConfig,
-  isLFUConfig,
-  isFIFOConfig,
-  isAdaptiveConfig,
 } from "@lsi/protocol";
 
 /**
@@ -262,7 +252,7 @@ export class CacheInvalidationManager {
    */
   async applyPolicy(
     policy: CacheInvalidationPolicy,
-    context: PolicyEvaluationContext
+    _context: PolicyEvaluationContext
   ): Promise<InvalidationResult> {
     const startTime = Date.now();
     let totalCount = 0;
@@ -489,9 +479,9 @@ export class CacheInvalidationManager {
       query,
       result,
       embedding,
-      createdAt: now,
-      lastAccessed: now,
-      hitCount: 0,
+      createdAt: options.createdAt ?? now,
+      lastAccessed: options.lastAccessed ?? now,
+      hitCount: options.hitCount ?? 0,
       tags: new Set(options.tags || []),
       dependencies: new Set(options.dependencies || []),
       dependents: new Set(),
@@ -621,7 +611,7 @@ export class CacheInvalidationManager {
    */
   private shouldInvalidateTTL(
     entry: InternalCacheEntry,
-    config: TTLInvalidationConfig
+    _config: TTLInvalidationConfig
   ): boolean {
     if (!entry.expiresAt) return false;
     return Date.now() >= entry.expiresAt;
@@ -737,8 +727,8 @@ export class CacheInvalidationManager {
    * FIFO invalidation logic
    */
   private shouldInvalidateFIFO(
-    entry: InternalCacheEntry,
-    config: FIFOInvalidationConfig
+    _entry: InternalCacheEntry,
+    _config: FIFOInvalidationConfig
   ): boolean {
     // This is typically handled at the cache level, not per-entry
     return false;
@@ -748,8 +738,8 @@ export class CacheInvalidationManager {
    * Adaptive invalidation logic
    */
   private shouldInvalidateAdaptive(
-    entry: InternalCacheEntry,
-    config: AdaptiveInvalidationConfig
+    _entry: InternalCacheEntry,
+    _config: AdaptiveInvalidationConfig
   ): boolean {
     // Adaptive strategy delegates to other strategies
     // This is a placeholder - real implementation would be more sophisticated

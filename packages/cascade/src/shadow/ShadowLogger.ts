@@ -14,12 +14,7 @@
 import { randomBytes } from "crypto";
 import { promises as fs } from "fs";
 import { join } from "path";
-import {
-  DataSensitivity,
-  PrivacyFilter,
-  PrivacyFilterConfig,
-  PrivacyFilterResult,
-} from "./PrivacyFilter.js";
+import { DataSensitivity, PrivacyFilter, PrivacyFilterConfig } from "./PrivacyFilter.js";
 
 /**
  * Shadow log entry containing query, response, and metadata

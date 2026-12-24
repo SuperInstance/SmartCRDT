@@ -1,0 +1,716 @@
+{
+ "name": "vljepa-video",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 169,
+  "failed": 113,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "EmbeddingStream > Adding Embeddings > should track frame IDs",
+    "message": "AssertionError: expected undefined to deeply equal [ 10, 20, 30, 40, 50 ]",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:141:41"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "ActionStream > Adding Actions > should add action to stream",
+    "message": "TypeError: stream.addAction is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:421:20"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "ActionStream > Adding Actions > should flush when batch size reached",
+    "message": "TypeError: stream.addAction is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:435:22"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "ActionStream > Adding Actions > should include actions in result",
+    "message": "TypeError: stream.addAction is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:442:20"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "ActionStream > Adding Actions > should include confidences",
+    "message": "TypeError: stream.addAction is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:456:22"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "ActionStream > Action History > should track action history",
+    "message": "TypeError: stream.addAction is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:473:22"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "ActionStream > Action History > should get recent history",
+    "message": "TypeError: stream.addAction is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:484:22"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "ActionStream > Action History > should get actions by type",
+    "message": "TypeError: stream.addAction is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:496:22"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "ActionStream > Action History > should get actions by target",
+    "message": "TypeError: stream.addAction is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:509:20"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "ActionStream > Action History > should get actions by confidence threshold",
+    "message": "TypeError: stream.addAction is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:521:22"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "ActionStream > Statistics > should track total actions",
+    "message": "TypeError: stream.addAction is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:542:22"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "ActionStream > Statistics > should categorize actions by type",
+    "message": "TypeError: stream.addAction is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:554:22"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "ActionStream > Statistics > should calculate average confidence",
+    "message": "TypeError: stream.addAction is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:567:22"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "ActionStream > Statistics > should count high and low confidence actions",
+    "message": "TypeError: stream.addAction is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:580:22"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "ActionStream > Reset > should clear buffer",
+    "message": "TypeError: stream.addAction is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:597:20"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "ActionStream > Reset > should clear history",
+    "message": "TypeError: stream.addAction is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:607:22"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "ActionStream > Reset > should reset all state",
+    "message": "TypeError: stream.addAction is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:620:22"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "MetadataStream > Adding Metadata > should include flags",
+    "message": "TypeError: stream.getHistory is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:671:30"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "MetadataStream > Adding Metadata > should flush on batch size",
+    "message": "TypeError: stream.onStream is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:679:14"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "MetadataStream > Metadata Retrieval > should get history",
+    "message": "TypeError: stream.getHistory is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:701:30"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "MetadataStream > Metadata Retrieval > should get recent history",
+    "message": "TypeError: stream.getHistory is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:710:29"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "MetadataStream > Metadata Retrieval > should get by frame ID",
+    "message": "TypeError: stream.getByFrameId is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:718:31"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "MetadataStream > Metadata Retrieval > should get in time range",
+    "message": "TypeError: stream.getInTimeRange is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:730:30"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "MetadataStream > Metadata Retrieval > should get keyframes",
+    "message": "TypeError: stream.getKeyframes is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:739:32"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "MetadataStream > Metadata Retrieval > should get dropped frames",
+    "message": "TypeError: stream.getDroppedFrames is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:748:30"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "MetadataStream > Metadata Retrieval > should get frames with motion",
+    "message": "TypeError: stream.getFramesWithMotion is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:757:33"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "MetadataStream > Statistics > should track history size",
+    "message": "AssertionError: expected undefined to be 10 // Object.is equality",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:790:33"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "MetadataStream > Statistics > should count keyframes",
+    "message": "AssertionError: expected undefined to be 2 // Object.is equality",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:799:35"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "MetadataStream > Statistics > should count dropped frames",
+    "message": "AssertionError: expected undefined to be 2 // Object.is equality",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:808:39"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "MetadataStream > Statistics > should count motion frames",
+    "message": "AssertionError: expected undefined to be 2 // Object.is equality",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:817:38"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "MetadataStream > Client Callbacks > should notify clients on flush",
+    "message": "TypeError: stream.onStream is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:829:14"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "MetadataStream > Client Callbacks > should include stream ID in result",
+    "message": "TypeError: stream.onStream is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:843:14"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "MetadataStream > Reset > should clear buffer",
+    "message": "TypeError: stream.clearBuffer is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:863:14"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "MetadataStream > Reset > should clear history",
+    "message": "TypeError: stream.clearHistory is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:874:14"
+   },
+   {
+    "file": "packages/vljepa-video/test/EmbeddingStream.test.ts",
+    "test": "MetadataStream > Reset > should reset all state",
+    "message": "TypeError: stream.reset is not a function",
+    "at": "packages/vljepa-video/test/EmbeddingStream.test.ts:885:14"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "FrameBuffer > Ring Buffer Type > should push frames to ring buffer",
+    "message": "TypeError: buffer.stats is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:73:28"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "FrameBuffer > Ring Buffer Type > should overwrite old frames when full",
+    "message": "TypeError: buffer.stats is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:96:28"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "FrameBuffer > Ring Buffer Type > should clear buffer",
+    "message": "TypeError: buffer.stats is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:125:28"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "FrameBuffer > Ring Buffer Type > should track statistics",
+    "message": "TypeError: buffer.stats is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:137:28"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "FrameBuffer > Ring Buffer Type > should resize buffer",
+    "message": "TypeError: buffer.stats is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:150:28"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "FrameBuffer > Adaptive Buffer Type > should push frames to adaptive buffer",
+    "message": "TypeError: buffer.stats is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:166:28"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "FrameBuffer > Adaptive Buffer Type > should drop frames when memory limit exceeded",
+    "message": "TypeError: buffer.stats is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:179:28"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "FrameBuffer > Adaptive Buffer Type > should track memory usage",
+    "message": "TypeError: buffer.stats is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:187:28"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "FrameBuffer > Priority Buffer Type > should drop low quality frames when full",
+    "message": "TypeError: buffer.stats is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:240:28"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "RingBuffer > Push/Pop Operations > should push and pop frames",
+    "message": "AssertionError: expected undefined to be true // Object.is equality",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:348:22"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "RingBuffer > Push/Pop Operations > should overwrite when full",
+    "message": "TypeError: buffer.getStats is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:359:28"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "RingBuffer > Push/Pop Operations > should maintain circular order",
+    "message": "TypeError: buffer.pop is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:368:21"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "RingBuffer > Frame Access > should peek at oldest frame",
+    "message": "TypeError: buffer.peek is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:394:21"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "RingBuffer > Frame Access > should peek at newest frame",
+    "message": "TypeError: buffer.peekNewest is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:401:21"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "RingBuffer > Bulk Operations > should get newest N frames",
+    "message": "TypeError: buffer.getNewest is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:422:29"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "RingBuffer > Bulk Operations > should get oldest N frames",
+    "message": "TypeError: buffer.getOldest is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:433:29"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "RingBuffer > Search Operations > should find frame by ID",
+    "message": "TypeError: buffer.findById is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:446:21"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "RingBuffer > Search Operations > should remove frame by ID",
+    "message": "TypeError: buffer.removeById is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:455:30"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "RingBuffer > Search Operations > should get frames in time range",
+    "message": "TypeError: buffer.getFramesInTimeRange is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:469:29"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "RingBuffer > State Queries > should calculate memory usage",
+    "message": "TypeError: buffer.getMemoryUsage is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:506:28"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "RingBuffer > Statistics > should get buffer statistics",
+    "message": "TypeError: buffer.pop is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:517:14"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "RingBuffer > Resize > should resize to larger buffer",
+    "message": "TypeError: buffer.resize is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:532:14"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "RingBuffer > Resize > should resize to smaller buffer",
+    "message": "TypeError: buffer.resize is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:544:14"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "AdaptiveBuffer > Push/Pop > should peek at oldest frame",
+    "message": "TypeError: buffer.peek is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:616:21"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "AdaptiveBuffer > Adaptive Behavior > should keep high quality frames when shrinking",
+    "message": "TypeError: buffer.getStats is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:651:28"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "AdaptiveBuffer > Quality Filtering > should get frames by quality range",
+    "message": "TypeError: buffer.getFramesByQuality is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:664:34"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "AdaptiveBuffer > Quality Filtering > should remove low quality frames",
+    "message": "TypeError: buffer.removeLowQuality is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:679:30"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "AdaptiveBuffer > Quality Filtering > should trim to best N frames",
+    "message": "TypeError: buffer.trimToBest is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:688:14"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "AdaptiveBuffer > Statistics > should get buffer statistics",
+    "message": "TypeError: buffer.getStats is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:700:28"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "AdaptiveBuffer > Frame Access > should get oldest frame",
+    "message": "TypeError: buffer.getOldest is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:714:29"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "AdaptiveBuffer > Frame Access > should get newest frame",
+    "message": "TypeError: buffer.getNewest is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:723:29"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameBuffer.test.ts",
+    "test": "AdaptiveBuffer > Frame Access > should get frames in time range",
+    "message": "TypeError: buffer.getFramesInTimeRange is not a function",
+    "at": "packages/vljepa-video/test/FrameBuffer.test.ts:734:29"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameProcessor.test.ts",
+    "test": "FrameProcessor > Initialization > should initialize successfully",
+    "message": "ReferenceError: processer is not defined",
+    "at": "packages/vljepa-video/test/FrameProcessor.test.ts:47:14"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameProcessor.test.ts",
+    "test": "FrameProcessor > Frame Processing > should drop frame when queue is full",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-video/test/FrameProcessor.test.ts:108:34"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameProcessor.test.ts",
+    "test": "FrameProcessor > Frame Processing > should handle processing errors gracefully",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-video/test/FrameProcessor.test.ts:145:30"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameProcessor.test.ts",
+    "test": "FrameProcessor > Statistics > should track dropped frames",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-video/test/FrameProcessor.test.ts:363:34"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameProcessor.test.ts",
+    "test": "FrameProcessor > Edge Cases > should handle frames with zero data",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-video/test/FrameProcessor.test.ts:492:30"
+   },
+   {
+    "file": "packages/vljepa-video/test/FrameProcessor.test.ts",
+    "test": "FrameProcessor > Embedding Output > should normalize embeddings",
+    "message": "AssertionError: expected 0 to be greater than 0.9",
+    "at": "packages/vljepa-video/test/FrameProcessor.test.ts:586:20"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Drop Handling > should handle frame drop",
+    "message": "TypeError: Cannot read properties of undefined (reading 'shouldRecover')",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:434:21"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Drop Handling > should track consecutive drops",
+    "message": "TypeError: handler.getConsecutiveDrops is not a function",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:442:22"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Drop Handling > should reset on processed frame",
+    "message": "TypeError: handler.getConsecutiveDrops is not a function",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:450:22"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Recovery > should trigger recovery at threshold",
+    "message": "TypeError: Cannot read properties of undefined (reading 'shouldRecover')",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:461:21"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Recovery > should provide recovery action",
+    "message": "TypeError: Cannot read properties of undefined (reading 'recoveryAction')",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:473:21"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Recovery > should use quality strategy",
+    "message": "TypeError: Cannot read properties of undefined (reading 'recoveryAction')",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:484:21"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Recovery > should use buffer strategy",
+    "message": "TypeError: Cannot read properties of undefined (reading 'recoveryAction')",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:495:21"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Recovery > should use none strategy",
+    "message": "TypeError: Cannot read properties of undefined (reading 'recoveryAction')",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:506:21"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Statistics > should track total drops",
+    "message": "AssertionError: expected undefined to be 10 // Object.is equality",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:526:32"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Statistics > should track total processed",
+    "message": "AssertionError: expected undefined to be 2 // Object.is equality",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:531:36"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Statistics > should calculate drop rate",
+    "message": "AssertionError: expected undefined to be 0.8333333333333334 // Object.is equality",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:551:30"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Statistics > should track dropout state",
+    "message": "TypeError: handler.isInDropoutState is not a function",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:557:22"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > History > should get recent events",
+    "message": "TypeError: handler.getRecentEvents is not a function",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:571:30"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > History > should get full history",
+    "message": "TypeError: handler.getHistory is not a function",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:581:31"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Drop Rate in Window > should calculate drop rate in time window",
+    "message": "TypeError: handler.getDropRateInWindow is not a function",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:592:28"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Configuration > should set auto recover",
+    "message": "TypeError: handler.setAutoRecover is not a function",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:611:15"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Recommendations > should provide recommendations based on state",
+    "message": "TypeError: handler.getRecommendations is not a function",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:623:39"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Recommendations > should include priority in recommendations",
+    "message": "TypeError: handler.getRecommendations is not a function",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:632:39"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Reset > should reset handler",
+    "message": "AssertionError: expected undefined to be +0 // Object.is equality",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:652:32"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Edge Cases > should handle no drops",
+    "message": "AssertionError: expected undefined to be +0 // Object.is equality",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:661:32"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Edge Cases > should handle all drops (no processed)",
+    "message": "AssertionError: expected undefined to be +0 // Object.is equality",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:670:36"
+   },
+   {
+    "file": "packages/vljepa-video/test/LatencyTracker.test.ts",
+    "test": "DropoutHandler > Edge Cases > should handle disabled auto recover",
+    "message": "TypeError: handler.setAutoRecover is not a function",
+    "at": "packages/vljepa-video/test/LatencyTracker.test.ts:674:15"
+   },
+   {
+    "file": "packages/vljepa-video/test/ObjectTracker.test.ts",
+    "test": "MotionTracker > Motion Detection > should detect no motion on first frame",
+    "message": "AssertionError: expected 103.342151 to be 1 // Object.is equality",
+    "at": "packages/vljepa-video/test/ObjectTracker.test.ts:589:30"
+   },
+   {
+    "file": "packages/vljepa-video/test/ObjectTracker.test.ts",
+    "test": "MotionTracker > Motion Detection > should detect motion between frames",
+    "message": "AssertionError: expected NaN to be greater than 0",
+    "at": "packages/vljepa-video/test/ObjectTracker.test.ts:600:38"
+   },
+   {
+    "file": "packages/vljepa-video/test/ObjectTracker.test.ts",
+    "test": "MotionTracker > Statistics > should track motion statistics",
+    "message": "AssertionError: expected NaN to be greater than 0",
+    "at": "packages/vljepa-video/test/ObjectTracker.test.ts:623:31"
+   },
+   {
+    "file": "packages/vljepa-video/test/ObjectTracker.test.ts",
+    "test": "MotionTracker > Reset > should reset tracker",
+    "message": "TypeError: tracker.reset is not a function",
+    "at": "packages/vljepa-video/test/ObjectTracker.test.ts:632:15"
+   },
+   {
+    "file": "packages/vljepa-video/test/ObjectTracker.test.ts",
+    "test": "TemporalTracker > Temporal Tracking > should track temporal context",
+    "message": "TypeError: Cannot read properties of undefined (reading 'context')",
+    "at": "packages/vljepa-video/test/ObjectTracker.test.ts:653:21"
+   },
+   {
+    "file": "packages/vljepa-video/test/ObjectTracker.test.ts",
+    "test": "TemporalTracker > Temporal Tracking > should predict next embedding",
+    "message": "TypeError: Cannot read properties of undefined (reading 'predicted')",
+    "at": "packages/vljepa-video/test/ObjectTracker.test.ts:664:21"
+   },
+   {
+    "file": "packages/vljepa-video/test/ObjectTracker.test.ts",
+    "test": "TemporalTracker > Temporal Tracking > should detect anomalies",
+    "message": "TypeError: Cannot read properties of undefined (reading 'anomalyScore')",
+    "at": "packages/vljepa-video/test/ObjectTracker.test.ts:674:21"
+   },
+   {
+    "file": "packages/vljepa-video/test/ObjectTracker.test.ts",
+    "test": "TemporalTracker > Temporal Tracking > should detect temporal patterns",
+    "message": "TypeError: Cannot read properties of undefined (reading 'patterns')",
+    "at": "packages/vljepa-video/test/ObjectTracker.test.ts:684:21"
+   },
+   {
+    "file": "packages/vljepa-video/test/RealTimeScheduler.test.ts",
+    "test": "RealTimeScheduler > Scheduling Decisions > should skip frames in skip-based mode",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-video/test/RealTimeScheduler.test.ts:91:33"
+   },
+   {
+    "file": "packages/vljepa-video/test/RealTimeScheduler.test.ts",
+    "test": "RealTimeScheduler > Scheduling Decisions > should adjust quality in quality-based mode",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa-video/test/RealTimeScheduler.test.ts:105:42"
+   },
+   {
+    "file": "packages/vljepa-video/test/RealTimeScheduler.test.ts",
+    "test": "RealTimeScheduler > Frame Processing > should process all queued frames",
+    "message": "ReferenceError: i is not defined",
+    "at": "packages/vljepa-video/test/RealTimeScheduler.test.ts:133:51"
+   },
+   {
+    "file": "packages/vljepa-video/test/RealTimeScheduler.test.ts",
+    "test": "RealTimeScheduler > Schedule Result > should calculate actual FPS",
+    "message": "ReferenceError: i is not defined",
+    "at": "packages/vljepa-video/test/RealTimeScheduler.test.ts:177:51"
+   },
+   {
+    "file": "packages/vljepa-video/test/RealTimeScheduler.test.ts",
+    "test": "RealTimeScheduler > Schedule Result > should calculate average latency",
+    "message": "ReferenceError: i is not defined",
+    "at": "packages/vljepa-video/test/RealTimeScheduler.test.ts:188:51"
+   },
+   {
+    "file": "packages/vljepa-video/test/RealTimeScheduler.test.ts",
+    "test": "RealTimeScheduler > Schedule Result > should calculate max latency",
+    "message": "ReferenceError: i is not defined",
+    "at": "packages/vljepa-video/test/RealTimeScheduler.test.ts:199:51"
+   },
+   {
+    "file": "packages/vljepa-video/test/RealTimeScheduler.test.ts",
+    "test": "RealTimeScheduler > Schedule Result > should calculate p95 latency",
+    "message": "ReferenceError: i is not defined",
+    "at": "packages/vljepa-video/test/RealTimeScheduler.test.ts:210:51"
+   },
+   {
+    "file": "packages/vljepa-video/test/RealTimeScheduler.test.ts",
+    "test": "RealTimeScheduler > Statistics > should calculate drop rate",
+    "message": "ReferenceError: i is not defined",
+    "at": "packages/vljepa-video/test/RealTimeScheduler.test.ts:248:51"
+   },
+   {
+    "file": "packages/vljepa-video/test/RealTimeScheduler.test.ts",
+    "test": "RealTimeScheduler > Statistics > should track latency percentiles",
+    "message": "ReferenceError: i is not defined",
+    "at": "packages/vljepa-video/test/RealTimeScheduler.test.ts:280:51"
+   },
+   {
+    "file": "packages/vljepa-video/test/RealTimeScheduler.test.ts",
+    "test": "RealTimeScheduler > Performance Targets > should maintain 30fps processing",
+    "message": "ReferenceError: i is not defined",
+    "at": "packages/vljepa-video/test/RealTimeScheduler.test.ts:449:51"
+   }
+  ],
+  "unloadable": [
+   {
+    "file": "packages/vljepa-video/test/VideoIntegration.test.ts",
+    "message": "Parse failure: Parse failed with 3 errors:\nDuplicated export 'TemporalTracker'\n25: // TRACKING\n26: // ============================================================================\n27: export { ObjectTracker, MotionTracker as MotionTrackingTracker, TemporalTracker } from \"/packages/vljepa-video/src/tr...\n                                                                    ^\n28: export { MotionTracker } from \"/packages/vljepa-video/src/tracking/MotionTracker.ts\";\n29: export { TemporalTracker } from \"/packages/vljepa-video/src/tracking/TemporalTracker.ts\";\n27: export { ObjectTracker, MotionTracker "
+   }
+  ],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/vljepa-video/src/buffering/FrameBuffer.ts:24 TS2300 Duplicate identifier 'stats'.",
+  "packages/vljepa-video/src/buffering/FrameBuffer.ts:24 TS2416 Property 'stats' in type 'FrameBuffer' is not assignable to the same property in base type 'FrameBuffer'.   Type '{ totalPushes: number; totalPops: number; overwrites: number; drops: number; }' is not",
+  "packages/vljepa-video/src/buffering/FrameBuffer.ts:116 TS2300 Duplicate identifier 'stats'.",
+  "packages/vljepa-video/src/buffering/FrameBuffer.ts:116 TS2416 Property 'stats' in type 'FrameBuffer' is not assignable to the same property in base type 'FrameBuffer'.   Type '{ totalPushes: number; totalPops: number; overwrites: number; drops: number; }' is not",
+  "packages/vljepa-video/src/index.ts:41 TS2300 Duplicate identifier 'TemporalTracker'.",
+  "packages/vljepa-video/src/index.ts:44 TS2300 Duplicate identifier 'TemporalTracker'.",
+  "packages/vljepa-video/src/index.ts:92 TS2300 Duplicate identifier 'ActionStream'.",
+  "packages/vljepa-video/src/index.ts:93 TS2300 Duplicate identifier 'MetadataStream'.",
+  "packages/vljepa-video/src/index.ts:95 TS2300 Duplicate identifier 'ActionStream'.",
+  "packages/vljepa-video/src/index.ts:96 TS2300 Duplicate identifier 'MetadataStream'.",
+  "packages/vljepa-video/src/output/EmbeddingStream.ts:454 TS2683 'this' implicitly has type 'any' because it does not have a type annotation.",
+  "packages/vljepa-video/src/output/MetadataStream.ts:299 TS2769 No overload matches this call.   Overload 1 of 2, '(o: { [s: string]: boolean; } | ArrayLike<boolean>): [string, boolean][]', gave the following error.     Argument of type 'Partial<{ keyframe?: boole",
+  "packages/vljepa-video/src/sync/FrameAlignment.ts:212 TS2339 Property 'metadata' does not exist on type 'VideoFrame'.",
+  "packages/vljepa-video/src/sync/FrameAlignment.ts:212 TS2339 Property 'metadata' does not exist on type 'VideoFrame'.",
+  "packages/vljepa-video/src/sync/FrameAlignment.ts:213 TS2339 Property 'metadata' does not exist on type 'VideoFrame'.",
+  "packages/vljepa-video/src/tracking/TemporalTracker.ts:102 TS2322 Type 'Float32Array<ArrayBufferLike> | null' is not assignable to type 'Float32Array<ArrayBufferLike> | undefined'.   Type 'null' is not assignable to type 'Float32Array<ArrayBufferLike> | undefined'."
+ ]
+}

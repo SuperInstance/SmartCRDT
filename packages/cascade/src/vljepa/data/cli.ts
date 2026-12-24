@@ -14,8 +14,8 @@
  * @package vljepa/data
  */
 
-import { QueryDataGenerator } from "./generator";
-import { DataExporter } from "./exporter";
+import { QueryDataGenerator } from "./generator.js";
+import { DataExporter } from "./exporter.js";
 
 interface CLIOptions {
   count: number;
@@ -143,13 +143,13 @@ Examples:
 async function ensureDir(dir: string): Promise<void> {
   try {
     // Try Deno
-    // @ts-ignore
+    // @ts-expect-error - Deno API
     if (typeof Deno !== "undefined" && Deno.mkdir) {
-      // @ts-ignore
+      // @ts-expect-error - Deno API
       await Deno.mkdir(dir, { recursive: true });
       return;
     }
-  } catch (e) {
+  } catch  {
     // Fall through to Node.js
   }
 
@@ -157,7 +157,7 @@ async function ensureDir(dir: string): Promise<void> {
   try {
     const fs = await import("fs/promises");
     await fs.mkdir(dir, { recursive: true });
-  } catch (e) {
+  } catch  {
     // Directory might already exist, ignore error
   }
 }

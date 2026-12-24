@@ -194,9 +194,10 @@ describe("FallbackManager", () => {
     });
 
     it("should respect max fallback depth", async () => {
-      // Simulate being at max depth
-      const state = fallbackManager.getState();
-      state.fallbackDepth = 3;
+      const down = vi.fn().mockRejectedValue(new Error("Failed"));
+      for (let i = 0; i < 3; i++) {
+        await fallbackManager.executeFallback("cloud", "local", "timeout", down);
+      }
 
       const error = new Error("Request timeout");
       (error as any).name = "TimeoutError";
@@ -205,6 +206,20 @@ describe("FallbackManager", () => {
 
       expect(decision.shouldFallback).toBe(false);
       expect(decision.reason).toBe("max_depth_exceeded");
+    });
+
+    it("should fall back again after earlier fallbacks worked", async () => {
+      const works = vi.fn().mockResolvedValue("result");
+      for (let i = 0; i < 4; i++) {
+        await fallbackManager.executeFallback("cloud", "local", "timeout", works);
+      }
+
+      const error = new Error("Request timeout");
+      error.name = "TimeoutError";
+
+      const decision = await fallbackManager.shouldFallback("cloud", error);
+
+      expect(decision.shouldFallback).toBe(true);
     });
 
     it("should estimate success rate based on history", async () => {
@@ -261,12 +276,14 @@ describe("FallbackManager", () => {
     });
 
     it("should track fallback attempts", async () => {
+      const failFn = vi.fn().mockRejectedValue(new Error("Failed"));
+      await fallbackManager.executeFallback("cloud", "local", "timeout", failFn);
+      expect(fallbackManager.getState().fallbackDepth).toBe(1);
+
+      // One that works ends the chain
       const successFn = vi.fn().mockResolvedValue("result");
-
       await fallbackManager.executeFallback("cloud", "local", "timeout", successFn);
-
-      const state = fallbackManager.getState();
-      expect(state.fallbackDepth).toBeGreaterThan(0);
+      expect(fallbackManager.getState().fallbackDepth).toBe(0);
     });
 
     it("should update metrics on successful fallback", async () => {
@@ -307,19 +324,15 @@ describe("FallbackManager", () => {
         slowFn
       );
 
-      expect(result.fallbackTime).toBeGreaterThanOrEqual(100);
+      expect(result.fallbackTime).toBeGreaterThanOrEqual(95); // Timers may fire a little early
     });
   });
 
   describe("Metrics Tracking", () => {
     it("should track triggers by type", async () => {
-      const timeoutError = new Error("Timeout");
-      (timeoutError as any).name = "TimeoutError";
-      const rateLimitError = new Error("Rate limit");
-      (rateLimitError as any).status = 429;
-
-      await fallbackManager.shouldFallback("cloud", timeoutError);
-      await fallbackManager.shouldFallback("cloud", rateLimitError);
+      const fn = vi.fn().mockResolvedValue("result");
+      await fallbackManager.executeFallback("cloud", "local", "timeout", fn);
+      await fallbackManager.executeFallback("cloud", "local", "rate_limit", fn);
 
       const metrics = fallbackManager.getMetrics();
       expect(metrics.triggersByType["timeout"]).toBe(1);

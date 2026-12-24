@@ -25,7 +25,6 @@ import type {
   BenchmarkResult,
   LatencyMeasurement,
   CapabilityCacheEntry,
-  CapabilityCacheConfig,
   CapabilityDiscoveryConfig,
   DiscoveryProgressCallback,
   ModelIntentType,
@@ -34,7 +33,8 @@ import type {
   OllamaModel,
 } from "@lsi/protocol";
 import { OllamaAdapter } from "../adapters/OllamaAdapter.js";
-import axios from "axios";
+import http from "../http.js";
+import { PARAMETER_SIZE } from "./OllamaModelFingerprinter.js";
 
 /**
  * Well-known model profiles
@@ -425,9 +425,6 @@ export class CapabilityDiscoveryService {
     // Start with well-known profile or defaults
     const baseCapability = wellKnown?.capability || this.getDefaultCapability(fingerprint);
 
-    // Query Ollama API for additional metadata
-    const metadata = await this.fetchModelMetadata(model.name);
-
     // Run benchmarks if enabled
     let qualityScore = baseCapability.qualityScore || 0.5;
     let averageLatencyMs = baseCapability.averageLatencyMs || 100;
@@ -543,7 +540,7 @@ export class CapabilityDiscoveryService {
    * Fetch all available models from Ollama
    */
   private async fetchAvailableModels(): Promise<OllamaModel[]> {
-    const response = await axios.get(`${this.baseURL}/api/tags`);
+    const response = await http.get<{ models?: OllamaModel[] }>(`${this.baseURL}/api/tags`);
     return response.data.models || [];
   }
 
@@ -553,7 +550,7 @@ export class CapabilityDiscoveryService {
   private async fetchModelMetadata(modelId: string): Promise<Record<string, unknown>> {
     try {
       // Try to get model info via /api/show
-      const response = await axios.post(`${this.baseURL}/api/show`, {
+      const response = await http.post<Record<string, unknown> | undefined>(`${this.baseURL}/api/show`, {
         name: modelId,
       });
       return response.data || {};
@@ -574,12 +571,14 @@ export class CapabilityDiscoveryService {
     const family = familyMatch ? familyMatch[1].toLowerCase() : "unknown";
 
     // Extract parameter size
-    const sizeMatch = name.match(/(\d+[bk]?)/i);
-    const parameterSize = sizeMatch ? sizeMatch[1].toUpperCase() : "unknown";
+    const sizeMatch = name.match(PARAMETER_SIZE);
+    const parameterSize = sizeMatch ? `${sizeMatch[1]}B` : "unknown";
 
     // Extract quantization level
-    const quantMatch = name.match(/(q[0-9_]+|f[0-9]+)/i);
-    const quantizationLevel = quantMatch ? quantMatch[1].toUpperCase() : undefined;
+    const quantMatch = name.match(/(?<![a-z])(q\d(?:_[0-9a-z]+)*|f16|f32)/i);
+    const quantizationLevel =
+      quantMatch?.[1].toUpperCase() ??
+      (model.details as { quantization_level?: string } | undefined)?.quantization_level;
 
     // Generate metadata hash
     const metadataStr = JSON.stringify(model.details || {});
@@ -599,7 +598,7 @@ export class CapabilityDiscoveryService {
    * Find a well-known profile for a model
    */
   private findWellKnownProfile(modelId: string): { pattern: string; capability: Partial<ModelCapability>; expectedIntents: ModelIntentType[]; recommendedConfig: Record<string, unknown> } | undefined {
-    for (const [name, profile] of Object.entries(WELL_KNOWN_MODELS)) {
+    for (const [, profile] of Object.entries(WELL_KNOWN_MODELS)) {
       const regex = new RegExp(profile.pattern, "i");
       if (regex.test(modelId)) {
         return profile;
@@ -611,7 +610,7 @@ export class CapabilityDiscoveryService {
   /**
    * Get default capability profile
    */
-  private getDefaultCapability(fingerprint: ModelFingerprint): Partial<ModelCapability> {
+  private getDefaultCapability(_fingerprint: ModelFingerprint): Partial<ModelCapability> {
     return {
       maxContextLength: 8192,
       supportedIntents: ["chat", "completion"],

@@ -4,7 +4,7 @@
  * Tests model fingerprinting, intent extraction, and capability matching.
  */
 
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, beforeEach } from "vitest";
 import {
   OllamaModelFingerprinter,
   createOllamaModelFingerprinter,
@@ -39,6 +39,8 @@ describe("OllamaModelFingerprinter", () => {
         ["mixtral:8x7b", "7B"],
         ["phi:0.5b", "0.5B"],
         ["gemma2:2b", "2B"],
+        ["qwen2:72b", "72B"],
+        ["deepseek-coder:6.7b", "6.7B"],
       ];
 
       for (const [modelName, expectedSize] of cases) {
@@ -445,7 +447,7 @@ describe("OllamaModelFingerprinter", () => {
         const intents = fingerprinter.extractIntents(modelName);
 
         expect(intents.length).toBeGreaterThan(0);
-        expect(intents).toContain(expect.any(String));
+        expect(intents).toContainEqual(expect.any(String));
       }
     });
 

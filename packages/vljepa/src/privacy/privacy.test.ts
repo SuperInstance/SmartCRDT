@@ -31,6 +31,7 @@ import {
   type VLJEPAConfig,
   type RedactionResult,
 } from "./index";
+import { createStrictOnDevicePolicy } from "./OnDevicePolicy.js";
 
 // Helper to create test ImageData
 function createTestImageData(

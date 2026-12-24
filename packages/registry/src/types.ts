@@ -319,8 +319,8 @@ export interface ConfigSchema {
   items?: ConfigSchema;
   minimum?: number;
   maximum?: number;
-  default?: any;
-  enum?: any[];
+  default?: unknown;
+  enum?: unknown[];
   required?: string[];
   description?: string;
 }
@@ -330,7 +330,7 @@ export interface ConfigSchema {
  */
 export interface ConfigurationSpec {
   /** Default configuration values */
-  defaults?: Record<string, any>;
+  defaults?: Record<string, unknown>;
   /** JSON Schema for validation */
   schema?: ConfigSchema;
   /** Environment variable mappings */
@@ -569,6 +569,8 @@ export interface ComponentManifest {
   dependencies?: ComponentDependency[];
   /** Peer dependencies (optional) */
   peer_dependencies?: ComponentDependency[];
+  /** For an app (a manifest named app-…): the components it is made of */
+  components?: string[];
   /** Compatibility specification */
   compatibility?: CompatibilitySpec;
   /** Performance metrics */

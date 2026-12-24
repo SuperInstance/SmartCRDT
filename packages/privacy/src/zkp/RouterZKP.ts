@@ -14,16 +14,12 @@ import type {
   ZKPWitness,
   Commitment,
 } from "./types.js";
-import {
-  ROUTING_PROOF_CONSTANTS,
-  ZKP_ERROR_CODES,
-} from "./constants.js";
+import { ROUTING_PROOF_CONSTANTS } from "./constants.js";
 import { ProofGenerator } from "./ProofGenerator.js";
 import { ProofVerifier } from "./ProofVerifier.js";
 import {
   computeCommitment,
   hashToField,
-  generateProofId,
   generateStatementId,
   generateWitnessId,
 } from "./utils.js";
@@ -333,7 +329,7 @@ export class RouterProofGenerator {
   /**
    * Format comparison for description
    */
-  private formatComparison(route: string, threshold: number): string {
+  private formatComparison(route: string, _threshold: number): string {
     if (route === "local") return "<=";
     if (route === "cloud") return ">";
     return "~";
@@ -486,7 +482,7 @@ export class RouterProofVerifier {
     proofData: RoutingProofData,
     publicInputs: RoutingProofPublicInputs
   ): boolean {
-    const { selectedRoute, complexityThreshold } = publicInputs;
+    const { selectedRoute } = publicInputs;
 
     // Verify the route makes sense with the threshold
     if (selectedRoute === "cloud") {

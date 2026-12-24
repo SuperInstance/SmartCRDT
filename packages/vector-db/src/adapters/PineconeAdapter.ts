@@ -340,7 +340,7 @@ export class PineconeAdapter implements IVectorDatabaseAdapter {
         }
 
         if (result && result.records) {
-          for (const [id, record]: [string, any] of Object.entries(result.records)) {
+          for (const [id, record] of Object.entries<any>(result.records)) {
             results.push({
               id: id as VectorId,
               vector: Float32Array.from(record.values ?? record.vector ?? []),

@@ -20,7 +20,6 @@ import type {
 } from "./types.js";
 import {
   DEFAULT_ZKP_CONFIG,
-  MAX_PROOF_SIZE_BYTES,
   MAX_BATCH_SIZE,
   DEFAULT_CACHE_TTL_MS,
   MAX_CACHE_SIZE,
@@ -32,11 +31,9 @@ import {
   checkProofFreshness,
   getProofAge,
   generateVerificationId,
-  hashToField,
   withTimeout,
-  measureTime,
 } from "./utils.js";
-import { ZKPVerificationError, ZKPGenerationError } from "./types.js";
+import { ZKPGenerationError } from "./types.js";
 
 // ============================================================================
 // PROOF CACHE ENTRY
