@@ -145,6 +145,10 @@ class SeededRNG {
     return min + Math.floor(this.nextFloat() * (max - min + 1));
   }
 
+  nextElement<T>(items: readonly T[]): T {
+    return items[this.nextInt(0, items.length - 1)];
+  }
+
   nextBytes(length: number): Buffer {
     const bytes = Buffer.alloc(length);
     for (let i = 0; i < length; i++) {

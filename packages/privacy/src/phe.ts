@@ -971,7 +971,7 @@ export function deserializePrivateKey(json: string): PaillierPrivateKey {
 export function serializeEncryptedEmbedding(embedding: EncryptedEmbedding): string {
   return JSON.stringify({
     values: embedding.values.map((v) => v.toString(16)),
-    publicKey: embedding.publicKey,
+    publicKey: JSON.parse(serializePublicKey(embedding.publicKey)),
     dimensions: embedding.dimensions,
     precision: embedding.precision,
   });
@@ -987,7 +987,7 @@ export function deserializeEncryptedEmbedding(json: string): EncryptedEmbedding 
   const data = JSON.parse(json);
   return {
     values: data.values.map((v: string) => BigInt('0x' + v)),
-    publicKey: data.publicKey,
+    publicKey: deserializePublicKey(JSON.stringify(data.publicKey)),
     dimensions: data.dimensions,
     precision: data.precision,
   };

@@ -617,10 +617,11 @@ export function createFallbackManager(
   config?: Partial<FallbackManagerConfig>
 ): FallbackManager {
   return new FallbackManager({
-    defaultStrategy: createDefaultFallbackStrategy(),
     enableAdaptive: true,
     enableMetrics: true,
     maxFallbackDepth: 3,
     ...config,
+    // After the spread: CascadeRouter passes undefined when no strategy is set.
+    defaultStrategy: config?.defaultStrategy ?? createDefaultFallbackStrategy(),
   });
 }

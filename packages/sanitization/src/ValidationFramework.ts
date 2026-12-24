@@ -17,7 +17,7 @@ import {
   DataType,
   type ValidationConstraint,
   type IValidator,
-  ValidationErrorCode,
+  InputValidationErrorCode as ValidationErrorCode,
   ThreatSeverity,
   type InputContext,
   InputSource,

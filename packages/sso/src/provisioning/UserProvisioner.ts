@@ -11,7 +11,7 @@
  * - Audit logging
  */
 
-import { randomUUID } from "uuid";
+import { randomUUID } from "crypto";
 import {
   SSOUser,
   ProvisioningAction,

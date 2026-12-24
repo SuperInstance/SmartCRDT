@@ -132,7 +132,7 @@ export class TraceCollector {
     // Record graph_start event
     this.recordEvent(sessionId, {
       event_type: "graph_start",
-      data: { initial_state },
+      data: { initial_state: initialState },
       agent_id: graphId,
     });
 

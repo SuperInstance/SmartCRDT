@@ -10,7 +10,7 @@
  * - Generic OAuth 2.0/OIDC providers
  */
 
-import { randomUUID } from "uuid";
+import { randomUUID } from "crypto";
 import {
   SSOConfig,
   OAuthProviderConfig,

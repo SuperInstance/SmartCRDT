@@ -231,14 +231,22 @@ export class SemanticCache {
         this.config.adaptiveThreshold?.initialThreshold ?? 0.85;
     }
 
-    // Initialize HNSW index if enabled
-    if (this.config.enableHNSW !== false) {
-      const hnswConfig = {
+  }
+
+  /**
+   * The HNSW index, made for the first embedding so that it has that embedding's dimension
+   *
+   * @returns null if HNSW is turned off
+   */
+  private getOrCreateIndex(dimension: number): HNSWIndex | null {
+    if (!this.hnswIndex && this.config.enableHNSW !== false) {
+      this.hnswIndex = new HNSWIndex({
         ...DEFAULT_HNSW_CONFIG_768,
+        dimension,
         ...this.config.hnswConfig,
-      };
-      this.hnswIndex = new HNSWIndex(hnswConfig);
+      });
     }
+    return this.hnswIndex;
   }
 
   /**
@@ -368,12 +376,10 @@ export class SemanticCache {
       this.updateEmbeddingIndex(cacheKey, original, semanticFeatures.embedding);
 
       // Also add to HNSW index if enabled
-      if (this.hnswIndex) {
-        this.hnswIndex.addVector(
-          cacheKey,
-          new Float32Array(semanticFeatures.embedding)
-        );
-      }
+      this.getOrCreateIndex(semanticFeatures.embedding.length)?.addVector(
+        cacheKey,
+        new Float32Array(semanticFeatures.embedding)
+      );
     }
   }
 
@@ -738,6 +744,7 @@ export class SemanticCache {
   clear(): void {
     this.cache.clear();
     this.embeddingIndex.clear();
+    this.hnswIndex = null;
     this.lruList = [];
     this.resetStats();
   }
