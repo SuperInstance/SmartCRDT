@@ -158,8 +158,8 @@ describe("ComplianceReporter", () => {
 
     it("should filter events by time period", async () => {
       const period = {
-        start: Date.now(),
-        end: Date.now() + 1500,
+        start: testEvents[0].timestamp as number,
+        end: (testEvents[0].timestamp as number) + 1500,
       };
 
       const report = await reporter.generateReport(testEvents, period);

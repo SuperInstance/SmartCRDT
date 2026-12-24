@@ -38,6 +38,7 @@ for months behind a green or an ignored test.
   is in `@lsi/manager`, and the command does not call it.
 - **`aequor app run` starts nothing.** It marks the components as running, and prints a warning that says so. The checks of
   ports and of health always succeed.
+- If the process that called `ComponentManager.run` dies first, the component stays recorded as running, and `run` then refuses it.
 - `aequor status` reads fields that the services do not have.
 - Several options are accepted and have no effect. Their parameters begin with `_`, so `grep -rn "_[a-z]*:" packages/*/src`
   finds them. One is `includeSearch` of the documentation generator.
@@ -98,6 +99,9 @@ dimensions.
 - `ComponentManager.pull` waited for a lock that it held itself. Resuming a download damaged the file, and repairing returned
   the broken copy.
 - An export could not be imported again.
+- `ComponentManager.run` missed the end of a program that finished quickly, recorded it as running for ever, and never
+  started it again. It showed as a test that hung once in CI. A test that hangs now and then deserves a cause, not a longer
+  time limit.
 - Watching a configuration file that was deleted created it anew with the defaults.
 - Automatic recovery of an application had no end.
 - An identifier in an import could name a path outside the directory of the cache.
@@ -108,6 +112,6 @@ dimensions.
   overwrote the settings of whoever ran them. Every run now gets an empty home directory (`vitest.config.ts`).
 - One test of the Laplacian noise failed about one time in six: the average of 100 samples was held to a limit of 0.2 and
   varies by 0.14. Work out how much a statistic varies before choosing its limit.
-- Two tests read the clock twice and expected the same millisecond, and one expected the machine to be idle.
+- Three tests read the clock twice and expected the same millisecond (making `Date.now` advance at every call finds these), and one expected the machine to be idle.
 - All of these passed for whoever wrote them. Running the tests three times while other work kept both cores busy found them
   within minutes. Do that before calling a test reliable.

@@ -616,18 +616,18 @@ export class ComponentManager {
       throw new Error(`Component ${name} is not installed`);
     }
 
-    // Update last_used
-    state.last_used = new Date();
-    this.db.set(name, state.version, state);
-    await this.db.save();
-
     // Determine entry point
     const entryPoint = path.join(state.path, 'dist', 'index.js');
     if (!await fs.pathExists(entryPoint)) {
       throw new Error(`Entry point not found for ${name}`);
     }
 
-    // Spawn process
+    state.last_used = new Date();
+    state.status = 'running';
+    this.db.set(name, state.version, state);
+    await this.db.save();
+
+    // Nothing may be awaited from here on: a short program could end before anyone listens
     const childProcess = spawn('node', [entryPoint, ...args], {
       stdio: 'inherit',
       cwd: options.cwd,
@@ -638,11 +638,6 @@ export class ComponentManager {
     // Track process
     const processId = uuidv4();
     this.runningProcesses.set(processId, { name, process: childProcess });
-
-    // Update state
-    state.status = 'running';
-    this.db.set(name, state.version, state);
-    await this.db.save();
 
     // Handle process exit
     childProcess.on('exit', () => {

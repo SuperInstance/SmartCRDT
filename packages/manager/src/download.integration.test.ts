@@ -2,7 +2,7 @@
  * Downloads and installs from a server on this machine
  */
 
-import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, beforeAll, afterAll, vi } from 'vitest';
 import { createHash } from 'node:crypto';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import type { AddressInfo } from 'node:net';
@@ -226,6 +226,21 @@ describe('with a server', () => {
 
       const child = await manager.run('router');
       expect(await new Promise(resolve => child.on('exit', resolve))).toBe('router'.length);
+    });
+
+    it('should notice the end of a program that is over before its state is saved', async () => {
+      await manager.pull('@scope/cache');
+      const { db } = manager as unknown as { db: { save(): Promise<void> } };
+      const save = db.save.bind(db);
+      vi.spyOn(db, 'save').mockImplementation(async () => {
+        await save();
+        await new Promise(resolve => setTimeout(resolve, 500));
+      });
+
+      for (let time = 0; time < 2; time++) {
+        const child = await manager.run('@scope/cache');
+        await new Promise(resolve => child.on('exit', resolve));
+      }
     });
 
     it('should know what is installed after a restart', async () => {
