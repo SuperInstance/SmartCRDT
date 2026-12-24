@@ -112,6 +112,8 @@ dimensions.
   overwrote the settings of whoever ran them. Every run now gets an empty home directory (`vitest.config.ts`).
 - One test of the Laplacian noise failed about one time in six: the average of 100 samples was held to a limit of 0.2 and
   varies by 0.14. Work out how much a statistic varies before choosing its limit.
+- A test that identical queries look more alike than different ones failed about one time in ten at the default ε = 1. That
+  is not a fault of the test but the rock described under *Privacy*. It now uses ε = 50, where the claim holds.
 - Three tests read the clock twice and expected the same millisecond (making `Date.now` advance at every call finds these), and one expected the machine to be idle.
 - 440 requests in every run went to `api.openai.com` with the key `test-key`. The tests passed because each was refused and
   the encoder fell back to its offline embedder, and one ran out of time in CI, where being refused takes longer. Tests can

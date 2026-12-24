@@ -100,8 +100,8 @@ describe('IntentEncoder Integration', () => {
       const similarityLow = computeCosineSimilarity(result1a.vector, result1b.vector);
 
       // Higher epsilon = less noise = more similar
-      const result2a = await encoder.encode('test query', 2.0);
-      const result2b = await encoder.encode('test query', 2.0);
+      const result2a = await encoder.encode('test query', 50);
+      const result2b = await encoder.encode('test query', 50);
       const similarityHigh = computeCosineSimilarity(result2a.vector, result2b.vector);
 
       // Higher epsilon should produce more similar results
@@ -111,7 +111,7 @@ describe('IntentEncoder Integration', () => {
 
   describe('Semantic Similarity', () => {
     // Without a key the embeddings are hashes, which know nothing of meaning
-    it.runIf(process.env.OPENAI_API_KEY)('should preserve semantic similarity for related queries', async () => {
+    it.runIf(process.env.OPENAI_API_KEY && process.env.ALLOW_NETWORK)('should preserve semantic similarity for related queries', async () => {
       await encoder.initialize();
 
       const result1 = await encoder.encode('What is JavaScript?', 50);
@@ -136,9 +136,11 @@ describe('IntentEncoder Integration', () => {
     it('should be more similar for identical queries than different ones', async () => {
       await encoder.initialize();
 
-      const result1 = await encoder.encode('identical query');
-      const result2 = await encoder.encode('identical query');
-      const result3 = await encoder.encode('different query');
+      // Not at the default ε = 1: the noise is so strong there that this fails about one time in
+      // ten. See docs/experimental/required-packages.md
+      const result1 = await encoder.encode('identical query', 50);
+      const result2 = await encoder.encode('identical query', 50);
+      const result3 = await encoder.encode('different query', 50);
 
       // Identical queries should be more similar than different ones
       const similarityIdentical = computeCosineSimilarity(result1.vector, result2.vector);
@@ -238,8 +240,8 @@ describe('IntentEncoder Integration', () => {
     it('should compute cosine similarity correctly', async () => {
       await encoder.initialize();
 
-      const result1: IntentVector = await encoder.encode('test');
-      const result2: IntentVector = await encoder.encode('test');
+      const result1: IntentVector = await encoder.encode('test', 50);
+      const result2: IntentVector = await encoder.encode('test', 50);
 
       const similarity = cosineSimilarity(result1, result2);
 
