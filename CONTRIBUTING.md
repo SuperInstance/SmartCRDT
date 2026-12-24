@@ -436,6 +436,22 @@ npm run format
 
 ## Testing Guidelines
 
+### Required and experimental packages
+
+A pull request must pass for the packages in [`required-packages.json`](required-packages.json) and for the Python package:
+
+```bash
+npm run typecheck
+npm run lint:required
+npm run test:required
+python3 -m pytest
+```
+
+The other packages are experimental, and their failures do not block a merge. In exchange, what is found out about them is
+written down, bad results above all: if you try something in one and it does not work, add that to its file in
+`docs/experimental/notes/` and run `npm run experimental:chart`. CI fails if an experimental package has no notes or if the
+charts are out of date. [How a package becomes required](docs/experimental/README.md#moving-a-package-to-required).
+
 ### Running Tests
 
 ```bash

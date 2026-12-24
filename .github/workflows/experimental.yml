@@ -1,0 +1,51 @@
+name: Experimental packages
+
+# Runs the tests and the type check of every package that is not in required-packages.json, and
+# keeps what they said. A failing test does not fail this: see docs/experimental/README.md.
+
+on:
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+    inputs:
+      packages:
+        description: Names of packages, separated by spaces. Empty means all.
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  measure:
+    name: Measure
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run the tests and the type check
+        env:
+          PACKAGES: ${{ inputs.packages }}
+        run: npm run experimental:measure -- $PACKAGES
+
+      - name: Show what changed since the results in the repository
+        if: always()
+        run: git diff --stat -- docs/experimental/results | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Keep the results
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: experimental-results
+          path: docs/experimental/results/
+          retention-days: 90
