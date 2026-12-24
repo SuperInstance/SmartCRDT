@@ -19,9 +19,11 @@ export interface StorageBackend {
   delete(key: string): Promise<void>;
   /** Check if key exists */
   has(key: string): Promise<boolean>;
-  /** Clear all values */
-  clear(): Promise<void>;
+  /** Clear all values, or those whose key is `prefix` or begins with `prefix:` */
+  clear(prefix?: string): Promise<void>;
 }
+
+const isBelow = (prefix: string, key: string) => key === prefix || key.startsWith(`${prefix}:`);
 
 /**
  * Persistence configuration
@@ -33,8 +35,6 @@ export interface PersistenceConfig {
   autoSave?: boolean;
   /** Auto-save interval in milliseconds */
   autoSaveInterval?: number;
-  /** Enable compression */
-  compression?: boolean;
   /** Storage backend */
   storage?: StorageBackend;
 }
@@ -92,11 +92,18 @@ export class LocalStorageBackend implements StorageBackend {
     return localStorage.getItem(key) !== null;
   }
 
-  async clear(): Promise<void> {
+  async clear(prefix?: string): Promise<void> {
     if (typeof localStorage === "undefined") {
       return;
     }
-    localStorage.clear();
+    // The storage belongs to the whole site, not to this package
+    if (prefix === undefined) {
+      localStorage.clear();
+      return;
+    }
+    for (const key of Array.from({ length: localStorage.length }, (_, i) => localStorage.key(i))) {
+      if (key !== null && isBelow(prefix, key)) localStorage.removeItem(key);
+    }
   }
 }
 
@@ -111,7 +118,7 @@ export class MemoryBackend implements StorageBackend {
   }
 
   async get(key: string): Promise<string | null> {
-    return this.store.get(key) || null;
+    return this.store.get(key) ?? null;
   }
 
   async set(key: string, value: string): Promise<void> {
@@ -126,8 +133,10 @@ export class MemoryBackend implements StorageBackend {
     return this.store.has(key);
   }
 
-  async clear(): Promise<void> {
-    this.store.clear();
+  async clear(prefix?: string): Promise<void> {
+    for (const key of [...this.store.keys()]) {
+      if (prefix === undefined || isBelow(prefix, key)) this.store.delete(key);
+    }
   }
 }
 
@@ -161,7 +170,6 @@ export class StatePersistence<T> {
       keyPrefix: config.keyPrefix ?? "state",
       autoSave: config.autoSave ?? false,
       autoSaveInterval: config.autoSaveInterval ?? 1000,
-      compression: config.compression ?? false,
       storage: config.storage ?? new MemoryBackend(),
     };
     this.serializer = serializer ?? new JSONSerializer<T>();
@@ -178,11 +186,6 @@ export class StatePersistence<T> {
     const storageKey = this.getStorageKey(key);
     const serialized = this.serializer.serialize(deepClone(state));
 
-    if (this.config.compression) {
-      // Compression would be implemented here
-      // For now, just store as-is
-    }
-
     await this.config.storage.set(storageKey, serialized);
   }
 
@@ -195,10 +198,6 @@ export class StatePersistence<T> {
 
     if (!serialized) {
       return null;
-    }
-
-    if (this.config.compression) {
-      // Decompression would be implemented here
     }
 
     try {
@@ -226,10 +225,10 @@ export class StatePersistence<T> {
   }
 
   /**
-   * Clear all state
+   * Clear all state that was saved under this prefix
    */
   async clear(): Promise<void> {
-    await this.config.storage.clear();
+    await this.config.storage.clear(this.config.keyPrefix);
   }
 
   /**

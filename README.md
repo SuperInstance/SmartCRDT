@@ -93,7 +93,7 @@ pnpm test
 
 ### What is ready, and what is not
 
-Fourteen packages and the Python package are **required**: their type check, lint and tests pass, and nothing is merged that
+Seventeen packages and the Python package are **required**: their type check, lint and tests pass, and nothing is merged that
 breaks them. [`required-packages.json`](required-packages.json) lists them. The other packages are **experimental**, and
 several of those return made-up results. Read [their charts](docs/experimental/README.md) before you use one; they say what
 each does, what is wrong with it and how to go on. What is still open in the required packages is
@@ -101,8 +101,24 @@ each does, what is wrong with it and how to go on. What is still open in the req
 
 ```bash
 npm run typecheck && npm run lint:required && npm run test:required
+npm run build && npm run test:standalone
 python3 -m pytest
 ```
+
+### Each part stands by itself
+
+You can take one package and leave the rest. Every required package installs alone and does its work without a network, an API
+key, a database or a local model. CI checks that by installing each into an empty folder and using it. Eleven of them need nothing
+from npm at all.
+
+What makes more possible is optional, and joins when it is there:
+
+| With | You get | Without |
+|---|---|---|
+| an OpenAI, Claude, Gemini or Cohere key, or Ollama | answers from those models, and embeddings with meaning | routing, caching and privacy work; the offline embeddings only recognise the same text again |
+| `ioredis`, `redis` | a cache and metrics that several processes share | both are kept in memory |
+| `systeminformation` | graphics cards, network speed, temperatures outside Linux | processor, memory and temperature from the operating system |
+| the experimental packages | their specialities, with [their rocks](docs/experimental/README.md) | nothing in the required packages imports one |
 
 ### TypeScript usage
 

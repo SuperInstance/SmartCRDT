@@ -285,7 +285,7 @@ export interface MetricSummary {
   sum: number;
   /** Mean */
   mean: number;
-  /** Variance */
+  /** Variance of a sample: divided by count - 1 */
   variance: number;
   /** Standard deviation */
   stdDev: number;
@@ -303,6 +303,8 @@ export interface MetricSummary {
     p95: number;
     p99: number;
   };
+  /** The single values, which a bootstrap test needs */
+  values?: number[];
 }
 
 /**
@@ -643,6 +645,8 @@ export interface A2UIEvent {
   userId?: string;
   /** Variant ID */
   variantId?: string;
+  /** Experiment ID */
+  experimentId?: string;
 }
 
 // ============================================================================

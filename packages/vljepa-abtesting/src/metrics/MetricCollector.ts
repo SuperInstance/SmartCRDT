@@ -6,7 +6,6 @@
 
 import type {
   MetricValue,
-  MetricType,
   MetricSummary,
   ConversionData,
   EngagementData,
@@ -239,22 +238,22 @@ export class MetricCollector {
    * Flush buffered metrics to storage
    */
   async flushBuffer(key?: string): Promise<void> {
-    if (key) {
-      const buffer = this.metricBuffer.get(key);
-      if (buffer) {
-        for (const metric of buffer) {
+    const keys = key ? [key] : [...this.metricBuffer.keys()];
+    for (const one of keys) {
+      const buffer = this.metricBuffer.get(one) ?? [];
+      // Taken out one by one: more may arrive while this one is being saved, and one that cannot
+      // be saved stays for the next time
+      while (buffer.length > 0) {
+        const metric = buffer.shift()!;
+        try {
           await this.storage.saveMetric(metric);
-        }
-        this.metricBuffer.delete(key);
-      }
-    } else {
-      // Flush all buffers
-      for (const [bufferKey, buffer] of this.metricBuffer) {
-        for (const metric of buffer) {
-          await this.storage.saveMetric(metric);
+        } catch (error) {
+          buffer.unshift(metric);
+          this.metricBuffer.set(one, buffer);
+          throw error;
         }
       }
-      this.metricBuffer.clear();
+      if (this.metricBuffer.get(one) === buffer && buffer.length === 0) this.metricBuffer.delete(one);
     }
   }
 
@@ -279,7 +278,8 @@ export class MetricCollector {
     const sum = numericValues.reduce((a, b) => a + b, 0);
     const mean = sum / count;
     const variance =
-      numericValues.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) / count;
+      numericValues.reduce((acc, v) => acc + Math.pow(v - mean, 2), 0) /
+      Math.max(1, count - 1);
     const stdDev = Math.sqrt(variance);
 
     const median = this.calculatePercentile(numericValues, 50);
@@ -302,6 +302,7 @@ export class MetricCollector {
         p95: this.calculatePercentile(numericValues, 95),
         p99: this.calculatePercentile(numericValues, 99),
       },
+      values: numericValues,
     };
   }
 
@@ -444,8 +445,8 @@ export class EngagementTracker {
    */
   trackInteraction(
     userId: string,
-    experimentId: string,
-    variantId: string
+    _experimentId: string,
+    _variantId: string
   ): void {
     const session = this.sessions.get(userId);
     if (session) {
@@ -456,7 +457,7 @@ export class EngagementTracker {
   /**
    * Track a page view
    */
-  trackPageView(userId: string, experimentId: string, variantId: string): void {
+  trackPageView(userId: string, _experimentId: string, _variantId: string): void {
     const session = this.sessions.get(userId);
     if (session) {
       session.pageViews++;

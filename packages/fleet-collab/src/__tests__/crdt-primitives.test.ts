@@ -50,7 +50,7 @@ describe('GCounter', () => {
 
   it('should reject negative increments', () => {
     const c = new GCounter();
-    expect(() => c.increment('node1', -1)).toThrow('GCounter can only increment');
+    expect(() => c.increment('node1', -1)).toThrow('must be >= 0');
   });
 
   it('should serialize and deserialize correctly', () => {

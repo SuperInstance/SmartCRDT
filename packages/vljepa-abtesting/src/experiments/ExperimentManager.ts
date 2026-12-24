@@ -9,7 +9,6 @@ import type {
   ExperimentConfig,
   ExperimentStatus,
   Variant,
-  AllocationConfig,
   ExperimentStorage,
 } from "../types.js";
 

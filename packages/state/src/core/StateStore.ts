@@ -4,9 +4,9 @@
  * Redux-style store with actions and reducers
  */
 
-import type { StateChangeEvent, StateListener, Unsubscribe } from "./types.js";
+import type { StateListener, Unsubscribe } from "./types.js";
 import { StateManager } from "./StateManager.js";
-import { deepClone, deepEqual } from "../utils/index.js";
+import { deepEqual } from "../utils/index.js";
 
 /**
  * Action type with optional payload
@@ -25,7 +25,10 @@ export type Reducer<S, A extends Action = Action> = (state: S, action: A) => S;
 /**
  * Middleware function
  */
-export type Middleware<S, A extends Action = Action> = (
+export type Middleware<
+  S extends Record<string, unknown>,
+  A extends Action = Action,
+> = (
   store: StateStore<S, A>,
   next: (action: A) => void
 ) => (action: A) => void;

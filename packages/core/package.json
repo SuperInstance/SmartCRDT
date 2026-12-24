@@ -18,8 +18,16 @@
   "files": [
     "dist"
   ],
-  "dependencies": {
+  "license": "MIT",
+  "devDependencies": {
     "systeminformation": "^5.23.5"
   },
-  "license": "MIT"
+  "peerDependencies": {
+    "systeminformation": "^5.23.5"
+  },
+  "peerDependenciesMeta": {
+    "systeminformation": {
+      "optional": true
+    }
+  }
 }

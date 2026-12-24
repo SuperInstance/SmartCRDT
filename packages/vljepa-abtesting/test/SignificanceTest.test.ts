@@ -26,6 +26,12 @@ function createMetricSummary(mean: number, variance: number, count: number): Met
   };
 }
 
+/** Values with that mean and roughly that variance */
+const withValues = (summary: MetricSummary): MetricSummary => ({
+  ...summary,
+  values: Array.from({ length: summary.count }, (_, i) => summary.mean + (i % 2 ? 1 : -1) * summary.stdDev),
+});
+
 describe('SignificanceTester', () => {
   let tester: SignificanceTester;
 
@@ -87,9 +93,8 @@ describe('SignificanceTester', () => {
 
       const result = tester.runTest(config, control, treatment);
 
-      // Effect size is (control - treatment), so control > treatment yields positive
-      expect(result.effectSize).toBeGreaterThan(0);
-      expect(Math.abs(result.effectSize)).toBeLessThan(2);
+      // Treatment minus control: this treatment made it worse
+      expect(result.effectSize).toBeCloseTo(-0.5, 5);
     });
 
     it('should calculate confidence interval', () => {
@@ -171,8 +176,8 @@ describe('SignificanceTester', () => {
 
   describe('bootstrap test', () => {
     it('should run bootstrap test', () => {
-      const control = createMetricSummary(0.1, 0.01, 100);
-      const treatment = createMetricSummary(0.15, 0.01, 100);
+      const control = withValues(createMetricSummary(0.1, 0.01, 100));
+      const treatment = withValues(createMetricSummary(0.15, 0.01, 100));
 
       const config: TestConfig = {
         metric: 'conversion',
@@ -190,8 +195,8 @@ describe('SignificanceTester', () => {
     });
 
     it('should handle different sample sizes', () => {
-      const control = createMetricSummary(0.1, 0.01, 50);
-      const treatment = createMetricSummary(0.15, 0.01, 200);
+      const control = withValues(createMetricSummary(0.1, 0.01, 50));
+      const treatment = withValues(createMetricSummary(0.15, 0.01, 200));
 
       const config: TestConfig = {
         metric: 'conversion',
@@ -231,7 +236,7 @@ describe('SignificanceTester', () => {
   });
 
   describe('fisher exact test', () => {
-    it('should approximate with chi-square for large samples', () => {
+    it('should run the exact test of Fisher', () => {
       const control = createMetricSummary(0.1, 0.009, 1000);
       const treatment = createMetricSummary(0.15, 0.1275, 1000);
 

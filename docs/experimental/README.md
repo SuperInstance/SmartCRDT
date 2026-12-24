@@ -48,7 +48,7 @@ And these look like protection and are not:
 - **Tests of simulations.** A test that passes through a mock written inside the test, or inside the package, proves the mock.
   Tests like that were [retired](retired-tests/README.md) from the required packages.
 - **Tests of plans.** Hundreds of tests describe classes that nobody wrote. They count as failures and say nothing.
-- **No `package.json`.** All but three experimental packages never had one. They cannot be installed, and cannot say what
+- **No `package.json`.** All but two experimental packages never had one. They cannot be installed, and cannot say what
   they need, which is why so many imports are not declared.
 - **A field that hides a method.** `private stats = {}` next to `stats() {}` compiles to an object whose `stats` cannot be
   called. TypeScript reports TS2300, but these packages are not in the build, so nobody saw it. Found in
@@ -69,7 +69,7 @@ check as strict as for the required packages, which is not run in CI for these.
 
 <!-- table: written by chart.mjs -->
 
-72 charts; 10,489 tests passed and 1,963 failed.
+69 charts; 10,012 tests passed and 1,963 failed.
 
 | Chart | What it is | Passed / failed | Type errors |
 |---|---|---|---:|
@@ -85,7 +85,6 @@ check as strict as for the required packages, which is not run in CI for these.
 | [crdt-native](charts/crdt-native.md) | TypeScript front for the Rust CRDTs in `native/`. | no tests | 10 |
 | [downloader](charts/downloader.md) | Resumable downloads with progress and checksums. | 21 / 5 | 1 |
 | [federated-learning](charts/federated-learning.md) | Averages model updates from many participants, with secure aggregation and differential privacy. | 123 / 0 | 11 |
-| [fleet-collab](charts/fleet-collab.md) | Lets several agents share work through replicated data types. | 146 / 0 | 1 |
 | [health-check](charts/health-check.md) | Checks workers over HTTP, TCP, disk and memory, with circuit breakers and alerts. | 210 / 19 | 0 |
 | [integration-tests](charts/integration-tests.md) | Tests that run several packages together. | 394 / 380 (+8 files) | 142 |
 | [langchain](charts/langchain.md) | Uses the cascade router as a LangChain model. | 0 / 0 (+1 files) | 52 |
@@ -113,12 +112,10 @@ check as strict as for the required packages, which is not run in CI for these.
 | [sse-reconnect](charts/sse-reconnect.md) | Reconnection after a dropped stream, with replay of missed events. | 319 / 23 | 0 |
 | [sse-server](charts/sse-server.md) | Server-sent events for Node. | 269 / 5 | 6 |
 | [sso](charts/sso.md) | Single sign-on: SAML 2.0, OAuth 2.0/OpenID Connect, JWT, provisioning and roles. | 11 / 3 | 46 |
-| [state](charts/state.md) | One base class for state, with history, change notices and saving. | 85 / 0 | 13 |
 | [superinstance](charts/superinstance.md) | Tenants, their isolation, and federated learning between them. | 52 / 119 (+1 files) | 2 |
 | [swarm](charts/swarm.md) | Shares knowledge between agents as signed cartridges. | 221 / 2 | 0 |
 | [vector-db](charts/vector-db.md) | One interface to several vector databases: in memory, Pinecone and Weaviate. | 8 / 9 | 30 |
 | [vljepa](charts/vljepa.md) | A vision and language model that predicts embeddings, in TypeScript and WebGPU shaders. It is the root of the `vljepa-…` packages. | 1128 / 168 (+1 files) | 196 |
-| [vljepa-abtesting](charts/vljepa-abtesting.md) | A/B tests of interfaces, with statistics and a dashboard. | 246 / 0 | 3 |
 | [vljepa-analytics](charts/vljepa-analytics.md) | Collects usage events and shows them on a dashboard. | 125 / 7 (+2 files) | 21 |
 | [vljepa-curriculum](charts/vljepa-curriculum.md) | Trains in four stages, from simple to hard. | 227 / 24 | 33 |
 | [vljepa-dataset](charts/vljepa-dataset.md) | Collects screenshots, video and page structure for training. | 259 / 39 | 26 |
@@ -180,7 +177,14 @@ differ by a test or two from run to run.
 4. Add it to `required-packages.json`. `npm run experimental:chart` then names the files to remove. First move what is worth
    remembering into [required-packages.md](required-packages.md).
 
-`fleet-collab`, `state`, `vljepa-abtesting` and `swarm` are the closest.
+5. `npm run build && npm run test:standalone -- <name>`: installed by itself, without optional packages and without a network, it
+   has to do its work. Add what that is to `scripts/standalone.mjs`.
+6. **Do not trust its tests, nor its chart.** `fleet-collab`, `state` and `vljepa-abtesting` took this way in December 2026. All 477
+   of their tests passed, and their charts called them the closest to ready. Reading the code found replicas that never agreed,
+   counters that lost counts, and statistics that called every improvement underpowered. Test what the package promises, against
+   something that was written by somebody else if there is anything.
+
+`swarm` is the closest now, once its signatures are real.
 
 ## Retired and deleted work
 

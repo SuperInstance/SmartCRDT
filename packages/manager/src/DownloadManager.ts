@@ -5,11 +5,10 @@
  * checksum verification, and concurrent download management.
  */
 
-import axios from 'axios';
 import fs from 'fs-extra';
 import * as path from 'path';
 import { createHash, randomUUID } from 'crypto';
-import { Transform } from 'stream';
+import { Readable, Transform } from 'stream';
 import { pipeline } from 'stream/promises';
 import * as tar from 'tar';
 
@@ -405,6 +404,10 @@ export class DownloadManager {
         return;
       } catch (error) {
         lastError = error instanceof Error ? error : new Error(String(error));
+        // `fetch` keeps the reason in the cause
+        if (lastError.cause instanceof Error && lastError.cause.message) {
+          lastError = new Error(`${task.url}: ${lastError.cause.message}`, { cause: lastError.cause });
+        }
         task.retries = attempt + 1;
 
         if (attempt < this.config.maxRetries) {
@@ -426,19 +429,39 @@ export class DownloadManager {
     // Asked again for each try, as the last one may have written more
     const have = this.config.resumeSupport ? await this.getPartialDownloadSize(partialPath) : 0;
 
-    const response = await axios({
-      method: 'GET',
-      url: task.url,
-      responseType: 'stream',
-      headers: have > 0 ? { Range: `bytes=${have}-` } : {},
-      timeout: this.config.timeout,
-      // 416: nothing follows what is there
-      validateStatus: status => (status >= 200 && status < 300) || (status === 416 && have > 0),
+    // The time limit is for each wait, not for the whole file
+    const stop = new AbortController();
+    const waiting = setTimeout(
+      () => stop.abort(new Error(`No answer from ${task.url} for ${this.config.timeout} ms`)),
+      this.config.timeout
+    );
+    try {
+      await this.receive(task, partialPath, have, stop.signal, waiting);
+    } finally {
+      clearTimeout(waiting);
+    }
+  }
+
+  private async receive(
+    task: DownloadTask,
+    partialPath: string,
+    have: number,
+    signal: AbortSignal,
+    waiting: NodeJS.Timeout
+  ): Promise<void> {
+    const response = await fetch(task.url, {
+      signal,
+      headers: {
+        // Compressed on the way, neither the size nor a range would fit the file
+        'Accept-Encoding': 'identity',
+        ...(have > 0 && { Range: `bytes=${have}-` }),
+      },
     });
 
-    if (response.status === 416) {
-      response.data.destroy();
-      const total = Number(/\/(\d+)$/.exec(String(response.headers['content-range']))?.[1]);
+    // 416: nothing follows what is there
+    if (response.status === 416 && have > 0) {
+      await response.body?.cancel();
+      const total = Number(/\/(\d+)$/.exec(response.headers.get('content-range') ?? '')?.[1]);
       if (total !== have) {
         await fs.remove(partialPath);
         throw new Error(`The partial download of ${task.url} does not fit the file`);
@@ -447,18 +470,24 @@ export class DownloadManager {
       return;
     }
 
+    if (!response.ok) {
+      await response.body?.cancel();
+      throw new Error(`${task.url}: status ${response.status}`);
+    }
+
     // A server that does not know ranges sends everything again, with status 200
     const offset = response.status === 206 ? have : 0;
     if (offset > 0) {
       this.statistics.resumedDownloads++;
     }
 
-    const length = Number(response.headers['content-length']);
-    const total = Number.isFinite(length) ? offset + length : 0;
+    const length = Number(response.headers.get('content-length'));
+    const total = length > 0 ? offset + length : 0;
     const started = performance.now();
     let received = 0;
 
     const reportProgress = (chunk: Buffer) => {
+      waiting.refresh();
       received += chunk.length;
       const seconds = (performance.now() - started) / 1000;
       const { progress } = task;
@@ -477,7 +506,7 @@ export class DownloadManager {
     };
 
     await pipeline(
-      response.data,
+      response.body ? Readable.fromWeb(response.body as Parameters<typeof Readable.fromWeb>[0]) : Readable.from([]),
       new Transform({
         transform(chunk, _encoding, done) {
           reportProgress(chunk);

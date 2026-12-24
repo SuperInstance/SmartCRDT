@@ -444,8 +444,13 @@ A pull request must pass for the packages in [`required-packages.json`](required
 npm run typecheck
 npm run lint:required
 npm run test:required
+npm run build && npm run test:standalone
 python3 -m pytest
 ```
+
+A required package works by itself. It may use another package or a service where there is one, but its ordinary work must not need it:
+declare such a package under `peerDependencies` as optional, load it with `await import()`, and say in the README what is missing
+without it. Never make up a result in its place. Nothing required may import something experimental.
 
 The other packages are experimental, and their failures do not block a merge. In exchange, what is found out about them is
 written down, bad results above all: if you try something in one and it does not work, add that to its file in

@@ -18,8 +18,5 @@
   "files": [
     "dist"
   ],
-  "dependencies": {
-    "ajv": "^8.17.1"
-  },
   "license": "MIT"
 }

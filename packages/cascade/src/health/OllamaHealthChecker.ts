@@ -16,7 +16,7 @@
  * - Performance metrics collection
  */
 
-import axios, { AxiosInstance } from "axios";
+import http, { type HttpClient } from "../http.js";
 import type {
   OllamaHealthCheckResult,
   OllamaHealthCheckConfig,
@@ -50,7 +50,7 @@ interface CachedHealthStatus {
  * OllamaHealthChecker - Comprehensive health monitoring
  */
 export class OllamaHealthChecker {
-  private axiosInstance: AxiosInstance;
+  private client: HttpClient;
   private config: OllamaHealthCheckConfig;
   private cachedStatus: CachedHealthStatus | null;
   private isChecking: boolean;
@@ -60,8 +60,8 @@ export class OllamaHealthChecker {
     this.cachedStatus = null;
     this.isChecking = false;
 
-    // Create axios instance with timeout
-    this.axiosInstance = axios.create({
+    // Create HTTP client with timeout
+    this.client = http.create({
       baseURL: this.config.baseURL,
       timeout: this.config.timeout,
       headers: {
@@ -264,12 +264,12 @@ export class OllamaHealthChecker {
     error?: string;
   }> {
     try {
-      const response = await this.axiosInstance.get("/api/tags");
+      const response = await this.client.get("/api/tags");
       const version = response.headers["x-ollama-version"] || "unknown";
 
       return { running: true, version };
     } catch (error) {
-      if (axios.isAxiosError(error)) {
+      if (http.isHttpError(error)) {
         if (error.code === "ECONNREFUSED") {
           return {
             running: false,
@@ -306,8 +306,8 @@ export class OllamaHealthChecker {
     }
 
     try {
-      const response = await this.axiosInstance.get("/api/tags");
-      const models = response.data.models.map((m: { name: string }) => m.name);
+      const response = await this.client.get<{ models: { name: string }[] }>("/api/tags");
+      const models = response.data.models.map(m => m.name);
 
       const defaultModelAvailable = models.some((m: string) =>
         m.startsWith(this.config.defaultModel)
@@ -333,7 +333,7 @@ export class OllamaHealthChecker {
 
     try {
       // Try a simple generate request with empty prompt to check if model is loaded
-      await this.axiosInstance.post("/api/generate", {
+      await this.client.post("/api/generate", {
         model: this.config.defaultModel,
         prompt: "",
         stream: false,
@@ -366,7 +366,7 @@ export class OllamaHealthChecker {
     vramUsage?: number;
   } | null> {
     try {
-      const response = await this.axiosInstance.get("/api/stats");
+      const response = await this.client.get<Record<string, number> | undefined>("/api/stats");
 
       if (response.data) {
         return {
@@ -561,12 +561,12 @@ export class OllamaHealthChecker {
   updateConfig(config: Partial<OllamaHealthCheckConfig>): void {
     this.config = { ...this.config, ...config };
 
-    // Update axios instance if needed
+    // Update HTTP client if needed
     if (config.baseURL !== undefined) {
-      this.axiosInstance.defaults.baseURL = config.baseURL;
+      this.client.defaults.baseURL = config.baseURL;
     }
     if (config.timeout !== undefined) {
-      this.axiosInstance.defaults.timeout = config.timeout;
+      this.client.defaults.timeout = config.timeout;
     }
   }
 

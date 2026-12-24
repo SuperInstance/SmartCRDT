@@ -25,6 +25,7 @@
     "lint": "eslint packages --ext .ts",
     "lint:required": "node scripts/required.mjs lint",
     "test:required": "node scripts/required.mjs test",
+    "test:standalone": "node scripts/standalone.mjs",
     "experimental:measure": "node scripts/experimental/measure.mjs",
     "experimental:chart": "node scripts/experimental/chart.mjs",
     "format": "prettier --write \"packages/**/*.ts\"",

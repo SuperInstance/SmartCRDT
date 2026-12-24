@@ -79,14 +79,15 @@ export type {
   Action,
   Reducer,
   Middleware,
-  // History types
-  HistoryEntry,
-  HistoryStatistics,
-  // Persistence types
+} from "./core/index.js";
+
+export type { HistoryEntry, HistoryStatistics } from "./history/index.js";
+
+export type {
   StorageBackend,
   PersistenceConfig,
   StateSerializer,
-} from "./core/index.js";
+} from "./persistence/index.js";
 
 export type {
   HistoryEntry as HistoryEntryType,

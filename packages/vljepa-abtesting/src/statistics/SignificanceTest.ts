@@ -5,7 +5,6 @@
  */
 
 import type {
-  StatisticalTest,
   TestConfig,
   TestResult,
   ConfidenceInterval,
@@ -14,174 +13,119 @@ import type {
 } from "../types.js";
 
 // ============================================================================
-// STATISTICAL FUNCTIONS
+// DISTRIBUTIONS
 // ============================================================================
 
-/**
- * Calculate standard error
- */
-function standardError(stdDev: number, n: number): number {
-  return stdDev / Math.sqrt(n);
+/** The part of a standard normal distribution above x. Exact to 7 digits, also far out */
+function normalTail(x: number): number {
+  const z = Math.abs(x) / Math.SQRT2;
+  const t = 1 / (1 + 0.5 * z);
+  const terms = [
+    -1.26551223, 1.00002368, 0.37409196, 0.09678418, -0.18628806, 0.27886807, -1.13520398, 1.48851587, -0.82215223,
+    0.17087277,
+  ];
+  const tail = 0.5 * t * Math.exp(-z * z + terms.reduceRight((sum, term) => sum * t + term, 0));
+  return x >= 0 ? tail : 1 - tail;
 }
 
-/**
- * Calculate z-score
- */
-function zScore(mean: number, populationMean: number, se: number): number {
-  return (mean - populationMean) / se;
+const LANCZOS = [
+  76.18009172947146, -86.50532032941678, 24.01409824083091, -1.231739572450155, 0.001208650973866179,
+  -0.000005395239384953,
+];
+
+function logGamma(x: number): number {
+  const t = x + 5.5;
+  const sum = LANCZOS.reduce((total, c, i) => total + c / (x + 1 + i), 1.000000000190015);
+  return (x + 0.5) * Math.log(t) - t + Math.log((2.5066282746310002 * sum) / x);
 }
 
-/**
- * Cumulative distribution function for standard normal
- */
-function normalCDF(x: number): number {
-  const a1 = 0.254829592;
-  const a2 = -0.284496736;
-  const a3 = 1.421413741;
-  const a4 = -1.453152027;
-  const a5 = 1.061405429;
-  const p = 0.3275911;
-
-  const sign = x < 0 ? -1 : 1;
-  x = Math.abs(x) / Math.sqrt(2);
-
-  const t = 1.0 / (1.0 + p * x);
-  const y =
-    1.0 - ((((a5 * t + a4) * t + a3) * t + a2) * t + a1) * t * Math.exp(-x * x);
-
-  return 0.5 * (1.0 + sign * y);
-}
-
-/**
- * Inverse CDF for standard normal (rational approximation from Abramowitz & Stegun 26.2.23)
- */
-function normalInvCDF(p: number): number {
-  if (p <= 0 || p >= 1) {
-    throw new Error("p must be between 0 and 1");
+/** Regularised incomplete beta function, by its continued fraction */
+function incompleteBeta(x: number, a: number, b: number): number {
+  if (x <= 0) return 0;
+  if (x >= 1) return 1;
+  if (x > (a + 1) / (a + b + 2)) return 1 - incompleteBeta(1 - x, b, a);
+  const front = Math.exp(
+    logGamma(a + b) - logGamma(a) - logGamma(b) + a * Math.log(x) + b * Math.log(1 - x)
+  );
+  const tiny = 1e-300;
+  const away = (value: number) => (Math.abs(value) < tiny ? tiny : value);
+  let c = 1;
+  let d = 1 / away(1 - ((a + b) * x) / (a + 1));
+  let h = d;
+  for (let m = 1; m <= 500; m++) {
+    const even = (m * (b - m) * x) / ((a + 2 * m - 1) * (a + 2 * m));
+    d = 1 / away(1 + even * d);
+    c = away(1 + even / c);
+    h *= d * c;
+    const odd = (-(a + m) * (a + b + m) * x) / ((a + 2 * m) * (a + 2 * m + 1));
+    d = 1 / away(1 + odd * d);
+    c = away(1 + odd / c);
+    h *= d * c;
+    if (Math.abs(d * c - 1) < 1e-14) break;
   }
-
-  // Approximation of inverse normal CDF
-  // Using the Abramowitz and Stegun formula 26.2.23
-  const c = [2.515517, 0.802853, 0.010328];
-  const d = [1.432788, 0.189269, 0.001308];
-
-  // Handle symmetry: work with upper tail
-  const sign = p > 0.5 ? 1 : -1;
-  const q = p > 0.5 ? 1 - p : p;
-
-  const t = Math.sqrt(-2 * Math.log(q));
-  const z =
-    t -
-    ((c[2] * t + c[1]) * t + c[0]) / (((d[2] * t + d[1]) * t + d[0]) * t + 1);
-
-  return sign * z;
+  return (front * h) / a;
 }
 
-/**
- * Calculate t-statistic
- */
-function tStatistic(
-  mean1: number,
-  mean2: number,
-  var1: number,
-  var2: number,
-  n1: number,
-  n2: number
-): number {
-  const pooledVar = ((n1 - 1) * var1 + (n2 - 1) * var2) / (n1 + n2 - 2);
-  const se = Math.sqrt(pooledVar * (1 / n1 + 1 / n2));
-  return (mean1 - mean2) / se;
+/** The part of Student's t distribution above t */
+function studentTail(t: number, freedom: number): number {
+  const both = incompleteBeta(freedom / (freedom + t * t), freedom / 2, 0.5);
+  return t >= 0 ? both / 2 : 1 - both / 2;
 }
 
-/**
- * Calculate Cohen's d (effect size)
- */
-function cohensD(mean1: number, mean2: number, pooledStdDev: number): number {
-  return (mean1 - mean2) / pooledStdDev;
+/** The x that has `part` of the distribution above it */
+function above(part: number, tail: (x: number) => number): number {
+  if (!(part > 0 && part < 1)) {
+    throw new Error(`A part of a distribution is between 0 and 1, not ${part}`);
+  }
+  let [low, high] = [-1, 1];
+  while (tail(low) < part) low *= 2;
+  while (tail(high) > part) high *= 2;
+  for (let i = 0; i < 100 && high - low > 1e-12 * Math.max(1, Math.abs(low)); i++) {
+    const middle = (low + high) / 2;
+    if (tail(middle) > part) low = middle;
+    else high = middle;
+  }
+  return (low + high) / 2;
 }
 
-/**
- * Pooled standard deviation
- */
-function pooledStdDev(
-  stdDev1: number,
-  stdDev2: number,
-  n1: number,
-  n2: number
-): number {
+function pooledStdDev(a: MetricSummary, b: MetricSummary): number {
   return Math.sqrt(
-    ((n1 - 1) * stdDev1 * stdDev1 + (n2 - 1) * stdDev2 * stdDev2) /
-      (n1 + n2 - 2)
+    ((a.count - 1) * a.variance + (b.count - 1) * b.variance) / (a.count + b.count - 2)
   );
 }
 
-/**
- * Bootstrap confidence interval
- */
-function bootstrapCI(
-  values: number[],
-  alpha: number,
-  iterations: number
-): { lower: number; upper: number } {
-  const bootstrappedMeans: number[] = [];
+/** Of a difference that may be exactly zero, or without any spread to compare it with */
+const ratio = (difference: number, spread: number) => (difference === 0 ? 0 : difference / spread);
 
-  for (let i = 0; i < iterations; i++) {
-    const sample: number[] = [];
-    for (let j = 0; j < values.length; j++) {
-      const idx = Math.floor(Math.random() * values.length);
-      sample.push(values[idx]);
-    }
-    const mean = sample.reduce((a, b) => a + b, 0) / sample.length;
-    bootstrappedMeans.push(mean);
+/** Fisher's exact test, two-sided: how likely are tables at least as unlikely as this one? */
+function fisherExact(a: number, totalA: number, b: number, totalB: number): number {
+  const logFactorial = (n: number) => (n < 2 ? 0 : logGamma(n + 1));
+  const logChoose = (n: number, k: number) => logFactorial(n) - logFactorial(k) - logFactorial(n - k);
+  const hits = a + b;
+  const all = logChoose(totalA + totalB, hits);
+  const chance = (k: number) => logChoose(totalA, k) + logChoose(totalB, hits - k) - all;
+  const seen = chance(a) + 1e-7;
+  let sum = 0;
+  for (let k = Math.max(0, hits - totalB); k <= Math.min(hits, totalA); k++) {
+    const one = chance(k);
+    if (one <= seen) sum += Math.exp(one);
   }
-
-  bootstrappedMeans.sort((a, b) => a - b);
-  const lowerIndex = Math.floor((alpha / 2) * iterations);
-  const upperIndex = Math.ceil((1 - alpha / 2) * iterations);
-
-  return {
-    lower: bootstrappedMeans[Math.max(0, lowerIndex)],
-    upper: bootstrappedMeans[Math.min(iterations - 1, upperIndex)],
-  };
+  return Math.min(1, sum);
 }
 
-/**
- * Chi-square test for proportions
- */
-function chiSquareTest(
-  controlConversions: number,
-  controlTotal: number,
-  treatmentConversions: number,
-  treatmentTotal: number
-): { chiSquare: number; pValue: number } {
-  const controlNonConversions = controlTotal - controlConversions;
-  const treatmentNonConversions = treatmentTotal - treatmentConversions;
-
-  const row1Total = controlConversions + treatmentConversions;
-  const row2Total = controlNonConversions + treatmentNonConversions;
-  const col1Total = controlTotal;
-  const col2Total = treatmentTotal;
-  const grandTotal = controlTotal + treatmentTotal;
-
-  // Expected values
-  const e11 = (row1Total * col1Total) / grandTotal;
-  const e12 = (row1Total * col2Total) / grandTotal;
-  const e21 = (row2Total * col1Total) / grandTotal;
-  const e22 = (row2Total * col2Total) / grandTotal;
-
-  // Chi-square statistic
-  const chiSquare =
-    Math.pow(controlConversions - e11, 2) / e11 +
-    Math.pow(treatmentConversions - e12, 2) / e12 +
-    Math.pow(controlNonConversions - e21, 2) / e21 +
-    Math.pow(treatmentNonConversions - e22, 2) / e22;
-
-  // Approximate p-value (using normal approximation for 1 degree of freedom)
-  const z = Math.sqrt(chiSquare);
-  const pValue = 2 * (1 - normalCDF(z));
-
-  return { chiSquare, pValue };
+interface Comparison {
+  pValue: number;
+  /**
+   * Treatment minus control, so that more is positive. In standard deviations (Cohen's d), or for
+   * conversion rates as they are.
+   */
+  effectSize: number;
+  confidenceInterval: ConfidenceInterval;
 }
+
+/** What power needs for conversion rates: Cohen's h */
+const rateEffect = (control: number, treatment: number) =>
+  2 * (Math.asin(Math.sqrt(treatment)) - Math.asin(Math.sqrt(control)));
 
 // ============================================================================
 // SIGNIFICANCE TESTER
@@ -208,88 +152,36 @@ export class SignificanceTester {
     treatment: MetricSummary
   ): TestResult {
     const alpha = config.alpha || this.defaultAlpha;
-    let pValue = 1;
-    let effectSize = 0;
-    let confidenceInterval: ConfidenceInterval;
-    let power = 0.8;
+    const twoTailed = config.twoTailed !== false;
+    let result: Comparison;
+    let standardized: number | undefined;
 
     switch (config.test) {
       case "z_test":
-        ({ pValue, effectSize, confidenceInterval } = this.zTest(
-          control,
-          treatment,
-          alpha,
-          config.twoTailed !== false
-        ));
-        power = this.estimatePower(
-          effectSize,
-          control.count,
-          treatment.count,
-          alpha
-        );
+        result = this.zTest(control, treatment, alpha, twoTailed);
         break;
-
       case "t_test":
-        ({ pValue, effectSize, confidenceInterval } = this.tTest(
-          control,
-          treatment,
-          alpha,
-          config.twoTailed !== false
-        ));
-        power = this.estimatePower(
-          effectSize,
-          control.count,
-          treatment.count,
-          alpha
-        );
+        result = this.tTest(control, treatment, alpha, twoTailed);
         break;
-
       case "bootstrap":
-        ({ pValue, effectSize, confidenceInterval } = this.bootstrapTest(
-          control,
-          treatment,
-          alpha
-        ));
-        power = this.estimatePower(
-          effectSize,
-          control.count,
-          treatment.count,
-          alpha
-        );
+        result = this.bootstrapTest(control, treatment, alpha);
         break;
-
       case "chi_square":
-        ({ pValue, effectSize, confidenceInterval } = this.chiSquare(
-          control,
-          treatment,
-          alpha
-        ));
-        power = this.estimatePower(
-          effectSize,
-          control.count,
-          treatment.count,
-          alpha
-        );
-        break;
-
       case "fisher_exact":
-        // Approximation using chi-square for large samples
-        ({ pValue, effectSize, confidenceInterval } = this.chiSquare(
-          control,
-          treatment,
-          alpha
-        ));
-        power = this.estimatePower(
-          effectSize,
-          control.count,
-          treatment.count,
-          alpha
-        );
+        result = this.compareRates(control, treatment, alpha, config.test);
+        standardized = rateEffect(control.mean, treatment.mean);
         break;
-
       default:
         throw new Error(`Unknown test type: ${config.test}`);
     }
+
+    const { pValue, effectSize, confidenceInterval } = result;
+    const power = this.estimatePower(
+      standardized ?? effectSize,
+      control.count,
+      treatment.count,
+      alpha
+    );
 
     return {
       significant: pValue < alpha,
@@ -308,214 +200,147 @@ export class SignificanceTester {
   }
 
   /**
-   * Z-test for comparing means
+   * Z-test for comparing means, for large samples. One-tailed, it asks whether treatment is higher.
    */
   zTest(
     control: MetricSummary,
     treatment: MetricSummary,
     alpha: number,
     twoTailed: boolean
-  ): {
-    pValue: number;
-    effectSize: number;
-    confidenceInterval: ConfidenceInterval;
-  } {
-    // Two-sample z-test
-    const se = Math.sqrt(
+  ): Comparison {
+    const error = Math.sqrt(
       control.variance / control.count + treatment.variance / treatment.count
     );
-    const z = Math.abs((treatment.mean - control.mean) / se);
-
-    let pValue: number;
-    if (twoTailed) {
-      pValue = 2 * (1 - normalCDF(z));
-    } else {
-      pValue = 1 - normalCDF(z);
-    }
-
-    // Effect size (Cohen's d)
-    const pooled = pooledStdDev(
-      control.stdDev,
-      treatment.stdDev,
-      control.count,
-      treatment.count
-    );
-    const effectSize = cohensD(control.mean, treatment.mean, pooled);
-
-    // Confidence interval for difference
-    const diff = treatment.mean - control.mean;
-    const seDiff = se;
-    const zCrit = normalInvCDF(1 - alpha / (twoTailed ? 2 : 1));
-
-    const confidenceInterval: ConfidenceInterval = {
-      lower: diff - zCrit * seDiff,
-      upper: diff + zCrit * seDiff,
-      level: 1 - alpha,
-    };
-
-    return { pValue, effectSize, confidenceInterval };
+    return this.compareMeans(control, treatment, error, normalTail, alpha, twoTailed);
   }
 
   /**
-   * T-test for comparing means
+   * Student's t-test for comparing means, assuming that both spread alike. One-tailed, it asks
+   * whether treatment is higher.
    */
   tTest(
     control: MetricSummary,
     treatment: MetricSummary,
     alpha: number,
     twoTailed: boolean
-  ): {
-    pValue: number;
-    effectSize: number;
-    confidenceInterval: ConfidenceInterval;
-  } {
-    const t = tStatistic(
-      control.mean,
-      treatment.mean,
-      control.variance,
-      treatment.variance,
-      control.count,
-      treatment.count
+  ): Comparison {
+    const freedom = control.count + treatment.count - 2;
+    const error =
+      pooledStdDev(control, treatment) * Math.sqrt(1 / control.count + 1 / treatment.count);
+    return this.compareMeans(
+      control,
+      treatment,
+      error,
+      t => studentTail(t, freedom),
+      alpha,
+      twoTailed
     );
+  }
 
-    // Approximate p-value using normal distribution (valid for large samples)
-    let pValue: number;
-    if (twoTailed) {
-      pValue = 2 * (1 - normalCDF(Math.abs(t)));
-    } else {
-      pValue = 1 - normalCDF(t);
+  private compareMeans(
+    control: MetricSummary,
+    treatment: MetricSummary,
+    error: number,
+    tail: (x: number) => number,
+    alpha: number,
+    twoTailed: boolean
+  ): Comparison {
+    const difference = treatment.mean - control.mean;
+    const statistic = ratio(difference, error);
+    const reach = above(alpha / 2, tail) * error;
+    return {
+      pValue: Math.min(1, twoTailed ? 2 * tail(Math.abs(statistic)) : tail(statistic)),
+      effectSize: ratio(difference, pooledStdDev(control, treatment)),
+      confidenceInterval: {
+        lower: difference - reach,
+        upper: difference + reach,
+        level: 1 - alpha,
+      },
+    };
+  }
+
+  /**
+   * Bootstrap test: draws again from what was measured, so it needs the single values. From a mean
+   * and a variance alone there is nothing to draw from.
+   */
+  bootstrapTest(control: MetricSummary, treatment: MetricSummary, alpha: number): Comparison {
+    const [a, b] = [control.values, treatment.values];
+    if (!a?.length || !b?.length) {
+      throw new Error("A bootstrap test needs the single values of both variants (MetricSummary.values)");
     }
 
-    // Effect size
-    const pooled = pooledStdDev(
-      control.stdDev,
-      treatment.stdDev,
-      control.count,
-      treatment.count
-    );
-    const effectSize = cohensD(control.mean, treatment.mean, pooled);
-
-    // Confidence interval
-    const diff = treatment.mean - control.mean;
-    const pooledVar =
-      ((control.count - 1) * control.variance +
-        (treatment.count - 1) * treatment.variance) /
-      (control.count + treatment.count - 2);
-    const seDiff = Math.sqrt(
-      pooledVar * (1 / control.count + 1 / treatment.count)
-    );
-    const tCrit = normalInvCDF(1 - alpha / (twoTailed ? 2 : 1));
-
-    const confidenceInterval: ConfidenceInterval = {
-      lower: diff - tCrit * seDiff,
-      upper: diff + tCrit * seDiff,
-      level: 1 - alpha,
+    const drawMean = (values: number[]) => {
+      let sum = 0;
+      for (let i = 0; i < values.length; i++) {
+        sum += values[Math.floor(Math.random() * values.length)];
+      }
+      return sum / values.length;
     };
+    const runs = this.bootstrapIterations;
+    const differences = Array.from({ length: runs }, () => drawMean(b) - drawMean(a)).sort(
+      (x, y) => x - y
+    );
+    const below = differences.filter(d => d <= 0).length;
+    const notBelow = differences.filter(d => d >= 0).length;
 
-    return { pValue, effectSize, confidenceInterval };
+    return {
+      // Never 0: so few runs cannot show that
+      pValue: Math.min(1, (2 * (Math.min(below, notBelow) + 1)) / (runs + 1)),
+      effectSize: ratio(treatment.mean - control.mean, pooledStdDev(control, treatment)),
+      confidenceInterval: {
+        lower: differences[Math.floor((alpha / 2) * (runs - 1))],
+        upper: differences[Math.ceil((1 - alpha / 2) * (runs - 1))],
+        level: 1 - alpha,
+      },
+    };
   }
 
   /**
-   * Bootstrap test
+   * Chi-square test for conversion rates
    */
-  bootstrapTest(
-    control: MetricSummary,
-    treatment: MetricSummary,
-    alpha: number
-  ): {
-    pValue: number;
-    effectSize: number;
-    confidenceInterval: ConfidenceInterval;
-  } {
-    // Bootstrap confidence intervals
-    const controlValues = this.generateDistribution(control);
-    const treatmentValues = this.generateDistribution(treatment);
-
-    const controlCI = bootstrapCI(
-      controlValues,
-      alpha,
-      this.bootstrapIterations
-    );
-    const treatmentCI = bootstrapCI(
-      treatmentValues,
-      alpha,
-      this.bootstrapIterations
-    );
-
-    // Check for overlap
-    const noOverlap =
-      treatmentCI.upper < controlCI.lower ||
-      controlCI.upper < treatmentCI.lower;
-    const pValue = noOverlap ? alpha / 2 : alpha * 2;
-
-    // Effect size
-    const pooled = pooledStdDev(
-      control.stdDev,
-      treatment.stdDev,
-      control.count,
-      treatment.count
-    );
-    const effectSize = cohensD(control.mean, treatment.mean, pooled);
-
-    // Confidence interval for difference
-    const diff = treatment.mean - control.mean;
-    const seDiff = Math.sqrt(
-      control.variance / control.count + treatment.variance / treatment.count
-    );
-    const zCrit = normalInvCDF(1 - alpha / 2);
-
-    const confidenceInterval: ConfidenceInterval = {
-      lower: diff - zCrit * seDiff,
-      upper: diff + zCrit * seDiff,
-      level: 1 - alpha,
-    };
-
-    return { pValue, effectSize, confidenceInterval };
+  chiSquare(control: MetricSummary, treatment: MetricSummary, alpha: number): Comparison {
+    return this.compareRates(control, treatment, alpha, "chi_square");
   }
 
-  /**
-   * Chi-square test for proportions
-   */
-  chiSquare(
+  private compareRates(
     control: MetricSummary,
     treatment: MetricSummary,
-    alpha: number
-  ): {
-    pValue: number;
-    effectSize: number;
-    confidenceInterval: ConfidenceInterval;
-  } {
-    // Treat mean as conversion rate (0-1)
-    const controlConversions = Math.round(control.mean * control.count);
-    const controlTotal = control.count;
-    const treatmentConversions = Math.round(treatment.mean * treatment.count);
-    const treatmentTotal = treatment.count;
+    alpha: number,
+    test: "chi_square" | "fisher_exact"
+  ): Comparison {
+    for (const { mean } of [control, treatment]) {
+      if (!(mean >= 0 && mean <= 1)) {
+        throw new Error(`A conversion rate is between 0 and 1, not ${mean}`);
+      }
+    }
+    const [hitsA, hitsB] = [control, treatment].map(({ mean, count }) => Math.round(mean * count));
+    const [a, b] = [control.count, treatment.count];
+    const difference = treatment.mean - control.mean;
 
-    const { pValue } = chiSquareTest(
-      controlConversions,
-      controlTotal,
-      treatmentConversions,
-      treatmentTotal
-    );
+    let pValue: number;
+    if (test === "fisher_exact") {
+      pValue = fisherExact(hitsA, a, hitsB, b);
+    } else {
+      // For two by two, chi-square is the square of this z
+      const rate = (hitsA + hitsB) / (a + b);
+      const z = ratio(hitsB / b - hitsA / a, Math.sqrt(rate * (1 - rate) * (1 / a + 1 / b)));
+      pValue = 2 * normalTail(Math.abs(z));
+    }
 
-    // Effect size (risk difference)
-    const effectSize = treatment.mean - control.mean;
-
-    // Confidence interval for difference in proportions
-    const diff = treatment.mean - control.mean;
-    const seDiff = Math.sqrt(
-      (control.mean * (1 - control.mean)) / control.count +
-        (treatment.mean * (1 - treatment.mean)) / treatment.count
-    );
-    const zCrit = normalInvCDF(1 - alpha / 2);
-
-    const confidenceInterval: ConfidenceInterval = {
-      lower: diff - zCrit * seDiff,
-      upper: diff + zCrit * seDiff,
-      level: 1 - alpha,
+    const reach =
+      above(alpha / 2, normalTail) *
+      Math.sqrt(
+        (control.mean * (1 - control.mean)) / a + (treatment.mean * (1 - treatment.mean)) / b
+      );
+    return {
+      pValue: Math.min(1, pValue),
+      effectSize: difference,
+      confidenceInterval: {
+        lower: difference - reach,
+        upper: difference + reach,
+        level: 1 - alpha,
+      },
     };
-
-    return { pValue, effectSize, confidenceInterval };
   }
 
   /**
@@ -529,15 +354,14 @@ export class SignificanceTester {
     const alphaValue = alpha || this.defaultAlpha;
 
     // Calculate power for given sample size and effect size
-    const zAlpha = normalInvCDF(1 - alphaValue / 2);
-    const zBeta = effectSize * Math.sqrt(sampleSize / 2) - zAlpha;
-    const power = normalCDF(zBeta);
+    const power = this.estimatePower(effectSize, sampleSize, sampleSize, alphaValue);
+    const needed = effectSize === 0 ? Infinity : this.calculateSampleSize(effectSize, 0.8, alphaValue);
 
     let recommendation: string;
     if (power < 0.5) {
-      recommendation = `Low power (${(power * 100).toFixed(1)}%). Increase sample size to at least ${Math.ceil(sampleSize * 4)} for adequate power.`;
+      recommendation = `Low power (${(power * 100).toFixed(1)}%). Increase sample size to at least ${needed} per variant for 80% power.`;
     } else if (power < 0.8) {
-      recommendation = `Moderate power (${(power * 100).toFixed(1)}%). Consider increasing sample size to ${Math.ceil(sampleSize * 1.5)} for 80% power.`;
+      recommendation = `Moderate power (${(power * 100).toFixed(1)}%). Consider increasing sample size to ${needed} per variant for 80% power.`;
     } else {
       recommendation = `Good power (${(power * 100).toFixed(1)}%). Sample size is adequate.`;
     }
@@ -560,8 +384,8 @@ export class SignificanceTester {
     alpha?: number
   ): number {
     const alphaValue = alpha || this.defaultAlpha;
-    const zAlpha = normalInvCDF(1 - alphaValue / 2);
-    const zBeta = normalInvCDF(targetPower);
+    const zAlpha = above(alphaValue / 2, normalTail);
+    const zBeta = above(1 - targetPower, normalTail);
     const n = 2 * Math.pow((zAlpha + zBeta) / effectSize, 2);
     return Math.ceil(n);
   }
@@ -579,25 +403,10 @@ export class SignificanceTester {
     n2: number,
     alpha: number
   ): number {
-    const avgN = (n1 + n2) / 2;
-    const zAlpha = normalInvCDF(1 - alpha / 2);
-    const zBeta = effectSize * Math.sqrt(avgN / 2) - zAlpha;
-    return Math.min(1, Math.max(0, normalCDF(zBeta)));
-  }
-
-  /**
-   * Generate distribution from summary statistics
-   */
-  private generateDistribution(summary: MetricSummary): number[] {
-    const values: number[] = [];
-    // Simple normal approximation
-    for (let i = 0; i < summary.count; i++) {
-      const u1 = Math.random();
-      const u2 = Math.random();
-      const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
-      values.push(summary.mean + summary.stdDev * z);
-    }
-    return values;
+    // Whichever way it points, and with the harmonic mean, as the smaller group decides
+    const shift = Math.abs(effectSize) * Math.sqrt((n1 * n2) / (n1 + n2));
+    const critical = above(alpha / 2, normalTail);
+    return Math.min(1, normalTail(critical - shift) + normalTail(critical + shift));
   }
 
   /**
@@ -621,7 +430,7 @@ export class SignificanceTester {
       if (power < 0.5) {
         return "Not significant and underpowered. Collect more data.";
       } else {
-        return "Not statistically significant. Variants are likely equivalent.";
+        return "Not statistically significant. If there is a difference, it is probably small.";
       }
     }
   }
@@ -654,13 +463,17 @@ export function conversionRateWithCI(
   confidence: number = 0.95
 ): { rate: number; lower: number; upper: number } {
   const rate = conversions / total;
-  const se = Math.sqrt((rate * (1 - rate)) / total);
-  const alpha = 1 - confidence;
-  const z = normalInvCDF(1 - alpha / 2);
+  // Wilson's interval. The plain one says "exactly 0" after no conversion among ten visitors
+  const z = above((1 - confidence) / 2, normalTail);
+  const middle = (rate + (z * z) / (2 * total)) / (1 + (z * z) / total);
+  const reach =
+    (z / (1 + (z * z) / total)) *
+    Math.sqrt((rate * (1 - rate)) / total + (z * z) / (4 * total * total));
 
+  // Rounding should not make "none" or "all" slightly less certain
   return {
     rate,
-    lower: Math.max(0, rate - z * se),
-    upper: Math.min(1, rate + z * se),
+    lower: conversions === 0 ? 0 : Math.max(0, middle - reach),
+    upper: conversions === total ? 1 : Math.min(1, middle + reach),
   };
 }

@@ -8,13 +8,19 @@
     "config",
     "core",
     "embeddings",
+    "fleet-collab",
     "manager",
     "privacy",
     "protocol",
     "registry",
     "resolver",
     "semver",
-    "utils"
+    "state",
+    "utils",
+    "vljepa-abtesting"
   ],
-  "experimentalModules": ["packages/privacy/src/vm", "packages/privacy/src/zkp"]
+  "experimentalModules": [
+    "packages/privacy/src/vm",
+    "packages/privacy/src/zkp"
+  ]
 }

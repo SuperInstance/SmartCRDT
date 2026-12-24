@@ -3,6 +3,18 @@
  * Uses dot notation: "user.profile.name"
  */
 
+/** With these a path would leave the object and change every other one in the program */
+export const isUnsafeKey = (key: string) =>
+  key === "__proto__" || key === "constructor" || key === "prototype";
+
+function safeKeys(path: string): string[] {
+  const keys = path.split(".");
+  if (keys.some(isUnsafeKey)) {
+    throw new Error(`This path cannot be changed: ${path}`);
+  }
+  return keys;
+}
+
 /**
  * Get a value from an object by path
  */
@@ -32,7 +44,7 @@ export function setByPath<T extends Record<string, unknown>>(
   path: string,
   value: unknown
 ): T {
-  const keys = path.split(".");
+  const keys = safeKeys(path);
   const lastKey = keys.pop()!;
 
   if (!lastKey) {
@@ -84,7 +96,7 @@ export function deleteByPath<T extends Record<string, unknown>>(
   obj: T,
   path: string
 ): T {
-  const keys = path.split(".");
+  const keys = safeKeys(path);
   const lastKey = keys.pop()!;
 
   if (!lastKey) {

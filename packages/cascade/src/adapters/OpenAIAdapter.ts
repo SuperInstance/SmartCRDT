@@ -6,7 +6,8 @@
  * environment variable configuration.
  */
 
-import axios, { AxiosError, AxiosInstance } from "axios";
+import type { Readable } from "node:stream";
+import http, { byLine, type HttpClient, type HttpError } from "../http.js";
 import type {
   RoutingDecision,
   ProcessResult,
@@ -53,7 +54,7 @@ const DEFAULT_CONFIG: Omit<OpenAIAdapterConfig, "apiKey" | "defaultModel"> = {
  * ```
  */
 export class OpenAIAdapter {
-  private axiosInstance: AxiosInstance;
+  private client: HttpClient;
   private config: OpenAIAdapterConfig;
 
   /**
@@ -92,8 +93,8 @@ export class OpenAIAdapter {
       stream: config?.stream ?? DEFAULT_CONFIG.stream,
     };
 
-    // Create axios instance with defaults
-    this.axiosInstance = axios.create({
+    // Create HTTP client with defaults
+    this.client = http.create({
       baseURL: this.config.baseURL,
       timeout: this.config.timeout,
       headers: this.buildHeaders(),
@@ -147,7 +148,7 @@ export class OpenAIAdapter {
 
       // Execute with retry logic
       const response = await this.withRetry(async () => {
-        const result = await this.axiosInstance.post<OpenAIChatResponse>(
+        const result = await this.client.post<OpenAIChatResponse>(
           "/chat/completions",
           request
         );
@@ -253,7 +254,7 @@ export class OpenAIAdapter {
 
       // Execute with retry logic (for initial connection only)
       const response = await this.withRetry(async () => {
-        const result = await this.axiosInstance.post(
+        const result = await this.client.post<Readable>(
           "/chat/completions",
           request,
           {
@@ -268,7 +269,7 @@ export class OpenAIAdapter {
 
       // Process stream
       return new Promise((resolve, reject) => {
-        const stream = response.data;
+        const stream = byLine(response.data);
 
         stream.on("data", (chunk: Buffer) => {
           const lines = chunk
@@ -364,7 +365,7 @@ export class OpenAIAdapter {
   async checkHealth(): Promise<AdapterHealthCheckResult> {
     try {
       const result =
-        await this.axiosInstance.get<OpenAIModelsResponse>("/models");
+        await this.client.get<OpenAIModelsResponse>("/models");
       const response = result.data;
 
       // Filter for chat models
@@ -434,7 +435,7 @@ export class OpenAIAdapter {
    * @returns True if error should not be retried
    */
   private isNonRetryableError(error: unknown): boolean {
-    if (axios.isAxiosError(error)) {
+    if (http.isHttpError(error)) {
       const status = error.response?.status;
 
       // Don't retry client errors (4xx) except 408, 429
@@ -486,11 +487,11 @@ export class OpenAIAdapter {
       return error;
     }
 
-    if (axios.isAxiosError(error)) {
-      const axiosError = error as AxiosError;
-      const status = axiosError.response?.status;
+    if (http.isHttpError(error)) {
+      const httpError = error as HttpError;
+      const status = httpError.response?.status;
 
-      if (axiosError.code === "ECONNREFUSED") {
+      if (httpError.code === "ECONNREFUSED") {
         return new OpenAIAdapterError(
           `OpenAI service unreachable at ${this.config.baseURL}`,
           "ECONNREFUSED",
@@ -499,8 +500,8 @@ export class OpenAIAdapter {
       }
 
       if (
-        axiosError.code === "ETIMEDOUT" ||
-        axiosError.code === "ECONNABORTED"
+        httpError.code === "ETIMEDOUT" ||
+        httpError.code === "ECONNABORTED"
       ) {
         return new OpenAIAdapterError(
           `Request timeout after ${this.config.timeout}ms`,
@@ -510,7 +511,7 @@ export class OpenAIAdapter {
       }
 
       // Handle OpenAI-specific errors
-      const data = axiosError.response?.data as OpenAIErrorResponse;
+      const data = httpError.response?.data as OpenAIErrorResponse;
       if (data?.error) {
         const openAIError = data.error;
         return new OpenAIAdapterError(
@@ -546,7 +547,7 @@ export class OpenAIAdapter {
       }
 
       return new OpenAIAdapterError(
-        `HTTP ${status}: ${axiosError.message}`,
+        `HTTP ${status}: ${httpError.message}`,
         "HTTP_ERROR",
         error
       );
@@ -603,20 +604,20 @@ export class OpenAIAdapter {
       ...config,
     };
 
-    // Update axios instance if timeout changed
+    // Update HTTP client if timeout changed
     if (config.timeout !== undefined) {
-      this.axiosInstance.defaults.timeout = config.timeout;
+      this.client.defaults.timeout = config.timeout;
     }
 
-    // Update axios instance if baseURL changed
+    // Update HTTP client if baseURL changed
     if (config.baseURL !== undefined) {
-      this.axiosInstance.defaults.baseURL = config.baseURL;
+      this.client.defaults.baseURL = config.baseURL;
     }
 
     // Update headers if API key or organization changed
     if (config.apiKey !== undefined || config.organization !== undefined) {
       const headers = this.buildHeaders();
-      Object.assign(this.axiosInstance.defaults.headers.common, headers);
+      Object.assign(this.client.defaults.headers.common, headers);
     }
   }
 }

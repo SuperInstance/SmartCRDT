@@ -31,7 +31,8 @@
  */
 
 import { createServer, type IncomingMessage, type ServerResponse, type Server } from 'node:http';
-import { FleetCollabStore } from './crdt-store.js';
+import type { AddressInfo } from 'node:net';
+import { FleetCollabStore, type FleetExport } from './crdt-store.js';
 import {
   type CreateTaskRequest,
   type ClaimTaskRequest,
@@ -42,12 +43,15 @@ import {
   type UpdateConfigRequest,
   type MergeRequest,
   type ApiResponse,
-  TaskPriority,
-  AgentStatus,
 } from './types.js';
 
 export interface HttpApiOptions {
+  /** 3456 unless given. 0 takes one that is free: see `getPort` */
   port?: number;
+  /**
+   * 127.0.0.1 unless given, which only this machine can reach. The server asks nobody who they are,
+   * and whoever reaches it can change and replace everything. Open it only to a network you trust.
+   */
   hostname?: string;
   store: FleetCollabStore;
 }
@@ -57,17 +61,49 @@ function jsonResponse(res: ServerResponse, statusCode: number, data: ApiResponse
   res.end(JSON.stringify(data));
 }
 
-function parseBody(req: IncomingMessage): Promise<string> {
-  return new Promise((resolve, reject) => {
-    let body = '';
-    req.on('data', chunk => { body += chunk; });
-    req.on('end', () => resolve(body));
-    req.on('error', reject);
-  });
+const MAX_BODY = 10_000_000;
+
+interface JoinRequest {
+  agentId: string;
+  displayName?: string;
+  roles?: string[];
+  metadata?: Record<string, unknown>;
 }
 
-function matchPath(method: string, path: string, pattern: string): boolean {
-  return path === pattern || path.startsWith(pattern.replace(/:([^/]+)/g, ''));
+/** The fault of whoever asked, and what to answer */
+class RequestError extends Error {
+  constructor(
+    readonly status: number,
+    message: string
+  ) {
+    super(message);
+  }
+}
+
+async function readJson<T>(req: IncomingMessage): Promise<T> {
+  const body = await parseBody(req);
+  try {
+    return JSON.parse(body) as T;
+  } catch {
+    throw new RequestError(400, 'The request is not JSON');
+  }
+}
+
+function parseBody(req: IncomingMessage): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    let size = 0;
+    req.on('data', (chunk: Buffer) => {
+      size += chunk.length;
+      if (size <= MAX_BODY) chunks.push(chunk);
+    });
+    req.on('end', () =>
+      size > MAX_BODY
+        ? reject(new RequestError(413, `A request may have ${MAX_BODY} bytes`))
+        : resolve(Buffer.concat(chunks).toString())
+    );
+    req.on('error', reject);
+  });
 }
 
 function extractPathParam(path: string, prefix: string): string | null {
@@ -85,26 +121,28 @@ export class FleetHttpApi {
 
   constructor(opts: HttpApiOptions) {
     this.store = opts.store;
-    this.port = opts.port || 3456;
-    this.hostname = opts.hostname || '0.0.0.0';
+    this.port = opts.port ?? 3456;
+    this.hostname = opts.hostname ?? '127.0.0.1';
   }
 
   /** Start the HTTP server */
   start(): Promise<void> {
-    return new Promise((resolve) => {
+    return new Promise((resolve, reject) => {
       this.server = createServer(async (req, res) => {
         try {
           await this.handleRequest(req, res);
-        } catch (error: any) {
-          jsonResponse(res, 500, {
+        } catch (error) {
+          jsonResponse(res, error instanceof RequestError ? error.status : 500, {
             success: false,
-            error: error.message || 'Internal server error',
+            error: (error instanceof Error && error.message) || 'Internal server error',
             timestamp: Date.now(),
           });
         }
       });
 
+      this.server.once('error', reject);
       this.server.listen(this.port, this.hostname, () => {
+        this.port = (this.server!.address() as AddressInfo).port;
         resolve();
       });
     });
@@ -122,6 +160,11 @@ export class FleetHttpApi {
     });
   }
 
+  /** Where the server is listening, or null */
+  getAddress(): AddressInfo | null {
+    return (this.server?.address() as AddressInfo | null | undefined) ?? null;
+  }
+
   /** Get the port the server is listening on */
   getPort(): number {
     return this.port;
@@ -134,7 +177,7 @@ export class FleetHttpApi {
 
     // ---- TASKS ----
     if (method === 'POST' && path === '/task/create') {
-      const body = JSON.parse(await parseBody(req)) as CreateTaskRequest;
+      const body = await readJson<CreateTaskRequest>(req);
       const task = this.store.taskBoard.createTask(
         body.title, body.description, body.priority,
         { tags: body.tags, dependencies: body.dependencies }
@@ -144,7 +187,7 @@ export class FleetHttpApi {
     }
 
     if (method === 'POST' && path === '/task/claim') {
-      const body = JSON.parse(await parseBody(req)) as ClaimTaskRequest;
+      const body = await readJson<ClaimTaskRequest>(req);
       const task = this.store.taskBoard.claimTask(body.taskId, body.agentId);
       if (!task) {
         jsonResponse(res, 409, { success: false, error: 'Task not available for claiming', timestamp: Date.now() });
@@ -155,7 +198,7 @@ export class FleetHttpApi {
     }
 
     if (method === 'POST' && path === '/task/complete') {
-      const body = JSON.parse(await parseBody(req)) as CompleteTaskRequest;
+      const body = await readJson<CompleteTaskRequest>(req);
       const task = this.store.taskBoard.completeTask(body.taskId, body.agentId, body.result);
       if (!task) {
         jsonResponse(res, 409, { success: false, error: 'Cannot complete task', timestamp: Date.now() });
@@ -184,7 +227,7 @@ export class FleetHttpApi {
 
     // ---- KNOWLEDGE ----
     if (method === 'POST' && path === '/knowledge/contribute') {
-      const body = JSON.parse(await parseBody(req)) as ContributeKnowledgeRequest;
+      const body = await readJson<ContributeKnowledgeRequest>(req);
       const entry = this.store.knowledgeBase.contribute({
         title: body.title,
         content: body.content,
@@ -219,7 +262,7 @@ export class FleetHttpApi {
 
     // ---- HEARTBEAT / FLEET ----
     if (method === 'POST' && path === '/heartbeat') {
-      const body = JSON.parse(await parseBody(req)) as HeartbeatRequest;
+      const body = await readJson<HeartbeatRequest>(req);
       const member = this.store.fleetState.updateAgent(body.agentId, {
         agentName: body.agentName,
         status: body.status,
@@ -244,7 +287,7 @@ export class FleetHttpApi {
 
     // ---- METRICS ----
     if (method === 'POST' && path === '/metrics/increment') {
-      const body = JSON.parse(await parseBody(req)) as ReportMetricRequest;
+      const body = await readJson<ReportMetricRequest>(req);
       this.store.metrics.increment(body.name, body.value);
       jsonResponse(res, 200, { success: true, data: { name: body.name, value: body.value }, timestamp: Date.now() });
       return;
@@ -258,7 +301,7 @@ export class FleetHttpApi {
 
     // ---- CONFIG ----
     if (method === 'POST' && path === '/config/set') {
-      const body = JSON.parse(await parseBody(req)) as UpdateConfigRequest;
+      const body = await readJson<UpdateConfigRequest>(req);
       this.store.config.set(body.key, body.value);
       jsonResponse(res, 200, { success: true, data: { key: body.key, value: body.value }, timestamp: Date.now() });
       return;
@@ -283,7 +326,7 @@ export class FleetHttpApi {
 
     // ---- MEMBERSHIP ----
     if (method === 'POST' && path === '/membership/join') {
-      const body = JSON.parse(await parseBody(req));
+      const body = await readJson<JoinRequest>(req);
       const info = this.store.membership.join(body.agentId, {
         displayName: body.displayName,
         roles: body.roles,
@@ -294,7 +337,7 @@ export class FleetHttpApi {
     }
 
     if (method === 'POST' && path === '/membership/leave') {
-      const body = JSON.parse(await parseBody(req));
+      const body = await readJson<{ agentId: string }>(req);
       this.store.membership.leave(body.agentId);
       jsonResponse(res, 200, { success: true, data: { agentId: body.agentId }, timestamp: Date.now() });
       return;
@@ -308,9 +351,9 @@ export class FleetHttpApi {
 
     // ---- MERGE / IMPORT/EXPORT ----
     if (method === 'POST' && path === '/merge') {
-      const body = JSON.parse(await parseBody(req)) as MergeRequest;
+      const body = await readJson<MergeRequest>(req);
       const tmpStore = new FleetCollabStore(body.fromReplica);
-      tmpStore.importAll(body.state as any);
+      tmpStore.importAll(body.state as Partial<FleetExport>);
       const result = this.store.merge(tmpStore);
       jsonResponse(res, 200, { success: true, data: result, timestamp: Date.now() });
       return;
@@ -323,7 +366,7 @@ export class FleetHttpApi {
     }
 
     if (method === 'POST' && path === '/import') {
-      const body = JSON.parse(await parseBody(req));
+      const body = await readJson<Partial<FleetExport>>(req);
       this.store.importAll(body);
       jsonResponse(res, 200, { success: true, data: { imported: true }, timestamp: Date.now() });
       return;
