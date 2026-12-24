@@ -135,7 +135,6 @@ export class StatsTracker<T extends Record<string, number>> {
    * Set a stat value
    */
   set<K extends keyof T>(key: K, value: T[K]): void {
-    const oldValue = this.stats[key];
     this.stats[key] = value;
 
     // Update metadata
@@ -203,7 +202,7 @@ export class StatsTracker<T extends Record<string, number>> {
    */
   getMin<K extends keyof T>(key: K): number {
     const meta = this.metadata.get(key);
-    return meta?.min ?? 0;
+    return meta && meta.min !== Infinity ? meta.min : 0;
   }
 
   /**
@@ -211,7 +210,7 @@ export class StatsTracker<T extends Record<string, number>> {
    */
   getMax<K extends keyof T>(key: K): number {
     const meta = this.metadata.get(key);
-    return meta?.max ?? 0;
+    return meta && meta.max !== -Infinity ? meta.max : 0;
   }
 
   /**

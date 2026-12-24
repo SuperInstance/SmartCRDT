@@ -14,6 +14,13 @@
  * 4. **Normalization**: L2 normalization to unit sphere
  * 5. **PHE Encryption**: Encrypt each dimension with Paillier
  *
+ * ## Limits
+ *
+ * - The query itself goes to the embedding service in step 1. Encryption protects the
+ *   vector afterwards, not the query. Use a local embedding service if it may not leave.
+ * - `encrypted.intent` is the plaintext. Send `encrypted.encrypted` and the public key only.
+ * - Encryption takes seconds per query (768 powers modulo a 4096-bit number).
+ *
  * ## Security Properties
  *
  * - **Semantic Security**: IND-CPA secure under Paillier
@@ -49,31 +56,15 @@
 import { IntentEncoder } from "../intention/IntentEncoder.js";
 import { IntentVector, IntentEncoderConfig } from "@lsi/protocol";
 
-/**
- * Paillier key pair definition (local type)
- */
-export interface PaillierKeyPairLocal {
-  publicKey: {
-    n: bigint;
-    g: bigint;
-    bits: number;
-  };
-  privateKey: {
-    lambda: bigint;
-    mu: bigint;
-    p: bigint;
-    q: bigint;
-  };
-}
-
 import {
   PHE,
-  EncryptedEmbedding,
-  PaillierPublicKey,
-  PaillierPrivateKey,
-  PaillierKeyPair,
+  encryptedCosineSimilarity,
   DEFAULT_KEY_SIZE,
   DEFAULT_PRECISION,
+  type EncryptedEmbedding,
+  type PaillierPublicKey,
+  type PaillierPrivateKey,
+  type PaillierKeyPair,
 } from "../phe.js";
 
 /**
@@ -87,7 +78,7 @@ export interface PHEIntentEncoderConfig extends IntentEncoderConfig {
   /** PHE precision for float encoding (default: 1000000) */
   precision?: number;
   /** Pre-generated key pair (optional, will generate if not provided) */
-  keyPair?: PaillierKeyPairLocal;
+  keyPair?: PaillierKeyPair;
 }
 
 /**
@@ -98,9 +89,9 @@ export interface PHEIntentEncoderConfig extends IntentEncoderConfig {
  */
 export interface EncryptedIntentVector {
   /** Encrypted embedding using PHE */
-  encrypted?: EncryptedEmbedding;
+  encrypted: EncryptedEmbedding;
   /** Public key used for encryption */
-  publicKey?: PaillierPublicKey;
+  publicKey: PaillierPublicKey;
   /** Original intent vector (for reference, not to be transmitted) */
   intent: IntentVector;
 }
@@ -164,11 +155,9 @@ export interface PHEEncodeResult {
  */
 export class PHEIntentEncoder {
   private baseEncoder: IntentEncoder;
-  // TODO: Implement PHE module
-  private phe: any; // Temporary placeholder
-  private config: any; // Temporary flexible config
-  // TODO: Implement PHE module
-  private keyPair: any; // Temporary placeholder
+  private phe: PHE;
+  private enablePHE: boolean;
+  private keyPair: PaillierKeyPair | null;
   private initialized: boolean = false;
 
   /**
@@ -177,43 +166,15 @@ export class PHEIntentEncoder {
    * @param config - Configuration options
    */
   constructor(config: PHEIntentEncoderConfig = {}) {
-    const baseConfig = config as IntentEncoderConfig;
+    const { enablePHE, keySize, precision, keyPair, ...baseConfig } = config;
 
-    this.config = {
-      openaiKey: baseConfig.openaiKey || process.env.OPENAI_API_KEY || "",
-      baseURL: baseConfig.baseURL || process.env.OPENAI_BASE_URL || "https://api.openai.com/v1",
-      epsilon: baseConfig.epsilon ?? 1.0,
-      outputDimensions: baseConfig.outputDimensions ?? 768,
-      pcaMatrix: baseConfig.pcaMatrix ?? [],
-      timeout: baseConfig.timeout ?? 30000,
-      enablePHE: config.enablePHE ?? false,
-      keySize: config.keySize ?? 2048,
-      precision: config.precision ?? 1000000,
-      // keyPair: config.keyPair ?? null,
-    };
-
-    // Initialize base encoder
-    this.baseEncoder = new IntentEncoder({
-      openaiKey: this.config.openaiKey,
-      baseURL: this.config.baseURL,
-      epsilon: this.config.epsilon,
-      outputDimensions: this.config.outputDimensions,
-      pcaMatrix: this.config.pcaMatrix,
-      timeout: this.config.timeout,
+    this.baseEncoder = new IntentEncoder(baseConfig);
+    this.enablePHE = enablePHE ?? false;
+    this.phe = new PHE({
+      keySize: keySize ?? DEFAULT_KEY_SIZE,
+      precision: precision ?? DEFAULT_PRECISION,
     });
-
-    // TODO: Implement PHE module
-    // Initialize PHE
-    // this.phe = new PHE({
-    //   keySize: this.config.keySize,
-    //   precision: this.config.precision,
-    // });
-
-    // Store pre-generated key pair if provided
-    // TODO: Implement PHE module
-    // if (this.config.keyPair) {
-    //   this.keyPair = this.config.keyPair;
-    // }
+    this.keyPair = keyPair ?? null;
   }
 
   /**
@@ -228,11 +189,9 @@ export class PHEIntentEncoder {
 
     await this.baseEncoder.initialize();
 
-    // TODO: Implement PHE module
-    // Generate key pair if PHE is enabled and not pre-generated
-    // if (this.config.enablePHE && !this.keyPair) {
-    //   this.keyPair = await this.phe.generateKeyPair();
-    // }
+    if (this.enablePHE && !this.keyPair) {
+      this.keyPair = await this.phe.generateKeyPair();
+    }
 
     this.initialized = true;
   }
@@ -246,9 +205,7 @@ export class PHEIntentEncoder {
    * @returns Public and private keys
    */
   async generateKeyPair(keySize?: number): Promise<PaillierKeyPair> {
-    // TODO: Implement PHE module
-    const bits = keySize ?? this.config.keySize;
-    // this.keyPair = await this.phe.generateKeyPair(bits);
+    this.keyPair = await this.phe.generateKeyPair(keySize);
     return this.keyPair;
   }
 
@@ -260,7 +217,6 @@ export class PHEIntentEncoder {
    * @returns Public key (or null if not generated)
    */
   getPublicKey(): PaillierPublicKey | null {
-    // TODO: Implement PHE module
     return this.keyPair?.publicKey ?? null;
   }
 
@@ -272,7 +228,6 @@ export class PHEIntentEncoder {
    * @returns Private key (or null if not generated)
    */
   getPrivateKey(): PaillierPrivateKey | null {
-    // TODO: Implement PHE module
     return this.keyPair?.privateKey ?? null;
   }
 
@@ -284,7 +239,6 @@ export class PHEIntentEncoder {
    * @param keyPair - Key pair to use
    */
   setKeyPair(keyPair: PaillierKeyPair): void {
-    // TODO: Implement PHE module
     this.keyPair = keyPair;
   }
 
@@ -303,29 +257,25 @@ export class PHEIntentEncoder {
       await this.initialize();
     }
 
-    const startTime = Date.now();
-
     // Step 1: Generate plaintext intent using base encoder
     const intent = await this.baseEncoder.encode(query, epsilon);
 
-    // TODO: Implement PHE module
-    // Step 2: Apply PHE encryption if enabled
-    // if (this.config.enablePHE && this.keyPair) {
-    //   const encryptStart = Date.now();
-    //   const encrypted = this.phe.encrypt(intent.vector, this.keyPair.publicKey);
-    //   const encryptionTime = Date.now() - encryptStart;
+    // Step 2: Encrypt it
+    if (this.enablePHE) {
+      if (!this.keyPair) {
+        throw new Error("No public key available for encryption");
+      }
+      const { publicKey } = this.keyPair;
+      const encryptStart = performance.now();
+      const encrypted = this.phe.encrypt(intent.vector, publicKey);
 
-    //   return {
-    //     encrypted: {
-    //       encrypted,
-    //       publicKey: this.keyPair.publicKey,
-    //       intent,
-    //     },
-    //     intent,
-    //     isEncrypted: true,
-    //     encryptionTime,
-    //   };
-    // }
+      return {
+        encrypted: { encrypted, publicKey, intent },
+        intent,
+        isEncrypted: true,
+        encryptionTime: performance.now() - encryptStart,
+      };
+    }
 
     return {
       intent,
@@ -362,10 +312,9 @@ export class PHEIntentEncoder {
    * @returns Decrypted intent vector
    */
   decrypt(encrypted: EncryptedIntentVector): IntentVector {
-    // TODO: Implement PHE module
-    // if (!this.keyPair) {
-    //   throw new Error("No private key available for decryption");
-    // }
+    if (!this.keyPair) {
+      throw new Error("No private key available for decryption");
+    }
 
     const decryptedVector = this.phe.decrypt(encrypted.encrypted, this.keyPair.privateKey);
 
@@ -388,10 +337,9 @@ export class PHEIntentEncoder {
    * @returns Encrypted sum
    */
   addEncrypted(a: EncryptedIntentVector, b: EncryptedIntentVector): EncryptedIntentVector {
-    // TODO: Implement PHE module
-    // if (!a.publicKey.n.equals(b.publicKey.n)) {
-    //   throw new Error("Cannot add: different public keys");
-    // }
+    if (a.publicKey.n !== b.publicKey.n) {
+      throw new Error("Cannot add: different public keys");
+    }
 
     const sum = this.phe.addEncrypted(a.encrypted, b.encrypted);
 
@@ -419,7 +367,6 @@ export class PHEIntentEncoder {
    * @returns Encrypted scaled intent
    */
   scalarMultiply(encrypted: EncryptedIntentVector, scalar: number): EncryptedIntentVector {
-    // TODO: Implement PHE module
     const scaled = this.phe.scalarMultiply(encrypted.encrypted, scalar);
 
     return {
@@ -450,7 +397,7 @@ export class PHEIntentEncoder {
       throw new Error("No private key available for similarity computation");
     }
 
-    return this.phe.encryptedCosineSimilarity(a.encrypted, b.encrypted, this.keyPair.privateKey);
+    return encryptedCosineSimilarity(a.encrypted, b.encrypted, this.keyPair.privateKey);
   }
 
   /**

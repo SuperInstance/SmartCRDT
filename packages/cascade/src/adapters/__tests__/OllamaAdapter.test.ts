@@ -60,7 +60,7 @@ describe("OllamaAdapter", () => {
       const defaultAdapter = new OllamaAdapter();
       const config = defaultAdapter.getConfig();
 
-      expect(config.baseUrl).toBe("http://localhost:11434");
+      expect(config.baseURL).toBe("http://localhost:11434");
       expect(config.defaultModel).toBe("llama2");
       expect(config.timeout).toBe(30000);
       expect(config.maxRetries).toBe(3);
@@ -77,7 +77,7 @@ describe("OllamaAdapter", () => {
       );
       const config = customAdapter.getConfig();
 
-      expect(config.baseUrl).toBe("http://custom:11434");
+      expect(config.baseURL).toBe("http://custom:11434");
       expect(config.defaultModel).toBe("custom-model");
       expect(config.timeout).toBe(60000);
       expect(config.maxRetries).toBe(5);
@@ -90,7 +90,7 @@ describe("OllamaAdapter", () => {
       const envAdapter = new OllamaAdapter();
       const config = envAdapter.getConfig();
 
-      expect(config.baseUrl).toBe("http://env:11434");
+      expect(config.baseURL).toBe("http://env:11434");
       expect(config.defaultModel).toBe("env-model");
 
       // Cleanup
@@ -105,7 +105,7 @@ describe("OllamaAdapter", () => {
       const argAdapter = new OllamaAdapter("http://arg:11434", "arg-model");
       const config = argAdapter.getConfig();
 
-      expect(config.baseUrl).toBe("http://arg:11434");
+      expect(config.baseURL).toBe("http://arg:11434");
       expect(config.defaultModel).toBe("arg-model");
 
       // Cleanup
@@ -207,6 +207,7 @@ describe("OllamaAdapter", () => {
 
       // Use promise with timers to simulate retry delays
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
 
       // Advance timers for retries
       await vi.runAllTimersAsync();
@@ -229,6 +230,7 @@ describe("OllamaAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       await expect(promise).rejects.toThrow();
@@ -250,6 +252,7 @@ describe("OllamaAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       // Should retry 3 times then throw
@@ -272,6 +275,7 @@ describe("OllamaAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       // Should retry 3 times then throw
@@ -388,10 +392,10 @@ describe("OllamaAdapter", () => {
     });
 
     it("should update baseURL and reflect in axios", async () => {
-      adapter.updateConfig({ baseUrl: "http://new:11434" });
+      adapter.updateConfig({ baseURL: "http://new:11434" });
 
       const config = adapter.getConfig();
-      expect(config.baseUrl).toBe("http://new:11434");
+      expect(config.baseURL).toBe("http://new:11434");
       expect(mockAxiosInstance.defaults.baseURL).toBe("http://new:11434");
     });
 
@@ -423,7 +427,7 @@ describe("OllamaAdapter", () => {
       expect(factoryAdapter).toBeInstanceOf(OllamaAdapter);
 
       const config = factoryAdapter.getConfig();
-      expect(config.baseUrl).toBe("http://factory:11434");
+      expect(config.baseURL).toBe("http://factory:11434");
       expect(config.defaultModel).toBe("factory-model");
     });
   });

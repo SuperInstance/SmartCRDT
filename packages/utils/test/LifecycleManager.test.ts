@@ -226,46 +226,27 @@ describe('LifecycleManager', () => {
   });
 
   describe('Auto-recovery', () => {
-    it('should recover from error', async () => {
-      let shouldFail = true;
-      const m = new LifecycleManager({
-        onInitialize: () => {
-          if (shouldFail) throw new Error('Failed');
-        },
-        autoRecover: true,
-        maxRetries: 3,
-      });
+    it('should recover from an error by itself', async () => {
+      const onInitialize = vi.fn().mockRejectedValueOnce(new Error('Failed'));
+      const m = new LifecycleManager({ onInitialize, autoRecovery: true });
 
-      try {
-        await m.initialize();
-      } catch {
-        // Expected first failure
-      }
+      await expect(m.initialize()).rejects.toThrow('Failed');
+      await m.waitForState('started', 1000);
 
-      expect(m.getState()).toBe('error');
-
-      shouldFail = false;
-      await m.recover();
-
-      expect(m.getState()).toBe('started');
+      expect(onInitialize).toHaveBeenCalledTimes(2);
     });
 
-    it('should exhaust retry attempts', async () => {
-      const m = new LifecycleManager({
-        onInitialize: () => { throw new Error('Always fails'); },
-        autoRecover: true,
-        maxRetries: 2,
-      });
+    it('should recover when asked, and only so often', async () => {
+      const onInitialize = vi.fn().mockRejectedValue(new Error('Always fails'));
+      const m = new LifecycleManager({ onInitialize, autoRecovery: true, maxRetries: 2 });
 
-      try {
-        await m.initialize();
-      } catch {
-        // Expected
-      }
+      await expect(m.initialize()).rejects.toThrow('Always fails');
+      await vi.waitFor(() => expect(onInitialize).toHaveBeenCalledTimes(3));
+      await new Promise(resolve => setTimeout(resolve, 20));
 
+      expect(onInitialize).toHaveBeenCalledTimes(3); // Once, and two retries
       expect(m.isError()).toBe(true);
-
-      await expect(m.recover()).rejects.toThrow();
+      await expect(m.recover()).rejects.toThrow('exhausted');
     });
   });
 

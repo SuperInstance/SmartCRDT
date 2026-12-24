@@ -328,7 +328,7 @@ const DEFAULT_CONFIG: Required<AnomalyDetectorConfig> = {
   pii_patterns: [
     /\b\d{3}-\d{2}-\d{4}\b/g, // SSN
     /\b\d{4}[- ]?\d{4}[- ]?\d{4}[- ]?\d{4}\b/g, // Credit card
-    /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/g, // Email
+    /(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.\p{L}{2,}/gu, // Email
     /\b\d{3}[-.]?\d{3}[-.]?\d{4}\b/g, // Phone
     /\b\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3}\b/g, // IP address
   ],

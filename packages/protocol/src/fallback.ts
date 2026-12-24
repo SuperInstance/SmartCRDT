@@ -238,6 +238,8 @@ export interface FallbackDecision {
   estimatedSuccessRate: number;
   /** Recommended delay before fallback (ms) */
   recommendedDelay?: number;
+  /** Whether trying the same route again later may work */
+  retry?: boolean;
 }
 
 // ============================================================================
@@ -506,7 +508,8 @@ export function createDefaultFallbackStrategy(): FallbackStrategy {
  * Create an immediate fallback strategy
  */
 export function createImmediateFallbackStrategy(
-  targetBackend: "local" | "cloud" | "hybrid" = "local"
+  targetBackend: "local" | "cloud" | "hybrid" = "local",
+  overrides: Partial<ImmediateFallbackStrategy> = {}
 ): ImmediateFallbackStrategy {
   return {
     type: "immediate",
@@ -515,6 +518,7 @@ export function createImmediateFallbackStrategy(
     onRateLimit: true,
     onServerError: true,
     onNetworkError: true,
+    ...overrides,
   };
 }
 

@@ -20,9 +20,7 @@ import { ComponentRegistry, getGlobalRegistry } from "@lsi/registry";
 import {
   AppManifest,
   AppState,
-  AppStatus,
   AppInfo,
-  InstalledApp,
   ComponentAppState,
   AppHealthStatus,
   HealthCheckResult,
@@ -33,7 +31,6 @@ import {
   AppSearchQuery,
   AppSearchResult,
   AppManagerError,
-  AppManagerErrorCode,
   AppComponentReference,
 } from "./types.js";
 
@@ -164,7 +161,15 @@ export class AppManager {
           message: `Downloading component: ${component.name}@${component.version}`,
         });
 
-        if (!options.dryRun) {
+        if (options.dryRun) {
+          installedComponents.push({
+            name: component.name,
+            version: component.version,
+            status: "resolved",
+            advanced: this.isAdvancedComponent(manifest, component.name),
+            path: "", // Nothing was installed
+          });
+        } else {
           const installed = await this.registry.install(component.name, {
             version: component.version,
             skip_dependencies: options.skipDependencies,
@@ -182,7 +187,9 @@ export class AppManager {
 
       // Create app directory
       const appPath = path.join(this.appsPath, `${appName}@${manifest.metadata.version}`);
-      await fs.ensureDir(appPath);
+      if (!options.dryRun) {
+        await fs.ensureDir(appPath);
+      }
 
       // Save manifest
       const manifestPath = path.join(appPath, MANIFEST_FILENAME);
@@ -285,6 +292,11 @@ export class AppManager {
 
       // Print app info
       this.printAppInfo(manifest, appState);
+      if (appState.components.length > 0) {
+        console.log(
+          chalk.yellow("Components are marked as running only: starting them is not implemented yet.")
+        );
+      }
     } catch (error) {
       spinner.fail(chalk.red(`Failed to start app: ${appName}`));
       throw error;
@@ -450,13 +462,11 @@ export class AppManager {
         const stateExists = await fs.pathExists(statePath);
 
         let currentVersion: string | undefined;
-        let running = false;
 
         if (stateExists) {
           const stateContent = await fs.readFile(statePath, "utf-8");
           const state = JSON.parse(stateContent) as AppState;
           currentVersion = state.version;
-          running = state.status === "running";
         }
 
         apps.push({
@@ -472,7 +482,7 @@ export class AppManager {
           component_count: manifest.components.length,
           advanced_component_count: manifest.advanced_components?.length || 0,
         });
-      } catch (error) {
+      } catch  {
         // Skip invalid apps
         continue;
       }
@@ -674,7 +684,7 @@ export class AppManager {
    */
   private async resolveComponents(
     components: AppComponentReference[],
-    options: { skipDependencies?: boolean } = {}
+    _options: { skipDependencies?: boolean } = {}
   ): Promise<Array<{ name: string; version: string }>> {
     const resolved: Array<{ name: string; version: string }> = [];
 
@@ -802,7 +812,7 @@ export class AppManager {
    */
   private async startComponent(
     component: ComponentAppState,
-    config: AppManifest
+    _config: AppManifest
   ): Promise<void> {
     // In production, this would start the component
     // For now, just mark as running
@@ -840,7 +850,7 @@ export class AppManager {
   /**
    * Check if port is available
    */
-  private async isPortAvailable(port: number): Promise<boolean> {
+  private async isPortAvailable(_port: number): Promise<boolean> {
     // In production, this would check if port is actually available
     // For now, just return true
     return true;

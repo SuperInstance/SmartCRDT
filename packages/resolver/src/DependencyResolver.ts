@@ -8,7 +8,7 @@
  * @version 1.0.0
  */
 
-import { parse, parseConstraint, satisfies, compare, Semver, VersionConstraint, increment } from '@lsi/semver';
+import { parse, satisfies, compare } from '@lsi/semver';
 
 // ============================================================================
 // TYPES
@@ -257,7 +257,7 @@ export interface ResolverOptions {
   /** Maximum resolution time in ms (default: 30000) */
   timeout?: number;
   /** Progress callback */
-  onProgress?: (stage: string, data: any) => void;
+  onProgress?: (stage: string, data: unknown) => void;
   /** Enable debug logging */
   debug?: boolean;
 }
@@ -424,7 +424,7 @@ export class DependencyResolver {
       addNode(graph, component);
 
       // Add dependencies
-      for (const [depName, depConstraint] of component.dependencies) {
+      for (const [depName] of component.dependencies) {
         addEdge(graph, componentName, depName);
 
         // Queue dependency for processing

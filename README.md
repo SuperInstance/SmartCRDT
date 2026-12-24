@@ -91,6 +91,19 @@ pnpm build
 pnpm test
 ```
 
+### What is ready, and what is not
+
+Fourteen packages and the Python package are **required**: their type check, lint and tests pass, and nothing is merged that
+breaks them. [`required-packages.json`](required-packages.json) lists them. The other packages are **experimental**, and
+several of those return made-up results. Read [their charts](docs/experimental/README.md) before you use one; they say what
+each does, what is wrong with it and how to go on. What is still open in the required packages is
+[written down too](docs/experimental/required-packages.md).
+
+```bash
+npm run typecheck && npm run lint:required && npm run test:required
+python3 -m pytest
+```
+
 ### TypeScript usage
 
 ```typescript

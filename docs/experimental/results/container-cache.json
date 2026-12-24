@@ -1,0 +1,205 @@
+{
+ "name": "container-cache",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 96,
+  "failed": 27,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > layer operations > should add layer to cache",
+    "message": "Error: Layer hash mismatch: expected sha256:abc123, got f36040d068b722bc266636f49de8869816a267a640c6c30c2ac5704c158b0316",
+    "at": "packages/container-cache/src/LayerCache.ts:58:15"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > layer operations > should get layer from cache",
+    "message": "Error: Layer hash mismatch: expected sha256:def456, got f36040d068b722bc266636f49de8869816a267a640c6c30c2ac5704c158b0316",
+    "at": "packages/container-cache/src/LayerCache.ts:58:15"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > layer operations > should remove layer from cache",
+    "message": "Error: Layer hash mismatch: expected sha256:remove-test, got 916f0027a575074ce72a331777c3478d6513f786a591bd892da1a577bf2335f9",
+    "at": "packages/container-cache/src/LayerCache.ts:58:15"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > layer references > should add reference to layer",
+    "message": "AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string",
+    "at": "packages/container-cache/test/LayerCache.test.ts:124:35"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > layer references > should remove reference from layer",
+    "message": "AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string",
+    "at": "packages/container-cache/test/LayerCache.test.ts:133:39"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > layer references > should not add duplicate references",
+    "message": "AssertionError: expected undefined to be 1 // Object.is equality",
+    "at": "packages/container-cache/test/LayerCache.test.ts:143:21"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > layer references > should get unreferenced layers",
+    "message": "Error: Layer hash mismatch: expected sha256:unref, got 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "at": "packages/container-cache/src/LayerCache.ts:58:15"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > eviction > should evict LRU layers",
+    "message": "Error: Layer hash mismatch: expected sha256:lru0, got 3ef3bd6c80bd7c673acc76fde924749be5cb8c7553fd17c2c3979f37a754f75b",
+    "at": "packages/container-cache/src/LayerCache.ts:58:15"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > eviction > should evict by size",
+    "message": "Error: Layer hash mismatch: expected sha256:size0, got 3ef3bd6c80bd7c673acc76fde924749be5cb8c7553fd17c2c3979f37a754f75b",
+    "at": "packages/container-cache/src/LayerCache.ts:58:15"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > statistics > should track cache hits",
+    "message": "Error: Layer hash mismatch: expected sha256:hits, got 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "at": "packages/container-cache/src/LayerCache.ts:58:15"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > statistics > should calculate deduplication savings",
+    "message": "Error: Layer hash mismatch: expected sha256:shared, got d9455192305b01d057b8725af0ef2f2bece92e4fe98f6bd5e4fc15bc0919d397",
+    "at": "packages/container-cache/src/LayerCache.ts:58:15"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > layer information > should get layer info",
+    "message": "Error: Layer hash mismatch: expected sha256:info-test, got 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "at": "packages/container-cache/src/LayerCache.ts:58:15"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > verification > should verify layer integrity",
+    "message": "Error: Layer hash mismatch: expected sha256:74657374, got 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "at": "packages/container-cache/src/LayerCache.ts:58:15"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > verification > should fail verification for corrupted layer",
+    "message": "Error: Layer hash mismatch: expected sha256:wronghash, got 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "at": "packages/container-cache/src/LayerCache.ts:58:15"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > cache clearing > should clear all layers",
+    "message": "Error: Layer hash mismatch: expected sha256:clear-test, got 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "at": "packages/container-cache/src/LayerCache.ts:58:15"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > layer sharing > should get shared layers",
+    "message": "Error: Layer hash mismatch: expected sha256:shared2, got a4d26868017c0ccffe2efe50944ef4211834660cca834c6e9f86dec6a88246fa",
+    "at": "packages/container-cache/src/LayerCache.ts:58:15"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > layer sharing > should calculate sharing savings correctly",
+    "message": "Error: Layer hash mismatch: expected sha256:layer1, got 77ea7eee3d80b1a38f83906dd3048e2689457eb90e18a7d12f839c5ae37106a2",
+    "at": "packages/container-cache/src/LayerCache.ts:58:15"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > metadata > should export metadata",
+    "message": "Error: Layer hash mismatch: expected sha256:export-test, got 9f86d081884c7d659a2feaa0c55ad015a3bf4f1b2b0b822cd15d6c15b0f00a08",
+    "at": "packages/container-cache/src/LayerCache.ts:58:15"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > edge cases > should handle very large layer size",
+    "message": "Error: promise rejected \"Error: Layer hash mismatch: expected sha2…\" instead of resolving",
+    "at": "packages/container-cache/test/LayerCache.test.ts:455:53"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > edge cases > should handle zero size layer",
+    "message": "Error: promise rejected \"Error: Layer hash mismatch: expected sha2…\" instead of resolving",
+    "at": "packages/container-cache/test/LayerCache.test.ts:468:53"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > edge cases > should handle negative size layer",
+    "message": "Error: promise rejected \"Error: Layer hash mismatch: expected sha2…\" instead of resolving",
+    "at": "packages/container-cache/test/LayerCache.test.ts:481:53"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > edge cases > should handle empty layer digest",
+    "message": "Error: promise rejected \"Error: Layer hash mismatch: expected , go…\" instead of resolving",
+    "at": "packages/container-cache/test/LayerCache.test.ts:494:53"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > media type detection > should detect gzip compressed layers",
+    "message": "Error: promise rejected \"Error: Layer hash mismatch: expected sha2…\" instead of resolving",
+    "at": "packages/container-cache/test/LayerCache.test.ts:510:47"
+   },
+   {
+    "file": "packages/container-cache/test/LayerCache.test.ts",
+    "test": "LayerCacheManager > media type detection > should detect zstd compressed layers",
+    "message": "Error: promise rejected \"Error: Layer hash mismatch: expected sha2…\" instead of resolving",
+    "at": "packages/container-cache/test/LayerCache.test.ts:523:47"
+   },
+   {
+    "file": "packages/container-cache/test/PredictiveLoader.test.ts",
+    "test": "PredictiveLoader > usage patterns > should track day patterns",
+    "message": "TypeError: date.setDay is not a function",
+    "at": "packages/container-cache/test/PredictiveLoader.test.ts:114:12"
+   },
+   {
+    "file": "packages/container-cache/test/PredictiveLoader.test.ts",
+    "test": "PredictiveLoader > cache strategies > should recommend lazy strategy for new images",
+    "message": "AssertionError: expected [ 'lazy', 'on-demand' ] to include 'predictive'",
+    "at": "packages/container-cache/test/PredictiveLoader.test.ts:193:37"
+   },
+   {
+    "file": "packages/container-cache/test/PredictiveLoader.test.ts",
+    "test": "PredictiveLoader > time-based predictions > should consider day of week in predictions",
+    "message": "TypeError: date.setDay is not a function",
+    "at": "packages/container-cache/test/PredictiveLoader.test.ts:434:12"
+   }
+  ],
+  "unloadable": [
+   {
+    "file": "packages/container-cache/test/ContainerCache.test.ts",
+    "message": "Cannot find package 'dockerode' imported from packages/container-cache/src/docker.ts"
+   },
+   {
+    "file": "packages/container-cache/test/docker.test.ts",
+    "message": "Cannot find package 'dockerode' imported from packages/container-cache/src/docker.ts"
+   },
+   {
+    "file": "packages/container-cache/test/integration.test.ts",
+    "message": "Cannot find package 'dockerode' imported from packages/container-cache/src/docker.ts"
+   },
+   {
+    "file": "packages/container-cache/test/kubernetes.test.ts",
+    "message": "Cannot find package '@kubernetes/client-node' imported from packages/container-cache/src/kubernetes.ts"
+   }
+  ],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/container-cache/src/PredictiveLoader.ts:104 TS2363 The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.",
+  "packages/container-cache/src/docker.ts:1 TS2307 Cannot find module 'dockerode' or its corresponding type declarations.",
+  "packages/container-cache/src/docker.ts:133 TS7006 Parameter 'digest' implicitly has an 'any' type.",
+  "packages/container-cache/src/docker.ts:133 TS7006 Parameter 'index' implicitly has an 'any' type.",
+  "packages/container-cache/src/docker.ts:155 TS7006 Parameter 'acc' implicitly has an 'any' type.",
+  "packages/container-cache/src/docker.ts:155 TS7006 Parameter 'env' implicitly has an 'any' type.",
+  "packages/container-cache/src/kubernetes.ts:1 TS2307 Cannot find module '@kubernetes/client-node' or its corresponding type declarations.",
+  "packages/container-cache/src/kubernetes.ts:475 TS7006 Parameter 'phase' implicitly has an 'any' type.",
+  "packages/container-cache/src/kubernetes.ts:475 TS7006 Parameter 'obj' implicitly has an 'any' type."
+ ]
+}

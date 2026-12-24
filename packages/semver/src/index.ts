@@ -65,19 +65,9 @@ export interface VersionConstraint {
   raw: string;
 }
 
-// ============================================================================
-// CONSTANTS
-// ============================================================================
-
-/** Maximum safe integer in JavaScript */
-const MAX_SAFE_INTEGER = Number.MAX_SAFE_INTEGER;
-
 /** Regex for parsing semantic versions */
 const SEMVER_REGEX =
   /^v?(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-((?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\.(?:0|[1-9]\d*|\d*[a-zA-Z-][0-9a-zA-Z-]*))*))?(?:\+([0-9a-zA-Z-]+(?:\.[0-9a-zA-Z-]+)*))?$/;
-
-/** Regex for parsing range operators */
-const OPERATOR_REGEX = /^(?:[\^~]|>=|>|<=|<|=)?\s*v?(\d+(?:\.\d+)*(?:\.\d+)?(?:-[a-zA-Z0-9.]+)?(?:\+[a-zA-Z0-9.]+)?)?(?:\.\*)?$/;
 
 // ============================================================================
 // PARSING

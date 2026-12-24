@@ -1,0 +1,154 @@
+{
+ "name": "sse-reconnect",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 319,
+  "failed": 23,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/sse-reconnect/test/ClientIntegration.test.ts",
+    "test": "Client Integration > Connection > should connect successfully",
+    "message": "ReconnectionError: No connect function provided. Provide a connect function via start() or options.",
+    "at": "packages/sse-reconnect/src/ReconnectionManager.ts:471:11"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ClientIntegration.test.ts",
+    "test": "Client Integration > Connection > should update connection state on connect",
+    "message": "ReconnectionError: No connect function provided. Provide a connect function via start() or options.",
+    "at": "packages/sse-reconnect/src/ReconnectionManager.ts:471:11"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ClientIntegration.test.ts",
+    "test": "Client Integration > Force Reconnect > should force reconnection",
+    "message": "ReconnectionError: No connect function provided. Provide a connect function via start() or options.",
+    "at": "packages/sse-reconnect/src/ReconnectionManager.ts:471:11"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ClientIntegration.test.ts",
+    "test": "Client Integration > Force Reconnect > should emit notification on force reconnect",
+    "message": "ReconnectionError: No connect function provided. Provide a connect function via start() or options.",
+    "at": "packages/sse-reconnect/src/ReconnectionManager.ts:471:11"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ClientIntegration.test.ts",
+    "test": "Client Integration > Notifications > should show notifications when enabled",
+    "message": "ReconnectionError: No connect function provided. Provide a connect function via start() or options.",
+    "at": "packages/sse-reconnect/src/ReconnectionManager.ts:471:11"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ClientIntegration.test.ts",
+    "test": "Client Integration > Notifications > should not show notifications when disabled",
+    "message": "ReconnectionError: No connect function provided. Provide a connect function via start() or options.",
+    "at": "packages/sse-reconnect/src/ReconnectionManager.ts:471:11"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ClientIntegration.test.ts",
+    "test": "Client Integration > Notifications > should handle notification handler errors",
+    "message": "Error: promise rejected \"ReconnectionError: No connect function pr… { …(2) }\" instead of resolving",
+    "at": "packages/sse-reconnect/test/ClientIntegration.test.ts:266:37"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ClientIntegration.test.ts",
+    "test": "Client Integration > Edge Cases > should handle multiple connect calls",
+    "message": "ReconnectionError: No connect function provided. Provide a connect function via start() or options.",
+    "at": "packages/sse-reconnect/src/ReconnectionManager.ts:471:11"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ConnectionMonitor.test.ts",
+    "test": "ConnectionMonitor > Event Recording > should reset consecutive failures on event",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/sse-reconnect/test/ConnectionMonitor.test.ts:126:42"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ConnectionMonitor.test.ts",
+    "test": "ConnectionMonitor > Uptime Tracking > should reset uptime on reconnect",
+    "message": "AssertionError: expected 0 to be less than 0",
+    "at": "packages/sse-reconnect/test/ConnectionMonitor.test.ts:265:23"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ConnectionMonitor.test.ts",
+    "test": "ConnectionMonitor > Time Since Last Event > should return infinity when no events recorded",
+    "message": "AssertionError: expected +0 to be Infinity // Object.is equality",
+    "at": "packages/sse-reconnect/test/ConnectionMonitor.test.ts:293:30"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ConnectionMonitor.test.ts",
+    "test": "ConnectionMonitor > Health Status > should return current health status",
+    "message": "AssertionError: expected null not to be null",
+    "at": "packages/sse-reconnect/test/ConnectionMonitor.test.ts:304:39"
+   },
+   {
+    "file": "packages/sse-reconnect/test/EventBuffer.test.ts",
+    "test": "EventBuffer > Buffer Overflow > should throw when buffer is full and evictOldest is false",
+    "message": "BufferOverflowError: Buffer overflow: cannot fit event of size 132 bytes",
+    "at": "packages/sse-reconnect/src/EventBuffer.ts:92:13"
+   },
+   {
+    "file": "packages/sse-reconnect/test/EventBuffer.test.ts",
+    "test": "EventBuffer > Buffer Overflow > should include overflow details in error",
+    "message": "BufferOverflowError: Buffer overflow: cannot fit event of size 232 bytes",
+    "at": "packages/sse-reconnect/src/EventBuffer.ts:92:13"
+   },
+   {
+    "file": "packages/sse-reconnect/test/EventBuffer.test.ts",
+    "test": "EventBuffer > Buffer Size Limits > should evict events when limit is reduced",
+    "message": "AssertionError: expected 4 to be 10 // Object.is equality",
+    "at": "packages/sse-reconnect/test/EventBuffer.test.ts:305:38"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ReconnectPolicy.test.ts",
+    "test": "ReconnectPolicy > Should Reconnect > should allow manual reconnect",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/sse-reconnect/test/ReconnectPolicy.test.ts:121:51"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > Attempt History > should track attempt history",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/sse-reconnect/test/ReconnectionManager.test.ts:195:30"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > Statistics > should track total attempts",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/sse-reconnect/test/ReconnectionManager.test.ts:234:35"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > Statistics > should track successful reconnections",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/sse-reconnect/test/ReconnectionManager.test.ts:252:45"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > Force Reconnect > should force reconnection",
+    "message": "StateTransitionError: Invalid state transition from 'connected' to 'reconnecting'",
+    "at": "packages/sse-reconnect/src/StateMachine.ts:76:13"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > Edge Cases > should handle force reconnect when disconnected",
+    "message": "Error: promise resolved \"undefined\" instead of rejecting",
+    "at": "packages/sse-reconnect/test/ReconnectionManager.test.ts:421:45"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ServerIntegration.test.ts",
+    "test": "SessionManager > Session Cleanup > should cleanup expired sessions",
+    "message": "AssertionError: expected +0 to be 1 // Object.is equality",
+    "at": "packages/sse-reconnect/test/ServerIntegration.test.ts:343:23"
+   },
+   {
+    "file": "packages/sse-reconnect/test/ServerIntegration.test.ts",
+    "test": "SessionManager > Configuration > should update configuration",
+    "message": "TypeError: manager.getConfig is not a function",
+    "at": "packages/sse-reconnect/test/ServerIntegration.test.ts:364:31"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": []
+}

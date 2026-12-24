@@ -2,5 +2,5 @@
 // `declare module` here would hide the real one.
 
 declare module "@lsi/native/bindings" {
-  export const native: any;
+  export const native: unknown;
 }

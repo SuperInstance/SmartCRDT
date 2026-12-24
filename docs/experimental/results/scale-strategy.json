@@ -1,0 +1,74 @@
+{
+ "name": "scale-strategy",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 204,
+  "failed": 9,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/scale-strategy/test/ScaleManager.test.ts",
+    "test": "ScaleManager > evaluateScaling > should evaluate and recommend scale down",
+    "message": "AssertionError: expected 'none' to be 'down' // Object.is equality",
+    "at": "packages/scale-strategy/test/ScaleManager.test.ts:95:34"
+   },
+   {
+    "file": "packages/scale-strategy/test/ScaleManager.test.ts",
+    "test": "ScaleManager > evaluateScaling > should apply aggressive policy",
+    "message": "AssertionError: expected 2 to be greater than or equal to 4",
+    "at": "packages/scale-strategy/test/ScaleManager.test.ts:158:36"
+   },
+   {
+    "file": "packages/scale-strategy/test/ScaleManager.test.ts",
+    "test": "ScaleManager > getStats > should return statistics",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/scale-strategy/test/ScaleManager.test.ts:409:37"
+   },
+   {
+    "file": "packages/scale-strategy/test/ScaleManager.test.ts",
+    "test": "ScaleManager > getStats > should calculate average scale time",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/scale-strategy/test/ScaleManager.test.ts:418:38"
+   },
+   {
+    "file": "packages/scale-strategy/test/ScaleManager.test.ts",
+    "test": "ScaleManager > edge cases > should handle zero max workers",
+    "message": "AssertionError: expected 2 to be +0 // Object.is equality",
+    "at": "packages/scale-strategy/test/ScaleManager.test.ts:453:51"
+   },
+   {
+    "file": "packages/scale-strategy/test/ZeroStartHandler.test.ts",
+    "test": "ZeroStartHandler > checkState > should track idle time",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/scale-strategy/test/ZeroStartHandler.test.ts:79:32"
+   },
+   {
+    "file": "packages/scale-strategy/test/ZeroStartHandler.test.ts",
+    "test": "ZeroStartHandler > checkState > should not scale to zero when disabled",
+    "message": "AssertionError: expected false to be undefined",
+    "at": "packages/scale-strategy/test/ZeroStartHandler.test.ts:120:39"
+   },
+   {
+    "file": "packages/scale-strategy/test/metrics.test.ts",
+    "test": "QueueDepthMetric > should apply smoothing",
+    "message": "AssertionError: expected 30 to be less than 30",
+    "at": "packages/scale-strategy/test/metrics.test.ts:44:26"
+   },
+   {
+    "file": "packages/scale-strategy/test/metrics.test.ts",
+    "test": "CpuUsageMetric > should get percentile",
+    "message": "AssertionError: expected 60 to be greater than 70",
+    "at": "packages/scale-strategy/test/metrics.test.ts:142:17"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/scale-strategy/src/ZeroStartHandler.ts:119 TS2353 Object literal may only specify known properties, and 'shouldScaleToZero' does not exist in type 'ZeroStartState'.",
+  "packages/scale-strategy/src/strategies/CostOptimizedStrategy.ts:289 TS2304 Cannot find name 'WorkerState'.",
+  "packages/scale-strategy/src/strategies/PredictiveStrategy.ts:285 TS2872 This kind of expression is always truthy."
+ ]
+}

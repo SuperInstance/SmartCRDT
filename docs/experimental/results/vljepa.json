@@ -1,0 +1,1223 @@
+{
+ "name": "vljepa",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 1128,
+  "failed": 168,
+  "skipped": 61,
+  "failures": [
+   {
+    "file": "packages/vljepa/src/benchmarks/benchmarks.test.ts",
+    "test": "VL-JEPA Benchmark Suite > VLJEPABenchmark - Core Functionality > should benchmark caching effectiveness",
+    "message": "AssertionError: expected 5 to be 10 // Object.is equality",
+    "at": "packages/vljepa/src/benchmarks/benchmarks.test.ts:170:45"
+   },
+   {
+    "file": "packages/vljepa/src/benchmarks/benchmarks.test.ts",
+    "test": "VL-JEPA Benchmark Suite > ComparisonBenchmark > should generate comparison report",
+    "message": "TypeError: Cannot read properties of undefined (reading 'speedup2_85x')",
+    "at": "packages/vljepa/src/benchmarks/ComparisonBenchmark.ts:493:75"
+   },
+   {
+    "file": "packages/vljepa/src/benchmarks/benchmarks.test.ts",
+    "test": "VL-JEPA Benchmark Suite > ComparisonBenchmark > should validate VL-JEPA claims",
+    "message": "TypeError: .toHaveProperty() expects to receive a valid object, but got undefined",
+    "at": "packages/vljepa/src/benchmarks/benchmarks.test.ts:370:46"
+   },
+   {
+    "file": "packages/vljepa/src/benchmarks/benchmarks.test.ts",
+    "test": "VL-JEPA Benchmark Suite > MockCachedVLJEPAAdapter > should have faster response on cache hit",
+    "message": "Error: Invalid Chai property: toBeMuchLessThan",
+    "at": "packages/vljepa/src/benchmarks/benchmarks.test.ts:580:25"
+   },
+   {
+    "file": "packages/vljepa/src/benchmarks/benchmarks.test.ts",
+    "test": "VL-JEPA Benchmark Suite > Performance Regression Tests > should maintain >90% embedding quality",
+    "message": "AssertionError: expected 0.8977632125824319 to be greater than 0.9",
+    "at": "packages/vljepa/src/benchmarks/benchmarks.test.ts:605:23"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/CacheInvalidation.test.ts",
+    "test": "StructureChangeDetector > Structure Change Detection > should detect DOM structure changes",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa/src/cache/test/CacheInvalidation.test.ts:62:25"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/CacheInvalidation.test.ts",
+    "test": "StructureChangeDetector > Structure Change Detection > should invalidate related entries on structure change",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa/src/cache/test/CacheInvalidation.test.ts:22:15"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/CacheInvalidation.test.ts",
+    "test": "StructureChangeDetector > Structure Change Detection > should calculate structural difference",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa/src/cache/test/CacheInvalidation.test.ts:22:15"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/CacheInvalidation.test.ts",
+    "test": "Edge Cases > should handle empty element structure",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa/src/cache/test/CacheInvalidation.test.ts:552:26"
+   },
+   {
+    "file": "packages/vljepa/src/integration-tests/webgpu-integration.test.ts",
+    "test": "WebGPU Integration: X-Encoder Acceleration > GPU Encoding > should maintain encoding consistency",
+    "message": "AssertionError: expected Float32Array[ …(768.9019948095083) ] to deeply equal Float32Array[ …(769.1522331386805) ]",
+    "at": "packages/vljepa/src/integration-tests/webgpu-integration.test.ts:272:26"
+   },
+   {
+    "file": "packages/vljepa/src/integration-tests/webgpu-integration.test.ts",
+    "test": "WebGPU Integration: Quality Assurance > Output Quality > should produce deterministic results",
+    "message": "AssertionError: expected Float32Array[ 0.6768398880958557, …(769.245950460434) ] to deeply equal Float32Array[ …(769.9307381510735) ]",
+    "at": "packages/vljepa/src/integration-tests/webgpu-integration.test.ts:730:26"
+   },
+   {
+    "file": "packages/vljepa/src/integration-tests/webgpu-integration.test.ts",
+    "test": "WebGPU Integration: Quality Assurance > Output Quality > should maintain semantic consistency",
+    "message": "AssertionError: expected 0.025651623083058815 to be greater than 0.8",
+    "at": "packages/vljepa/src/integration-tests/webgpu-integration.test.ts:744:26"
+   },
+   {
+    "file": "packages/vljepa/src/integration-tests/x-encoder-integration.test.ts",
+    "test": "X-Encoder Integration: Basic Encoding > Encoding Consistency > should produce similar embeddings for similar frames",
+    "message": "AssertionError: expected -0.007240166808902067 to be greater than 0.9",
+    "at": "packages/vljepa/src/integration-tests/x-encoder-integration.test.ts:352:26"
+   },
+   {
+    "file": "packages/vljepa/src/integration-tests/x-encoder-integration.test.ts",
+    "test": "X-Encoder Integration: Basic Encoding > Positional Encoding > should distinguish frames by position",
+    "message": "AssertionError: expected Float32Array[ …(769.097999997437) ] to not deeply equal Float32Array[ …(769.097999997437) ]",
+    "at": "packages/vljepa/src/integration-tests/x-encoder-integration.test.ts:664:30"
+   },
+   {
+    "file": "packages/vljepa/src/integration-tests/y-encoder-integration.test.ts",
+    "test": "Y-Encoder Integration: Basic Encoding > Encoding Consistency > should produce similar embeddings for similar texts",
+    "message": "AssertionError: expected 0.01688255870855568 to be greater than 0.8",
+    "at": "packages/vljepa/src/integration-tests/y-encoder-integration.test.ts:316:26"
+   },
+   {
+    "file": "packages/vljepa/src/integration-tests/y-encoder-integration.test.ts",
+    "test": "Y-Encoder Integration: Basic Encoding > Semantic Similarity > should have high similarity for synonyms",
+    "message": "AssertionError: expected -0.0016336058763446806 to be greater than 0.7",
+    "at": "packages/vljepa/src/integration-tests/y-encoder-integration.test.ts:329:26"
+   },
+   {
+    "file": "packages/vljepa/src/integration-tests/y-encoder-integration.test.ts",
+    "test": "Y-Encoder Integration: Basic Encoding > Semantic Similarity > should handle negation",
+    "message": "AssertionError: expected 0.002591305535341713 to be greater than 0.5",
+    "at": "packages/vljepa/src/integration-tests/y-encoder-integration.test.ts:362:26"
+   },
+   {
+    "file": "packages/vljepa/src/integration-tests/y-encoder-integration.test.ts",
+    "test": "Y-Encoder Integration: Basic Encoding > Special Characters and Formatting > should handle whitespace variations",
+    "message": "AssertionError: expected Float32Array[ …(769.5210000276566) ] to deeply equal Float32Array[ …(769.2608000040054) ]",
+    "at": "packages/vljepa/src/integration-tests/y-encoder-integration.test.ts:453:26"
+   },
+   {
+    "file": "packages/vljepa/src/integration-tests/y-encoder-integration.test.ts",
+    "test": "Y-Encoder Integration: Basic Encoding > Integration with IntentEncoder > should integrate with existing IntentEncoder",
+    "message": "AssertionError: expected -0.04161770712186234 to be greater than 0.5",
+    "at": "packages/vljepa/src/integration-tests/y-encoder-integration.test.ts:570:26"
+   },
+   {
+    "file": "packages/vljepa/src/planning/test/ActionSequenceGenerator.test.ts",
+    "test": "ActionSequenceGenerator > Edge Cases > should handle delta with very low confidence",
+    "message": "AssertionError: expected 0.855 to be less than 0.5",
+    "at": "packages/vljepa/src/planning/test/ActionSequenceGenerator.test.ts:512:35"
+   },
+   {
+    "file": "packages/vljepa/src/planning/test/ActionSequenceGenerator.test.ts",
+    "test": "ActionSequenceGenerator > Edge Cases > should handle delta with very high complexity",
+    "message": "AssertionError: expected 'low' to be 'high' // Object.is equality",
+    "at": "packages/vljepa/src/planning/test/ActionSequenceGenerator.test.ts:518:38"
+   },
+   {
+    "file": "packages/vljepa/src/planning/test/CoAgentsPlannerBridge.test.ts",
+    "test": "CoAgentsPlannerBridge > runPlanningNode() > should handle errors gracefully",
+    "message": "AssertionError: expected 'human_approval' to be 'error' // Object.is equality",
+    "at": "packages/vljepa/src/planning/test/CoAgentsPlannerBridge.test.ts:125:31"
+   },
+   {
+    "file": "packages/vljepa/src/planning/test/CoAgentsPlannerBridge.test.ts",
+    "test": "CoAgentsPlannerBridge > handleApprovalResponse() > should throw for expired checkpoint",
+    "message": "Error: promise resolved \"{ approvalStatus: 'approved', …(2) }\" instead of rejecting",
+    "at": "packages/vljepa/src/planning/test/CoAgentsPlannerBridge.test.ts:686:8"
+   },
+   {
+    "file": "packages/vljepa/src/planning/test/PlanValidator.test.ts",
+    "test": "PlanValidator > Confidence Validation > should respect minConfidence threshold",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa/src/planning/test/PlanValidator.test.ts:197:66"
+   },
+   {
+    "file": "packages/vljepa/src/predictor/predictor.test.ts",
+    "test": "VL-JEPA Predictor > Integration Tests > should measure prediction latency",
+    "message": "AssertionError: expected 103.52060999999958 to be less than 100",
+    "at": "packages/vljepa/src/predictor/predictor.test.ts:1004:23"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/CacheMetrics.test.ts",
+    "test": "Metrics Snapshots > Snapshot Retrieval > should get all snapshots",
+    "message": "AssertionError: expected 0 to be greater than or equal to 2",
+    "at": "packages/vljepa/src/cache/test/CacheMetrics.test.ts:445:32"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/CacheMetrics.test.ts",
+    "test": "Configuration > Default Configuration > should have default config values",
+    "message": "ReferenceError: m is not defined",
+    "at": "packages/vljepa/src/cache/test/CacheMetrics.test.ts:497:5"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/CacheMetrics.test.ts",
+    "test": "Configuration > Production Configuration > should have production config values",
+    "message": "ReferenceError: m is not defined",
+    "at": "packages/vljepa/src/cache/test/CacheMetrics.test.ts:497:5"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/CacheMetrics.test.ts",
+    "test": "Configuration > Development Configuration > should have development config values",
+    "message": "ReferenceError: m is not defined",
+    "at": "packages/vljepa/src/cache/test/CacheMetrics.test.ts:497:5"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/CacheMetrics.test.ts",
+    "test": "Configuration > Configuration Updates > should update configuration",
+    "message": "ReferenceError: m is not defined",
+    "at": "packages/vljepa/src/cache/test/CacheMetrics.test.ts:497:5"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/CacheMetrics.test.ts",
+    "test": "Configuration > Configuration Updates > should stop snapshot timer when disabled",
+    "message": "ReferenceError: m is not defined",
+    "at": "packages/vljepa/src/cache/test/CacheMetrics.test.ts:497:5"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/privacy.test.ts",
+    "test": "VisualPrivacyAnalyzer > Analyze UI Frame > should analyze UI frame with detected PII (MEDIUM risk)",
+    "message": "TypeError: actual value must be number or bigint, received \"string\"",
+    "at": "packages/vljepa/src/privacy/privacy.test.ts:134:34"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/privacy.test.ts",
+    "test": "VisualPrivacyAnalyzer > Analyze Screenshot > should require consent for screenshot",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa/src/privacy/privacy.test.ts:143:40"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/privacy.test.ts",
+    "test": "VisualPrivacyAnalyzer > Analyze Screenshot > should return MEDIUM risk for screenshot with no PII",
+    "message": "TypeError: actual value must be number or bigint, received \"string\"",
+    "at": "packages/vljepa/src/privacy/privacy.test.ts:151:34"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/privacy.test.ts",
+    "test": "VisualPrivacyAnalyzer > Analyze Camera > should block camera by default",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa/src/privacy/privacy.test.ts:161:40"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/privacy.test.ts",
+    "test": "VisualPrivacyAnalyzer > Default and Strict Policies > should create strict privacy policy",
+    "message": "AssertionError: expected undefined to be 8 // Object.is equality",
+    "at": "packages/vljepa/src/privacy/privacy.test.ts:230:55"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/privacy.test.ts",
+    "test": "OnDevicePolicy > Validate Processing Location > should warn about non-local model URL",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa/src/privacy/privacy.test.ts:297:38"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/privacy.test.ts",
+    "test": "VisualPIIRedaction > Redact with PII > should modify frame pixels",
+    "message": "AssertionError: expected Uint8ClampedArray[ 128, 128, 128, …(39746) ] to not deeply equal Uint8ClampedArray[ 128, 128, 128, …(39746) ]",
+    "at": "packages/vljepa/src/privacy/privacy.test.ts:528:45"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/privacy.test.ts",
+    "test": "VisualPIIRedaction > Redaction Strategies > should apply BLACKOUT strategy",
+    "message": "AssertionError: expected 'blur' to be 'blackout' // Object.is equality",
+    "at": "packages/vljepa/src/privacy/privacy.test.ts:551:50"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/privacy.test.ts",
+    "test": "VisualPIIRedaction > Redaction Strategies > should apply MASK strategy",
+    "message": "AssertionError: expected 'blur' to be 'mask' // Object.is equality",
+    "at": "packages/vljepa/src/privacy/privacy.test.ts:564:50"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/privacy.test.ts",
+    "test": "VisualPIIRedaction > Redaction Strategies > should apply PIXELATE strategy",
+    "message": "AssertionError: expected 'blur' to be 'pixelate' // Object.is equality",
+    "at": "packages/vljepa/src/privacy/privacy.test.ts:575:50"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/EmbeddingRedactionProtocol.test.ts",
+    "test": "EmbeddingRedactionProtocol > Redaction Mask > should create correct mask",
+    "message": "Error: Invalid Chai property: every. Did you mean \"empty\"?",
+    "at": "packages/vljepa/src/privacy/test/EmbeddingRedactionProtocol.test.ts:308:49"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/IntentEncoderBridge.test.ts",
+    "test": "IntentEncoderBridge > Text Encoding > should throw when insufficient budget",
+    "message": "Error: Privacy budget exhausted. Reset budget or increase limit.",
+    "at": "packages/vljepa/src/privacy/IntentEncoderBridge.ts:547:13"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/IntentEncoderBridge.test.ts",
+    "test": "IntentEncoderBridge > Visual Encoding > should throw when insufficient budget",
+    "message": "Error: Privacy budget exhausted. Reset budget or increase limit.",
+    "at": "packages/vljepa/src/privacy/IntentEncoderBridge.ts:547:13"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/IntentEncoderBridge.test.ts",
+    "test": "IntentEncoderBridge > Coordinated Redaction > should perform coordinated redaction",
+    "message": "Error: Privacy budget exhausted. Reset budget or increase limit.",
+    "at": "packages/vljepa/src/privacy/IntentEncoderBridge.ts:547:13"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/IntentEncoderBridge.test.ts",
+    "test": "IntentEncoderBridge > Coordinated Redaction > should split epsilon between text and visual",
+    "message": "Error: Privacy budget exhausted. Reset budget or increase limit.",
+    "at": "packages/vljepa/src/privacy/IntentEncoderBridge.ts:547:13"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/IntentEncoderBridge.test.ts",
+    "test": "IntentEncoderBridge > Coordinated Redaction > should consume total epsilon for coordinated redaction",
+    "message": "Error: Privacy budget exhausted. Reset budget or increase limit.",
+    "at": "packages/vljepa/src/privacy/IntentEncoderBridge.ts:547:13"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/IntentEncoderBridge.test.ts",
+    "test": "IntentEncoderBridge > Coordinated Redaction > should throw when insufficient budget for coordinated redaction",
+    "message": "Error: expected [Function] to throw error including 'Insufficient privacy budget' but got 'Privacy budget exhausted. Reset budge…'",
+    "at": "packages/vljepa/src/privacy/test/IntentEncoderBridge.test.ts:235:8"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/IntentEncoderBridge.test.ts",
+    "test": "IntentEncoderBridge > Coordinated Redaction > should include text in result",
+    "message": "Error: Privacy budget exhausted. Reset budget or increase limit.",
+    "at": "packages/vljepa/src/privacy/IntentEncoderBridge.ts:547:13"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/IntentEncoderBridge.test.ts",
+    "test": "IntentEncoderBridge > Coordinated Redaction > should include visual in result",
+    "message": "Error: Privacy budget exhausted. Reset budget or increase limit.",
+    "at": "packages/vljepa/src/privacy/IntentEncoderBridge.ts:547:13"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/IntentEncoderBridge.test.ts",
+    "test": "IntentEncoderBridge > Budget Status > should show exhausted when budget depleted",
+    "message": "Error: Privacy budget exhausted. Reset budget or increase limit.",
+    "at": "packages/vljepa/src/privacy/IntentEncoderBridge.ts:547:13"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/IntentEncoderBridge.test.ts",
+    "test": "IntentEncoderBridge > Block on Exhaustion > should block operations when blockOnExhaustion is true",
+    "message": "Error: Privacy budget exhausted. Reset budget or increase limit.",
+    "at": "packages/vljepa/src/privacy/IntentEncoderBridge.ts:547:13"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/IntentEncoderBridge.test.ts",
+    "test": "IntentEncoderBridge > Block on Exhaustion > should allow operations when blockOnExhaustion is false",
+    "message": "Error: Insufficient privacy budget. Requested: 0.5, Available: 0",
+    "at": "packages/vljepa/src/privacy/IntentEncoderBridge.ts:220:13"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/IntentEncoderBridge.test.ts",
+    "test": "IntentEncoderBridge > Edge Cases > should handle exact budget match",
+    "message": "Error: Privacy budget exhausted. Reset budget or increase limit.",
+    "at": "packages/vljepa/src/privacy/IntentEncoderBridge.ts:547:13"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/OnDeviceProcessingPolicy.test.ts",
+    "test": "OnDeviceProcessingPolicy > Validation - SECRET Data > should not allow data leaving device for SECRET",
+    "message": "AssertionError: expected true to be false // Object.is equality",
+    "at": "packages/vljepa/src/privacy/test/OnDeviceProcessingPolicy.test.ts:179:44"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts",
+    "test": "VisualPrivacyClassifier > Classification - SENSITIVE > should classify medium-activation embedding as SENSITIVE",
+    "message": "AssertionError: expected 'SAFE' to be 'SENSITIVE' // Object.is equality",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts:105:37"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts",
+    "test": "VisualPrivacyClassifier > Classification - SENSITIVE > should detect text elements",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts:116:35"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts",
+    "test": "VisualPrivacyClassifier > Classification - SENSITIVE > should detect keyboard elements",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts:126:39"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts",
+    "test": "VisualPrivacyClassifier > Classification - SENSITIVE > should detect cursor elements",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts:136:37"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts",
+    "test": "VisualPrivacyClassifier > Classification - PII > should classify high-activation embedding as PII",
+    "message": "AssertionError: expected 'SAFE' to be 'PII' // Object.is equality",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts:145:37"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts",
+    "test": "VisualPrivacyClassifier > Classification - PII > should detect face elements",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts:157:35"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts",
+    "test": "VisualPrivacyClassifier > Classification - PII > should detect document elements",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts:167:39"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts",
+    "test": "VisualPrivacyClassifier > Classification - PII > should detect screen elements",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts:177:37"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts",
+    "test": "VisualPrivacyClassifier > Classification - PII > should include PII type for documents",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts:187:35"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts",
+    "test": "VisualPrivacyClassifier > Classification - SECRET > should classify very high activation with face as SECRET",
+    "message": "AssertionError: expected 'SAFE' to be 'SECRET' // Object.is equality",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts:196:37"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts",
+    "test": "VisualPrivacyClassifier > Classification - SECRET > should detect multiple element types in SECRET data",
+    "message": "AssertionError: expected 0 to be greater than 1",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts:205:46"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts",
+    "test": "VisualPrivacyClassifier > Sensitivity Levels > conservative should flag more PII",
+    "message": "AssertionError: expected 'SAFE' not to be 'SAFE' // Object.is equality",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts:215:41"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts",
+    "test": "VisualPrivacyClassifier > Privacy Score > should weight faces higher than cursors",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts:345:39"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts",
+    "test": "VisualPrivacyClassifier > Statistics > should track PII detections",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts:365:33"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts",
+    "test": "VisualPrivacyClassifier > Statistics > should track SENSITIVE detections",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyClassifier.test.ts:373:39"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyFirewall.test.ts",
+    "test": "VisualPrivacyFirewall > Inspection - SECRET Data > should block SECRET classification",
+    "message": "AssertionError: expected 'quarantine' to be 'block' // Object.is equality",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyFirewall.test.ts:128:31"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyFirewall.test.ts",
+    "test": "VisualPrivacyFirewall > Rule Conditions > should match excludeElementTypes condition",
+    "message": "AssertionError: expected 'redact' to be 'allow' // Object.is equality",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyFirewall.test.ts:295:31"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyFirewall.test.ts",
+    "test": "VisualPrivacyFirewall > Quarantine > should enforce max quarantine size",
+    "message": "AssertionError: expected 5 to be less than or equal to 3",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyFirewall.test.ts:458:36"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyFirewall.test.ts",
+    "test": "VisualPrivacyFirewall > Statistics > should track average processing time",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyFirewall.test.ts:501:39"
+   },
+   {
+    "file": "packages/vljepa/src/privacy/test/VisualPrivacyFirewall.test.ts",
+    "test": "VisualPrivacyFirewall > Default Actions > should use default action when no rules match",
+    "message": "AssertionError: expected 'allow' to be 'block' // Object.is equality",
+    "at": "packages/vljepa/src/privacy/test/VisualPrivacyFirewall.test.ts:575:31"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "ImagePreprocessor > preprocess > should resize image to target size",
+    "message": "TypeError: Cannot read properties of null (reading 'drawImage')",
+    "at": "packages/vljepa/src/x-encoder/Preprocessing.ts:218:11"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "ImagePreprocessor > preprocess > should normalize to [0, 1] with 01 mode",
+    "message": "TypeError: Cannot read properties of null (reading 'drawImage')",
+    "at": "packages/vljepa/src/x-encoder/Preprocessing.ts:218:11"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "ImagePreprocessor > preprocess > should normalize to [-1, 1] with 11 mode",
+    "message": "TypeError: Cannot read properties of null (reading 'drawImage')",
+    "at": "packages/vljepa/src/x-encoder/Preprocessing.ts:218:11"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "ImagePreprocessor > preprocess > should return original size in preprocessing info",
+    "message": "TypeError: Cannot read properties of null (reading 'drawImage')",
+    "at": "packages/vljepa/src/x-encoder/Preprocessing.ts:218:11"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "ImagePreprocessor > preprocessBatch > should preprocess multiple images",
+    "message": "TypeError: Cannot read properties of null (reading 'drawImage')",
+    "at": "packages/vljepa/src/x-encoder/Preprocessing.ts:218:11"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "preprocessImage utility > should use custom target size",
+    "message": "TypeError: Cannot read properties of null (reading 'drawImage')",
+    "at": "packages/vljepa/src/x-encoder/Preprocessing.ts:218:11"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "VisionTransformer > forward pass > should process with different number of layers",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa/src/x-encoder/x-encoder.test.ts:568:5"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "XEncoder > initialization > should initialize on first encode",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:436:18"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "XEncoder > initialization > should initialize explicitly",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:434:11"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "XEncoder > encode > should encode ImageData to 768-dim embedding",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:280:9"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "XEncoder > encode > should return latency info",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:280:9"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "XEncoder > encode > should return preprocessing info",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:280:9"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "XEncoder > encode > should handle different image sizes",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:280:9"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "XEncoder > encodeBatch > should encode multiple images",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:280:9"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "XEncoder > encodeBatch > should handle empty batch",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:280:9"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "XEncoder > encodeBatch > should handle batch with different sizes",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:280:9"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "XEncoder > statistics > should track encoding statistics",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:280:9"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "XEncoder > statistics > should track min and max latency",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:280:9"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "XEncoder > statistics > should reset statistics",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:280:9"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "createXEncoder factory > should create and initialize encoder",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:280:9"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "encodeImage utility > should encode image and return embedding only",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:280:9"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "encodeImageBatch utility > should encode batch and return embeddings only",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:280:9"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "Edge Cases > should handle smallest valid image (16x16)",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:280:9"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "Edge Cases > should handle large image (1920x1080)",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:280:9"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "Edge Cases > should handle non-square input",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:280:9"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "Edge Cases > should handle vit-small configuration",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:280:9"
+   },
+   {
+    "file": "packages/vljepa/src/x-encoder/x-encoder.test.ts",
+    "test": "Edge Cases > should handle batch with single image",
+    "message": "RangeError: Maximum call stack size exceeded",
+    "at": "packages/vljepa/src/x-encoder/XEncoder.ts:280:9"
+   },
+   {
+    "file": "packages/vljepa/src/y-encoder/y-encoder.test.ts",
+    "test": "Factory Functions > should create Y-Encoder with createYEncoder",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vljepa/src/y-encoder/y-encoder.test.ts:590:3"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticCacheBridge.test.ts",
+    "test": "Visual Cache > Basic Operations > should set visual cache entry",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticCacheBridge.test.ts",
+    "test": "Visual Cache > Basic Operations > should get visual cache entry",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticCacheBridge.test.ts",
+    "test": "Multi-Modal Cache > Combined Hits > should find combined text+visual hit",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticCacheBridge.test.ts",
+    "test": "Multi-Modal Cache > Combined Hits > should return combined hit flag when both found",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticCacheBridge.test.ts",
+    "test": "Multi-Modal Cache > Cross-Modality Matching > should match text to visual via embedding similarity",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticCacheBridge.test.ts",
+    "test": "Multi-Modal Cache > Cross-Modality Matching > should respect cross-modality threshold",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticCacheBridge.test.ts",
+    "test": "Multi-Modal Cache > Partial Hits > should return text hit when visual misses",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa/src/cache/test/SemanticCacheBridge.test.ts:308:28"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticCacheBridge.test.ts",
+    "test": "Multi-Modal Cache > Partial Hits > should return visual hit when text misses",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticCacheBridge.test.ts",
+    "test": "Cache Invalidation > Visual Invalidation > should invalidate visual cache entries",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticCacheBridge.test.ts",
+    "test": "Cache Invalidation > Multi-Modal Invalidation > should invalidate both text and visual caches",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticCacheBridge.test.ts",
+    "test": "Unified Metrics > Metrics Tracking > should track visual cache metrics",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticCacheBridge.test.ts",
+    "test": "Unified Metrics > Metrics Tracking > should track multi-modal cache metrics",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticCacheBridge.test.ts",
+    "test": "Unified Metrics > Metrics Tracking > should track overall metrics",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticCacheBridge.test.ts",
+    "test": "Clear All > should clear all caches",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "PerceptualHashGenerator > Difference Hash (dHash) > should generate different hashes for different images",
+    "message": "AssertionError: expected undefined not to be undefined // Object.is equality",
+    "at": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts:88:39"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "PerceptualHashGenerator > Difference Hash (dHash) > should generate similar hashes for similar images",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "PerceptualHashGenerator > Average Hash > should generate hash based on average pixel value",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts:124:34"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "PerceptualHashGenerator > Hash Size Variations > should support 8-bit hash size",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts:143:34"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "PerceptualHashGenerator > Hash Size Variations > should support 16-bit hash size",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts:159:34"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "UIStructureHashGenerator > should generate hash from element structure",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts:171:17"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "UIStructureHashGenerator > should include element types in hash",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts:187:17"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "UIStructureHashGenerator > should generate different hashes for different structures",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts:205:18"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "SemanticKeyGenerator > Basic Key Generation > should generate semantic key from ImageData",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "SemanticKeyGenerator > Basic Key Generation > should generate semantic key from canvas",
+    "message": "ReferenceError: document is not defined",
+    "at": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts:239:22"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "SemanticKeyGenerator > Key with Embedding > should generate key with embedding",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "Semantic Similarity > Similar Key Finding > should find similar keys in cache",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "Semantic Similarity > Similar Key Finding > should return empty array when cache is empty",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "Semantic Similarity > Similar Key Finding > should respect similarity threshold",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "Key Cache Management > should cache key for similarity matching",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "Key Cache Management > should remove key from cache",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "Key Cache Management > should clear key cache",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "Edge Cases > should handle empty image data",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "Edge Cases > should handle very small images",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "Edge Cases > should handle very large images",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "Edge Cases > should handle single color images",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/SemanticKeyGenerator.test.ts",
+    "test": "Edge Cases > should handle noisy images",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "L1Cache - In-Memory Cache > Basic Operations > should set entry in L1 cache",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "L1Cache - In-Memory Cache > Basic Operations > should get entry from L1 cache",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "L1Cache - In-Memory Cache > Basic Operations > should return miss for non-existent entry",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "L1Cache - In-Memory Cache > Basic Operations > should delete entry from L1 cache",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "L1Cache - In-Memory Cache > LRU Eviction > should evict least recently used entry",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "L1Cache - In-Memory Cache > TTL Expiration > should expire entries after TTL",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "L2Cache - IndexedDB Cache > Basic Operations > should set entry in L2 cache",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "L2Cache - IndexedDB Cache > Basic Operations > should promote from L2 to L1",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "L3Cache - Redis Cache (Stub) > Basic Operations > should set entry in L3 cache",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "Multi-Level Cache Coordination > Cache Promotion > should promote entries from L2 to L1",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "Multi-Level Cache Coordination > Cache Promotion > should promote entries from L3 to L2 and L1",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "Multi-Level Cache Coordination > Cache Lookup Order > should check caches in order: L1 -> L2 -> L3 -> L4",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "Cache Metrics > Hit Rate Tracking > should track L1 hits",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "Cache Metrics > Hit Rate Tracking > should track misses",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "Cache Invalidation > Explicit Invalidation > should clear all cache levels",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "Cache Invalidation > Time-Based Invalidation > should invalidate expired entries",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "Edge Cases and Error Handling > should handle empty cache gracefully",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "Edge Cases and Error Handling > should handle zero-size embeddings",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "Edge Cases and Error Handling > should handle very large embeddings",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "Performance > should have sub-100ms L1 lookup time",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/cache/test/VisualEmbeddingCache.test.ts",
+    "test": "Performance > should handle concurrent lookups efficiently",
+    "message": "ReferenceError: HTMLCanvasElement is not defined",
+    "at": "packages/vljepa/src/cache/SemanticKeyGenerator.ts:521:26"
+   },
+   {
+    "file": "packages/vljepa/src/integration-tests/predictor-integration.test.ts",
+    "test": "Predictor Integration: Basic Prediction > Confidence Calculation > should have higher confidence for similar context and intent",
+    "message": "AssertionError: expected 0.7378271638437914 to be greater than 0.8",
+    "at": "packages/vljepa/src/integration-tests/predictor-integration.test.ts:460:37"
+   },
+   {
+    "file": "packages/vljepa/src/integration-tests/predictor-integration.test.ts",
+    "test": "Predictor Integration: Basic Prediction > Confidence Calculation > should have lower confidence for dissimilar context and intent",
+    "message": "AssertionError: expected 0.518042195588347 to be less than 0.5",
+    "at": "packages/vljepa/src/integration-tests/predictor-integration.test.ts:472:37"
+   },
+   {
+    "file": "packages/vljepa/src/integration-tests/predictor-integration.test.ts",
+    "test": "Predictor Integration: Basic Prediction > Confidence Calculation > should handle zero embeddings",
+    "message": "AssertionError: expected NaN to be greater than or equal to 0",
+    "at": "packages/vljepa/src/integration-tests/predictor-integration.test.ts:481:37"
+   },
+   {
+    "file": "packages/vljepa/src/integration-tests/predictor-integration.test.ts",
+    "test": "Predictor Integration: Basic Prediction > Semantic Analysis > should have zero semantic distance for identical embeddings",
+    "message": "AssertionError: expected 0.5419201290430591 to be close to +0, received difference is 0.5419201290430591, but expected 0.0000049999999999999996",
+    "at": "packages/vljepa/src/integration-tests/predictor-integration.test.ts:684:43"
+   },
+   {
+    "file": "packages/vljepa/src/integration-tests/predictor-integration.test.ts",
+    "test": "Predictor Integration: Basic Prediction > Semantic Analysis > should have maximum semantic distance for opposite embeddings",
+    "message": "AssertionError: expected 0.963915608823306 to be greater than 1",
+    "at": "packages/vljepa/src/integration-tests/predictor-integration.test.ts:696:43"
+   },
+   {
+    "file": "packages/vljepa/src/integration-tests/predictor-integration.test.ts",
+    "test": "Predictor Integration: Basic Prediction > Edge Cases > should handle all-zero embeddings",
+    "message": "AssertionError: expected NaN to be greater than or equal to 0",
+    "at": "packages/vljepa/src/integration-tests/predictor-integration.test.ts:708:37"
+   },
+   {
+    "file": "packages/vljepa/src/integration-tests/vljepa-pipeline.test.ts",
+    "test": "VL-JEPA Complete Pipeline: End-to-End Integration > Pipeline Consistency > should produce consistent embeddings for same input",
+    "message": "AssertionError: expected 0.010940007736364473 to be greater than 0.9",
+    "at": "packages/vljepa/src/integration-tests/vljepa-pipeline.test.ts:319:32"
+   },
+   {
+    "file": "packages/vljepa/src/integration-tests/vljepa-pipeline.test.ts",
+    "test": "VL-JEPA Complete Pipeline: End-to-End Integration > Cache Management > should clear cache successfully",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa/src/integration-tests/vljepa-pipeline.test.ts:664:38"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": [
+   "packages/vljepa/src/training/training.test.ts"
+  ]
+ },
+ "typeErrors": [
+  "packages/vljepa/smartCRDT/demo/packages/vljepa-optimization/src/memory/BufferPool.ts:11 TS2307 Cannot find module '../types.js' or its corresponding type declarations.",
+  "packages/vljepa/smartCRDT/demo/packages/vljepa-optimization/src/memory/BufferPool.ts:14 TS2552 Cannot find name 'GPUBuffer'. Did you mean 'Buffer'?",
+  "packages/vljepa/smartCRDT/demo/packages/vljepa-optimization/src/memory/BufferPool.ts:15 TS2552 Cannot find name 'GPUBuffer'. Did you mean 'Buffer'?",
+  "packages/vljepa/smartCRDT/demo/packages/vljepa-optimization/src/memory/BufferPool.ts:30 TS2552 Cannot find name 'GPUBuffer'. Did you mean 'Buffer'?",
+  "packages/vljepa/smartCRDT/demo/packages/vljepa-optimization/src/memory/BufferPool.ts:30 TS2552 Cannot find name 'GPUBuffer'. Did you mean 'Buffer'?",
+  "packages/vljepa/smartCRDT/demo/packages/vljepa-optimization/src/memory/BufferPool.ts:45 TS2552 Cannot find name 'GPUBuffer'. Did you mean 'Buffer'?",
+  "packages/vljepa/smartCRDT/demo/packages/vljepa-optimization/src/memory/BufferPool.ts:162 TS2552 Cannot find name 'GPUBuffer'. Did you mean 'Buffer'?",
+  "packages/vljepa/smartCRDT/demo/packages/vljepa-optimization/src/memory/BufferPool.ts:176 TS2552 Cannot find name 'GPUBuffer'. Did you mean 'Buffer'?",
+  "packages/vljepa/smartCRDT/demo/packages/vljepa-optimization/src/memory/BufferPool.ts:185 TS2552 Cannot find name 'GPUBuffer'. Did you mean 'Buffer'?",
+  "packages/vljepa/smartCRDT/demo/packages/vljepa-optimization/src/memory/BufferPool.ts:247 TS2552 Cannot find name 'GPUBuffer'. Did you mean 'Buffer'?",
+  "packages/vljepa/smartCRDT/demo/packages/vljepa-optimization/src/memory/BufferPool.ts:570 TS2552 Cannot find name 'GPUBuffer'. Did you mean 'Buffer'?",
+  "packages/vljepa/smartCRDT/demo/packages/vljepa-optimization/src/memory/BufferPool.ts:570 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa/smartCRDT/demo/packages/vljepa-optimization/src/memory/BufferPool.ts:583 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa/src/benchmarks/ComparisonBenchmark.ts:472 TS2353 Object literal may only specify known properties, and 'claimsValidation' does not exist in type 'ComparisonBenchmarkSummary'.",
+  "packages/vljepa/src/benchmarks/MockVLJEPAAdapter.ts:245 TS2341 Property 'delay' is private and only accessible within class 'MockVLJEPAAdapter'.",
+  "packages/vljepa/src/benchmarks/MockVLJEPAAdapter.ts:262 TS2341 Property 'delay' is private and only accessible within class 'MockVLJEPAAdapter'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:41 TS2304 Cannot find name 'GPUAdapterInfo'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:52 TS2304 Cannot find name 'GPUDevice'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:53 TS2304 Cannot find name 'GPUAdapter'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:59 TS2783 'embeddingDim' is specified more than once, so this usage will be overwritten.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:60 TS2783 'batchSize' is specified more than once, so this usage will be overwritten.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:70 TS2339 Property 'gpu' does not exist on type 'Navigator'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:76 TS2304 Cannot find name 'GPURequestAdapterOptions'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:80 TS2339 Property 'gpu' does not exist on type 'Navigator'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:147 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:147 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:158 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:158 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:172 TS2304 Cannot find name 'GPUMapMode'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:228 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:228 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:232 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:232 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:236 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:236 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:250 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:255 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:260 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:363 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:417 TS2353 Object literal may only specify known properties, and 'deviceInfo' does not exist in type 'WebGPUMetrics'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:543 TS2304 Cannot find name 'GPUAdapterInfo'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:546 TS2339 Property 'gpu' does not exist on type 'Navigator'.",
+  "packages/vljepa/src/benchmarks/WebGPUBenchmark.ts:554 TS2339 Property 'gpu' does not exist on type 'Navigator'.",
+  "packages/vljepa/src/cache/CacheMetrics.ts:453 TS2740 Type '{ hitRate: { l1: number; l2: number; l3: number; l4: number; overall: number; }; latency: { l1: number; l2: number; l3: number; l4: number; overall: number; }; savings: { totalQueries: number; c",
+  "packages/vljepa/src/cache/CacheWarming.ts:18 TS2307 Cannot find module '../types.js' or its corresponding type declarations.",
+  "packages/vljepa/src/cache/SemanticCacheBridge.ts:17 TS2307 Cannot find module '../types.js' or its corresponding type declarations.",
+  "packages/vljepa/src/cache/SemanticCacheBridge.ts:535 TS18047 'textResult' is possibly 'null'.",
+  "packages/vljepa/src/cache/SemanticCacheBridge.ts:536 TS18047 'textResult' is possibly 'null'.",
+  "packages/vljepa/src/cache/SemanticCacheBridge.ts:544 TS18047 'textResult' is possibly 'null'.",
+  "packages/vljepa/src/cache/SemanticCacheBridge.ts:547 TS18047 'textResult' is possibly 'null'.",
+  "packages/vljepa/src/cache/SemanticCacheBridge.ts:556 TS18047 'textResult' is possibly 'null'.",
+  "packages/vljepa/src/cache/SemanticCacheBridge.ts:557 TS18047 'textResult' is possibly 'null'.",
+  "packages/vljepa/src/cache/SemanticCacheBridge.ts:590 TS18047 'textResult' is possibly 'null'.",
+  "packages/vljepa/src/cache/SemanticCacheBridge.ts:591 TS18047 'textResult' is possibly 'null'.",
+  "packages/vljepa/src/cache/SemanticCacheBridge.ts:707 TS2741 Property 'dbName' is missing in type '{ maxEntries: number; ttl: number; }' but required in type '{ dbName: string; maxEntries: number; ttl: number; }'.",
+  "packages/vljepa/src/cache/SemanticCacheBridge.ts:723 TS2741 Property 'dbName' is missing in type '{ maxEntries: number; ttl: number; }' but required in type '{ dbName: string; maxEntries: number; ttl: number; }'.",
+  "packages/vljepa/src/cache/SemanticKeyGenerator.ts:364 TS2339 Property 'padUpper' does not exist on type 'string'.",
+  "packages/vljepa/src/cache/SemanticKeyGenerator.ts:485 TS2739 Type '{}' is missing the following properties from type 'SemanticKeyGeneratorConfig': perceptualHash, uiStructure, similarityThreshold, enableSemanticMatching",
+  "packages/vljepa/src/cache/VisualEmbeddingCache.ts:28 TS2307 Cannot find module '../types.js' or its corresponding type declarations.",
+  "packages/vljepa/src/cache/VisualEmbeddingCache.ts:719 TS2554 Expected 2 arguments, but got 1.",
+  "packages/vljepa/src/cache/VisualEmbeddingCache.ts:731 TS2322 Type 'CacheEntry | null' is not assignable to type 'L1CacheEntry | null'.   Property 'lastAccessed' is missing in type 'CacheEntry' but required in type 'L1CacheEntry'.",
+  "packages/vljepa/src/cache/VisualEmbeddingCache.ts:735 TS2554 Expected 2 arguments, but got 1.",
+  "packages/vljepa/src/cache/VisualEmbeddingCache.ts:747 TS2322 Type 'CacheEntry | null' is not assignable to type 'L1CacheEntry | null'.   Property 'lastAccessed' is missing in type 'CacheEntry' but required in type 'L1CacheEntry'.",
+  "packages/vljepa/src/cache/VisualEmbeddingCache.ts:752 TS2554 Expected 2 arguments, but got 1.",
+  "packages/vljepa/src/cache/VisualEmbeddingCache.ts:764 TS2322 Type 'CacheEntry | null' is not assignable to type 'L1CacheEntry | null'.   Property 'lastAccessed' is missing in type 'CacheEntry' but required in type 'L1CacheEntry'.",
+  "packages/vljepa/src/cache/VisualEmbeddingCache.ts:770 TS2554 Expected 2 arguments, but got 1.",
+  "packages/vljepa/src/cache/VisualEmbeddingCache.ts:845 TS2345 Argument of type 'unknown' is not assignable to parameter of type '{ key?: string | undefined; element?: Element | undefined; oldImage?: ImageData | undefined; newImage?: ImageData | undefined; intera",
+  "packages/vljepa/src/planning/CoAgentsPlannerBridge.ts:647 TS2739 Type 'GoalState' is missing the following properties from type 'VisualState': timestamp, uiContext",
+  "packages/vljepa/src/planning/WorldModelReasoner.ts:579 TS2678 Type '\"hybrid\"' is not comparable to type '\"embedding_space\" | \"heuristic\" | \"learned_model\"'.",
+  "packages/vljepa/src/predictor/EmbeddingCombiner.ts:335 TS2367 This comparison appears to be unintentional because the types '1536' and '768' have no overlap.",
+  "packages/vljepa/src/predictor/Predictor.ts:350 TS2339 Property 'predictionHead' does not exist on type 'ExtendedPredictorConfig'.",
+  "packages/vljepa/src/predictor/Predictor.ts:351 TS2339 Property 'predictionHead' does not exist on type 'ExtendedPredictorConfig'.",
+  "packages/vljepa/src/privacy/EmbeddingRedactionProtocol.ts:195 TS2322 Type 'number | undefined' is not assignable to type 'number'.   Type 'undefined' is not assignable to type 'number'.",
+  "packages/vljepa/src/privacy/IntentEncoderBridge.ts:19 TS2305 Module '\"@lsi/privacy/intention\"' has no exported member 'IntentVector'.",
+  "packages/vljepa/src/privacy/VisualIntentEncoder.ts:129 TS2339 Property 'getPolicy' does not exist on type 'OnDevicePolicy'.",
+  "packages/vljepa/src/privacy/VisualIntentEncoder.ts:219 TS2554 Expected 1 arguments, but got 2.",
+  "packages/vljepa/src/privacy/VisualIntentEncoder.ts:226 TS2322 Type 'number | undefined' is not assignable to type 'number'.   Type 'undefined' is not assignable to type 'number'.",
+  "packages/vljepa/src/privacy/VisualPrivacyClassifier.ts:204 TS2345 Argument of type 'SensitivityLevel | undefined' is not assignable to parameter of type 'SensitivityLevel'.   Type 'undefined' is not assignable to type 'SensitivityLevel'.",
+  "packages/vljepa/src/privacy/VisualPrivacyFirewall.ts:449 TS2322 Type '{ updated: number; created?: number | undefined; author?: string; tags?: string[]; }' is not assignable to type '{ created: number; updated?: number | undefined; author?: string | undefined; tag",
+  "packages/vljepa/src/privacy/VisualPrivacyFirewall.ts:680 TS2741 Property 'created' is missing in type '{ tags: string[]; }' but required in type '{ created: number; updated?: number | undefined; author?: string | undefined; tags?: string[] | undefined; }'.",
+  "packages/vljepa/src/privacy/VisualPrivacyFirewall.ts:696 TS2741 Property 'created' is missing in type '{ tags: string[]; }' but required in type '{ created: number; updated?: number | undefined; author?: string | undefined; tags?: string[] | undefined; }'.",
+  "packages/vljepa/src/privacy/VisualPrivacyFirewall.ts:713 TS2741 Property 'created' is missing in type '{ tags: string[]; }' but required in type '{ created: number; updated?: number | undefined; author?: string | undefined; tags?: string[] | undefined; }'.",
+  "packages/vljepa/src/privacy/VisualPrivacyFirewall.ts:729 TS2741 Property 'created' is missing in type '{ tags: string[]; }' but required in type '{ created: number; updated?: number | undefined; author?: string | undefined; tags?: string[] | undefined; }'.",
+  "packages/vljepa/src/privacy/index.ts:73 TS2300 Duplicate identifier 'PolicyValidationResult'.",
+  "packages/vljepa/src/privacy/index.ts:89 TS2300 Duplicate identifier 'RedactionResult'.",
+  "packages/vljepa/src/privacy/index.ts:135 TS2300 Duplicate identifier 'RedactionResult'.",
+  "packages/vljepa/src/privacy/index.ts:152 TS2300 Duplicate identifier 'PolicyValidationResult'.",
+  "packages/vljepa/src/training/JEPATrainingStrategy.ts:295 TS2531 Object is possibly 'null'.",
+  "packages/vljepa/src/training/JEPATrainingStrategy.ts:296 TS2531 Object is possibly 'null'.",
+  "packages/vljepa/src/training/JEPATrainingStrategy.ts:299 TS2531 Object is possibly 'null'.",
+  "packages/vljepa/src/training/JEPATrainingStrategy.ts:300 TS2531 Object is possibly 'null'.",
+  "packages/vljepa/src/training/ORPOIntegration.ts:18 TS2305 Module '\"@lsi/superinstance\"' has no exported member 'TrainingMetrics'.",
+  "packages/vljepa/src/training/ORPOIntegration.ts:19 TS2305 Module '\"@lsi/superinstance\"' has no exported member 'TrainingProgressCallback'.",
+  "packages/vljepa/src/training/ORPOIntegration.ts:20 TS2305 Module '\"@lsi/superinstance\"' has no exported member 'TrainingEventCallback'.",
+  "packages/vljepa/src/training/ORPOIntegration.ts:21 TS2305 Module '\"@lsi/superinstance\"' has no exported member 'TrainingEvent'.",
+  "packages/vljepa/src/training/ORPOIntegration.ts:488 TS2345 Argument of type '{ dataset?: UIDataset | undefined; fineTuningStrategy?: UIFineTuningStrategy | undefined; config?: Partial<JEPAORPOConfig> | undefined; } | undefined' is not assignable to parameter ",
+  "packages/vljepa/src/training/index.ts:33 TS2300 Duplicate identifier 'JEPATrainingStatus'.",
+  "packages/vljepa/src/training/index.ts:41 TS2300 Duplicate identifier 'JEPATrainingStatus'.",
+  "packages/vljepa/src/training/index.ts:52 TS2305 Module '\"./UIDataset.js\"' has no exported member 'createUIFineTuningStrategy'.",
+  "packages/vljepa/src/training/index.ts:84 TS2304 Cannot find name 'join'.",
+  "packages/vljepa/src/webgpu/BufferManager.ts:24 TS2304 Cannot find name 'GPUBufferUsageFlags'.",
+  "packages/vljepa/src/webgpu/BufferManager.ts:43 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa/src/webgpu/BufferManager.ts:45 TS2304 Cannot find name 'GPUBufferUsageFlags'.",
+  "packages/vljepa/src/webgpu/BufferManager.ts:73 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa/src/webgpu/BufferManager.ts:108 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa/src/webgpu/BufferManager.ts:129 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/BufferManager.ts:129 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/BufferManager.ts:133 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa/src/webgpu/BufferManager.ts:142 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/BufferManager.ts:183 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa/src/webgpu/BufferManager.ts:256 TS2339 Property 'buffer' does not exist on type 'ArrayBuffer'.",
+  "packages/vljepa/src/webgpu/BufferManager.ts:256 TS2339 Property 'byteOffset' does not exist on type 'ArrayBuffer'.",
+  "packages/vljepa/src/webgpu/BufferManager.ts:320 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa/src/webgpu/BufferManager.ts:321 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa/src/webgpu/BufferManager.ts:422 TS2304 Cannot find name 'GPUBufferUsageFlags'.",
+  "packages/vljepa/src/webgpu/BufferManager.ts:498 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa/src/webgpu/BufferManager.ts:499 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/BufferManager.ts:499 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:78 TS2304 Cannot find name 'GPUComputePipeline'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:191 TS2322 Type '{ type: string; target: string; params: Record<string, unknown>; confidence: number; }[]' is not assignable to type 'VLJEPAAction[]'.   Type '{ type: string; target: string; params: Record<strin",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:268 TS2322 Type '{ type: string; target: string; params: Record<string, unknown>; confidence: number; }[]' is not assignable to type 'VLJEPAAction[]'.   Type '{ type: string; target: string; params: Record<strin",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:390 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:396 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:404 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:404 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:415 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:420 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:425 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:533 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:539 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:547 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:547 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:559 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:564 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:569 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:615 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:623 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:623 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:631 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:636 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:680 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:684 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:692 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:692 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:700 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:705 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/webgpu/PredictorGPU.ts:710 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:25 TS2304 Cannot find name 'GPUFeatureName'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:45 TS2304 Cannot find name 'GPUDevice'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:46 TS2304 Cannot find name 'GPUAdapter'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:47 TS2304 Cannot find name 'GPUAdapterInfo'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:55 TS2304 Cannot find name 'GPUComputePipeline'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:81 TS2304 Cannot find name 'GPUAdapter'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:82 TS2304 Cannot find name 'GPUDevice'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:83 TS2304 Cannot find name 'GPUAdapterInfo'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:88 TS2304 Cannot find name 'GPUDeviceLostInfo'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:127 TS2339 Property 'gpu' does not exist on type 'Navigator'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:138 TS2304 Cannot find name 'GPURequestAdapterOptions'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:142 TS2339 Property 'gpu' does not exist on type 'Navigator'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:155 TS2304 Cannot find name 'GPUDeviceDescriptor'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:163 TS7006 Parameter 'info' implicitly has an 'any' type.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:191 TS2304 Cannot find name 'GPUDevice'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:206 TS2304 Cannot find name 'GPUAdapter'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:220 TS2304 Cannot find name 'GPUAdapterInfo'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:249 TS2304 Cannot find name 'GPUComputePipeline'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:305 TS2304 Cannot find name 'GPUBufferUsageFlags'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:307 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:322 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:340 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:353 TS2304 Cannot find name 'GPUBindGroupLayoutEntry'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:354 TS2304 Cannot find name 'GPUBindGroupLayout'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:369 TS2304 Cannot find name 'GPUBindGroupLayout'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:370 TS2304 Cannot find name 'GPUPipelineLayout'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:384 TS2304 Cannot find name 'GPUCommandEncoder'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:397 TS2304 Cannot find name 'GPUCommandBuffer'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:415 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:435 TS2304 Cannot find name 'GPUBuffer'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:443 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:443 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:452 TS2304 Cannot find name 'GPUMapMode'.",
+  "packages/vljepa/src/webgpu/WebGPUContext.ts:611 TS2304 Cannot find name 'GPUAdapterInfo'.",
+  "packages/vljepa/src/webgpu/XEncoderGPU.ts:76 TS2304 Cannot find name 'GPUComputePipeline'.",
+  "packages/vljepa/src/webgpu/XEncoderGPU.ts:331 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/XEncoderGPU.ts:337 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/XEncoderGPU.ts:345 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/XEncoderGPU.ts:345 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/XEncoderGPU.ts:356 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/webgpu/XEncoderGPU.ts:361 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/webgpu/XEncoderGPU.ts:366 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/webgpu/XEncoderGPU.ts:434 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/XEncoderGPU.ts:440 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/XEncoderGPU.ts:448 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/XEncoderGPU.ts:448 TS2304 Cannot find name 'GPUBufferUsage'.",
+  "packages/vljepa/src/webgpu/XEncoderGPU.ts:459 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/webgpu/XEncoderGPU.ts:464 TS2304 Cannot find name 'GPUShaderStage'.",
+  "packages/vljepa/src/webgpu/XEncoderGPU.ts:469 TS2304 Cannot find name 'GPUShaderStage'."
+ ]
+}

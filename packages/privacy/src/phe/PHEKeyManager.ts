@@ -239,7 +239,7 @@ export class PHEKeyManager {
 
     // Create metadata
     const keyId = this.generateKeyId();
-    const version = this.getNextVersion(keyId);
+    const version = this.getNextVersion(purpose);
 
     const metadata: KeyMetadata = {
       keyId,
@@ -406,7 +406,7 @@ export class PHEKeyManager {
     if (gracePeriodMs > 0) {
       setTimeout(() => {
         this.deactivateKey(keyId);
-      }, gracePeriodMs);
+      }, gracePeriodMs).unref(); // Not a reason to keep the process running
     } else {
       this.deactivateKey(keyId);
     }
@@ -593,7 +593,7 @@ export class PHEKeyManager {
       case "hex":
         return `${publicKey.n.toString(16)}:${publicKey.g.toString(16)}:${publicKey.bitLength}`;
 
-      case "pem":
+      case "pem": {
         // Simplified PEM format (not full RFC)
         const jsonStr = JSON.stringify({
           n: publicKey.n.toString(16),
@@ -602,6 +602,7 @@ export class PHEKeyManager {
         });
         const base64 = Buffer.from(jsonStr).toString("base64");
         return `-----BEGIN PAILLIER PUBLIC KEY-----\n${base64.match(/.{1,64}/g)?.join("\n")}\n-----END PAILLIER PUBLIC KEY-----`;
+      }
 
       case "der":
         // DER format would require ASN.1 encoding
@@ -625,7 +626,7 @@ export class PHEKeyManager {
     format: KeyFormat
   ): PaillierPublicKey {
     switch (format) {
-      case "json":
+      case "json": {
         const parsed = JSON.parse(data);
         return {
           n: BigInt("0x" + parsed.n),
@@ -633,8 +634,9 @@ export class PHEKeyManager {
           n2: BigInt("0x" + parsed.n) * BigInt("0x" + parsed.n),
           bitLength: parsed.bitLength,
         };
+      }
 
-      case "hex":
+      case "hex": {
         const parts = data.split(":");
         const n = BigInt("0x" + parts[0]);
         return {
@@ -643,8 +645,9 @@ export class PHEKeyManager {
           n2: n * n,
           bitLength: parseInt(parts[2], 10),
         };
+      }
 
-      case "pem":
+      case "pem": {
         // Extract base64 from PEM
         const base64 = data
           .replace(/-----BEGIN PAILLIER PUBLIC KEY-----/g, "")
@@ -652,6 +655,7 @@ export class PHEKeyManager {
           .replace(/\s/g, "");
         const jsonStr = Buffer.from(base64, "base64").toString("utf-8");
         return this.deserializePublicKey(jsonStr, "json");
+      }
 
       case "der":
         // Treat DER as hex for simplicity
@@ -671,12 +675,12 @@ export class PHEKeyManager {
   }
 
   /**
-   * Get next version number for a key
+   * Get next version number for a purpose, which its rotated keys share
    */
-  private getNextVersion(keyId: string): number {
-    const currentVersion = this.keyVersions.get(keyId) ?? 0;
+  private getNextVersion(purpose: string): number {
+    const currentVersion = this.keyVersions.get(purpose) ?? 0;
     const nextVersion = currentVersion + 1;
-    this.keyVersions.set(keyId, nextVersion);
+    this.keyVersions.set(purpose, nextVersion);
     return nextVersion;
   }
 

@@ -1,0 +1,239 @@
+{
+ "name": "sse-client",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 180,
+  "failed": 33,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/sse-client/test/BufferManager.test.ts",
+    "test": "BufferManager > removeOlderThan > should remove messages older than timestamp",
+    "message": "AssertionError: expected +0 to be 2 // Object.is equality",
+    "at": "packages/sse-client/test/BufferManager.test.ts:220:23"
+   },
+   {
+    "file": "packages/sse-client/test/BufferManager.test.ts",
+    "test": "BufferManager > removeNewerThan > should remove messages newer than timestamp",
+    "message": "AssertionError: expected 3 to be 2 // Object.is equality",
+    "at": "packages/sse-client/test/BufferManager.test.ts:232:23"
+   },
+   {
+    "file": "packages/sse-client/test/BufferManager.test.ts",
+    "test": "BufferManager > getInTimeRange > should get messages in range",
+    "message": "AssertionError: expected [] to have a length of 1 but got +0",
+    "at": "packages/sse-client/test/BufferManager.test.ts:381:23"
+   },
+   {
+    "file": "packages/sse-client/test/BufferManager.test.ts",
+    "test": "BufferManager > getAge > should return age of oldest message",
+    "message": "AssertionError: expected 0 to be greater than or equal to 5000",
+    "at": "packages/sse-client/test/BufferManager.test.ts:395:19"
+   },
+   {
+    "file": "packages/sse-client/test/EventBus.test.ts",
+    "test": "EventBus > onAny > should call handler for all events",
+    "message": "ReferenceError: id is not defined",
+    "at": "packages/sse-client/src/EventBus.ts:220:7"
+   },
+   {
+    "file": "packages/sse-client/test/EventBus.test.ts",
+    "test": "EventBus > onAny > should receive event name and message",
+    "message": "ReferenceError: id is not defined",
+    "at": "packages/sse-client/src/EventBus.ts:220:7"
+   },
+   {
+    "file": "packages/sse-client/test/EventBus.test.ts",
+    "test": "EventBus > emitAll > should call wildcard and event listeners",
+    "message": "ReferenceError: id is not defined",
+    "at": "packages/sse-client/src/EventBus.ts:220:7"
+   },
+   {
+    "file": "packages/sse-client/test/MessageParser.test.ts",
+    "test": "MessageParser > buildEvent > should build simple event",
+    "message": "AssertionError: expected 'data:hello\\n' to contain '\\n\\n'",
+    "at": "packages/sse-client/test/MessageParser.test.ts:409:21"
+   },
+   {
+    "file": "packages/sse-client/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > reconnect > should connect successfully",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/ReconnectionManager.test.ts:69:5"
+   },
+   {
+    "file": "packages/sse-client/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > reconnect > should reset attempts on success",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/ReconnectionManager.test.ts:87:5"
+   },
+   {
+    "file": "packages/sse-client/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > reconnect > should increment attempts on failure",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/ReconnectionManager.test.ts:93:5"
+   },
+   {
+    "file": "packages/sse-client/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > reconnect > should call onAttempt handler",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/ReconnectionManager.test.ts:99:5"
+   },
+   {
+    "file": "packages/sse-client/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > reconnect > should call onSuccess handler",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/ReconnectionManager.test.ts:106:5"
+   },
+   {
+    "file": "packages/sse-client/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > reconnect > should call onFailure handler",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/ReconnectionManager.test.ts:113:5"
+   },
+   {
+    "file": "packages/sse-client/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > reconnect > should reject on max retries",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/ReconnectionManager.test.ts:129:5"
+   },
+   {
+    "file": "packages/sse-client/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > reconnect > should call onMaxRetriesReached",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/ReconnectionManager.test.ts:140:5"
+   },
+   {
+    "file": "packages/sse-client/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > reset > should reset state",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/ReconnectionManager.test.ts:172:5"
+   },
+   {
+    "file": "packages/sse-client/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > isReconnecting > should return true while reconnecting",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/ReconnectionManager.test.ts:198:5"
+   },
+   {
+    "file": "packages/sse-client/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > getRetryCount > should increment on failure",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/ReconnectionManager.test.ts:212:5"
+   },
+   {
+    "file": "packages/sse-client/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > getNextDelay > should return delay when reconnecting",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/ReconnectionManager.test.ts:224:5"
+   },
+   {
+    "file": "packages/sse-client/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > getHistory > should record attempts",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/ReconnectionManager.test.ts:247:5"
+   },
+   {
+    "file": "packages/sse-client/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > shouldReconnect > should return false when max retries exceeded",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/ReconnectionManager.test.ts:285:5"
+   },
+   {
+    "file": "packages/sse-client/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > getStats > should return statistics",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/ReconnectionManager.test.ts:297:5"
+   },
+   {
+    "file": "packages/sse-client/test/ReconnectionManager.test.ts",
+    "test": "ReconnectionManager > getStats > should calculate average delay",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/ReconnectionManager.test.ts:310:5"
+   },
+   {
+    "file": "packages/sse-client/test/SSEClient.test.ts",
+    "test": "SSEClient > connect > should transition to connecting state",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/SSEClient.test.ts:106:5"
+   },
+   {
+    "file": "packages/sse-client/test/SSEClient.test.ts",
+    "test": "SSEClient > connect > should transition to open on success",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/SSEClient.test.ts:118:5"
+   },
+   {
+    "file": "packages/sse-client/test/SSEClient.test.ts",
+    "test": "SSEClient > connect > should call open handlers",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/SSEClient.test.ts:137:5"
+   },
+   {
+    "file": "packages/sse-client/test/SSEClient.test.ts",
+    "test": "SSEClient > disconnect > should transition to closed state",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/SSEClient.test.ts:154:5"
+   },
+   {
+    "file": "packages/sse-client/test/SSEClient.test.ts",
+    "test": "SSEClient > disconnect > should close EventSource",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/SSEClient.test.ts:161:5"
+   },
+   {
+    "file": "packages/sse-client/test/SSEClient.test.ts",
+    "test": "SSEClient > reconnect > should disconnect and reconnect",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/SSEClient.test.ts:170:5"
+   },
+   {
+    "file": "packages/sse-client/test/SSEClient.test.ts",
+    "test": "SSEClient > onMessage > should receive messages",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/SSEClient.test.ts:181:5"
+   },
+   {
+    "file": "packages/sse-client/test/SSEClient.test.ts",
+    "test": "SSEClient > onError > should handle errors",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/SSEClient.test.ts:201:5"
+   },
+   {
+    "file": "packages/sse-client/test/SSEClient.test.ts",
+    "test": "SSEClient > onStateChange > should notify state changes",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/sse-client/test/SSEClient.test.ts:220:5"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/sse-client/src/EventBus.ts:220 TS18004 No value exists in scope for the shorthand property 'id'. Either declare one or provide an initializer.",
+  "packages/sse-client/src/EventSourceWrapper.ts:173 TS2339 Property 'withCredentials' does not exist on type 'EventSourcePolyfillConfig'.",
+  "packages/sse-client/src/EventSourceWrapper.ts:190 TS2367 This comparison appears to be unintentional because the types '2' and '1' have no overlap.",
+  "packages/sse-client/src/EventSourceWrapper.ts:198 TS2322 Type '0' is not assignable to type '2'.",
+  "packages/sse-client/src/EventSourceWrapper.ts:203 TS2322 Type '1' is not assignable to type '2'.",
+  "packages/sse-client/src/EventSourceWrapper.ts:396 TS2353 Object literal may only specify known properties, and 'withCredentials' does not exist in type 'EventSourcePolyfillConfig'.",
+  "packages/sse-client/src/SSEClient.ts:72 TS2741 Property 'url' is missing in type '{}' but required in type 'ClientConfig'.",
+  "packages/sse-client/src/SSEClient.ts:148 TS2741 Property 'name' is missing in type '{ type: \"timeout\"; message: string; fatal: false; }' but required in type 'SSEError'.",
+  "packages/sse-client/src/SSEClient.ts:222 TS2741 Property 'name' is missing in type '{ type: \"connection\"; message: string; fatal: false; originalError: Error; }' but required in type 'SSEError'.",
+  "packages/sse-client/src/SSEClient.ts:381 TS2741 Property 'name' is missing in type '{ type: \"parse\"; message: string; fatal: false; originalError: Error; }' but required in type 'SSEError'.",
+  "packages/sse-client/src/SSEClient.ts:410 TS2741 Property 'name' is missing in type '{ type: \"connection\"; message: string; fatal: false; }' but required in type 'SSEError'.",
+  "packages/sse-client/src/browser.ts:11 TS2307 Cannot find module 'react' or its corresponding type declarations.",
+  "packages/sse-client/src/browser.ts:26 TS2741 Property 'url' is missing in type '{}' but required in type 'SSEHookOptions'.",
+  "packages/sse-client/src/browser.ts:147 TS2741 Property 'url' is missing in type '{}' but required in type 'SSEHookOptions'.",
+  "packages/sse-client/src/browser.ts:189 TS2741 Property 'url' is missing in type '{}' but required in type 'SSEHookOptions'.",
+  "packages/sse-client/src/browser.ts:196 TS2552 Cannot find name 'clientRef'. Did you mean 'client'?",
+  "packages/sse-client/src/browser.ts:200 TS7006 Parameter 'prev' implicitly has an 'any' type.",
+  "packages/sse-client/src/browser.ts:212 TS2304 Cannot find name 'clientRef'.",
+  "packages/sse-client/src/browser.ts:213 TS2304 Cannot find name 'clientRef'.",
+  "packages/sse-client/src/browser.ts:236 TS2741 Property 'url' is missing in type '{}' but required in type 'ClientConfig'.",
+  "packages/sse-client/src/browser.ts:277 TS2741 Property 'url' is missing in type '{}' but required in type 'ClientConfig'.",
+  "packages/sse-client/src/index.ts:100 TS2305 Module '\"./types.js\"' has no exported member 'BufferConfig'.",
+  "packages/sse-client/src/index.ts:101 TS2305 Module '\"./types.js\"' has no exported member 'ReconnectionConfig'.",
+  "packages/sse-client/src/index.ts:102 TS2305 Module '\"./types.js\"' has no exported member 'ReconnectionHandlers'."
+ ]
+}

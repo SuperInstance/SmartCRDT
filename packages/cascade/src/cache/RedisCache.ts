@@ -199,7 +199,6 @@ export class RedisCache {
   private async tryImportIORedis(): Promise<any | null> {
     try {
       // Dynamic import - will fail if ioredis is not installed
-      // @ts-ignore - ioredis is an optional dependency
       const module = await import("ioredis");
       return module.default || module.Redis;
     } catch {

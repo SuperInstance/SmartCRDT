@@ -17,7 +17,6 @@
  * @packageDocumentation
  */
 
-import { randomBytes } from "crypto";
 
 /**
  * Access pattern for behavior profiling

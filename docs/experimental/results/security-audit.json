@@ -1,0 +1,165 @@
+{
+ "name": "security-audit",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 91,
+  "failed": 16,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/security-audit/src/__tests__/SecurityRuleEngine.test.ts",
+    "test": "SecurityRuleEngine > SQL Injection Detection > should detect SQL injection via string concatenation",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/security-audit/src/__tests__/SecurityRuleEngine.test.ts:64:31"
+   },
+   {
+    "file": "packages/security-audit/src/__tests__/SecurityRuleEngine.test.ts",
+    "test": "SecurityRuleEngine > SQL Injection Detection > should detect SQL injection via template literals",
+    "message": "ReferenceError: userId is not defined",
+    "at": "packages/security-audit/src/__tests__/SecurityRuleEngine.test.ts:72:58"
+   },
+   {
+    "file": "packages/security-audit/src/__tests__/SecurityRuleEngine.test.ts",
+    "test": "SecurityRuleEngine > XSS Detection > should not flag safe string literals",
+    "message": "AssertionError: expected 1 to be +0 // Object.is equality",
+    "at": "packages/security-audit/src/__tests__/SecurityRuleEngine.test.ts:116:34"
+   },
+   {
+    "file": "packages/security-audit/src/__tests__/SecurityRuleEngine.test.ts",
+    "test": "SecurityRuleEngine > Hardcoded Secrets Detection > should have lower confidence for example values",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/security-audit/src/__tests__/SecurityRuleEngine.test.ts:172:37"
+   },
+   {
+    "file": "packages/security-audit/src/__tests__/SecurityRuleEngine.test.ts",
+    "test": "SecurityRuleEngine > Multi-language Support > should scan Python files",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/security-audit/src/__tests__/SecurityRuleEngine.test.ts:268:31"
+   },
+   {
+    "file": "packages/security-audit/src/__tests__/SecurityRuleEngine.test.ts",
+    "test": "SecurityRuleEngine > Multi-language Support > should scan Java files",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/security-audit/src/__tests__/SecurityRuleEngine.test.ts:279:31"
+   },
+   {
+    "file": "packages/security-audit/src/__tests__/SecurityRuleEngine.test.ts",
+    "test": "SecurityRuleEngine > Finding Structure > should include CWE reference when applicable",
+    "message": "TypeError: Cannot read properties of undefined (reading 'cweId')",
+    "at": "packages/security-audit/src/__tests__/SecurityRuleEngine.test.ts:315:29"
+   },
+   {
+    "file": "packages/security-audit/src/__tests__/VulnerabilityScanner.test.ts",
+    "test": "VulnerabilityScanner > File Scanning > should scan single file for vulnerabilities",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/security-audit/src/__tests__/VulnerabilityScanner.test.ts:36:31"
+   },
+   {
+    "file": "packages/security-audit/src/__tests__/VulnerabilityScanner.test.ts",
+    "test": "VulnerabilityScanner > Summary Generation > should generate accurate summary statistics",
+    "message": "TypeError: invalid pattern",
+    "at": "packages/security-audit/src/utils/fileMatcher.ts:48:25"
+   },
+   {
+    "file": "packages/security-audit/src/__tests__/VulnerabilityScanner.test.ts",
+    "test": "VulnerabilityScanner > Summary Generation > should rank top affected files",
+    "message": "TypeError: invalid pattern",
+    "at": "packages/security-audit/src/utils/fileMatcher.ts:48:25"
+   },
+   {
+    "file": "packages/security-audit/src/__tests__/VulnerabilityScanner.test.ts",
+    "test": "VulnerabilityScanner > Scan Metadata > should include scan metadata in results",
+    "message": "TypeError: invalid pattern",
+    "at": "packages/security-audit/src/utils/fileMatcher.ts:48:25"
+   },
+   {
+    "file": "packages/security-audit/src/__tests__/VulnerabilityScanner.test.ts",
+    "test": "VulnerabilityScanner > Scan Metadata > should measure scan duration",
+    "message": "TypeError: invalid pattern",
+    "at": "packages/security-audit/src/utils/fileMatcher.ts:48:25"
+   },
+   {
+    "file": "packages/security-audit/src/__tests__/VulnerabilityScanner.test.ts",
+    "test": "VulnerabilityScanner > Error Handling > should handle non-scannable directories",
+    "message": "TypeError: invalid pattern",
+    "at": "packages/security-audit/src/utils/fileMatcher.ts:48:25"
+   },
+   {
+    "file": "packages/security-audit/src/__tests__/VulnerabilityScanner.test.ts",
+    "test": "VulnerabilityScanner > Options Merging > should merge user options with defaults",
+    "message": "TypeError: invalid pattern",
+    "at": "packages/security-audit/src/utils/fileMatcher.ts:48:25"
+   },
+   {
+    "file": "packages/security-audit/src/__tests__/hardening/AllHardening.test.ts",
+    "test": "CryptoHardening > should hash password",
+    "message": "TypeError: this.deriveKeyPBKDF2 is not a function",
+    "at": "packages/security-audit/src/hardening/CryptoHardening.ts:255:23"
+   },
+   {
+    "file": "packages/security-audit/src/__tests__/hardening/AllHardening.test.ts",
+    "test": "CryptoHardening > should verify password",
+    "message": "TypeError: this.deriveKeyPBKDF2 is not a function",
+    "at": "packages/security-audit/src/hardening/CryptoHardening.ts:255:23"
+   }
+  ],
+  "unloadable": [
+   {
+    "file": "packages/security-audit/src/__tests__/pentest/SQLInjectionTester.test.ts",
+    "message": "Cannot set property DetectionConfidence of [object Module] which has only a getter"
+   },
+   {
+    "file": "packages/security-audit/src/__tests__/reports/AllReports.test.ts",
+    "message": "Cannot find module '../../reports/HardeningChecklist.js' imported from packages/security-audit/src/__tests__/reports/AllReports.test.ts"
+   }
+  ],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/security-audit/src/hardening/InputValidation.ts:165 TS2304 Cannot find name 'warnings'.",
+  "packages/security-audit/src/hardening/OutputEncoding.ts:230 TS7006 Parameter 'attr' implicitly has an 'any' type.",
+  "packages/security-audit/src/index.ts:165 TS2307 Cannot find module './reports/HardeningChecklist.js' or its corresponding type declarations.",
+  "packages/security-audit/src/pentest/AuthTester.ts:669 TS2367 This comparison appears to be unintentional because the types 'SecuritySeverity' and '\"HIGH\"' have no overlap.",
+  "packages/security-audit/src/pentest/AuthTester.ts:669 TS2367 This comparison appears to be unintentional because the types 'SecuritySeverity' and '\"CRITICAL\"' have no overlap.",
+  "packages/security-audit/src/pentest/RateLimitTester.ts:150 TS2353 Object literal may only specify known properties, and 'method' does not exist in type 'CodeLocation'.",
+  "packages/security-audit/src/pentest/RateLimitTester.ts:185 TS2353 Object literal may only specify known properties, and 'method' does not exist in type 'CodeLocation'.",
+  "packages/security-audit/src/pentest/RateLimitTester.ts:220 TS2353 Object literal may only specify known properties, and 'method' does not exist in type 'CodeLocation'.",
+  "packages/security-audit/src/pentest/RateLimitTester.ts:255 TS2353 Object literal may only specify known properties, and 'method' does not exist in type 'CodeLocation'.",
+  "packages/security-audit/src/pentest/RateLimitTester.ts:289 TS2353 Object literal may only specify known properties, and 'method' does not exist in type 'CodeLocation'.",
+  "packages/security-audit/src/pentest/RateLimitTester.ts:323 TS2353 Object literal may only specify known properties, and 'method' does not exist in type 'CodeLocation'.",
+  "packages/security-audit/src/pentest/RateLimitTester.ts:358 TS2353 Object literal may only specify known properties, and 'method' does not exist in type 'CodeLocation'.",
+  "packages/security-audit/src/pentest/SQLInjectionTester.ts:14 TS2440 Import declaration conflicts with local declaration of 'CodeLocation'.",
+  "packages/security-audit/src/pentest/SQLInjectionTester.ts:14 TS2440 Import declaration conflicts with local declaration of 'DetectionConfidence'.",
+  "packages/security-audit/src/pentest/XSSTester.ts:328 TS2353 Object literal may only specify known properties, and 'parameter' does not exist in type 'CodeLocation'.",
+  "packages/security-audit/src/pentest/XSSTester.ts:620 TS2367 This comparison appears to be unintentional because the types 'SecuritySeverity' and '\"CRITICAL\"' have no overlap.",
+  "packages/security-audit/src/reporters/SecurityReportGenerator.ts:412 TS2740 Type '{}' is missing the following properties from type 'Record<VulnerabilityCategory, number>': broken_access_control, cryptographic_failures, injection, insecure_design, and 19 more.",
+  "packages/security-audit/src/reporters/SecurityReportGenerator.ts:425 TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Record<VulnerabilityCategory, number>'.   No index signature with a parameter of type 'string' was",
+  "packages/security-audit/src/reporters/SecurityReportGenerator.ts:425 TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'Record<VulnerabilityCategory, number>'.   No index signature with a parameter of type 'string' was",
+  "packages/security-audit/src/reports/PentestReport.ts:305 TS2367 This comparison appears to be unintentional because the types 'SecuritySeverity' and '\"CRITICAL\"' have no overlap.",
+  "packages/security-audit/src/reports/PentestReport.ts:309 TS2367 This comparison appears to be unintentional because the types 'SecuritySeverity' and '\"HIGH\"' have no overlap.",
+  "packages/security-audit/src/reports/PentestReport.ts:313 TS2367 This comparison appears to be unintentional because the types 'SecuritySeverity' and '\"MEDIUM\"' have no overlap.",
+  "packages/security-audit/src/reports/PentestReport.ts:317 TS2367 This comparison appears to be unintentional because the types 'SecuritySeverity' and '\"LOW\"' have no overlap.",
+  "packages/security-audit/src/reports/PentestReport.ts:379 TS2367 This comparison appears to be unintentional because the types 'SecuritySeverity' and '\"CRITICAL\"' have no overlap.",
+  "packages/security-audit/src/reports/PentestReport.ts:380 TS2367 This comparison appears to be unintentional because the types 'SecuritySeverity' and '\"HIGH\"' have no overlap.",
+  "packages/security-audit/src/reports/PentestReport.ts:425 TS2678 Type '\"CRITICAL\"' is not comparable to type 'SecuritySeverity'.",
+  "packages/security-audit/src/reports/PentestReport.ts:426 TS2678 Type '\"HIGH\"' is not comparable to type 'SecuritySeverity'.",
+  "packages/security-audit/src/reports/PentestReport.ts:428 TS2678 Type '\"MEDIUM\"' is not comparable to type 'SecuritySeverity'.",
+  "packages/security-audit/src/reports/PentestReport.ts:430 TS2678 Type '\"LOW\"' is not comparable to type 'SecuritySeverity'.",
+  "packages/security-audit/src/reports/PentestReport.ts:442 TS2678 Type '\"CRITICAL\"' is not comparable to type 'SecuritySeverity'.",
+  "packages/security-audit/src/reports/PentestReport.ts:444 TS2678 Type '\"HIGH\"' is not comparable to type 'SecuritySeverity'.",
+  "packages/security-audit/src/reports/PentestReport.ts:446 TS2678 Type '\"MEDIUM\"' is not comparable to type 'SecuritySeverity'.",
+  "packages/security-audit/src/reports/PentestReport.ts:448 TS2678 Type '\"LOW\"' is not comparable to type 'SecuritySeverity'.",
+  "packages/security-audit/src/reports/PentestReport.ts:474 TS2367 This comparison appears to be unintentional because the types 'SecuritySeverity' and '\"CRITICAL\"' have no overlap.",
+  "packages/security-audit/src/reports/PentestReport.ts:475 TS2367 This comparison appears to be unintentional because the types 'SecuritySeverity' and '\"HIGH\"' have no overlap.",
+  "packages/security-audit/src/reports/PentestReport.ts:476 TS2367 This comparison appears to be unintentional because the types 'SecuritySeverity' and '\"MEDIUM\"' have no overlap.",
+  "packages/security-audit/src/reports/PentestReport.ts:477 TS2367 This comparison appears to be unintentional because the types 'SecuritySeverity' and '\"LOW\"' have no overlap.",
+  "packages/security-audit/src/rules/SecurityRuleEngine.ts:366 TS2345 Argument of type 'SecurityRule' is not assignable to parameter of type 'SecurityRuleDefinition'.   Types of property 'pattern' are incompatible.     Type 'unknown' is not assignable to type 'RulePatte",
+  "packages/security-audit/src/scanner-v2/CodeScanner.ts:428 TS2367 This comparison appears to be unintentional because the types 'SecuritySeverity' and '\"CRITICAL\"' have no overlap.",
+  "packages/security-audit/src/scanner-v2/CodeScanner.ts:429 TS2367 This comparison appears to be unintentional because the types 'SecuritySeverity' and '\"HIGH\"' have no overlap.",
+  "packages/security-audit/src/scanner-v2/CodeScanner.ts:430 TS2367 This comparison appears to be unintentional because the types 'SecuritySeverity' and '\"MEDIUM\"' have no overlap.",
+  "packages/security-audit/src/scanner-v2/CodeScanner.ts:431 TS2367 This comparison appears to be unintentional because the types 'SecuritySeverity' and '\"LOW\"' have no overlap.",
+  "packages/security-audit/src/utils/fileMatcher.ts:5 TS7016 Could not find a declaration file for module 'glob'. 'node_modules/glob/glob.js' implicitly has an 'any' type.   Try `npm i --save-dev @types/glob` if it exists or add a new declaration (.d.ts) file c"
+ ]
+}

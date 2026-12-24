@@ -5,15 +5,13 @@
  * checksum verification, and concurrent download management.
  */
 
-import axios, { AxiosProgressEvent } from 'axios';
+import axios from 'axios';
 import fs from 'fs-extra';
 import * as path from 'path';
-import * as crypto from 'crypto';
-import { createHash } from 'crypto';
-import { Readable } from 'stream';
+import { createHash, randomUUID } from 'crypto';
+import { Transform } from 'stream';
 import { pipeline } from 'stream/promises';
 import * as tar from 'tar';
-import archiver from 'archiver';
 
 // ============================================================================
 // TYPE DEFINITIONS
@@ -182,7 +180,7 @@ export class DownloadManager {
       taskId?: string;
     } = {}
   ): Promise<DownloadProgress> {
-    const taskId = options.taskId || this.generateTaskId(url);
+    const taskId = options.taskId || this.generateTaskId();
     const partialPath = `${destination}.part`;
 
     // Check for partial download to resume
@@ -221,20 +219,23 @@ export class DownloadManager {
 
     try {
       // Perform download with retry logic
-      await this.downloadWithRetry(task, resumeByte);
+      if (!resumable) {
+        await fs.remove(partialPath);
+      }
+      await fs.ensureDir(path.dirname(destination));
+      await this.downloadWithRetry(task);
 
       // Verify checksum if provided
       if (options.checksum && this.config.verifyChecksum) {
-        const valid = await this.verify(destination, options.checksum);
+        const valid = await this.verify(partialPath, options.checksum);
         if (!valid) {
+          await fs.remove(partialPath); // Resuming would only add to it
           throw new Error(`Checksum verification failed for ${destination}`);
         }
       }
 
       // Move partial to final destination
-      if (await fs.pathExists(partialPath)) {
-        await fs.move(partialPath, destination, { overwrite: true });
-      }
+      await fs.move(partialPath, destination, { overwrite: true });
 
       task.status = 'completed';
       task.progress.status = 'Completed';
@@ -331,11 +332,7 @@ export class DownloadManager {
     }
 
     const destination = partial.replace(/\.part$/, '');
-    const resumeByte = await this.getPartialDownloadSize(partial);
-
-    return this.download(url, destination, {
-      taskId: this.generateTaskId(url),
-    });
+    return this.download(url, destination);
   }
 
   /**
@@ -396,7 +393,7 @@ export class DownloadManager {
   /**
    * Download with retry logic
    */
-  private async downloadWithRetry(task: DownloadTask, resumeByte: number): Promise<void> {
+  private async downloadWithRetry(task: DownloadTask): Promise<void> {
     let lastError: Error | undefined;
 
     for (let attempt = 0; attempt <= this.config.maxRetries; attempt++) {
@@ -404,7 +401,7 @@ export class DownloadManager {
         task.status = 'downloading';
         task.progress.status = 'Downloading';
 
-        await this.performDownload(task, resumeByte);
+        await this.performDownload(task);
         return;
       } catch (error) {
         lastError = error instanceof Error ? error : new Error(String(error));
@@ -424,51 +421,75 @@ export class DownloadManager {
   /**
    * Perform actual download
    */
-  private async performDownload(task: DownloadTask, resumeByte: number): Promise<void> {
-    const headers: Record<string, string> = {};
-    if (resumeByte > 0) {
-      headers['Range'] = `bytes=${resumeByte}-`;
-      this.statistics.resumedDownloads++;
-    }
+  private async performDownload(task: DownloadTask): Promise<void> {
+    const partialPath = task.partialPath || `${task.destination}.part`;
+    // Asked again for each try, as the last one may have written more
+    const have = this.config.resumeSupport ? await this.getPartialDownloadSize(partialPath) : 0;
 
     const response = await axios({
       method: 'GET',
       url: task.url,
       responseType: 'stream',
-      headers,
+      headers: have > 0 ? { Range: `bytes=${have}-` } : {},
       timeout: this.config.timeout,
-      onDownloadProgress: (progressEvent: AxiosProgressEvent) => {
-        const totalBytes = progressEvent.total || (resumeByte > 0 ? resumeByte : 0);
-        const downloadedBytes = (resumeByte + (progressEvent.loaded || 0));
-
-        task.progress.total_bytes = totalBytes;
-        task.progress.downloaded_bytes = downloadedBytes;
-        task.progress.progress = totalBytes > 0 ? (downloadedBytes / totalBytes) * 100 : 0;
-
-        // Calculate speed
-        const elapsedTime = Date.now() - this.startTime;
-        task.progress.speed = elapsedTime > 0 ? (downloadedBytes * 1000) / elapsedTime : 0;
-
-        // Calculate ETA
-        if (task.progress.speed > 0) {
-          const remainingBytes = totalBytes - downloadedBytes;
-          task.progress.eta = remainingBytes / task.progress.speed;
-        }
-
-        // Notify callback
-        const callback = this.progressCallbacks.get(task.id);
-        if (callback) {
-          callback(task.progress);
-        }
-      },
+      // 416: nothing follows what is there
+      validateStatus: status => (status >= 200 && status < 300) || (status === 416 && have > 0),
     });
 
-    // Save to file
-    const writeStream = fs.createWriteStream(task.partialPath || `${task.destination}.part`, {
-      flags: resumeByte > 0 ? 'a' : 'w', // Append if resuming
-    });
+    if (response.status === 416) {
+      response.data.destroy();
+      const total = Number(/\/(\d+)$/.exec(String(response.headers['content-range']))?.[1]);
+      if (total !== have) {
+        await fs.remove(partialPath);
+        throw new Error(`The partial download of ${task.url} does not fit the file`);
+      }
+      Object.assign(task.progress, { downloaded_bytes: have, total_bytes: have });
+      return;
+    }
 
-    await pipeline(response.data, writeStream);
+    // A server that does not know ranges sends everything again, with status 200
+    const offset = response.status === 206 ? have : 0;
+    if (offset > 0) {
+      this.statistics.resumedDownloads++;
+    }
+
+    const length = Number(response.headers['content-length']);
+    const total = Number.isFinite(length) ? offset + length : 0;
+    const started = performance.now();
+    let received = 0;
+
+    const reportProgress = (chunk: Buffer) => {
+      received += chunk.length;
+      const seconds = (performance.now() - started) / 1000;
+      const { progress } = task;
+
+      progress.total_bytes = total;
+      progress.downloaded_bytes = offset + received;
+      progress.progress = total > 0 ? (progress.downloaded_bytes / total) * 100 : 0;
+      progress.speed = seconds > 0 ? received / seconds : 0;
+      progress.eta =
+        total > 0 && progress.speed > 0
+          ? (total - progress.downloaded_bytes) / progress.speed
+          : 0;
+      progress.timestamp = new Date();
+
+      this.progressCallbacks.get(task.id)?.(progress);
+    };
+
+    await pipeline(
+      response.data,
+      new Transform({
+        transform(chunk, _encoding, done) {
+          reportProgress(chunk);
+          done(null, chunk);
+        },
+      }),
+      fs.createWriteStream(partialPath, { flags: offset > 0 ? 'a' : 'w' })
+    );
+
+    if (total > 0 && offset + received !== total) {
+      throw new Error(`Got ${offset + received} of ${total} bytes of ${task.url}`);
+    }
   }
 
   /**
@@ -528,8 +549,8 @@ export class DownloadManager {
   /**
    * Generate unique task ID
    */
-  private generateTaskId(url: string): string {
-    return createHash('md5').update(url + Date.now()).digest('hex');
+  private generateTaskId(): string {
+    return randomUUID();
   }
 }
 
@@ -561,9 +582,9 @@ export class BatchDownloadManager {
     const queue = [...downloads];
 
     const processDownload = async (): Promise<void> => {
-      while (queue.length > 0 && this.activeDownloads.size < this.maxConcurrent) {
+      while (queue.length > 0) {
         const item = queue.shift()!;
-        const taskId = this.downloadManager['generateTaskId'](item.url);
+        const taskId = randomUUID();
         this.activeDownloads.add(taskId);
 
         try {

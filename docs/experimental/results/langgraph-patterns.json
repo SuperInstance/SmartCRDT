@@ -1,0 +1,138 @@
+{
+ "name": "langgraph-patterns",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 191,
+  "failed": 20,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/langgraph-patterns/test/DynamicPattern.test.ts",
+    "test": "createDynamicPattern > should create pattern",
+    "message": "ReferenceError: testNodes is not defined",
+    "at": "packages/langgraph-patterns/test/DynamicPattern.test.ts:206:22"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/DynamicPattern.test.ts",
+    "test": "executeDynamic > should execute and return result",
+    "message": "ReferenceError: testNodes is not defined",
+    "at": "packages/langgraph-patterns/test/DynamicPattern.test.ts:215:7"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/HierarchicalPattern.test.ts",
+    "test": "HierarchicalPattern > Execution > should calculate hierarchy depth",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/langgraph-patterns/test/HierarchicalPattern.test.ts:69:46"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/HierarchicalPattern.test.ts",
+    "test": "HierarchicalPattern > Validation > should detect circular references",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/langgraph-patterns/test/HierarchicalPattern.test.ts:139:67"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/ParallelPattern.test.ts",
+    "test": "executeParallel > should execute and return result",
+    "message": "ReferenceError: testNodes is not defined",
+    "at": "packages/langgraph-patterns/test/ParallelPattern.test.ts:203:42"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/PatternComposer.test.ts",
+    "test": "PatternComposer > Pattern Management > should remove pattern from composition",
+    "message": "AssertionError: expected [ { type: 'sequential', …(4) } ] to have a length of +0 but got 1",
+    "at": "packages/langgraph-patterns/test/PatternComposer.test.ts:132:36"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/PatternComposer.test.ts",
+    "test": "PatternComposer > Validation > should detect circular references",
+    "message": "AssertionError: expected true to be false // Object.is equality",
+    "at": "packages/langgraph-patterns/test/PatternComposer.test.ts:210:32"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/PatternComposer.test.ts",
+    "test": "PatternComposer > Validation > should warn about exceeding max depth",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/langgraph-patterns/test/PatternComposer.test.ts:230:66"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/PatternComposer.test.ts",
+    "test": "createPatternComposer > should create composer with custom config",
+    "message": "TypeError: composer.getConfig is not a function",
+    "at": "packages/langgraph-patterns/test/PatternComposer.test.ts:318:21"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/RecursivePattern.test.ts",
+    "test": "RecursivePattern > Configuration > should reject excessive max depth",
+    "message": "AssertionError: expected [Function] to throw an error",
+    "at": "packages/langgraph-patterns/test/RecursivePattern.test.ts:116:46"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/RecursivePattern.test.ts",
+    "test": "createRecursivePattern > should create pattern",
+    "message": "ReferenceError: testNode is not defined",
+    "at": "packages/langgraph-patterns/test/RecursivePattern.test.ts:159:13"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/RecursivePattern.test.ts",
+    "test": "executeRecursive > should execute and return result",
+    "message": "ReferenceError: testNode is not defined",
+    "at": "packages/langgraph-patterns/test/RecursivePattern.test.ts:169:7"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/SequentialPattern.test.ts",
+    "test": "SequentialPattern > Execution > should pass outputs between nodes when enabled",
+    "message": "AssertionError: expected { agent1: { …(4) }, …(2) } to have property \"_merged_at\"",
+    "at": "packages/langgraph-patterns/test/SequentialPattern.test.ts:108:30"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/SequentialPattern.test.ts",
+    "test": "createSequentialPattern > should create pattern with custom config",
+    "message": "ReferenceError: testNodes is not defined",
+    "at": "packages/langgraph-patterns/test/SequentialPattern.test.ts:314:14"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/SequentialPattern.test.ts",
+    "test": "executeSequential > should execute nodes and return result",
+    "message": "ReferenceError: testNodes is not defined",
+    "at": "packages/langgraph-patterns/test/SequentialPattern.test.ts:322:44"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/SequentialPattern.test.ts",
+    "test": "Edge Cases > should handle empty input",
+    "message": "ReferenceError: testNodes is not defined",
+    "at": "packages/langgraph-patterns/test/SequentialPattern.test.ts:331:15"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/SequentialPattern.test.ts",
+    "test": "Output Aggregation > should aggregate outputs from all nodes",
+    "message": "ReferenceError: testNodes is not defined",
+    "at": "packages/langgraph-patterns/test/SequentialPattern.test.ts:396:14"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/scenarios.test.ts",
+    "test": "Real-World Scenarios > Adaptive Workflow > should handle dynamic workflow modification",
+    "message": "ReferenceError: modification_rules is not defined",
+    "at": "packages/langgraph-patterns/test/scenarios.test.ts:227:9"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/scenarios.test.ts",
+    "test": "Performance Scenarios > should handle many parallel nodes",
+    "message": "AssertionError: expected 'failed' to be 'completed' // Object.is equality",
+    "at": "packages/langgraph-patterns/test/scenarios.test.ts:344:27"
+   },
+   {
+    "file": "packages/langgraph-patterns/test/scenarios.test.ts",
+    "test": "Complex Composed Scenarios > should compose conditional + recursive patterns",
+    "message": "AssertionError: expected 'failed' to be 'completed' // Object.is equality",
+    "at": "packages/langgraph-patterns/test/scenarios.test.ts:419:27"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/langgraph-patterns/src/integration.ts:515 TS2769 No overload matches this call.   Overload 1 of 2, '(o: { [s: string]: unknown; } | ArrayLike<unknown>): [string, unknown][]', gave the following error.     Argument of type 'unknown' is not assignable"
+ ]
+}

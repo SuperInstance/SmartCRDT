@@ -1141,7 +1141,7 @@ export const ROLLBACK_SCHEMA: ProtocolSpecification = {
       postconditions: [
         {
           description: "Rollback completed",
-          check: (ctx: any) => (ctx.result as any)?.status === "completed",
+          check: (ctx: any) => (ctx.result as Record<string, unknown>)?.status === "completed",
         },
       ],
       invariants: [],
@@ -1158,7 +1158,7 @@ export const ROLLBACK_SCHEMA: ProtocolSpecification = {
       postconditions: [
         {
           description: "Health is acceptable",
-          check: (ctx: any) => (ctx.result as any)?.healthStatus !== "unhealthy",
+          check: (ctx: any) => (ctx.result as Record<string, unknown>)?.healthStatus !== "unhealthy",
         },
       ],
       invariants: [],

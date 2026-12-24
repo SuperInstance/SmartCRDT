@@ -28,9 +28,8 @@ let si: any = null;
 async function loadSystemInformation() {
   if (!si) {
     try {
-      // @ts-ignore - systeminformation is optional
       si = await import("systeminformation");
-    } catch (e) {
+    } catch  {
       // systeminformation not available
       si = null;
     }
@@ -68,6 +67,9 @@ export const DEFAULT_MONITOR_CONFIG: HardwareMonitorConfig = {
   enableEvents: true,
 };
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- each event has arguments of its own
+export type HardwareMonitorListener = (...args: any[]) => void;
+
 /**
  * HardwareMonitor - Monitors system hardware state in real-time
  */
@@ -76,8 +78,8 @@ export class HardwareMonitor {
   private currentState: HardwareState | null = null;
   private previousState: HardwareState | null = null;
   private monitoringInterval: NodeJS.Timeout | null = null;
-  private eventListeners: Map<HardwareMonitorEvent, Set<Function>> = new Map();
-  private gpuInfo: any[] | null = null;
+  private eventListeners: Map<HardwareMonitorEvent, Set<HardwareMonitorListener>> = new Map();
+  private gpuInfo: unknown[] | null = null;
   private timeInThermalZone: number = 0;
 
   constructor(config: HardwareMonitorConfig = {}) {
@@ -280,7 +282,7 @@ export class HardwareMonitor {
       const graphics = await si.graphics();
       this.gpuInfo =
         graphics.controllers?.length > 0 ? graphics.controllers : null;
-    } catch (error) {
+    } catch  {
       this.gpuInfo = null;
     }
   }
@@ -349,7 +351,7 @@ export class HardwareMonitor {
 
       const networkStats = await si.networkStats();
       const defaultIface = networkStats.find(
-        (iface: any) => iface.iface === networkInterface
+        (iface: Record<string, unknown>) => iface.iface === networkInterface
       );
 
       return {
@@ -357,7 +359,7 @@ export class HardwareMonitor {
         available: true,
         type: defaultIface?.type || "unknown",
       };
-    } catch (error) {
+    } catch  {
       return { latency: 0, available: false };
     }
   }
@@ -470,7 +472,7 @@ export class HardwareMonitor {
   /**
    * Add event listener
    */
-  on(event: HardwareMonitorEvent, callback: Function): void {
+  on(event: HardwareMonitorEvent, callback: HardwareMonitorListener): void {
     const listeners = this.eventListeners.get(event);
     if (listeners) {
       listeners.add(callback);
@@ -480,7 +482,7 @@ export class HardwareMonitor {
   /**
    * Remove event listener
    */
-  off(event: HardwareMonitorEvent, callback: Function): void {
+  off(event: HardwareMonitorEvent, callback: HardwareMonitorListener): void {
     const listeners = this.eventListeners.get(event);
     if (listeners) {
       listeners.delete(callback);

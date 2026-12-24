@@ -45,7 +45,7 @@ export interface DispatchRequest {
   id: string;
   type: RequestType;
   complexity: Complexity;
-  payload: any;
+  payload: unknown;
   timeout?: number;
   max_latency?: number;
   max_power?: number;
@@ -485,11 +485,6 @@ export class PowerAwareDispatcher extends EventEmitter {
       score += powerScore * 15;
       if (model.location === "cloud") score += 5;
     }
-
-    // Complexity adjustment
-    const complexityMultiplier = this.get_complexity_multiplier(
-      request.complexity
-    );
     if (request.complexity === "complex") {
       // Complex queries need better models
       score += model.confidence * 10;

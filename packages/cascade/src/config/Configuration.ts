@@ -152,30 +152,6 @@ const DEFAULTS: Omit<
 };
 
 /**
- * Default rate limit configuration for Ollama
- *
- * Ollama is local, so we can be more permissive.
- */
-const DEFAULT_OLLAMA_RATE_LIMIT: RateLimitConfigOptions = {
-  maxRequests: 60,
-  windowMs: 60000,
-  algorithm: "token-bucket",
-  refillRate: 1,
-  burstCapacity: 10,
-};
-
-/**
- * Default rate limit configuration for OpenAI
- *
- * OpenAI has stricter limits, so we're more conservative.
- */
-const DEFAULT_OPENAI_RATE_LIMIT: RateLimitConfigOptions = {
-  maxRequests: 100,
-  windowMs: 60000,
-  algorithm: "sliding-window",
-};
-
-/**
  * Valid embedding models
  */
 const VALID_EMBEDDING_MODELS: EmbeddingModel[] = [

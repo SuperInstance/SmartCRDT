@@ -1,0 +1,245 @@
+{
+ "name": "vljepa-multimodal",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 314,
+  "failed": 33,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vljepa-multimodal/test/IntegrationTests.test.ts",
+    "test": "VectorIndex Tests > should search with threshold",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-multimodal/test/IntegrationTests.test.ts:217:28"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/IntegrationTests.test.ts",
+    "test": "VectorIndex Tests > should batch search",
+    "message": "AssertionError: expected undefined to be 3 // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/IntegrationTests.test.ts:232:26"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/MultiModalIntegration.test.ts",
+    "test": "MultiModal Integration > State + Fusion Integration > should update fused state",
+    "message": "Error: Confidence must be between 0 and 1, got 4.194598843366317",
+    "at": "packages/vljepa-multimodal/src/state/FusedState.ts:66:13"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/MultiModalIntegration.test.ts",
+    "test": "MultiModal Integration > State + Sync Integration > should sync two states",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/MultiModalIntegration.test.ts:88:29"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/MultiModalIntegration.test.ts",
+    "test": "MultiModal Integration > Full Workflow Integration > should create, fuse, sync, save, and query",
+    "message": "Error: Confidence must be between 0 and 1, got 1.7305240063614977",
+    "at": "packages/vljepa-multimodal/src/state/FusedState.ts:66:13"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/MultiModalIntegration.test.ts",
+    "test": "MultiModal Integration > Full Workflow Integration > should handle branching and merging",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/MultiModalIntegration.test.ts:286:22"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/MultiModalIntegration.test.ts",
+    "test": "MultiModal Integration > Full Workflow Integration > should handle undo/redo with queries",
+    "message": "ReferenceError: undoned is not defined",
+    "at": "packages/vljepa-multimodal/test/MultiModalIntegration.test.ts:308:14"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/MultiModalIntegration.test.ts",
+    "test": "MultiModal Integration > Full Workflow Integration > should maintain consistency through operations",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/MultiModalIntegration.test.ts:392:33"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/MultiModalIntegration.test.ts",
+    "test": "MultiModal Integration > Error Handling Integration > should handle serialization errors",
+    "message": "SyntaxError: Unexpected token '\u0001', \"\u0001\u0002\u0003\" is not valid JSON",
+    "at": "packages/vljepa-multimodal/src/serialization/StateDeserializer.ts:38:22"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/MultiModalQuery.test.ts",
+    "test": "SemanticQuery > should find nearest neighbors",
+    "message": "TypeError: Cannot read properties of undefined (reading 'includes')",
+    "at": "packages/vljepa-multimodal/src/query/SemanticQuery.ts:83:29"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/MultiModalState.test.ts",
+    "test": "EmbeddingStateManager > should update text contribution",
+    "message": "AssertionError: expected 0.30000001192092896 to be 0.3 // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/MultiModalState.test.ts:298:52"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/MultiModalState.test.ts",
+    "test": "EmbeddingStateManager > should update visual contribution",
+    "message": "AssertionError: expected 0.699999988079071 to be 0.7 // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/MultiModalState.test.ts:304:54"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/MultiModalState.test.ts",
+    "test": "FusedStateManager > should normalize attention weights",
+    "message": "Error: Attention weight must be between 0 and 1, got 2",
+    "at": "packages/vljepa-multimodal/src/state/FusedState.ts:85:13"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateFusion.test.ts",
+    "test": "ConcatFusion > should normalize by default",
+    "message": "AssertionError: expected 189.66159920541998 to be close to 1, received difference is 188.66159920541998, but expected 0.005",
+    "at": "packages/vljepa-multimodal/test/StateFusion.test.ts:172:18"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateFusion.test.ts",
+    "test": "ConcatFusion > should calculate confidence from norms",
+    "message": "AssertionError: expected 13.856406460551018 to be less than or equal to 1",
+    "at": "packages/vljepa-multimodal/test/StateFusion.test.ts:190:31"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateFusion.test.ts",
+    "test": "GatingFusion > should normalize by default",
+    "message": "AssertionError: expected 116.70876370097012 to be close to 1, received difference is 115.70876370097012, but expected 0.005",
+    "at": "packages/vljepa-multimodal/test/StateFusion.test.ts:387:18"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateHistory.test.ts",
+    "test": "TimeTravel > should undo to previous state",
+    "message": "AssertionError: expected 'state v3' to be 'state v2' // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/StateHistory.test.ts:244:32"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateHistory.test.ts",
+    "test": "BranchManager > should merge branch",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/StateHistory.test.ts:422:20"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateHistory.test.ts",
+    "test": "BranchManager > should get active branch",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa-multimodal/test/StateHistory.test.ts:460:20"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateSync.test.ts",
+    "test": "StateSync > should sync with no conflicts",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/StateSync.test.ts:34:27"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateSync.test.ts",
+    "test": "StateSync > should resolve with last write wins",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/StateSync.test.ts:93:27"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateSync.test.ts",
+    "test": "StateSync > should use merge conflict resolution",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/StateSync.test.ts:104:27"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateSync.test.ts",
+    "test": "StateSync > should use manual conflict resolution",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/StateSync.test.ts:116:27"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateSync.test.ts",
+    "test": "ConsistencyChecker > should check consistent state",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/StateSync.test.ts:366:31"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateSync.test.ts",
+    "test": "ConsistencyChecker > should detect out of range confidence",
+    "message": "Error: Confidence must be between 0 and 1, got 1.5",
+    "at": "packages/vljepa-multimodal/src/state/MultiModalState.ts:238:13"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateSync.test.ts",
+    "test": "ConsistencyChecker > should detect negative confidence",
+    "message": "Error: Confidence must be between 0 and 1, got -0.1",
+    "at": "packages/vljepa-multimodal/src/state/MultiModalState.ts:238:13"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateSync.test.ts",
+    "test": "ConsistencyChecker > should detect timestamp mismatch warning",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/StateSync.test.ts:404:64"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateSync.test.ts",
+    "test": "ConsistencyChecker > should detect modified before created",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/StateSync.test.ts:413:73"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateSync.test.ts",
+    "test": "ConsistencyChecker > should detect version mismatch",
+    "message": "AssertionError: expected true to be false // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/StateSync.test.ts:422:31"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateSync.test.ts",
+    "test": "ConsistencyChecker > should warn about non-normalized embeddings",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/StateSync.test.ts:441:69"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateSync.test.ts",
+    "test": "ConsistencyChecker > should warn about low text-visual similarity",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/StateSync.test.ts:452:65"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateSync.test.ts",
+    "test": "ConsistencyChecker > should warn about low fusion confidence",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-multimodal/test/StateSync.test.ts:461:65"
+   },
+   {
+    "file": "packages/vljepa-multimodal/test/StateSync.test.ts",
+    "test": "ConsistencyChecker > should get statistics",
+    "message": "Error: Confidence must be between 0 and 1, got 1.5",
+    "at": "packages/vljepa-multimodal/src/state/MultiModalState.ts:238:13"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/vljepa-multimodal/src/fusion/AttentionFusion.ts:100 TS2739 Type '{ model: string; }' is missing the following properties from type 'FusionMetadata': strategy, duration, inputDims",
+  "packages/vljepa-multimodal/src/fusion/ConcatFusion.ts:81 TS2739 Type '{ model: string; }' is missing the following properties from type 'FusionMetadata': strategy, duration, inputDims",
+  "packages/vljepa-multimodal/src/fusion/GatingFusion.ts:115 TS2739 Type '{ model: string; }' is missing the following properties from type 'FusionMetadata': strategy, duration, inputDims",
+  "packages/vljepa-multimodal/src/fusion/TransformerFusion.ts:82 TS2739 Type '{ model: string; }' is missing the following properties from type 'FusionMetadata': strategy, duration, inputDims",
+  "packages/vljepa-multimodal/src/fusion/TransformerFusion.ts:229 TS2531 Object is possibly 'null'.",
+  "packages/vljepa-multimodal/src/fusion/TransformerFusion.ts:232 TS2531 Object is possibly 'null'.",
+  "packages/vljepa-multimodal/src/fusion/TransformerFusion.ts:233 TS2531 Object is possibly 'null'.",
+  "packages/vljepa-multimodal/src/fusion/TransformerFusion.ts:288 TS2345 Argument of type 'Float32Array<ArrayBufferLike> | null' is not assignable to parameter of type 'Float32Array<ArrayBufferLike>'.   Type 'null' is not assignable to type 'Float32Array<ArrayBufferLike>'.",
+  "packages/vljepa-multimodal/src/fusion/TransformerFusion.ts:398 TS2345 Argument of type 'Float32Array<ArrayBufferLike> | null' is not assignable to parameter of type 'Float32Array<ArrayBufferLike>'.   Type 'null' is not assignable to type 'Float32Array<ArrayBufferLike>'.",
+  "packages/vljepa-multimodal/src/indexing/HybridIndex.ts:165 TS18048 'index' is possibly 'undefined'.",
+  "packages/vljepa-multimodal/src/indexing/HybridIndex.ts:169 TS2769 No overload matches this call.   Overload 1 of 2, '(start: number, deleteCount?: number | undefined): Float32Array<ArrayBufferLike>[]', gave the following error.     Argument of type 'number | undefin",
+  "packages/vljepa-multimodal/src/indexing/HybridIndex.ts:170 TS2769 No overload matches this call.   Overload 1 of 2, '(start: number, deleteCount?: number | undefined): string[]', gave the following error.     Argument of type 'number | undefined' is not assignable t",
+  "packages/vljepa-multimodal/src/serialization/StateDeserializer.ts:24 TS2345 Argument of type 'string | Uint8Array<ArrayBufferLike>' is not assignable to parameter of type 'Uint8Array<ArrayBufferLike>'.   Type 'string' is not assignable to type 'Uint8Array<ArrayBufferLike>'.",
+  "packages/vljepa-multimodal/src/serialization/StateDeserializer.ts:26 TS2345 Argument of type 'string | Uint8Array<ArrayBufferLike>' is not assignable to parameter of type 'Uint8Array<ArrayBufferLike>'.   Type 'string' is not assignable to type 'Uint8Array<ArrayBufferLike>'.",
+  "packages/vljepa-multimodal/src/serialization/StateDeserializer.ts:142 TS2339 Property 'id' does not exist on type 'Promise<MultiModalState>'.",
+  "packages/vljepa-multimodal/src/serialization/StateDeserializer.ts:142 TS2339 Property 'id' does not exist on type 'Promise<MultiModalState>'.",
+  "packages/vljepa-multimodal/src/serialization/StateDeserializer.ts:143 TS2339 Property 'version' does not exist on type 'Promise<MultiModalState>'.",
+  "packages/vljepa-multimodal/src/serialization/StateDeserializer.ts:144 TS2339 Property 'timestamp' does not exist on type 'Promise<MultiModalState>'.",
+  "packages/vljepa-multimodal/src/serialization/StateDeserializer.ts:145 TS2339 Property 'confidence' does not exist on type 'Promise<MultiModalState>'.",
+  "packages/vljepa-multimodal/src/serialization/StateDeserializer.ts:148 TS2339 Property 'text' does not exist on type 'Promise<MultiModalState>'.",
+  "packages/vljepa-multimodal/src/serialization/StateDeserializer.ts:149 TS2339 Property 'visual' does not exist on type 'Promise<MultiModalState>'.",
+  "packages/vljepa-multimodal/src/serialization/StateDeserializer.ts:150 TS2339 Property 'embedding' does not exist on type 'Promise<MultiModalState>'.",
+  "packages/vljepa-multimodal/src/serialization/StateDeserializer.ts:151 TS2339 Property 'fused' does not exist on type 'Promise<MultiModalState>'.",
+  "packages/vljepa-multimodal/src/state/MultiModalState.ts:619 TS2322 Type '{ embedding: Float32Array<ArrayBuffer>; input: string; intent: string; entities: unknown[]; sentiment: unknown; timestamp: number; }' is not assignable to type 'TextState'.   Types of property '",
+  "packages/vljepa-multimodal/src/state/MultiModalState.ts:623 TS2322 Type '{ embedding: Float32Array<ArrayBuffer>; frames: unknown[]; components: unknown[]; layout: unknown; timestamp: number; }' is not assignable to type 'VisualState'.   Types of property 'frames' are",
+  "packages/vljepa-multimodal/src/state/MultiModalState.ts:633 TS2741 Property 'attention' is missing in type '{ embedding: Float32Array<ArrayBuffer>; confidence: number; reasoning: string; timestamp: number; }' but required in type 'FusedState'.",
+  "packages/vljepa-multimodal/src/synchronization/ConflictResolver.ts:81 TS18046 'conflict.remoteValue' is of type 'unknown'.",
+  "packages/vljepa-multimodal/src/synchronization/StateSync.ts:206 TS2339 Property 'field' does not exist on type 'Resolution'.",
+  "packages/vljepa-multimodal/src/synchronization/StateSync.ts:208 TS2339 Property 'field' does not exist on type 'Resolution'.",
+  "packages/vljepa-multimodal/src/synchronization/StateSync.ts:210 TS2339 Property 'field' does not exist on type 'Resolution'."
+ ]
+}

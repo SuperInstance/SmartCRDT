@@ -157,7 +157,7 @@ function formatTable(results: any[], query: any, verbose?: boolean): void {
 /**
  * Format as JSON
  */
-function formatJson(results: any[], query: any): void {
+function formatJson(results: unknown[], query: Record<string, unknown>): void {
   console.log(JSON.stringify({
     query: query.query,
     total: results.length,
@@ -170,7 +170,7 @@ function formatJson(results: any[], query: any): void {
 /**
  * Format as plain text
  */
-function formatPlain(results: any[], query: any, verbose?: boolean): void {
+function formatPlain(results: any[], query: Record<string, unknown>, verbose?: boolean): void {
   console.log('');
   console.log(`Search results for "${query.query}":`);
   console.log(`Found ${results.length} result(s)`);
@@ -259,7 +259,7 @@ export async function searchByKeywordsCommand(
  */
 export async function fuzzySearchCommand(
   query: string,
-  options: SearchOptions = {}
+  _options: SearchOptions = {}
 ): Promise<void> {
   const configManager = new ConfigManager();
   const config = await configManager.load();

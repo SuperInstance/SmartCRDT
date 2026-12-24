@@ -13,12 +13,10 @@ import semver from "semver";
 import {
   ComponentManifest,
   ComponentInfo,
-  ComponentRegistryEntry,
   RegistryIndex,
   RegistryConfig,
   InstallOptions,
   DownloadOptions,
-  DownloadProgress,
   DependencyResolutionResult,
   ResolutionError,
   CompatibilityResult,
@@ -31,8 +29,6 @@ import {
   ComponentSearchQuery,
   RegistryErrorCode,
   RegistryError,
-  ComponentDependency,
-  RemoteRegistryConfig,
 } from "./types.js";
 
 // ============================================================================
@@ -195,7 +191,7 @@ export class ComponentRegistry {
           manifest,
           active: await this.isActive(name),
         });
-      } catch (error) {
+      } catch  {
         // Skip invalid components
         continue;
       }
@@ -392,8 +388,6 @@ export class ComponentRegistry {
       );
     }
 
-    const url = manifest.download.archive.url;
-
     // Simulate download (in real implementation, use fetch/got)
     const onProgress = options?.on_progress;
     onProgress?.({
@@ -494,15 +488,15 @@ export class ComponentRegistry {
     }
 
     // Download component
-    const archivePath = await this.download(name, options);
+    await this.download(name, options);
 
     // Extract component
     const installPath = path.join(this.componentsPath, `${name}@${version}`);
 
     await fs.mkdir(installPath, { recursive: true });
 
-    // Extract archive
-    // In real implementation: await this.extractArchive(archivePath, installPath);
+    // Neither the download nor this step is implemented: only the manifest is installed.
+    // `ComponentManager` in @lsi/manager does the whole of it.
 
     // Save manifest
     const manifestPath = path.join(installPath, "manifest.yaml");
@@ -567,7 +561,7 @@ export class ComponentRegistry {
     const resolve = async (
       name: string,
       constraint: string,
-      parent?: string
+      _parent?: string
     ): Promise<void> => {
       const key = `${name}@${constraint}`;
 
@@ -717,7 +711,7 @@ export class ComponentRegistry {
               `Dependency ${dep.name}@${dep.version} not satisfiable`
             );
           }
-        } catch (error) {
+        } catch  {
           compatible = false;
           issues.push(`Dependency ${dep.name} not found`);
         }
@@ -875,7 +869,7 @@ export class ComponentRegistry {
             update_available: true,
           });
         }
-      } catch (error) {
+      } catch  {
         // Skip components that can't be checked
         continue;
       }

@@ -167,7 +167,7 @@ export class WarmingProgressTracker {
    *
    * @param error - Error message
    */
-  fail(error: string): void {
+  fail(_error: string): void {
     this.currentStage = "failed";
     const progress = this.getCurrentProgress();
     progress.progress = 0;
@@ -180,8 +180,6 @@ export class WarmingProgressTracker {
    * @returns Current progress
    */
   getCurrentProgress(): WarmingProgress {
-    const now = Date.now();
-    const stageProgress = this.calculateStageProgress();
     const overallProgress = this.calculateOverallProgress();
 
     return {

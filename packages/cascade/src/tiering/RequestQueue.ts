@@ -193,8 +193,6 @@ export class RequestQueue {
    * Get estimated wait time for new request
    */
   getEstimatedWaitTime(priority: PriorityLevel): number {
-    // Estimate based on queue sizes and average processing time
-    const stats = this.getStats();
     const avgProcessingTime = 100; // 100ms average
 
     // Calculate requests ahead

@@ -1043,7 +1043,7 @@ export interface KnowledgeEntry {
   /** Knowledge key */
   key: string;
   /** Knowledge value/content */
-  value: any;
+  value: unknown;
   /** Domain classifications for this knowledge */
   domains?: Domain[];
   /** Timestamp when knowledge was added */

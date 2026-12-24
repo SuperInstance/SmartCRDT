@@ -1,0 +1,53 @@
+{
+ "name": "sse-server",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 269,
+  "failed": 5,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/sse-server/test/EventDispatcher.test.ts",
+    "test": "EventDispatcher > serializeEvent > should handle multi-line data",
+    "message": "AssertionError: expected 'event: message\\ndata: \"line1\\nline2\\n…' to contain 'data: line1'",
+    "at": "packages/sse-server/test/EventDispatcher.test.ts:114:30"
+   },
+   {
+    "file": "packages/sse-server/test/EventDispatcher.test.ts",
+    "test": "EventDispatcher > serializeEvent > should end with empty line",
+    "message": "Error: Invalid Chai property: endsWith",
+    "at": "packages/sse-server/test/EventDispatcher.test.ts:125:29"
+   },
+   {
+    "file": "packages/sse-server/test/EventDispatcher.test.ts",
+    "test": "EventDispatcher > serializeEvent > should generate event ID if not provided",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/sse-server/test/EventDispatcher.test.ts:134:29"
+   },
+   {
+    "file": "packages/sse-server/test/EventDispatcher.test.ts",
+    "test": "EventDispatcher > dispatchToClient > should add event to channel history if channel provided",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/sse-server/test/EventDispatcher.test.ts:165:42"
+   },
+   {
+    "file": "packages/sse-server/test/EventDispatcher.test.ts",
+    "test": "EventDispatcher > dispatchToClient > should return false for closed client",
+    "message": "AssertionError: expected true to be false // Object.is equality",
+    "at": "packages/sse-server/test/EventDispatcher.test.ts:176:23"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/sse-server/src/integration.ts:13 TS2305 Module '\"./types.js\"' has no exported member 'SSEServer'.",
+  "packages/sse-server/src/integration.ts:19 TS2305 Module '\"./types.js\"' has no exported member 'AequorResponse'.",
+  "packages/sse-server/src/middleware/index.ts:226 TS2741 Property 'level' is missing in type '{}' but required in type 'LoggingMiddlewareOptions'.",
+  "packages/sse-server/src/middleware/index.ts:352 TS2739 Type '{}' is missing the following properties from type 'CompressionMiddlewareOptions': threshold, level, enabled",
+  "packages/sse-server/src/middleware/index.ts:400 TS2739 Type '{}' is missing the following properties from type 'CORSMiddlewareOptions': origin, methods, headers, credentials, max_age",
+  "packages/sse-server/src/middleware/index.ts:499 TS2345 Argument of type '{ origin: string | string[]; }' is not assignable to parameter of type 'CORSMiddlewareOptions'.   Type '{ origin: string | string[]; }' is missing the following properties from type "
+ ]
+}

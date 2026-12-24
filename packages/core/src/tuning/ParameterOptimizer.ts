@@ -7,11 +7,7 @@
  * - Simulated annealing: Probabilistic optimization for escaping local optima
  */
 
-import {
-  TunableParameter,
-  PerformanceMetrics,
-  QueryHistory,
-} from "./AutoTuner.js";
+import { TunableParameter, PerformanceMetrics } from "./AutoTuner.js";
 
 // Re-export types for convenience
 export type { TunableParameter };
@@ -151,7 +147,7 @@ class GaussianProcess {
     return weight > 0 ? sum / weight : 0;
   }
 
-  private predictVariance(k: number[], K: number[][]): number {
+  private predictVariance(k: number[], _K: number[][]): number {
     // Simplified variance calculation
     const kDotK = k.reduce((sum, v) => sum + v * v, 0);
     return Math.max(0, 1 - kDotK);
@@ -488,16 +484,12 @@ export class ParameterOptimizer {
    */
   private simulateMetrics(
     parameters: Map<string, number>,
-    workload: WorkloadPattern | null
+    _workload: WorkloadPattern | null
   ): PerformanceMetrics {
     // Get parameter values
     const cacheMaxSize = parameters.get("cache.maxSize") || 1000;
     const cacheTTL = parameters.get("cache.ttl") || 600000;
     const cacheThreshold = parameters.get("cache.similarityThreshold") || 0.85;
-    const complexityThreshold =
-      parameters.get("routing.complexityThreshold") || 0.7;
-    const confidenceThreshold =
-      parameters.get("routing.confidenceThreshold") || 0.6;
 
     // Simulate cache hit rate based on cache size
     const baseHitRate = 0.5;

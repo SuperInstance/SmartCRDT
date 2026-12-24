@@ -11,7 +11,7 @@ describe("laplacianNoise", () => {
     const sensitivity = 1.0;
 
     // Generate multiple samples to check distribution
-    const samples = Array.from({ length: 100 }, () =>
+    const samples = Array.from({ length: 20000 }, () =>
       laplacianNoise(epsilon, sensitivity)
     );
 
@@ -26,10 +26,10 @@ describe("laplacianNoise", () => {
 
   it("should generate less noise with higher epsilon (weaker privacy)", () => {
     const sensitivity = 1.0;
-    const samplesLowEps = Array.from({ length: 100 }, () =>
+    const samplesLowEps = Array.from({ length: 20000 }, () =>
       laplacianNoise(0.5, sensitivity) // ε = 0.5 (strong privacy)
     );
-    const samplesHighEps = Array.from({ length: 100 }, () =>
+    const samplesHighEps = Array.from({ length: 20000 }, () =>
       laplacianNoise(2.0, sensitivity) // ε = 2.0 (weak privacy)
     );
 

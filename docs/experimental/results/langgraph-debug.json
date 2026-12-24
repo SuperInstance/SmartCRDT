@@ -1,0 +1,287 @@
+{
+ "name": "langgraph-debug",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 252,
+  "failed": 42,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/langgraph-debug/test/BreakpointManager.test.ts",
+    "test": "BreakpointManager > Breakpoint Hit Detection > should check conditional breakpoint",
+    "message": "AssertionError: expected 'bp_1' to be 'bp_2' // Object.is equality",
+    "at": "packages/langgraph-debug/test/BreakpointManager.test.ts:135:45"
+   },
+   {
+    "file": "packages/langgraph-debug/test/BreakpointManager.test.ts",
+    "test": "BreakpointManager > Breakpoint Hit Detection > should not hit when condition is false",
+    "message": "AssertionError: expected { breakpoint: { …(7) }, …(2) } to be null",
+    "at": "packages/langgraph-debug/test/BreakpointManager.test.ts:146:19"
+   },
+   {
+    "file": "packages/langgraph-debug/test/BreakpointManager.test.ts",
+    "test": "BreakpointManager > Breakpoint Hit Detection > should respect max hits",
+    "message": "AssertionError: expected true to be false // Object.is equality",
+    "at": "packages/langgraph-debug/test/BreakpointManager.test.ts:161:71"
+   },
+   {
+    "file": "packages/langgraph-debug/test/BreakpointManager.test.ts",
+    "test": "BreakpointManager > Breakpoint Utilities > should find unhit breakpoints",
+    "message": "AssertionError: expected 2 to be 3 // Object.is equality",
+    "at": "packages/langgraph-debug/test/BreakpointManager.test.ts:261:28"
+   },
+   {
+    "file": "packages/langgraph-debug/test/BreakpointManager.test.ts",
+    "test": "BreakpointManager > Expression Parsing > should create conditional breakpoint from expression",
+    "message": "AssertionError: expected undefined to be 'state.value > 10' // Object.is equality",
+    "at": "packages/langgraph-debug/test/BreakpointManager.test.ts:367:29"
+   },
+   {
+    "file": "packages/langgraph-debug/test/DebugConsole.test.ts",
+    "test": "DebugConsole > Command Execution > should execute eval command",
+    "message": "AssertionError: expected Error: Evaluation error: counter is not d… to be 52 // Object.is equality",
+    "at": "packages/langgraph-debug/test/DebugConsole.test.ts:65:22"
+   },
+   {
+    "file": "packages/langgraph-debug/test/DebugConsole.test.ts",
+    "test": "DebugConsole > Command Execution > should throw error for unknown command",
+    "message": "Error: promise resolved \"Error: Unknown command: unknown\" instead of rejecting",
+    "at": "packages/langgraph-debug/test/DebugConsole.test.ts:87:62"
+   },
+   {
+    "file": "packages/langgraph-debug/test/DebugConsole.test.ts",
+    "test": "DebugConsole > Command Parsing > should parse escaped quotes",
+    "message": "AssertionError: expected 'Set user.name = \"Alice \\\"Smith\\\"\"' to contain 'Alice \"Smith\"'",
+    "at": "packages/langgraph-debug/test/DebugConsole.test.ts:194:22"
+   },
+   {
+    "file": "packages/langgraph-debug/test/DebugConsole.test.ts",
+    "test": "DebugConsole > Statistics > should calculate statistics",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/langgraph-debug/test/DebugConsole.test.ts:269:36"
+   },
+   {
+    "file": "packages/langgraph-debug/test/DebugConsole.test.ts",
+    "test": "DebugConsole > State Operations > should evaluate expressions",
+    "message": "AssertionError: expected Error: Evaluation error: counter is not d… to be 50 // Object.is equality",
+    "at": "packages/langgraph-debug/test/DebugConsole.test.ts:311:22"
+   },
+   {
+    "file": "packages/langgraph-debug/test/DebugConsole.test.ts",
+    "test": "DebugConsole > State Operations > should evaluate complex expressions",
+    "message": "AssertionError: expected Error: Evaluation error: user is not defi… to be true // Object.is equality",
+    "at": "packages/langgraph-debug/test/DebugConsole.test.ts:316:22"
+   },
+   {
+    "file": "packages/langgraph-debug/test/GraphVisualizer.test.ts",
+    "test": "GraphVisualizer > HTML Generation > should generate HTML visualization",
+    "message": "AssertionError: expected '\\n      <!DOCTYPE html>\\n      <html>…' to contain '<svg'",
+    "at": "packages/langgraph-debug/test/GraphVisualizer.test.ts:137:20"
+   },
+   {
+    "file": "packages/langgraph-debug/test/GraphVisualizer.test.ts",
+    "test": "GraphVisualizer > Visualization Options > should show timing information",
+    "message": "AssertionError: expected '\\n      <!DOCTYPE html>\\n      <html>…' to contain '100ms'",
+    "at": "packages/langgraph-debug/test/GraphVisualizer.test.ts:337:20"
+   },
+   {
+    "file": "packages/langgraph-debug/test/Profiler.test.ts",
+    "test": "Profiler > Node Timing > should record node end",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/langgraph-debug/test/Profiler.test.ts:62:23"
+   },
+   {
+    "file": "packages/langgraph-debug/test/Profiler.test.ts",
+    "test": "Profiler > Node Timing > should calculate execution time",
+    "message": "TypeError: actual value must be number or bigint, received \"undefined\"",
+    "at": "packages/langgraph-debug/test/Profiler.test.ts:72:38"
+   },
+   {
+    "file": "packages/langgraph-debug/test/Profiler.test.ts",
+    "test": "Profiler > Node Timing > should track multiple executions",
+    "message": "AssertionError: expected undefined to be 2 // Object.is equality",
+    "at": "packages/langgraph-debug/test/Profiler.test.ts:84:40"
+   },
+   {
+    "file": "packages/langgraph-debug/test/Profiler.test.ts",
+    "test": "Profiler > Node Timing > should track errors",
+    "message": "AssertionError: expected 1 to be less than 1",
+    "at": "packages/langgraph-debug/test/Profiler.test.ts:93:37"
+   },
+   {
+    "file": "packages/langgraph-debug/test/Profiler.test.ts",
+    "test": "Profiler > Node Profiles > should calculate statistics",
+    "message": "AssertionError: expected undefined to be 5 // Object.is equality",
+    "at": "packages/langgraph-debug/test/Profiler.test.ts:117:40"
+   },
+   {
+    "file": "packages/langgraph-debug/test/Profiler.test.ts",
+    "test": "Profiler > Node Profiles > should calculate average time",
+    "message": "TypeError: actual value must be number or bigint, received \"undefined\"",
+    "at": "packages/langgraph-debug/test/Profiler.test.ts:124:36"
+   },
+   {
+    "file": "packages/langgraph-debug/test/Profiler.test.ts",
+    "test": "Profiler > Node Profiles > should calculate standard deviation",
+    "message": "TypeError: actual value must be number or bigint, received \"undefined\"",
+    "at": "packages/langgraph-debug/test/Profiler.test.ts:129:35"
+   },
+   {
+    "file": "packages/langgraph-debug/test/Profiler.test.ts",
+    "test": "Profiler > Node Profiles > should get all profiles",
+    "message": "AssertionError: expected 0 to be greater than or equal to 2",
+    "at": "packages/langgraph-debug/test/Profiler.test.ts:137:31"
+   },
+   {
+    "file": "packages/langgraph-debug/test/Profiler.test.ts",
+    "test": "Profiler > Bottleneck Detection > should detect slow nodes",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/langgraph-debug/test/Profiler.test.ts:166:38"
+   },
+   {
+    "file": "packages/langgraph-debug/test/Profiler.test.ts",
+    "test": "Profiler > Error Detection > should detect frequent errors",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/langgraph-debug/test/Profiler.test.ts:205:39"
+   },
+   {
+    "file": "packages/langgraph-debug/test/Profiler.test.ts",
+    "test": "Profiler > Error Detection > should calculate error rate",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/langgraph-debug/test/Profiler.test.ts:211:49"
+   },
+   {
+    "file": "packages/langgraph-debug/test/Profiler.test.ts",
+    "test": "Profiler > Metrics from Events > should calculate metrics from trace events",
+    "message": "ReferenceError: error_count is not defined",
+    "at": "packages/langgraph-debug/src/Profiler.ts:515:7"
+   },
+   {
+    "file": "packages/langgraph-debug/test/Profiler.test.ts",
+    "test": "Profiler > Trace Analysis > should analyze execution trace",
+    "message": "ReferenceError: nodesExecuted is not defined",
+    "at": "packages/langgraph-debug/src/Profiler.ts:559:5"
+   },
+   {
+    "file": "packages/langgraph-debug/test/Profiler.test.ts",
+    "test": "Profiler > Profile Export/Import > should export profiles as JSON",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/langgraph-debug/test/Profiler.test.ts:389:29"
+   },
+   {
+    "file": "packages/langgraph-debug/test/StateInspector.test.ts",
+    "test": "StateInspector > State Comparison > should compare two snapshots",
+    "message": "AssertionError: expected [] to include 'nested'",
+    "at": "packages/langgraph-debug/test/StateInspector.test.ts:122:39"
+   },
+   {
+    "file": "packages/langgraph-debug/test/StateInspector.test.ts",
+    "test": "StateInspector > State Search > should filter by time range",
+    "message": "AssertionError: expected 6 to be 1 // Object.is equality",
+    "at": "packages/langgraph-debug/test/StateInspector.test.ts:220:30"
+   },
+   {
+    "file": "packages/langgraph-debug/test/TimelineView.test.ts",
+    "test": "TimelineView > Timeline Generation > should handle errors",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/langgraph-debug/test/TimelineView.test.ts:128:56"
+   },
+   {
+    "file": "packages/langgraph-debug/test/TimelineView.test.ts",
+    "test": "TimelineView > Interaction Extraction > should detect sequential interactions",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/langgraph-debug/test/TimelineView.test.ts:294:33"
+   },
+   {
+    "file": "packages/langgraph-debug/test/TraceCollector.test.ts",
+    "test": "TraceCollector > Trace Management > should end a trace",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/langgraph-debug/test/TraceCollector.test.ts:78:34"
+   },
+   {
+    "file": "packages/langgraph-debug/test/TraceCollector.test.ts",
+    "test": "TraceCollector > Event Recording > should record edge_traversal events",
+    "message": "AssertionError: expected undefined to be 'edge_traversal' // Object.is equality",
+    "at": "packages/langgraph-debug/test/TraceCollector.test.ts:128:33"
+   },
+   {
+    "file": "packages/langgraph-debug/test/TraceCollector.test.ts",
+    "test": "TraceCollector > State Snapshots > should record state snapshots",
+    "message": "ReferenceError: changed_keys is not defined",
+    "at": "packages/langgraph-debug/src/TraceCollector.ts:390:7"
+   },
+   {
+    "file": "packages/langgraph-debug/test/TraceCollector.test.ts",
+    "test": "TraceCollector > State Snapshots > should include snapshots in trace",
+    "message": "ReferenceError: changed_keys is not defined",
+    "at": "packages/langgraph-debug/src/TraceCollector.ts:390:7"
+   },
+   {
+    "file": "packages/langgraph-debug/test/TraceCollector.test.ts",
+    "test": "TraceCollector > Metrics Calculation > should calculate metrics from events",
+    "message": "AssertionError: expected +0 to be 1 // Object.is equality",
+    "at": "packages/langgraph-debug/test/TraceCollector.test.ts:276:46"
+   },
+   {
+    "file": "packages/langgraph-debug/test/TraceCollector.test.ts",
+    "test": "TraceCollector > Export > should export traces as CSV",
+    "message": "AssertionError: expected 'trace_id,graph_id,event_id,event_type…' to contain 'trace_id,event_type'",
+    "at": "packages/langgraph-debug/test/TraceCollector.test.ts:308:29"
+   },
+   {
+    "file": "packages/langgraph-debug/test/VariableWatcher.test.ts",
+    "test": "VariableWatcher > Change Detection > should detect value change",
+    "message": "AssertionError: expected undefined to be 1 // Object.is equality",
+    "at": "packages/langgraph-debug/test/VariableWatcher.test.ts:101:35"
+   },
+   {
+    "file": "packages/langgraph-debug/test/VariableWatcher.test.ts",
+    "test": "VariableWatcher > Change Detection > should not detect no change",
+    "message": "AssertionError: expected 1 to be +0 // Object.is equality",
+    "at": "packages/langgraph-debug/test/VariableWatcher.test.ts:108:30"
+   },
+   {
+    "file": "packages/langgraph-debug/test/VariableWatcher.test.ts",
+    "test": "VariableWatcher > Nested Values > should watch nested path",
+    "message": "AssertionError: expected undefined to be 30 // Object.is equality",
+    "at": "packages/langgraph-debug/test/VariableWatcher.test.ts:243:35"
+   },
+   {
+    "file": "packages/langgraph-debug/test/VariableWatcher.test.ts",
+    "test": "VariableWatcher > Change History > should get changes for watch",
+    "message": "AssertionError: expected +0 to be 1 // Object.is equality",
+    "at": "packages/langgraph-debug/test/VariableWatcher.test.ts:295:30"
+   },
+   {
+    "file": "packages/langgraph-debug/test/integration.test.ts",
+    "test": "DebugIntegration > Tracing Integration > should record snapshot",
+    "message": "TypeError: Cannot read properties of null (reading 'state')",
+    "at": "packages/langgraph-debug/test/integration.test.ts:101:23"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/langgraph-debug/src/GraphVisualizer.ts:267 TS18048 'options.font_size' is possibly 'undefined'.",
+  "packages/langgraph-debug/src/Profiler.ts:515 TS2552 Cannot find name 'error_count'. Did you mean 'errorCount'?",
+  "packages/langgraph-debug/src/Profiler.ts:516 TS2552 Cannot find name 'warning_count'. Did you mean 'warningCount'?",
+  "packages/langgraph-debug/src/Profiler.ts:559 TS2304 Cannot find name 'nodesExecuted'.",
+  "packages/langgraph-debug/src/Profiler.ts:561 TS2304 Cannot find name 'nodesExecuted'.",
+  "packages/langgraph-debug/src/StateInspector.ts:288 TS2339 Property 'length' does not exist on type '{}'.",
+  "packages/langgraph-debug/src/TraceCollector.ts:390 TS2552 Cannot find name 'changed_keys'. Did you mean 'changedKeys'?",
+  "packages/langgraph-debug/src/TraceCollector.ts:531 TS2339 Property 'byteLength' does not exist on type 'never'.",
+  "packages/langgraph-debug/src/integration.ts:94 TS2322 Type 'DebugSession | undefined' is not assignable to type 'DebugSession | null'.   Type 'undefined' is not assignable to type 'DebugSession | null'.",
+  "packages/langgraph-debug/src/integration.ts:269 TS2339 Property 'getActiveTrace' does not exist on type 'TraceCollector'.",
+  "packages/langgraph-debug/src/integration.ts:368 TS2345 Argument of type '\"mermaid\" | \"html\" | \"svg\"' is not assignable to parameter of type '\"mermaid\" | \"html\" | undefined'.   Type '\"svg\"' is not assignable to type '\"mermaid\" | \"html\" | undefined'.",
+  "packages/langgraph-debug/src/integration.ts:404 TS2345 Argument of type '{ format: \"json\" | \"html\" | \"csv\"; }' is not assignable to parameter of type 'TraceExportOptions'.   Type '{ format: \"json\" | \"html\" | \"csv\"; }' is missing the following properties f",
+  "packages/langgraph-debug/src/integration.ts:422 TS2339 Property 'invoke' does not exist on type 'T'.",
+  "packages/langgraph-debug/src/integration.ts:433 TS2339 Property 'stream' does not exist on type 'T'.",
+  "packages/langgraph-debug/src/integration.ts:434 TS2571 Object is of type 'unknown'.",
+  "packages/langgraph-debug/src/integration.ts:436 TS2571 Object is of type 'unknown'.",
+  "packages/langgraph-debug/src/integration.ts:454 TS2339 Property 'run' does not exist on type 'T'.",
+  "packages/langgraph-debug/src/integration.ts:539 TS2345 Argument of type '{ format: \"json\" | \"html\"; include_metrics: true; include_timeline: true; include_snapshots: true; }' is not assignable to parameter of type 'TraceExportOptions'.   Property 'compres"
+ ]
+}

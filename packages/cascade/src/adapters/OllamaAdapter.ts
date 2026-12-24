@@ -15,10 +15,7 @@ import type {
   OllamaGenerateResponse,
   OllamaTagsResponse,
 } from "@lsi/protocol";
-import type {
-  RateLimiter,
-  RateLimiterConfig,
-} from "../ratelimit/RateLimiter.js";
+import type { RateLimiter } from "../ratelimit/RateLimiter.js";
 import { RateLimitError } from "../ratelimit/RateLimiter.js";
 
 /**
@@ -43,19 +40,6 @@ const DEFAULT_CONFIG: Omit<OllamaAdapterConfig, "defaultModel"> = {
   timeout: 30000,
   maxRetries: 3,
   stream: false,
-};
-
-/**
- * Default rate limit configuration for Ollama
- *
- * Ollama is local, so we can be more permissive with rate limits.
- */
-const DEFAULT_RATE_LIMIT: RateLimiterConfig = {
-  maxRequests: 60, // 60 requests per minute
-  windowMs: 60000, // 1 minute
-  algorithm: "token-bucket",
-  refillRate: 1, // 1 token per second (sustained rate)
-  burstCapacity: 10, // Allow burst of up to 10 requests
 };
 
 /**

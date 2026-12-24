@@ -20,8 +20,6 @@
 import type {
   CacheAnalyticsConfig,
   CacheMetricsSnapshot,
-  AnomalyDetectionResult,
-  OptimizationSummary,
   DashboardData,
   CacheAnalyticsReport,
   ReportConfig,
@@ -79,6 +77,8 @@ export class CacheAnalyticsManager {
   private latestAnomalies: any[] = [];
   private latestRecommendations: any[] = [];
   private latestEfficiencyScore: number = 0;
+  /** Something was recorded since the last snapshot */
+  private stale = false;
 
   constructor(cacheId: string, config: Partial<CacheAnalyticsConfig> = {}) {
     this.config = {
@@ -126,6 +126,7 @@ export class CacheAnalyticsManager {
    */
   recordHit(query: string, latency: number, similarity?: number): void {
     this.collector.recordHit(query, latency, similarity);
+    this.stale = true;
   }
 
   /**
@@ -133,6 +134,7 @@ export class CacheAnalyticsManager {
    */
   recordMiss(query: string, latency: number): void {
     this.collector.recordMiss(query, latency);
+    this.stale = true;
   }
 
   /**
@@ -140,6 +142,7 @@ export class CacheAnalyticsManager {
    */
   recordEviction(): void {
     this.collector.recordEviction();
+    this.stale = true;
   }
 
   /**
@@ -148,26 +151,37 @@ export class CacheAnalyticsManager {
   updateCacheConfig(size: number, maxSize: number, threshold: number): void {
     this.collector.updateSize(size, maxSize);
     this.collector.updateThreshold(threshold);
+    this.stale = true;
+  }
+
+  /** Without `start()` nothing collects at intervals, so collect when asked. */
+  private refresh(): void {
+    if (this.stale && !this.collectionInterval) {
+      this.collectAndAnalyze();
+    }
   }
 
   /**
    * Get current metrics snapshot
+   *
+   * @returns null until something has been recorded or `start()` was called
    */
   getMetrics(): CacheMetricsSnapshot | null {
+    this.refresh();
     return this.latestSnapshot;
   }
 
   /**
    * Get latest anomalies
    */
-  getAnomalies(limit?: number): any[] {
+  getAnomalies(limit?: number): unknown[] {
     return limit ? this.latestAnomalies.slice(0, limit) : this.latestAnomalies;
   }
 
   /**
    * Get latest recommendations
    */
-  getRecommendations(limit?: number): any[] {
+  getRecommendations(limit?: number): unknown[] {
     return limit
       ? this.latestRecommendations.slice(0, limit)
       : this.latestRecommendations;
@@ -177,6 +191,7 @@ export class CacheAnalyticsManager {
    * Get efficiency score
    */
   getEfficiencyScore(): number {
+    this.refresh();
     return this.latestEfficiencyScore;
   }
 
@@ -184,14 +199,15 @@ export class CacheAnalyticsManager {
    * Generate dashboard
    */
   generateDashboard(): DashboardData {
+    this.refresh();
     if (!this.latestSnapshot) {
-      throw new Error("No metrics available. Call start() first.");
+      this.collectAndAnalyze(); // An empty dashboard
     }
 
     const history = this.collector.getAllHistory().points.slice(-100);
 
     return this.dashboardGenerator.generateDashboard(
-      this.latestSnapshot,
+      this.latestSnapshot!,
       this.latestAnomalies,
       this.latestRecommendations,
       this.latestEfficiencyScore,
@@ -219,8 +235,9 @@ export class CacheAnalyticsManager {
    * Export metrics to Prometheus format
    */
   exportToPrometheus(customConfig?: Partial<MetricsExportConfig>): PrometheusExport {
+    this.refresh();
     if (!this.latestSnapshot) {
-      throw new Error("No metrics available. Call start() first.");
+      throw new Error("No metrics available. Record something or call start() first.");
     }
 
     const config = { ...this.config.metricsExport, ...customConfig };
@@ -231,8 +248,9 @@ export class CacheAnalyticsManager {
    * Export metrics to Graphite format
    */
   exportToGraphite(customConfig?: Partial<MetricsExportConfig>): GraphiteExport {
+    this.refresh();
     if (!this.latestSnapshot) {
-      throw new Error("No metrics available. Call start() first.");
+      throw new Error("No metrics available. Record something or call start() first.");
     }
 
     const config = { ...this.config.metricsExport, ...customConfig };
@@ -269,6 +287,7 @@ export class CacheAnalyticsManager {
     // Collect metrics snapshot
     const snapshot = this.collector.getSnapshot();
     this.latestSnapshot = snapshot;
+    this.stale = false;
 
     // Add historical data point
     this.collector.collectMetrics();
@@ -344,6 +363,7 @@ export class CacheAnalyticsManager {
     this.detector.reset();
     this.scoreCalculator.reset();
     this.latestSnapshot = null;
+    this.stale = false;
     this.latestAnomalies = [];
     this.latestRecommendations = [];
     this.latestEfficiencyScore = 0;

@@ -1,0 +1,222 @@
+{
+ "name": "langgraph-errors",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 162,
+  "failed": 31,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/langgraph-errors/test/ErrorHandler.test.ts",
+    "test": "ErrorHandler > handleError > should handle basic error",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/langgraph-errors/test/ErrorHandler.test.ts:32:5"
+   },
+   {
+    "file": "packages/langgraph-errors/test/ErrorHandler.test.ts",
+    "test": "ErrorHandler > handleError > should handle error with context",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/langgraph-errors/test/ErrorHandler.test.ts:40:5"
+   },
+   {
+    "file": "packages/langgraph-errors/test/ErrorHandler.test.ts",
+    "test": "ErrorHandler > handleError > should handle error with custom policy",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/langgraph-errors/test/ErrorHandler.test.ts:52:5"
+   },
+   {
+    "file": "packages/langgraph-errors/test/ErrorHandler.test.ts",
+    "test": "ErrorHandler > handleError > should classify timeout errors correctly",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/langgraph-errors/test/ErrorHandler.test.ts:66:5"
+   },
+   {
+    "file": "packages/langgraph-errors/test/ErrorHandler.test.ts",
+    "test": "ErrorHandler > handleError > should classify network errors correctly",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/langgraph-errors/test/ErrorHandler.test.ts:76:5"
+   },
+   {
+    "file": "packages/langgraph-errors/test/ErrorHandler.test.ts",
+    "test": "ErrorHandler > handleError > should classify validation errors correctly",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/langgraph-errors/test/ErrorHandler.test.ts:85:5"
+   },
+   {
+    "file": "packages/langgraph-errors/test/ErrorHandler.test.ts",
+    "test": "ErrorHandler > handleError > should classify authentication errors correctly",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/langgraph-errors/test/ErrorHandler.test.ts:94:5"
+   },
+   {
+    "file": "packages/langgraph-errors/test/ErrorHandler.test.ts",
+    "test": "ErrorHandler > handleError > should classify authorization errors correctly",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/langgraph-errors/test/ErrorHandler.test.ts:103:5"
+   },
+   {
+    "file": "packages/langgraph-errors/test/ErrorHandler.test.ts",
+    "test": "ErrorHandler > Error History > should track error history for agent",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/langgraph-errors/test/ErrorHandler.test.ts:114:5"
+   },
+   {
+    "file": "packages/langgraph-errors/test/ErrorHandler.test.ts",
+    "test": "ErrorHandler > Error History > should track error history separately for different agents",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/langgraph-errors/test/ErrorHandler.test.ts:125:5"
+   },
+   {
+    "file": "packages/langgraph-errors/test/ErrorHandler.test.ts",
+    "test": "ErrorHandler > Error History > should clear error history for specific agent",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/langgraph-errors/test/ErrorHandler.test.ts:141:5"
+   },
+   {
+    "file": "packages/langgraph-errors/test/ErrorHandler.test.ts",
+    "test": "ErrorHandler > Error History > should clear all error history",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/langgraph-errors/test/ErrorHandler.test.ts:149:5"
+   },
+   {
+    "file": "packages/langgraph-errors/test/ErrorHandler.test.ts",
+    "test": "ErrorHandler > Active Errors > should track active errors",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/langgraph-errors/test/ErrorHandler.test.ts:160:5"
+   },
+   {
+    "file": "packages/langgraph-errors/test/ErrorHandler.test.ts",
+    "test": "ErrorHandler > Statistics > should return error statistics",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/langgraph-errors/test/ErrorHandler.test.ts:173:5"
+   },
+   {
+    "file": "packages/langgraph-errors/test/ErrorHandler.test.ts",
+    "test": "ErrorHandler > Shutdown > should shutdown gracefully",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/langgraph-errors/test/ErrorHandler.test.ts:216:5"
+   },
+   {
+    "file": "packages/langgraph-errors/test/analytics.test.ts",
+    "test": "ErrorAnalytics > checkAlerts > should generate alerts for exceeded thresholds",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/langgraph-errors/test/analytics.test.ts:427:29"
+   },
+   {
+    "file": "packages/langgraph-errors/test/circuit-breaker.test.ts",
+    "test": "CircuitBreakerManager > forceOpen > should force circuit open",
+    "message": "AssertionError: expected undefined to be 'open' // Object.is equality",
+    "at": "packages/langgraph-errors/test/circuit-breaker.test.ts:275:28"
+   },
+   {
+    "file": "packages/langgraph-errors/test/dead-letter.test.ts",
+    "test": "DeadLetterQueue > getByTimeRange > should filter entries by time range",
+    "message": "AssertionError: expected [ { …(7) }, { …(7) }, { …(7) } ] to have a length of 2 but got 3",
+    "at": "packages/langgraph-errors/test/dead-letter.test.ts:150:23"
+   },
+   {
+    "file": "packages/langgraph-errors/test/dead-letter.test.ts",
+    "test": "DeadLetterQueue > retry > should not retry if max retries exceeded",
+    "message": "Error: Entry not found: dle_1798075238244_8cajs8p",
+    "at": "packages/langgraph-errors/src/dead-letter.ts:109:13"
+   },
+   {
+    "file": "packages/langgraph-errors/test/integration.test.ts",
+    "test": "LangGraphIntegration > wrapNode > should use custom policy",
+    "message": "AssertionError: expected \"vi.fn()\" to be called with arguments: [ Any<Error>, 'test-node', …(2) ]\n\nReceived:\n\n  1st vi.fn() call:\n\n@@ -1,10 +1,14 @@\n  [\n-   Any<Error>,\n+   Error {\n+     \"message\": \"Node failed\",\n+   },\n    \"test-node\",\n    {\n+     \"input\": {\n        \"input\": \"data\",\n+     },\n    },\n    {\n      \"max_retries\": 5,\n      \"recovery_strategy\": \"retry\",\n      \"timeout\": 60000,\n\n\nNumber of calls: 1",
+    "at": "packages/langgraph-errors/test/integration.test.ts:67:44"
+   },
+   {
+    "file": "packages/langgraph-errors/test/integration.test.ts",
+    "test": "VlJepaIntegration > wrapInference > should timeout slow inference",
+    "message": "Error: promise resolved \"'inference-result'\" instead of rejecting",
+    "at": "packages/langgraph-errors/test/integration.test.ts:222:28"
+   },
+   {
+    "file": "packages/langgraph-errors/test/integration.test.ts",
+    "test": "A2UIIntegration > createErrorResponse > should create user-friendly error response",
+    "message": "AssertionError: expected undefined to be true // Object.is equality",
+    "at": "packages/langgraph-errors/test/integration.test.ts:305:33"
+   },
+   {
+    "file": "packages/langgraph-errors/test/integration.test.ts",
+    "test": "A2UIIntegration > wrapComponent > should use fallback UI on error",
+    "message": "Error: Render failed",
+    "at": "packages/langgraph-errors/test/integration.test.ts:346:53"
+   },
+   {
+    "file": "packages/langgraph-errors/test/integration.test.ts",
+    "test": "ErrorHandlingIntegration > getters > should provide A2UI integration",
+    "message": "TypeError: integration.a2ui is not a function",
+    "at": "packages/langgraph-errors/test/integration.test.ts:387:26"
+   },
+   {
+    "file": "packages/langgraph-errors/test/retry.test.ts",
+    "test": "RetryManager > retryWithFixedDelay > should exhaust retries and throw",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/langgraph-errors/test/retry.test.ts:45:5"
+   },
+   {
+    "file": "packages/langgraph-errors/test/retry.test.ts",
+    "test": "RetryManager > retryIf > should retry only if condition matches",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/langgraph-errors/test/retry.test.ts:126:5"
+   },
+   {
+    "file": "packages/langgraph-errors/test/retry.test.ts",
+    "test": "RetryManager > retryIf > should retry until condition fails",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/langgraph-errors/test/retry.test.ts:141:5"
+   },
+   {
+    "file": "packages/langgraph-errors/test/retry.test.ts",
+    "test": "RetryManager > calculateDelay > should calculate fixed delay correctly",
+    "message": "TypeError: retryManager.calculateDelay is not a function",
+    "at": "packages/langgraph-errors/test/retry.test.ts:169:45"
+   },
+   {
+    "file": "packages/langgraph-errors/test/retry.test.ts",
+    "test": "RetryManager > calculateDelay > should calculate exponential delay correctly",
+    "message": "TypeError: retryManager.calculateDelay is not a function",
+    "at": "packages/langgraph-errors/test/retry.test.ts:182:44"
+   },
+   {
+    "file": "packages/langgraph-errors/test/retry.test.ts",
+    "test": "RetryManager > calculateDelay > should calculate linear delay correctly",
+    "message": "TypeError: retryManager.calculateDelay is not a function",
+    "at": "packages/langgraph-errors/test/retry.test.ts:198:44"
+   },
+   {
+    "file": "packages/langgraph-errors/test/retry.test.ts",
+    "test": "RetryManager > calculateDelay > should respect max delay",
+    "message": "TypeError: retryManager.calculateDelay is not a function",
+    "at": "packages/langgraph-errors/test/retry.test.ts:216:44"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/langgraph-errors/src/ErrorClassifier.ts:7 TS2305 Module '\"./types.js\"' has no exported member 'Error'.",
+  "packages/langgraph-errors/src/ErrorHandler.ts:142 TS2322 Type 'ErrorContext' is not assignable to type 'Record<string, unknown>'.   Index signature for type 'string' is missing in type 'ErrorContext'.",
+  "packages/langgraph-errors/src/ErrorHandler.ts:200 TS2345 Argument of type 'ErrorContext | undefined' is not assignable to parameter of type 'Record<string, unknown> | undefined'.   Type 'ErrorContext' is not assignable to type 'Record<string, unknown>'.    ",
+  "packages/langgraph-errors/src/index.ts:99 TS2305 Module '\"./types.js\"' has no exported member 'Error'.",
+  "packages/langgraph-errors/src/integration.ts:41 TS2353 Object literal may only specify known properties, and 'input' does not exist in type 'ErrorContext'.",
+  "packages/langgraph-errors/src/integration.ts:68 TS2353 Object literal may only specify known properties, and 'input' does not exist in type 'ErrorContext'.",
+  "packages/langgraph-errors/src/integration.ts:136 TS2353 Object literal may only specify known properties, and 'method' does not exist in type 'ErrorContext'.",
+  "packages/langgraph-errors/src/integration.ts:197 TS2353 Object literal may only specify known properties, and 'input' does not exist in type 'ErrorContext'.",
+  "packages/langgraph-errors/src/integration.ts:242 TS2353 Object literal may only specify known properties, and 'input' does not exist in type 'ErrorContext'.",
+  "packages/langgraph-errors/src/integration.ts:269 TS2353 Object literal may only specify known properties, and 'input' does not exist in type 'ErrorContext'.",
+  "packages/langgraph-errors/src/integration.ts:296 TS2353 Object literal may only specify known properties, and 'input' does not exist in type 'ErrorContext'.",
+  "packages/langgraph-errors/src/integration.ts:335 TS2353 Object literal may only specify known properties, and 'input' does not exist in type 'ErrorContext'.",
+  "packages/langgraph-errors/src/integration.ts:391 TS2353 Object literal may only specify known properties, and 'props' does not exist in type 'ErrorContext'.",
+  "packages/langgraph-errors/src/integration.ts:428 TS2300 Duplicate identifier 'a2ui'.",
+  "packages/langgraph-errors/src/integration.ts:462 TS2300 Duplicate identifier 'a2ui'.",
+  "packages/langgraph-errors/src/integration.ts:473 TS2353 Object literal may only specify known properties, and 'retryable' does not exist in type 'ErrorPolicy'.",
+  "packages/langgraph-errors/src/integration.ts:527 TS2341 Property 'a2ui' is private and only accessible within class 'ErrorHandlingIntegration'.",
+  "packages/langgraph-errors/src/integration.ts:527 TS2349 This expression is not callable.   Type 'A2UIIntegration' has no call signatures.",
+  "packages/langgraph-errors/src/timeout.ts:239 TS2322 Type 'number | undefined' is not assignable to type 'number'.   Type 'undefined' is not assignable to type 'number'."
+ ]
+}

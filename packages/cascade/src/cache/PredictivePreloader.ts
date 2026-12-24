@@ -28,14 +28,7 @@
  * ```
  */
 
-import type {
-  QueryPrediction,
-  QueryLogEntry,
-  MarkovState,
-  NeuralPredictionConfig,
-  PredictiveWarmingConfig,
-  QueryPattern,
-} from "@lsi/protocol";
+import type { QueryPrediction, QueryLogEntry, PredictiveWarmingConfig } from "@lsi/protocol";
 import type { SemanticCache } from "../refiner/SemanticCache.js";
 import type { CascadeRouter } from "../router/CascadeRouter.js";
 
@@ -141,7 +134,7 @@ export class PredictivePreloader {
    * @returns Training metrics
    */
   async train(queryLogs: QueryLogEntry[]): Promise<TrainingMetrics> {
-    const startTime = Date.now();
+    const startTime = performance.now();
 
     // Limit training size
     const trainingData = queryLogs.slice(-this.config.trainingSize);
@@ -156,7 +149,7 @@ export class PredictivePreloader {
       await this.calculateEnsembleWeights(trainingData);
     }
 
-    const trainingTime = Date.now() - startTime;
+    const trainingTime = performance.now() - startTime;
 
     // Calculate training metrics
     this.trainingMetrics = {
@@ -230,7 +223,7 @@ export class PredictivePreloader {
     for (const prediction of toPreload) {
       try {
         // Route query to generate result
-        const result = await router.route(prediction.query, {
+        await router.routeWithCache(prediction.query, {
           timestamp: Date.now(),
           sessionId: "preload",
           query: prediction.query,
@@ -333,7 +326,7 @@ export class PredictivePreloader {
         frequencies.set(query, count + 1);
       }
 
-      for (const [query, count] of frequencies.entries()) {
+      for (const [query] of frequencies.entries()) {
         if (!this.temporalModel.patterns.has(query)) {
           this.temporalModel.patterns.set(query, []);
         }
@@ -376,7 +369,7 @@ export class PredictivePreloader {
    * @param recentQueries - Recent query history (ignored for frequency model)
    * @returns Frequency-based predictions
    */
-  private predictFrequency(recentQueries: string[]): QueryPrediction[] {
+  private predictFrequency(_recentQueries: string[]): QueryPrediction[] {
     const predictions: QueryPrediction[] = [];
 
     // Get top frequent queries
@@ -444,7 +437,7 @@ export class PredictivePreloader {
    * @param recentQueries - Recent query history (ignored for temporal model)
    * @returns Temporal-based predictions
    */
-  private predictTemporal(recentQueries: string[]): QueryPrediction[] {
+  private predictTemporal(_recentQueries: string[]): QueryPrediction[] {
     const predictions: QueryPrediction[] = [];
     const currentHour = new Date().getHours();
 

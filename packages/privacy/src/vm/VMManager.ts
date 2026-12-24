@@ -13,7 +13,7 @@ import type {
   VMState,
 } from "./SecureVM.js";
 import { DEFAULT_RESOURCE_LIMITS } from "./SecureVM.js";
-import { WASMSandbox, WASMConfig } from "./WASMSandbox.js";
+import { WASMSandbox } from "./WASMSandbox.js";
 
 /**
  * Configuration for VM creation
@@ -190,7 +190,7 @@ export class VMManager {
     // Stop the VM
     try {
       await vm.stop();
-    } catch (error) {
+    } catch  {
       // Ignore errors if VM already stopped
     }
 

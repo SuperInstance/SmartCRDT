@@ -10,7 +10,7 @@
  * - <5% accuracy loss with proper training
  */
 
-import { ProductQuantizer, BatchQuantizer } from './ProductQuantization.js';
+import { ProductQuantizer } from './ProductQuantization.js';
 
 /**
  * Configuration for HNSW with PQ
@@ -160,7 +160,6 @@ export class HNSWIndexWithPQ {
     } else {
       // Search from top level down
       let current = this.entryPoint!;
-      const currDist = this.distance(vector, current);
 
       // Greedy search from top level down to level 1
       for (let l = this.maxLevel; l > Math.min(level, this.maxLevel); l--) {
@@ -341,7 +340,7 @@ export class HNSWIndexWithPQ {
     );
 
     // Quantize all existing vectors
-    for (const [id, node] of this.nodes) {
+    for (const [, node] of this.nodes) {
       if (node.vector) {
         node.quantized = this.quantizer.quantize(node.vector);
         node.vector = undefined; // Free memory
@@ -394,7 +393,7 @@ export class HNSWIndexWithPQ {
     level: number,
     query: Float32Array,
     entryPoint: string,
-    k: number
+    _k: number
   ): string {
     const visited = new Set<string>([entryPoint]);
     const candidates = new Set<string>([entryPoint]);

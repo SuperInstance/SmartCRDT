@@ -339,6 +339,10 @@ export class ConfigManager {
       const watcher = fs.watch(this.configPath, async (eventType) => {
         if (eventType === 'change') {
           try {
+            // `load` would put the defaults in place of a file that is gone
+            if (!(await fs.pathExists(this.configPath))) {
+              return;
+            }
             await this.load();
             const listeners = this.changeListeners.get('change') || [];
             for (const listener of listeners) {

@@ -15,16 +15,12 @@ import type {
   ZKPWitness,
   Commitment,
 } from "./types.js";
-import {
-  SET_MEMBERSHIP_PROOF_CONSTANTS,
-  ZKP_ERROR_CODES,
-} from "./constants.js";
+import { SET_MEMBERSHIP_PROOF_CONSTANTS } from "./constants.js";
 import { ProofGenerator } from "./ProofGenerator.js";
 import { ProofVerifier } from "./ProofVerifier.js";
 import {
   computeCommitment,
   hashToField,
-  generateProofId,
   generateStatementId,
   generateWitnessId,
 } from "./utils.js";

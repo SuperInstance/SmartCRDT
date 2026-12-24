@@ -338,7 +338,7 @@ export class ATPPacketCodec {
       buffer.byteOffset,
       buffer.byteLength
     );
-    const length = view.getUint32(8, false); // Body length is at offset 8
+    const length = view.getUint32(6, false); // After magic (4), version (1) and flags (1)
     return 10 + length + 4; // header + body + footer
   }
 
@@ -467,6 +467,10 @@ export class ATPPacketStream {
         // Verify magic number before reading length
         const magic = view.getUint32(0, false);
         if (magic !== ATP_MAGIC) {
+          if (packets.length > 0) {
+            // Hand over the good packets first. The next call throws.
+            break;
+          }
           // Invalid magic - clear buffer to prevent infinite loop
           this.buffer = new Uint8Array(0);
           throw new Error(
@@ -476,7 +480,7 @@ export class ATPPacketStream {
           );
         }
 
-        const bodyLength = view.getUint32(8, false);
+        const bodyLength = view.getUint32(6, false);
         const packetSize = 10 + bodyLength + 4;
 
         if (this.buffer.length < packetSize) {

@@ -16,7 +16,7 @@
 import { describe, it, expect } from "vitest";
 import {
   ProtocolValidator,
-  ValidationErrorCode,
+  ProtocolValidationErrorCode,
   createValidationResult,
   formatValidationErrors,
 } from "./validation.js";
@@ -63,7 +63,7 @@ describe("ProtocolValidator", () => {
       expect(result.errors).toHaveLength(1);
       expect(result.errors[0].field).toBe("intent");
       expect(result.errors[0].code).toBe(
-        ValidationErrorCode.REQUIRED_FIELD_MISSING
+        ProtocolValidationErrorCode.REQUIRED_FIELD_MISSING
       );
     });
 
@@ -81,7 +81,7 @@ describe("ProtocolValidator", () => {
       expect(result.valid).toBe(false);
       expect(result.errors.some(e => e.field === "id")).toBe(true);
       expect(
-        result.errors.some(e => e.code === ValidationErrorCode.INVALID_TYPE)
+        result.errors.some(e => e.code === ProtocolValidationErrorCode.INVALID_TYPE)
       ).toBe(true);
     });
 
@@ -136,7 +136,7 @@ describe("ProtocolValidator", () => {
         result.errors.some(
           e =>
             e.field === "query" &&
-            e.code === ValidationErrorCode.STRING_TOO_LONG
+            e.code === ProtocolValidationErrorCode.STRING_TOO_LONG
         )
       ).toBe(true);
     });
@@ -157,7 +157,7 @@ describe("ProtocolValidator", () => {
         result.errors.some(
           e =>
             e.field === "intent" &&
-            e.code === ValidationErrorCode.INVALID_ENUM_VALUE
+            e.code === ProtocolValidationErrorCode.INVALID_ENUM_VALUE
         )
       ).toBe(true);
     });
@@ -178,7 +178,7 @@ describe("ProtocolValidator", () => {
         result.errors.some(
           e =>
             e.field === "urgency" &&
-            e.code === ValidationErrorCode.INVALID_ENUM_VALUE
+            e.code === ProtocolValidationErrorCode.INVALID_ENUM_VALUE
         )
       ).toBe(true);
     });
@@ -199,7 +199,7 @@ describe("ProtocolValidator", () => {
         result.errors.some(
           e =>
             e.field === "timestamp" &&
-            e.code === ValidationErrorCode.INVALID_TIMESTAMP
+            e.code === ProtocolValidationErrorCode.INVALID_TIMESTAMP
         )
       ).toBe(true);
     });
@@ -239,7 +239,7 @@ describe("ProtocolValidator", () => {
         result.errors.some(
           e =>
             e.field === "timestamp" &&
-            e.code === ValidationErrorCode.NOT_A_NUMBER
+            e.code === ProtocolValidationErrorCode.NOT_A_NUMBER
         )
       ).toBe(true);
     });
@@ -387,7 +387,7 @@ describe("ProtocolValidator", () => {
         result.errors.some(
           e =>
             e.field === "id" &&
-            e.code === ValidationErrorCode.REQUIRED_FIELD_MISSING
+            e.code === ProtocolValidationErrorCode.REQUIRED_FIELD_MISSING
         )
       ).toBe(true);
     });
@@ -410,7 +410,7 @@ describe("ProtocolValidator", () => {
         result.errors.some(
           e =>
             e.field === "models" &&
-            e.code === ValidationErrorCode.INVALID_ARRAY_LENGTH
+            e.code === ProtocolValidationErrorCode.INVALID_ARRAY_LENGTH
         )
       ).toBe(true);
     });
@@ -434,7 +434,7 @@ describe("ProtocolValidator", () => {
         result.errors.some(
           e =>
             e.field === "models" &&
-            e.code === ValidationErrorCode.INVALID_ARRAY_LENGTH
+            e.code === ProtocolValidationErrorCode.INVALID_ARRAY_LENGTH
         )
       ).toBe(true);
     });
@@ -474,7 +474,7 @@ describe("ProtocolValidator", () => {
         result.errors.some(
           e =>
             e.field === "collaborationMode" &&
-            e.code === ValidationErrorCode.INVALID_ENUM_VALUE
+            e.code === ProtocolValidationErrorCode.INVALID_ENUM_VALUE
         )
       ).toBe(true);
     });
@@ -499,7 +499,7 @@ describe("ProtocolValidator", () => {
         result.errors.some(
           e =>
             e.field === "preferences.maxLatency" &&
-            e.code === ValidationErrorCode.VALUE_OUT_OF_RANGE
+            e.code === ProtocolValidationErrorCode.VALUE_OUT_OF_RANGE
         )
       ).toBe(true);
     });
@@ -524,7 +524,7 @@ describe("ProtocolValidator", () => {
         result.errors.some(
           e =>
             e.field === "preferences.maxCost" &&
-            e.code === ValidationErrorCode.VALUE_OUT_OF_RANGE
+            e.code === ProtocolValidationErrorCode.VALUE_OUT_OF_RANGE
         )
       ).toBe(true);
     });
@@ -549,7 +549,7 @@ describe("ProtocolValidator", () => {
         result.errors.some(
           e =>
             e.field === "preferences.minQuality" &&
-            e.code === ValidationErrorCode.VALUE_OUT_OF_RANGE
+            e.code === ProtocolValidationErrorCode.VALUE_OUT_OF_RANGE
         )
       ).toBe(true);
     });
@@ -595,7 +595,7 @@ describe("ProtocolValidator", () => {
         result.errors.some(
           e =>
             e.field === "preferences.priority" &&
-            e.code === ValidationErrorCode.INVALID_ENUM_VALUE
+            e.code === ProtocolValidationErrorCode.INVALID_ENUM_VALUE
         )
       ).toBe(true);
     });
@@ -655,7 +655,7 @@ describe("ProtocolValidator", () => {
         result.errors.some(
           e =>
             e.field === "preferences.maxLatency" &&
-            e.code === ValidationErrorCode.NOT_A_NUMBER
+            e.code === ProtocolValidationErrorCode.NOT_A_NUMBER
         )
       ).toBe(true);
     });
@@ -714,7 +714,7 @@ describe("ProtocolValidator", () => {
         result.errors.some(
           e =>
             e.field === "query" &&
-            e.code === ValidationErrorCode.STRING_TOO_LONG
+            e.code === ProtocolValidationErrorCode.STRING_TOO_LONG
         )
       ).toBe(true);
     });
@@ -756,7 +756,7 @@ describe("ProtocolValidator", () => {
         {
           field: "test",
           message: "Test error",
-          code: ValidationErrorCode.INVALID_TYPE,
+          code: ProtocolValidationErrorCode.INVALID_TYPE,
         },
       ]);
 
@@ -788,12 +788,12 @@ describe("ProtocolValidator", () => {
           {
             field: "id",
             message: "ID is required",
-            code: ValidationErrorCode.REQUIRED_FIELD_MISSING,
+            code: ProtocolValidationErrorCode.REQUIRED_FIELD_MISSING,
           },
           {
             field: "timestamp",
             message: "Invalid timestamp",
-            code: ValidationErrorCode.INVALID_TIMESTAMP,
+            code: ProtocolValidationErrorCode.INVALID_TIMESTAMP,
           },
         ],
         [

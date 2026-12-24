@@ -34,6 +34,7 @@ describe('Component Command', () => {
   };
 
   beforeEach(() => {
+    vi.spyOn(process, 'exit').mockImplementation((() => {}) as typeof process.exit);
     mockConsole = {
       log: vi.spyOn(console, 'log').mockImplementation(() => {}),
       error: vi.spyOn(console, 'error').mockImplementation(() => {}),
@@ -453,10 +454,17 @@ describe('Component Command Integration', () => {
 });
 
 describe('Component Command Edge Cases', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.spyOn(process, 'exit').mockImplementation((() => {}) as typeof process.exit);
+  });
+
   it('should handle empty component name gracefully', async () => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
     await componentCommand('pull', [''], {});
 
-    expect(mockConsole.error).toHaveBeenCalled();
+    expect(error).toHaveBeenCalled();
+    error.mockRestore();
   });
 
   it('should handle special characters in component name', async () => {

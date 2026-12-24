@@ -10,7 +10,6 @@ import type {
   ResourceUsage,
   ExecutionRequest,
   ExecutionResult,
-  VMError,
   VMState,
   VMSnapshot,
   VMMessage,
@@ -332,18 +331,17 @@ export class WASMSandbox implements SecureVM {
    * Create sandboxed console functions
    */
   private createSandboxedConsole(): Record<string, () => void> {
-    const self = this;
     return {
       log: (...args: unknown[]) =>
-        self.log("log", args.map(a => String(a)).join(" ")),
+        this.log("log", args.map(a => String(a)).join(" ")),
       info: (...args: unknown[]) =>
-        self.log("info", args.map(a => String(a)).join(" ")),
+        this.log("info", args.map(a => String(a)).join(" ")),
       warn: (...args: unknown[]) =>
-        self.log("warn", args.map(a => String(a)).join(" ")),
+        this.log("warn", args.map(a => String(a)).join(" ")),
       error: (...args: unknown[]) =>
-        self.log("error", args.map(a => String(a)).join(" ")),
+        this.log("error", args.map(a => String(a)).join(" ")),
       debug: (...args: unknown[]) =>
-        self.log("debug", args.map(a => String(a)).join(" ")),
+        this.log("debug", args.map(a => String(a)).join(" ")),
     };
   }
 
@@ -393,7 +391,7 @@ export class WASMSandbox implements SecureVM {
 
     try {
       // Get function from exports
-      const exports = this.wasmInstance.exports as any;
+      const exports = this.wasmInstance.exports as Record<string, unknown>;
       const func = exports[request.functionName];
 
       if (typeof func !== "function") {

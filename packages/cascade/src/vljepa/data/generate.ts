@@ -17,7 +17,7 @@ import * as path from "path";
 async function ensureDir(dir: string): Promise<void> {
   try {
     await fs.mkdir(dir, { recursive: true });
-  } catch (e) {
+  } catch  {
     // Directory might already exist
   }
 }
@@ -43,7 +43,6 @@ async function generateDataset(): Promise<void> {
   // Initialize generator
   console.log(`\n⚙️  Initializing generator...`);
   const generator = new QueryDataGenerator();
-  const templateStats = generator.getTemplateStats();
   console.log(`✓ Generator initialized`);
 
   // Generate queries

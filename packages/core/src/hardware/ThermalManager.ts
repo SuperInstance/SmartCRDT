@@ -105,6 +105,8 @@ export class ThermalManager {
   private policy: ThermalPolicy;
   private currentZone: ThermalZone = "normal";
   private lastZoneChange: number = Date.now();
+  /** Time in the zone, as the previous reading reported it */
+  private lastTimeInZone = 0;
   private metrics: ThermalMetrics = {
     currentTemperature: 0,
     currentZone: "normal",
@@ -166,7 +168,10 @@ export class ThermalManager {
 
     // Check for zone change
     if (zone !== this.currentZone) {
+      // The minimum time stops flapping between zones. It never delays a critical one.
       const minTimePassed =
+        zone === "critical" ||
+        this.lastTimeInZone >= this.policy.minZoneTime ||
         Date.now() - this.lastZoneChange >= this.policy.minZoneTime;
 
       if (minTimePassed) {
@@ -190,6 +195,8 @@ export class ThermalManager {
         }
       }
     }
+
+    this.lastTimeInZone = thermalState.timeInZone;
 
     // Get action based on zone
     const action = this.getActionForZone(zone, temperature);

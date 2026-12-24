@@ -1,6 +1,9 @@
 /**
  * @module privacy/vm
  *
+ * **Experimental, and not a protection.** It accepts unsigned modules with signing switched on, and
+ * has never run one. See docs/experimental/charts/privacy-vm.md.
+ *
  * Secure VM for executing untrusted knowledge cartridges.
  * Provides WebAssembly-based sandboxing with resource limits and isolation.
  */

@@ -306,7 +306,7 @@ export class GeminiAdapter {
                   onChunk(delta, false);
                 }
               }
-            } catch (e) {
+            } catch  {
               // Ignore parse errors for non-JSON lines
             }
           }
@@ -566,7 +566,7 @@ export class GeminiAdapter {
    */
   getConfig(): Omit<GeminiAdapterConfig, "apiKey"> & { apiKey: string };
   getConfig(): GeminiAdapterConfig;
-  getConfig(): any {
+  getConfig(): unknown {
     return {
       ...this.config,
       apiKey: this.config.apiKey ? "***REDACTED***" : "",

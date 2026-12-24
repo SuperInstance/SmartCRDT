@@ -201,6 +201,40 @@ describe("HNSWIndex", () => {
       expect(index.has("v5")).toBe(false);
     });
 
+    it("should find nearly all of the nearest vectors", () => {
+      const random = () => Float32Array.from({ length: 32 }, () => Math.random() - 0.5);
+      const cosine = (a: Float32Array, b: Float32Array) => {
+        const dot = (x: Float32Array, y: Float32Array) => x.reduce((s, v, i) => s + v * y[i], 0);
+        return dot(a, b) / Math.sqrt(dot(a, a) * dot(b, b));
+      };
+      const index = new HNSWIndex({ dimension: 32 });
+      const vectors = Array.from({ length: 2000 }, random);
+      vectors.forEach((vector, i) => index.addVector(`${i}`, vector));
+
+      let found = 0;
+      for (let query = 0; query < 20; query++) {
+        const vector = random();
+        const nearest = vectors
+          .map((v, i) => ({ id: `${i}`, similarity: cosine(vector, v) }))
+          .sort((a, b) => b.similarity - a.similarity)
+          .slice(0, 10);
+        const results = new Set(index.search(vector, 10).map(({ id }) => id));
+        found += nearest.filter(({ id }) => results.has(id)).length;
+      }
+
+      expect(found / 200).toBeGreaterThan(0.9);
+    });
+
+    it("should reject a vector that would break every later search", () => {
+      index.addVector("good", new Float32Array(128).fill(0.5));
+      expect(() => index.addVector("bad", new Float32Array(128).fill(NaN))).toThrow(
+        "not a finite number"
+      );
+
+      expect(index.has("bad")).toBe(false);
+      expect(index.search(new Float32Array(128).fill(0.5), 1)[0].id).toBe("good");
+    });
+
     it("should maintain search quality after deletions", () => {
       const v1 = new Float32Array(128).fill(0.1);
       const v2 = new Float32Array(128).fill(0.5);

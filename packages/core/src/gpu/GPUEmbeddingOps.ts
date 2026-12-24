@@ -650,8 +650,6 @@ export class GPUEmbeddingOps {
       throw new Error("Only WebGPU is supported for compute operations");
     }
 
-    const device = this.device.getDevice()!;
-
     // Allocate buffers
     const bufferA = this.device.allocateBuffer(
       A.length * 4,
@@ -726,8 +724,6 @@ export class GPUEmbeddingOps {
     if (this.device.getBackend() !== "webgpu") {
       throw new Error("Only WebGPU is supported for compute operations");
     }
-
-    const device = this.device.getDevice()!;
 
     // Allocate buffers
     const bufferInput = this.device.allocateBuffer(
@@ -930,6 +926,5 @@ export class GPUEmbeddingOps {
 /**
  * Type declarations
  */
-interface GPUBindGroup {}
-interface GPUComputePipeline {}
-interface GPUCommandBuffer {}
+type GPUBindGroup = object;
+type GPUComputePipeline = object;

@@ -5,7 +5,7 @@
  * from command definitions and help system.
  */
 
-import { CommandDefinition, ComponentHelp, HelpSystem } from '../help/index.js';
+import { CommandDefinition, HelpSystem } from '../help/index.js';
 
 /**
  * Markdown generation options
@@ -147,7 +147,7 @@ export class DocsGenerator {
    * Generate HTML documentation for a command
    */
   generateHTML(command: CommandDefinition, options: HTMLOptions = {}): string {
-    const { includeStyles = true, includeSearch = false } = options;
+    const { includeStyles = true } = options;
 
     const html: string[] = [];
 
@@ -245,9 +245,9 @@ export class DocsGenerator {
     html.push('<thead><tr><th>Option</th><th>Description</th></tr></thead>');
     html.push('<tbody>');
     command.options.forEach((option) => {
-      let desc = option.description;
+      let desc = this.escapeHTML(option.description);
       if (option.defaultValue) {
-        desc += ` (default: <code>${option.defaultValue}</code>)`;
+        desc += ` (default: <code>${this.escapeHTML(String(option.defaultValue))}</code>)`;
       }
       if (option.required) {
         desc += ' <span class="required">[required]</span>';
@@ -260,7 +260,7 @@ export class DocsGenerator {
       html.push('<h2>Aliases</h2>');
       html.push('<div>');
       command.aliases.forEach((alias) => {
-        html.push(`<span class="alias">${alias}</span>`);
+        html.push(`<span class="alias">${this.escapeHTML(alias)}</span>`);
       });
       html.push('</div>');
     }

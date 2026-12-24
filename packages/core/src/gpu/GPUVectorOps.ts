@@ -7,7 +7,7 @@
  * @packageDocumentation
  */
 
-import { GPUDeviceManager, BufferUsage, GPUBackend } from "./GPUDevice.js";
+import { GPUDeviceManager, BufferUsage } from "./GPUDevice.js";
 import { VectorOps } from "../simd/VectorOps.js";
 
 /**
@@ -632,8 +632,6 @@ export class GPUVectorOps {
     if (this.device.getBackend() !== "webgpu") {
       throw new Error("Only WebGPU is supported for compute operations");
     }
-
-    const device = this.device.getDevice()!;
     const length = a.length;
 
     // Allocate buffers
@@ -696,8 +694,6 @@ export class GPUVectorOps {
     if (this.device.getBackend() !== "webgpu") {
       throw new Error("Only WebGPU is supported for compute operations");
     }
-
-    const device = this.device.getDevice()!;
     const length = vector.length;
     const numWorkgroups = Math.ceil(length / this.workgroupSize);
 
@@ -842,57 +838,10 @@ export class GPUVectorOps {
   }
 }
 
-/**
- * Type declarations for WebGPU interfaces
- */
-interface GPUBuffer {
-  setSubData(offset: number, data: Float32Array | Uint8Array): void;
-  mapAsync(mode: GPUMapMode): Promise<void>;
-  getMappedRange(): ArrayBuffer;
-  unmap(): void;
-  destroy(): void;
-}
-
-interface GPUCommandEncoder {
-  beginComputePass(): GPUComputePassEncoder;
-  finish(): GPUCommandBuffer;
-}
-
-interface GPUComputePassEncoder {
-  setPipeline(pipeline: GPUComputePipeline): void;
-  setBindGroup(index: number, bindGroup: GPUBindGroup): void;
-  dispatchWorkgroups(x: number, y?: number, z?: number): void;
-  end(): void;
-}
-
 interface GPUComputePipeline {
   getBindGroupLayout(index: number): GPUBindGroupLayout;
 }
 
-interface GPUBindGroupLayout {}
+type GPUBindGroupLayout = object;
 
-interface GPUBindGroup {}
-
-interface GPUCommandBuffer {}
-
-interface GPUShaderModule {}
-
-enum GPUMapMode {
-  READ = 0x01,
-  WRITE = 0x02,
-}
-
-enum GPUBufferUsage {
-  INDEX = 0x0004,
-  VERTEX = 0x0008,
-  UNIFORM = 0x0010,
-  STORAGE = 0x0020,
-  COPY_SRC = 0x01,
-  COPY_DST = 0x02,
-  MAP_READ = 0x0001,
-  MAP_WRITE = 0x0002,
-}
-
-enum GPUShaderStage {
-  COMPUTE = 0x10,
-}
+type GPUBindGroup = object;

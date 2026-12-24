@@ -7,10 +7,7 @@
  * @module dp/utility
  */
 
-import type {
-  UtilityLoss,
-  PrivacyGuarantee,
-} from "@lsi/protocol";
+import type { UtilityLoss } from "@lsi/protocol";
 import { NoiseMechanismType } from "@lsi/protocol";
 
 /**
@@ -316,8 +313,8 @@ export class UtilityAnalyzer {
    */
   private evaluateEpsilon(
     epsilon: number,
-    accuracy: number,
-    snr: number
+    _accuracy: number,
+    _snr: number
   ): { recommended: boolean; reason: string } {
     // Recommended range: 0.5 ≤ ε ≤ 2.0
     if (epsilon >= 0.5 && epsilon <= 2.0) {

@@ -79,7 +79,7 @@
  | SSN | XXX-XX-XXXX | 0.98 | Very reliable |
  | CREDIT_CARD | XXXX XXXX XXXX XXXX | 0.8-0.95 | Luhn validation |
  | IP_ADDRESS | IPv4 pattern | 0.9 | Standard format |
- | NAME | Capitalized words | 0.5 | Probabilistic, optional |
+ | NAME | Two or more capitalized words | 0.7 | Probabilistic, optional |
  | DATE_OF_BIRTH | MM/DD/YYYY or MM-DD-YY | 0.6-0.8 | Year validation |
  | PASSPORT | XXXXXXXXXXX | 0.7 | Country-specific |
  | DRIVERS_LICENSE | XX123456 | 0.7 | State-specific |
@@ -99,9 +99,9 @@
  * // Classify a query
  * const result = await classifier.classify("Email john@example.com about the meeting");
  *
- * console.log(result.level);       // "SENSITIVE"
+ * console.log(result.level);       // "sensitive"
  * console.log(result.confidence);  // 0.85
- * console.log(result.piiTypes);    // ["EMAIL"]
+ * console.log(result.piiTypes);    // ["email"]
  * console.log(result.reason);      // "Medium-risk PII detected - rewrite for privacy"
  *
  * // Redact PII from text
@@ -111,13 +111,13 @@
  * // Redact specific PII types only
  * const selective = await classifier.redact(
  *   "Email john@example.com or call 555-123-4567",
- *   ["EMAIL"]
+ *   [PIIType.EMAIL]
  * );
  * console.log(selective);  // "Email [EMAIL] or call 555-123-4567"
  *
  * // Detect PII types only
  * const piiTypes = await classifier.detectPII("My SSN is 123-45-6789");
- * console.log(piiTypes);  // ["SSN"]
+ * console.log(piiTypes);  // ["ssn"]
  * ```
  *
  * ## Redaction Strategies
@@ -165,11 +165,10 @@
  */
 
 import type {
-  PrivacyLevel as PrivacyLevelEnum,
   PrivacyClassification as PrivacyClassificationType,
   PrivacyClassifier as PrivacyClassifierInterface
 } from '@lsi/protocol';
-import { PIIType } from '@lsi/protocol';
+import { PIIType, PrivacyLevel } from '@lsi/protocol';
 
 // ============================================================================
 // TYPE DEFINITIONS (Internal to classifier)
@@ -194,7 +193,7 @@ export enum InternalPrivacyLevel {
  */
 export interface SensitiveSpan {
   /** Type of PII detected */
-  type: typeof PIIType[keyof typeof PIIType];
+  type: PIIType;
   /** Start index in text */
   start: number;
   /** End index in text */
@@ -212,7 +211,7 @@ export interface RedactionRule {
   /** Pattern to match */
   pattern: RegExp;
   /** Type of PII */
-  type: typeof PIIType[keyof typeof PIIType];
+  type: PIIType;
   /** Replacement text */
   replacement: string;
   /** Whether this is a custom rule (user-defined) */
@@ -238,47 +237,47 @@ export interface InternalPrivacyClassification {
  * PII pattern definitions with regular expressions
  */
 const PII_PATTERNS = {
-  ['EMAIL']: {
-    pattern: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/gi,
+  [PIIType.EMAIL]: {
+    pattern: /(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.\p{L}{2,}/gu,
     description: 'Email addresses',
   },
-  ['PHONE']: {
-    pattern: /\b(?:\+?1[-.\s]?)?\(?[2-9][0-9]{2}\)?[-.\s]?[2-9][0-9]{2}[-.\s]?[0-9]{4}\b/g,
+  [PIIType.PHONE]: {
+    pattern: /(?<![\w+])(?:\+\d{1,3}(?:[-.\s]?\(?\d{1,4}\)?){2,5}|(?:1[-.\s]?)?\(?[2-9]\d{2}\)?[-.\s]?\d{3}[-.\s]?\d{4})(?!\d)/g,
     description: 'Phone numbers',
   },
-  ['SSN']: {
+  [PIIType.SSN]: {
     pattern: /\b\d{3}-\d{2}-\d{4}\b/g,
     description: 'Social Security Numbers',
   },
-  ['CREDIT_CARD']: {
+  [PIIType.CREDIT_CARD]: {
     pattern: /\b\d{4}[-\s]?\d{4}[-\s]?\d{4}[-\s]?\d{4}\b/g,
     description: 'Credit card numbers',
   },
-  ['IP_ADDRESS']: {
+  [PIIType.IP_ADDRESS]: {
     pattern: /\b(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\b/g,
     description: 'IP addresses',
   },
-  ['NAME']: {
-    pattern: /\b[A-Z][a-z]+(?:\s+[A-Z][a-z]+)*\b/g,
+  [PIIType.NAME]: {
+    pattern: /\b[A-Z][a-z]+(?:[^\S\n]+[A-Z][a-z]+)+\b/g,
     description: 'Person names (probabilistic)',
   },
-  ['DATE_OF_BIRTH']: {
+  [PIIType.DATE_OF_BIRTH]: {
     pattern: /\b(?:0?[1-9]|1[0-2])[-/\s](?:0?[1-9]|[12][0-9]|3[01])[-/\s](?:19|20)?\d{2}\b/g,
     description: 'Dates of birth',
   },
-  ['PASSPORT']: {
+  [PIIType.PASSPORT]: {
     pattern: /\b[A-Z]{1,2}\d{6,9}\b/g,
     description: 'Passport numbers',
   },
-  ['DRIVERS_LICENSE']: {
+  [PIIType.DRIVERS_LICENSE]: {
     pattern: /\b[A-Z]{1,2}\d{6,8}\b/g,
     description: "Driver's license numbers",
   },
-  ['BANK_ACCOUNT']: {
+  [PIIType.BANK_ACCOUNT]: {
     pattern: /\b\d{8,17}\b/g,
     description: 'Bank account numbers',
   },
-  ['MEDICAL_RECORD']: {
+  [PIIType.MEDICAL_RECORD]: {
     pattern: /\b(?:MRN|HN|ID|PAT)\s*\d{5,10}\b/gi,
     description: 'Medical record numbers',
   },
@@ -287,10 +286,10 @@ const PII_PATTERNS = {
 /**
  * Mapping from internal levels to protocol levels
  */
-const INTERNAL_TO_PROTOCOL_LEVEL: Record<InternalPrivacyLevel, PrivacyLevelEnum> = {
-  [InternalPrivacyLevel.LOGIC]: 'PUBLIC' as PrivacyLevelEnum,
-  [InternalPrivacyLevel.STYLE]: 'SENSITIVE' as PrivacyLevelEnum,
-  [InternalPrivacyLevel.SECRET]: 'SOVEREIGN' as PrivacyLevelEnum,
+const INTERNAL_TO_PROTOCOL_LEVEL: Record<InternalPrivacyLevel, PrivacyLevel> = {
+  [InternalPrivacyLevel.LOGIC]: PrivacyLevel.PUBLIC,
+  [InternalPrivacyLevel.STYLE]: PrivacyLevel.SENSITIVE,
+  [InternalPrivacyLevel.SECRET]: PrivacyLevel.SOVEREIGN,
 };
 
 // ============================================================================
@@ -340,7 +339,7 @@ export class PrivacyClassifier implements PrivacyClassifierInterface {
   /**
    * Detect PII in text
    */
-  async detectPII(text: string): Promise<typeof PIIType[keyof typeof PIIType][]> {
+  async detectPII(text: string): Promise<PIIType[]> {
     const spans = await this.detectPIISpans(text);
     return spans.map(span => span.type);
   }
@@ -348,7 +347,7 @@ export class PrivacyClassifier implements PrivacyClassifierInterface {
   /**
    * Redact PII from text
    */
-  async redact(text: string, types?: typeof PIIType[keyof typeof PIIType][]): Promise<string> {
+  async redact(text: string, types?: PIIType[]): Promise<string> {
     let redactedText = text;
     const allRules = [...this.customRules, ...this.createDefaultRules()];
 
@@ -383,7 +382,7 @@ export class PrivacyClassifier implements PrivacyClassifierInterface {
     }
 
     // Count PII by type and assess severity
-    const piiCounts = new Map<typeof PIIType[keyof typeof PIIType], number>();
+    const piiCounts = new Map<PIIType, number>();
     let hasHighRiskPII = false;
     let hasMediumRiskPII = false;
 
@@ -392,11 +391,11 @@ export class PrivacyClassifier implements PrivacyClassifierInterface {
       piiCounts.set(span.type, count + 1);
 
       // High-risk PII types
-      if (['SSN', 'CREDIT_CARD', 'MEDICAL_RECORD'].includes(span.type)) {
+      if ([PIIType.SSN, PIIType.CREDIT_CARD, PIIType.MEDICAL_RECORD].includes(span.type)) {
         hasHighRiskPII = true;
       }
       // Medium-risk PII types
-      else if (['EMAIL', 'PHONE', 'DATE_OF_BIRTH'].includes(span.type)) {
+      else if ([PIIType.EMAIL, PIIType.PHONE, PIIType.DATE_OF_BIRTH].includes(span.type)) {
         hasMediumRiskPII = true;
       }
     }
@@ -442,11 +441,11 @@ export class PrivacyClassifier implements PrivacyClassifierInterface {
     const patternsToCheck = this.includeNameDetection
       ? PII_PATTERNS
       : Object.fromEntries(
-          Object.entries(PII_PATTERNS).filter(([key]) => key !== 'NAME')
+          Object.entries(PII_PATTERNS).filter(([key]) => key !== PIIType.NAME)
         );
 
     for (const [type, patternInfo] of Object.entries(patternsToCheck)) {
-      const piitype = type as typeof PIIType[keyof typeof PIIType];
+      const piitype = type as PIIType;
       const matches = Array.from(text.matchAll(patternInfo.pattern));
 
       for (const match of matches) {
@@ -474,7 +473,7 @@ export class PrivacyClassifier implements PrivacyClassifierInterface {
   /**
    * Calculate confidence score for detected PII
    */
-  private calculateConfidence(type: typeof PIIType[keyof typeof PIIType], value: string): number {
+  private calculateConfidence(type: PIIType, value: string): number {
     // Higher confidence for structured patterns
     switch (type) {
       case PIIType.EMAIL:
@@ -497,7 +496,7 @@ export class PrivacyClassifier implements PrivacyClassifierInterface {
         }
         return 0.7;
 
-      case PIIType.DATE_OF_BIRTH:
+      case PIIType.DATE_OF_BIRTH: {
         // Check for reasonable date ranges
         const dobMatch = value.match(/(\d{4})/);
         if (dobMatch) {
@@ -507,10 +506,11 @@ export class PrivacyClassifier implements PrivacyClassifierInterface {
           }
         }
         return 0.6;
+      }
 
       case PIIType.NAME:
-        // Name detection is probabilistic
-        return this.includeNameDetection ? 0.5 : 0;
+        // Two capitalized words in a row are often not a name
+        return this.includeNameDetection ? 0.7 : 0;
 
       default:
         return 0.7; // Default confidence for other types
@@ -557,7 +557,10 @@ export class PrivacyClassifier implements PrivacyClassifierInterface {
     const rules: RedactionRule[] = [];
 
     for (const [type, patternInfo] of Object.entries(PII_PATTERNS)) {
-      const piitype = type as typeof PIIType[keyof typeof PIIType];
+      const piitype = type as PIIType;
+      if (piitype === PIIType.NAME && !this.includeNameDetection) {
+        continue;
+      }
 
       // Use appropriate replacement based on PII type
       let replacement = '[REDACTED]';

@@ -1,0 +1,546 @@
+{
+ "name": "performance-optimizer",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 200,
+  "failed": 63,
+  "skipped": 19,
+  "failures": [
+   {
+    "file": "packages/performance-optimizer/tests/numa/MemoryAffinityManager.test.ts",
+    "test": "MemoryAffinityManager > Cleanup > should cleanup old allocations",
+    "message": "AssertionError: expected { …(5) } to be null",
+    "at": "packages/performance-optimizer/tests/numa/MemoryAffinityManager.test.ts:322:24"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/numa/NUMADetector.test.ts",
+    "test": "NUMADetector > Detection > should cache topology when enabled",
+    "message": "AssertionError: expected { nodeCount: 1, …(6) } to deeply equal { nodeCount: 1, …(6) }",
+    "at": "packages/performance-optimizer/tests/numa/NUMADetector.test.ts:91:32"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/numa/NUMADetector.test.ts",
+    "test": "NUMADetector > Topology Monitoring > should detect topology changes",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/performance-optimizer/tests/numa/NUMADetector.test.ts:123:33"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/numa/NUMADetector.test.ts",
+    "test": "NUMADetector > Cache Management > should clear cache on request",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/performance-optimizer/tests/numa/NUMADetector.test.ts:217:27"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/numa/NUMAScheduler.test.ts",
+    "test": "NUMAScheduler > Task Scheduling > should respect task preferred node",
+    "message": "AssertionError: expected 'UMA system - scheduling on node 0' to contain 'preferred'",
+    "at": "packages/performance-optimizer/tests/numa/NUMAScheduler.test.ts:80:31"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/numa/NUMAScheduler.test.ts",
+    "test": "NUMAScheduler > Task Scheduling > should handle node capacity limits",
+    "message": "AssertionError: expected 10 to be less than or equal to 3",
+    "at": "packages/performance-optimizer/tests/numa/NUMAScheduler.test.ts:137:23"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/numa/NUMAScheduler.test.ts",
+    "test": "NUMAScheduler > Statistics > should provide statistics",
+    "message": "AssertionError: expected NaN to be greater than or equal to 0",
+    "at": "packages/performance-optimizer/tests/numa/NUMAScheduler.test.ts:202:38"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/numa/NUMAScheduler.test.ts",
+    "test": "NUMAScheduler > Workload Distribution > should reflect scheduled tasks in distribution",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/performance-optimizer/tests/numa/NUMAScheduler.test.ts:266:26"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/numa/integration.test.ts",
+    "test": "NUMA Integration Tests > Complete Workflow > should detect topology, schedule task, and allocate memory",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/performance-optimizer/tests/numa/integration.test.ts:86:59"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/numa/integration.test.ts",
+    "test": "NUMA Integration Tests > Complete Workflow > should handle multiple tasks with different policies",
+    "message": "AssertionError: expected NaN to be greater than 0",
+    "at": "packages/performance-optimizer/tests/numa/integration.test.ts:159:37"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/numa/integration.test.ts",
+    "test": "NUMA Integration Tests > Load Balancing > should distribute tasks across nodes",
+    "message": "AssertionError: expected NaN to be greater than 0",
+    "at": "packages/performance-optimizer/tests/numa/integration.test.ts:195:38"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/numa/integration.test.ts",
+    "test": "NUMA Integration Tests > Memory Locality > should maintain memory locality",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/performance-optimizer/tests/numa/integration.test.ts:236:35"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/numa/integration.test.ts",
+    "test": "NUMA Integration Tests > Statistics Integration > should provide comprehensive statistics",
+    "message": "AssertionError: expected NaN to be greater than or equal to 0",
+    "at": "packages/performance-optimizer/tests/numa/integration.test.ts:373:47"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PowerManager.test.ts",
+    "test": "PowerManager > power state transitions > should request power state transition",
+    "message": "Error: Requested state P0 is outside allowed range [P4, P0]",
+    "at": "packages/performance-optimizer/src/thermal/PowerManager.ts:182:13"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PowerManager.test.ts",
+    "test": "PowerManager > power state transitions > should emit transition event",
+    "message": "Error: Requested state P0 is outside allowed range [P4, P0]",
+    "at": "packages/performance-optimizer/src/thermal/PowerManager.ts:182:13"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PowerManager.test.ts",
+    "test": "PowerManager > power policy management > should apply performance policy",
+    "message": "AssertionError: expected 'P2' to be 'P0' // Object.is equality",
+    "at": "packages/performance-optimizer/tests/thermal/PowerManager.test.ts:181:38"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PowerManager.test.ts",
+    "test": "PowerManager > power policy management > should apply power saving policy",
+    "message": "AssertionError: expected 'P2' to be 'P4' // Object.is equality",
+    "at": "packages/performance-optimizer/tests/thermal/PowerManager.test.ts:193:38"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PowerManager.test.ts",
+    "test": "PowerManager > thermal constraints > should apply thermal constraints to power states",
+    "message": "AssertionError: expected 'P0' not to be 'P0' // Object.is equality",
+    "at": "packages/performance-optimizer/tests/thermal/PowerManager.test.ts:206:45"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PowerManager.test.ts",
+    "test": "PowerManager > workload optimization > should optimize for high CPU workload",
+    "message": "AssertionError: expected [ 'P0', 'P1' ] to include 'P2'",
+    "at": "packages/performance-optimizer/tests/thermal/PowerManager.test.ts:238:46"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PowerManager.test.ts",
+    "test": "PowerManager > workload optimization > should optimize for idle workload",
+    "message": "AssertionError: expected [ 'P3', 'P4' ] to include 'P2'",
+    "at": "packages/performance-optimizer/tests/thermal/PowerManager.test.ts:258:46"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PowerManager.test.ts",
+    "test": "PowerManager > power calculations > should estimate power savings for transitions",
+    "message": "Error: Requested state P4 is outside allowed range [P4, P0]",
+    "at": "packages/performance-optimizer/src/thermal/PowerManager.ts:182:13"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts",
+    "test": "PredictiveThermalModel > data point management > should add data points",
+    "message": "TypeError: Cannot read properties of undefined (reading 'MEDIUM')",
+    "at": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts:63:38"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts",
+    "test": "PredictiveThermalModel > data point management > should limit historical data size",
+    "message": "TypeError: Cannot read properties of undefined (reading 'MEDIUM')",
+    "at": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts:88:40"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts",
+    "test": "PredictiveThermalModel > data point management > should limit training data size",
+    "message": "TypeError: Cannot read properties of undefined (reading 'MEDIUM')",
+    "at": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts:111:40"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts",
+    "test": "PredictiveThermalModel > temperature prediction > should predict temperature for component",
+    "message": "TypeError: Cannot read properties of undefined (reading 'MEDIUM')",
+    "at": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts:139:40"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts",
+    "test": "PredictiveThermalModel > temperature prediction > should throw error for component without model",
+    "message": "TypeError: Cannot read properties of undefined (reading 'MEDIUM')",
+    "at": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts:139:40"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts",
+    "test": "PredictiveThermalModel > temperature prediction > should emit prediction generated event",
+    "message": "TypeError: Cannot read properties of undefined (reading 'MEDIUM')",
+    "at": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts:139:40"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts",
+    "test": "PredictiveThermalModel > prediction with different models > should predict with moving average model",
+    "message": "TypeError: Cannot read properties of undefined (reading 'MEDIUM')",
+    "at": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts:193:40"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts",
+    "test": "PredictiveThermalModel > prediction with different models > should predict with linear regression model",
+    "message": "TypeError: Cannot read properties of undefined (reading 'MEDIUM')",
+    "at": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts:193:40"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts",
+    "test": "PredictiveThermalModel > prediction with different models > should predict with ARIMA model",
+    "message": "TypeError: Cannot read properties of undefined (reading 'MEDIUM')",
+    "at": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts:193:40"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts",
+    "test": "PredictiveThermalModel > prediction with different models > should predict with neural network model",
+    "message": "TypeError: Cannot read properties of undefined (reading 'MEDIUM')",
+    "at": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts:193:40"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts",
+    "test": "PredictiveThermalModel > action recommendations > should recommend action for critical predictions",
+    "message": "TypeError: Cannot read properties of undefined (reading 'HEAVY_COMPUTE')",
+    "at": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts:253:40"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts",
+    "test": "PredictiveThermalModel > action recommendations > should recommend no action for normal temperatures",
+    "message": "TypeError: Cannot read properties of undefined (reading 'HEAVY_COMPUTE')",
+    "at": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts:253:40"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts",
+    "test": "PredictiveThermalModel > model training > should retrain all models",
+    "message": "TypeError: Cannot read properties of undefined (reading 'MEDIUM')",
+    "at": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts:309:40"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts",
+    "test": "PredictiveThermalModel > accuracy metrics > should calculate accuracy metrics",
+    "message": "TypeError: Cannot read properties of undefined (reading 'MEDIUM')",
+    "at": "packages/performance-optimizer/tests/thermal/PredictiveThermalModel.test.ts:336:40"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/ThermalManager.integration.test.ts",
+    "test": "ThermalManager Integration > lifecycle management > should emit start and stop events",
+    "message": "AssertionError: expected \"vi.fn()\" to be called at least once",
+    "at": "packages/performance-optimizer/tests/thermal/ThermalManager.integration.test.ts:92:24"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/ThermalManager.integration.test.ts",
+    "test": "ThermalManager Integration > power state management > should request power state transition",
+    "message": "Error: Requested state P0 is outside allowed range [P4, P0]",
+    "at": "packages/performance-optimizer/src/thermal/PowerManager.ts:182:13"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/ThermalManager.integration.test.ts",
+    "test": "ThermalManager Integration > power state management > should set power policy",
+    "message": "AssertionError: expected \"vi.fn()\" to be called at least once",
+    "at": "packages/performance-optimizer/tests/thermal/ThermalManager.integration.test.ts:183:25"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/ThermalManager.integration.test.ts",
+    "test": "ThermalManager Integration > error handling > should handle invalid component gracefully",
+    "message": "Error: promise resolved \"{ celsius: undefined, …(4) }\" instead of rejecting",
+    "at": "packages/performance-optimizer/tests/thermal/ThermalManager.integration.test.ts:375:8"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/ThermalMonitor.test.ts",
+    "test": "ThermalMonitor > temperature monitoring > should get thermal state",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/performance-optimizer/tests/thermal/ThermalMonitor.test.ts:72:35"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/ThermalMonitor.test.ts",
+    "test": "ThermalMonitor > event emission > should emit temperature update events",
+    "message": "AssertionError: expected \"vi.fn()\" to be called at least once",
+    "at": "packages/performance-optimizer/tests/thermal/ThermalMonitor.test.ts:174:19"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/ThermalMonitor.test.ts",
+    "test": "ThermalMonitor > power consumption estimation > should estimate power consumption",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/performance-optimizer/tests/thermal/ThermalMonitor.test.ts:196:40"
+   },
+   {
+    "file": "packages/performance-optimizer/tests/thermal/ThrottlingDetector.test.ts",
+    "test": "ThrottlingDetector > performance measurement > should maintain baseline performance",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/performance-optimizer/tests/thermal/ThrottlingDetector.test.ts:84:24"
+   },
+   {
+    "file": "packages/performance-optimizer/src/hardware/__tests__/CapabilityProfiler.test.ts",
+    "test": "CapabilityProfiler > Operation Scoring > should score vector operations higher with SIMD",
+    "message": "AssertionError: expected 75 to be greater than 75",
+    "at": "packages/performance-optimizer/src/hardware/__tests__/CapabilityProfiler.test.ts:313:29"
+   },
+   {
+    "file": "packages/performance-optimizer/src/hardware/__tests__/CapabilityProfiler.test.ts",
+    "test": "CapabilityProfiler > Operation Scoring > should reduce score when thermally constrained",
+    "message": "AssertionError: expected 50 to be greater than 50",
+    "at": "packages/performance-optimizer/src/hardware/__tests__/CapabilityProfiler.test.ts:358:27"
+   },
+   {
+    "file": "packages/performance-optimizer/src/hardware/__tests__/HardwareRouter.test.ts",
+    "test": "HardwareRouter > Constraint-Based Routing > should require local execution when specified",
+    "message": "AssertionError: expected true to be false // Object.is equality",
+    "at": "packages/performance-optimizer/src/hardware/__tests__/HardwareRouter.test.ts:136:33"
+   },
+   {
+    "file": "packages/performance-optimizer/src/hardware/__tests__/HardwareRouter.test.ts",
+    "test": "HardwareRouter > Constraint-Based Routing > should prefer local execution when specified",
+    "message": "AssertionError: expected [ 'Hardware detection failed', …(1) ] to include 'Local execution preferred'",
+    "at": "packages/performance-optimizer/src/hardware/__tests__/HardwareRouter.test.ts:147:34"
+   },
+   {
+    "file": "packages/performance-optimizer/src/hardware/__tests__/HardwareRouter.test.ts",
+    "test": "HardwareRouter > Constraint-Based Routing > should respect latency constraints",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/performance-optimizer/src/hardware/__tests__/HardwareRouter.test.ts:160:69"
+   },
+   {
+    "file": "packages/performance-optimizer/src/hardware/__tests__/HardwareRouter.test.ts",
+    "test": "HardwareRouter > Routing Strategies > should use cost-first strategy",
+    "message": "AssertionError: expected 0.001 to be +0 // Object.is equality",
+    "at": "packages/performance-optimizer/src/hardware/__tests__/HardwareRouter.test.ts:247:38"
+   },
+   {
+    "file": "packages/performance-optimizer/src/hardware/__tests__/HardwareRouter.test.ts",
+    "test": "HardwareRouter > Fallback Behavior > should include fallback targets",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/performance-optimizer/src/hardware/__tests__/HardwareRouter.test.ts:276:47"
+   },
+   {
+    "file": "packages/performance-optimizer/src/hardware/__tests__/HardwareRouter.test.ts",
+    "test": "HardwareRouter > Statistics > should track routing statistics",
+    "message": "AssertionError: expected +0 to be 2 // Object.is equality",
+    "at": "packages/performance-optimizer/src/hardware/__tests__/HardwareRouter.test.ts:313:33"
+   },
+   {
+    "file": "packages/performance-optimizer/src/hardware/__tests__/HardwareRouter.test.ts",
+    "test": "HardwareRouter > Statistics > should track routes by target",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/performance-optimizer/src/hardware/__tests__/HardwareRouter.test.ts:324:56"
+   },
+   {
+    "file": "packages/performance-optimizer/src/hardware/__tests__/HardwareRouter.test.ts",
+    "test": "HardwareRouter > Statistics > should track cloud fallback rate",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/performance-optimizer/src/hardware/__tests__/HardwareRouter.test.ts:339:39"
+   },
+   {
+    "file": "packages/performance-optimizer/src/hardware/__tests__/HardwareRouter.test.ts",
+    "test": "HardwareRouter > Edge Cases > should handle conflicting constraints",
+    "message": "AssertionError: expected 0.7 to be less than 0.5",
+    "at": "packages/performance-optimizer/src/hardware/__tests__/HardwareRouter.test.ts:476:35"
+   },
+   {
+    "file": "packages/performance-optimizer/src/profiler/__tests__/ThroughputTracker.test.ts",
+    "test": "ThroughputTracker > Success Rate Calculation > should calculate 0% success rate when all operations fail",
+    "message": "AssertionError: expected 1 to be +0 // Object.is equality",
+    "at": "packages/performance-optimizer/src/profiler/__tests__/ThroughputTracker.test.ts:213:38"
+   },
+   {
+    "file": "packages/performance-optimizer/src/profiler/__tests__/ThroughputTracker.test.ts",
+    "test": "ThroughputTracker > Success Rate Calculation > should calculate partial success rate",
+    "message": "AssertionError: expected 1 to be 0.75 // Object.is equality",
+    "at": "packages/performance-optimizer/src/profiler/__tests__/ThroughputTracker.test.ts:224:38"
+   },
+   {
+    "file": "packages/performance-optimizer/src/profiler/__tests__/ThroughputTracker.test.ts",
+    "test": "ThroughputTracker > Trend Detection > should detect increasing trend",
+    "message": "AssertionError: expected [ 'increasing', 'stable' ] to include 'decreasing'",
+    "at": "packages/performance-optimizer/src/profiler/__tests__/ThroughputTracker.test.ts:243:40"
+   },
+   {
+    "file": "packages/performance-optimizer/src/profiler/__tests__/ThroughputTracker.test.ts",
+    "test": "ThroughputTracker > Trend Detection > should detect stable trend",
+    "message": "AssertionError: expected 'decreasing' to be 'stable' // Object.is equality",
+    "at": "packages/performance-optimizer/src/profiler/__tests__/ThroughputTracker.test.ts:277:32"
+   },
+   {
+    "file": "packages/performance-optimizer/src/profiler/__tests__/ThroughputTracker.test.ts",
+    "test": "MultiOperationThroughputTracker > Multi-Operation Tracking > should create separate trackers for each operation",
+    "message": "Error: Throughput tracker is not running",
+    "at": "packages/performance-optimizer/src/profiler/ThroughputTracker.ts:86:13"
+   },
+   {
+    "file": "packages/performance-optimizer/src/profiler/__tests__/ThroughputTracker.test.ts",
+    "test": "MultiOperationThroughputTracker > Multi-Operation Tracking > should reuse existing tracker for same operation",
+    "message": "Error: Throughput tracker is not running",
+    "at": "packages/performance-optimizer/src/profiler/ThroughputTracker.ts:86:13"
+   },
+   {
+    "file": "packages/performance-optimizer/src/profiler/__tests__/ThroughputTracker.test.ts",
+    "test": "MultiOperationThroughputTracker > Multi-Operation Tracking > should start and stop all trackers",
+    "message": "Error: Throughput tracker is not running",
+    "at": "packages/performance-optimizer/src/profiler/ThroughputTracker.ts:86:13"
+   },
+   {
+    "file": "packages/performance-optimizer/src/profiler/__tests__/ThroughputTracker.test.ts",
+    "test": "MultiOperationThroughputTracker > Multi-Operation Tracking > should generate reports for all operations",
+    "message": "Error: Throughput tracker is not running",
+    "at": "packages/performance-optimizer/src/profiler/ThroughputTracker.ts:86:13"
+   },
+   {
+    "file": "packages/performance-optimizer/src/profiler/__tests__/ThroughputTracker.test.ts",
+    "test": "MultiOperationThroughputTracker > Multi-Operation Tracking > should list all tracked operations",
+    "message": "Error: Throughput tracker is not running",
+    "at": "packages/performance-optimizer/src/profiler/ThroughputTracker.ts:86:13"
+   }
+  ],
+  "unloadable": [
+   {
+    "file": "packages/performance-optimizer/src/hardware/__tests__/HardwareDetector.test.ts",
+    "message": "1 call in \"packages/performance-optimizer/src/hardware/__tests__/HardwareDetector.test.ts\" was defined outside of the module's top level scope:\n\n- vi.mock(\"child_process\") at packages/performance-optimizer/src/hardware/__tests__/HardwareDetector.test.ts:321:7\n\nAlthough it appears nested, it will be hoisted and executed before anything in this file. Move it to the top level to reflect its actual execution order.\nSee: https://vitest.dev/guide/mocking/modules#how-it-works"
+   }
+  ],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/performance-optimizer/src/PerformanceOptimizer.ts:12 TS2305 Module '\"./profiler/index.js\"' has no exported member 'PerformanceProfiler'.",
+  "packages/performance-optimizer/src/PerformanceOptimizer.ts:57 TS2339 Property 'benchmarkSensitivity' does not exist on type 'PerformanceConfig'.",
+  "packages/performance-optimizer/src/PerformanceOptimizer.ts:164 TS2322 Type 'string' is not assignable to type '\"development\" | \"staging\" | \"production\"'.",
+  "packages/performance-optimizer/src/PerformanceOptimizer.ts:204 TS2322 Type 'string' is not assignable to type '\"development\" | \"staging\" | \"production\"'.",
+  "packages/performance-optimizer/src/PerformanceOptimizer.ts:287 TS2322 Type 'string' is not assignable to type '\"development\" | \"staging\" | \"production\"'.",
+  "packages/performance-optimizer/src/PerformanceOptimizer.ts:400 TS2339 Property 'benchmarkSensitivity' does not exist on type 'PerformanceConfig'.",
+  "packages/performance-optimizer/src/benchmarks/BenchmarkRunner.ts:445 TS2740 Type '{ suite: string; benchmark: string; result: BenchmarkResult; }' is missing the following properties from type '{ suite: string; benchmark: string; result: BenchmarkResult; }[]': length, pop, pus",
+  "packages/performance-optimizer/src/benchmarks/BenchmarkRunner.ts:449 TS2740 Type '{ suite: string; benchmark: string; result: BenchmarkResult; }' is missing the following properties from type '{ suite: string; benchmark: string; result: BenchmarkResult; }[]': length, pop, pus",
+  "packages/performance-optimizer/src/benchmarks/BenchmarkRunner.ts:453 TS2740 Type '{ suite: string; benchmark: string; result: BenchmarkResult; }' is missing the following properties from type '{ suite: string; benchmark: string; result: BenchmarkResult; }[]': length, pop, pus",
+  "packages/performance-optimizer/src/benchmarks/BenchmarkRunner.ts:457 TS2740 Type '{ suite: string; benchmark: string; result: BenchmarkResult; }' is missing the following properties from type '{ suite: string; benchmark: string; result: BenchmarkResult; }[]': length, pop, pus",
+  "packages/performance-optimizer/src/benchmarks/RouterBenchmarks.ts:135 TS2345 Argument of type '{ text: string; complexity: number; expectedRoute: string; }' is not assignable to parameter of type 'MockQuery'.   Types of property 'expectedRoute' are incompatible.     Type 'stri",
+  "packages/performance-optimizer/src/config/index.ts:151 TS2339 Property 'benchmarkSensitivity' does not exist on type 'Partial<PerformanceConfig>'.",
+  "packages/performance-optimizer/src/config/index.ts:166 TS2322 Type '{ warmupRuns: number; measurementRuns?: number | undefined; timeout?: number | undefined; }' is not assignable to type '{ warmupRuns: number; measurementRuns: number; timeout: number; }'.   Type",
+  "packages/performance-optimizer/src/config/index.ts:173 TS2322 Type '{ measurementRuns: number; warmupRuns?: number | undefined; timeout?: number | undefined; }' is not assignable to type '{ warmupRuns: number; measurementRuns: number; timeout: number; }'.   Type",
+  "packages/performance-optimizer/src/config/index.ts:180 TS2322 Type '{ timeout: number; warmupRuns?: number | undefined; measurementRuns?: number | undefined; }' is not assignable to type '{ warmupRuns: number; measurementRuns: number; timeout: number; }'.   Type",
+  "packages/performance-optimizer/src/config/index.ts:188 TS2322 Type '{ latencyTarget: number; memoryTarget?: number | undefined; cpuTarget?: number | undefined; errorRateTarget?: number | undefined; }' is not assignable to type '{ latencyTarget: number; memoryTar",
+  "packages/performance-optimizer/src/config/index.ts:195 TS2322 Type '{ memoryTarget: number; latencyTarget?: number | undefined; cpuTarget?: number | undefined; errorRateTarget?: number | undefined; }' is not assignable to type '{ latencyTarget: number; memoryTar",
+  "packages/performance-optimizer/src/config/index.ts:202 TS2322 Type '{ cpuTarget: number; latencyTarget?: number | undefined; memoryTarget?: number | undefined; errorRateTarget?: number | undefined; }' is not assignable to type '{ latencyTarget: number; memoryTar",
+  "packages/performance-optimizer/src/config/index.ts:209 TS2322 Type '{ errorRateTarget: number; latencyTarget?: number | undefined; memoryTarget?: number | undefined; cpuTarget?: number | undefined; }' is not assignable to type '{ latencyTarget: number; memoryTar",
+  "packages/performance-optimizer/src/config/index.ts:273 TS2339 Property 'benchmarkSensitivity' does not exist on type '{ enableCpuProfiling: boolean; enableMemoryProfiling: boolean; memoryHistoryWindow: number; cpuSpikeThreshold: number; memoryLeakThreshold: numb",
+  "packages/performance-optimizer/src/config/index.ts:273 TS2339 Property 'benchmarkSensitivity' does not exist on type '{ enableCpuProfiling: boolean; enableMemoryProfiling: boolean; memoryHistoryWindow: number; cpuSpikeThreshold: number; memoryLeakThreshold: numb",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:40 TS2322 Type '\"high\" | ThermalState' is not assignable to type 'ThermalState'.   Type '\"high\"' is not assignable to type 'ThermalState'.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:282 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:302 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:321 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:335 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:353 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:354 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:366 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:367 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:368 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:387 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:388 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:389 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:410 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:411 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:440 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:441 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:461 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:462 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:478 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:479 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:499 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:500 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:501 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:522 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:523 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:538 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/CapabilityProfiler.ts:539 TS2693 'HardwareProfile' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/HardwareDetector.ts:145 TS2416 Property 'getThermalState' in type 'HardwareDetector' is not assignable to the same property in base type 'IHardwareDetector'.   Type '() => import(\"packages/protocol/src/thermal\").ThermalState' is no",
+  "packages/performance-optimizer/src/hardware/HardwareDetector.ts:146 TS2693 'ThermalState' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/HardwareDetector.ts:479 TS2693 'ThermalState' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/HardwareDetector.ts:678 TS2322 Type 'import(\"packages/protocol/src/thermal\").ThermalState' is not assignable to type 'import(\"packages/protocol/src/hardware-detection\").ThermalState'.",
+  "packages/performance-optimizer/src/hardware/HardwareDetector.ts:684 TS2693 'ThermalState' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/HardwareDetector.ts:698 TS2693 'ThermalState' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/HardwareDetector.ts:698 TS2693 'ThermalState' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/HardwareDetector.ts:703 TS2693 'ThermalState' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/HardwareDetector.ts:712 TS2693 'ThermalState' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/HardwareDetector.ts:758 TS2693 'ThermalState' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/HardwareDetector.ts:759 TS2693 'ThermalState' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/HardwareDetector.ts:760 TS2693 'ThermalState' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/HardwareDetector.ts:761 TS2693 'ThermalState' only refers to a type, but is being used as a value here.",
+  "packages/performance-optimizer/src/hardware/HardwareRouter.ts:187 TS2416 Property 'getStatistics' in type 'HardwareRouter' is not assignable to the same property in base type 'IHardwareRouter'.   Type '() => { totalRoutes: number; routesByTarget: { [x: string]: number; }; ",
+  "packages/performance-optimizer/src/hardware/examples/integration.ts:123 TS2339 Property 'matrixMul' does not exist on type '{ simpleQuery: boolean; complexReasoning: boolean; mlInference: boolean; mlTraining: boolean; vectorOps: boolean; matrixOps: boolean; videoProcessing: bool",
+  "packages/performance-optimizer/src/hardware/examples/integration.ts:133 TS2345 Argument of type 'HardwareDetector' is not assignable to parameter of type 'IHardwareDetector'.   The types returned by 'getThermalState()' are incompatible between these types.     Type 'import(\"pack",
+  "packages/performance-optimizer/src/hardware/examples/integration.ts:197 TS2322 Type '\"high\"' is not assignable to type 'ThermalState | undefined'.",
+  "packages/performance-optimizer/src/index.ts:21 TS2307 Cannot find module './optimizer/index.js' or its corresponding type declarations.",
+  "packages/performance-optimizer/src/index.ts:24 TS2308 Module \"./types/index.js\" has already exported a member named 'BenchmarkResult'. Consider explicitly re-exporting to resolve the ambiguity.",
+  "packages/performance-optimizer/src/index.ts:33 TS2459 Module '\"./config/index.js\"' declares 'PerformanceConfig' locally, but it is not exported.",
+  "packages/performance-optimizer/src/index.ts:39 TS2307 Cannot find module './monitoring/index.js' or its corresponding type declarations.",
+  "packages/performance-optimizer/src/index.ts:51 TS2308 Module \"./metrics/index.js\" has already exported a member named 'PerformanceMetrics'. Consider explicitly re-exporting to resolve the ambiguity.",
+  "packages/performance-optimizer/src/index.ts:51 TS2308 Module \"./types/index.js\" has already exported a member named 'Bottleneck'. Consider explicitly re-exporting to resolve the ambiguity.",
+  "packages/performance-optimizer/src/index.ts:51 TS2308 Module \"./types/index.js\" has already exported a member named 'PerformanceReport'. Consider explicitly re-exporting to resolve the ambiguity.",
+  "packages/performance-optimizer/src/metrics/index.ts:195 TS2322 Type '{ timestamp: number; heapUsed: number; }[]' is not assignable to type '{ timestamp: number; heapUsed: number; heapTotal: number; }[]'.   Property 'heapTotal' is missing in type '{ timestamp: num",
+  "packages/performance-optimizer/src/metrics/index.ts:456 TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ count: number; timestamp: number; }'.   No index signature with a parameter of type 'string' was",
+  "packages/performance-optimizer/src/metrics/index.ts:459 TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ count: number; timestamp: number; }'.   No index signature with a parameter of type 'string' was",
+  "packages/performance-optimizer/src/numa/NUMAScheduler.ts:460 TS2339 Property 'filter' does not exist on type 'MapIterator<number>'.",
+  "packages/performance-optimizer/src/numa/NUMAScheduler.ts:460 TS7006 Parameter 'id' implicitly has an 'any' type.",
+  "packages/performance-optimizer/src/numa/NUMAScheduler.ts:461 TS7006 Parameter 'nodeId' implicitly has an 'any' type.",
+  "packages/performance-optimizer/src/numa/NUMAScheduler.ts:466 TS7006 Parameter 'a' implicitly has an 'any' type.",
+  "packages/performance-optimizer/src/numa/NUMAScheduler.ts:466 TS7006 Parameter 'b' implicitly has an 'any' type.",
+  "packages/performance-optimizer/src/numa/NUMAScheduler.ts:680 TS2322 Type '\"adaptive\"' is not assignable to type 'NUMASchedulingStrategy'.",
+  "packages/performance-optimizer/src/optimization/ConnectionPooling.ts:246 TS2367 This comparison appears to be unintentional because the types '\"closed\"' and '\"idle\"' have no overlap.",
+  "packages/performance-optimizer/src/optimization/ConnectionPooling.ts:248 TS2367 This comparison appears to be unintentional because the types '\"closed\"' and '\"active\"' have no overlap.",
+  "packages/performance-optimizer/src/optimization/MemoizationPass.ts:109 TS2322 Type 'string' is not assignable to type 'K'.   'K' could be instantiated with an arbitrary type which could be unrelated to 'string'.",
+  "packages/performance-optimizer/src/optimization/MemoizationPass.ts:368 TS2415 Class 'SizeLimitedCache<K, V>' incorrectly extends base class 'MemoizationCache<K, V>'.   Types have separate declarations of a private property 'evictLRU'.",
+  "packages/performance-optimizer/src/optimizer/BottleneckDetector.ts:143 TS2322 Type '{ user: number; system: number; idle: number; iowait: number; }' is not assignable to type 'number'.",
+  "packages/performance-optimizer/src/optimizer/BottleneckDetector.ts:192 TS2339 Property 'totalGrowth' does not exist on type '{ suspected: boolean; ratePerMinute: number; suspiciousObjects: string[]; }'.",
+  "packages/performance-optimizer/src/optimizer/BottleneckDetector.ts:194 TS2339 Property 'totalGrowth' does not exist on type '{ suspected: boolean; ratePerMinute: number; suspiciousObjects: string[]; }'.",
+  "packages/performance-optimizer/src/optimizer/BottleneckDetector.ts:194 TS2339 Property 'totalGrowth' does not exist on type '{ suspected: boolean; ratePerMinute: number; suspiciousObjects: string[]; }'.",
+  "packages/performance-optimizer/src/optimizer/BottleneckDetector.ts:257 TS2339 Property 'breakdown' does not exist on type 'LatencyMetrics'.",
+  "packages/performance-optimizer/src/optimizer/BottleneckDetector.ts:258 TS18046 'a' is of type 'unknown'.",
+  "packages/performance-optimizer/src/optimizer/BottleneckDetector.ts:258 TS18046 'b' is of type 'unknown'.",
+  "packages/performance-optimizer/src/optimizer/BottleneckDetector.ts:259 TS18046 'totalLatency' is of type 'unknown'.",
+  "packages/performance-optimizer/src/optimizer/BottleneckDetector.ts:260 TS18046 'totalLatency' is of type 'unknown'.",
+  "packages/performance-optimizer/src/optimizer/OptimizationSuggestionEngine.ts:602 TS2322 Type 'number | boolean' is not assignable to type 'boolean'.   Type 'number' is not assignable to type 'boolean'.",
+  "packages/performance-optimizer/src/optimizer/OptimizationSuggestionEngine.ts:626 TS2339 Property 'suspected' does not exist on type 'number'.",
+  "packages/performance-optimizer/src/optimizer/OptimizationSuggestionEngine.ts:668 TS2322 Type 'number | boolean' is not assignable to type 'boolean'.   Type 'number' is not assignable to type 'boolean'.",
+  "packages/performance-optimizer/src/profiler/AsyncProfiler.ts:144 TS2322 Type 'string | true' is not assignable to type 'string'.   Type 'boolean' is not assignable to type 'string'.",
+  "packages/performance-optimizer/src/profiler/CpuProfiler.ts:16 TS2305 Module '\"@lsi/protocol\"' has no exported member 'CpuProfileSample'.",
+  "packages/performance-optimizer/src/profiler/CpuProfiler.ts:17 TS2305 Module '\"@lsi/protocol\"' has no exported member 'StackFrame'.",
+  "packages/performance-optimizer/src/profiler/CpuProfiler.ts:18 TS2305 Module '\"@lsi/protocol\"' has no exported member 'FlameGraphNode'.",
+  "packages/performance-optimizer/src/profiler/CpuProfiler.ts:37 TS2694 Namespace 'NodeJS' has no exported member 'CpuUsageResult'.",
+  "packages/performance-optimizer/src/profiler/CpuProfiler.ts:40 TS18048 'options' is possibly 'undefined'.",
+  "packages/performance-optimizer/src/profiler/CpuProfiler.ts:41 TS18048 'options' is possibly 'undefined'.",
+  "packages/performance-optimizer/src/profiler/CpuProfiler.ts:42 TS18048 'options' is possibly 'undefined'.",
+  "packages/performance-optimizer/src/profiler/CpuProfiler.ts:43 TS18048 'options' is possibly 'undefined'.",
+  "packages/performance-optimizer/src/profiler/CpuProfiler.ts:198 TS7006 Parameter 'child' implicitly has an 'any' type.",
+  "packages/performance-optimizer/src/profiler/MemoryProfiler.ts:41 TS18048 'options' is possibly 'undefined'.",
+  "packages/performance-optimizer/src/profiler/MemoryProfiler.ts:42 TS18048 'options' is possibly 'undefined'.",
+  "packages/performance-optimizer/src/profiler/MemoryProfiler.ts:43 TS18048 'options' is possibly 'undefined'.",
+  "packages/performance-optimizer/src/profiler/MemoryProfiler.ts:44 TS18048 'options' is possibly 'undefined'.",
+  "packages/performance-optimizer/src/profiler/MemoryProfiler.ts:464 TS2322 Type '({ type: string; severity: string; description: string; recommendation: string; } | { type: string; severity: string; description: string; recommendation: string; location: { file: string; line:",
+  "packages/performance-optimizer/src/profiler/ReportGenerator.ts:14 TS2305 Module '\"@lsi/protocol\"' has no exported member 'ProfilingSession'.",
+  "packages/performance-optimizer/src/profiler/ReportGenerator.ts:107 TS2322 Type 'import(\"packages/protocol/src/cache-analytics\").OptimizationRecommendation[]' is not assignable to type 'import(\"packages/protocol/src/performance-profiling\").OptimizationRecommendation[]'.   Ty",
+  "packages/performance-optimizer/src/profiler/ReportGenerator.ts:386 TS2345 Argument of type 'import(\"packages/protocol/src/performance-profiling\").OptimizationRecommendation[]' is not assignable to parameter of type 'import(\"packages/protocol/src/cache-analytics\").Optimizati",
+  "packages/performance-optimizer/src/profiler/ReportGenerator.ts:625 TS2365 Operator '>=' cannot be applied to types 'string' and 'number'.",
+  "packages/performance-optimizer/src/profiler/ReportGenerator.ts:626 TS2365 Operator '>=' cannot be applied to types 'string' and 'number'.",
+  "packages/performance-optimizer/src/profiler/ReportGenerator.ts:636 TS2339 Property 'expectedImpact' does not exist on type 'OptimizationRecommendation'.",
+  "packages/performance-optimizer/src/profiler/ReportGenerator.ts:637 TS2339 Property 'expectedImpact' does not exist on type 'OptimizationRecommendation'.",
+  "packages/performance-optimizer/src/profiler/ReportGenerator.ts:639 TS2339 Property 'codeExample' does not exist on type 'OptimizationRecommendation'.",
+  "packages/performance-optimizer/src/profiler/ReportGenerator.ts:640 TS2339 Property 'codeExample' does not exist on type 'OptimizationRecommendation'.",
+  "packages/performance-optimizer/src/profiler/ReportGenerator.ts:801 TS2322 Type '{ cpu: string; memory: string; latency: string; throughput: string; }' is not assignable to type '{ cpu: \"stable\" | \"improving\" | \"degrading\"; memory: \"stable\" | \"improving\" | \"degrading\"; laten",
+  "packages/performance-optimizer/src/profiler/ReportGenerator.ts:866 TS2322 Type 'number' is not assignable to type 'RecommendationPriority'.",
+  "packages/performance-optimizer/src/profiler/ReportGenerator.ts:886 TS2322 Type 'number' is not assignable to type 'RecommendationPriority'.",
+  "packages/performance-optimizer/src/profiler/ReportGenerator.ts:908 TS2322 Type 'number' is not assignable to type 'RecommendationPriority'.",
+  "packages/performance-optimizer/src/profiler/ReportGenerator.ts:929 TS2322 Type 'number' is not assignable to type 'RecommendationPriority'.",
+  "packages/performance-optimizer/src/profiler/ReportGenerator.ts:948 TS2362 The left-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.",
+  "packages/performance-optimizer/src/profiler/ReportGenerator.ts:948 TS2363 The right-hand side of an arithmetic operation must be of type 'any', 'number', 'bigint' or an enum type.",
+  "packages/performance-optimizer/src/thermal/PowerManager.ts:75 TS2739 Type '{}' is missing the following properties from type 'PowerManagerConfig': defaultPolicy, enableAutoTransition, thermalThreshold, batteryThreshold, updateInterval",
+  "packages/performance-optimizer/src/thermal/PowerManager.ts:137 TS2304 Cannot find name 'PowerConsumptionState'.",
+  "packages/performance-optimizer/src/thermal/ThermalManager.ts:60 TS2345 Argument of type '{ baselineSamples: number; performanceThreshold: number; }' is not assignable to parameter of type 'ThrottlingDetectorConfig'.   Type '{ baselineSamples: number; performanceThreshold",
+  "packages/performance-optimizer/src/thermal/ThermalManager.ts:65 TS2345 Argument of type '{ defaultPolicy: PowerPolicy; enableAutoTransition: boolean; thermalThreshold: number; }' is not assignable to parameter of type 'PowerManagerConfig'.   Type '{ defaultPolicy: PowerP",
+  "packages/performance-optimizer/src/thermal/ThermalManager.ts:92 TS2307 Cannot find module '/mnt/c/users/casey/smartCRDT/demo/packages/protocol/src/index.js' or its corresponding type declarations.",
+  "packages/performance-optimizer/src/thermal/ThermalManager.ts:107 TS2416 Property 'getPowerState' in type 'ThermalManager' is not assignable to the same property in base type 'IThermalManager'.   Type '() => PowerState' is not assignable to type '() => PowerConsumptionStat",
+  "packages/performance-optimizer/src/thermal/ThermalManager.ts:116 TS2307 Cannot find module '/mnt/c/users/casey/smartCRDT/demo/packages/protocol/src/index.js' or its corresponding type declarations.",
+  "packages/performance-optimizer/src/thermal/ThermalManager.ts:135 TS2416 Property 'on' in type 'ThermalManager' is not assignable to the same property in base type 'EventEmitter<DefaultEventMap>'.   Type '(event: ThermalEventType, listener: (event: ThermalEvent) => void) =",
+  "packages/performance-optimizer/src/thermal/ThermalManager.ts:145 TS2416 Property 'off' in type 'ThermalManager' is not assignable to the same property in base type 'EventEmitter<DefaultEventMap>'.   Type '(event: ThermalEventType, listener: (event: ThermalEvent) => void) ",
+  "packages/performance-optimizer/src/thermal/ThermalManager.ts:169 TS2307 Cannot find module '/mnt/c/users/casey/smartCRDT/demo/packages/protocol/src/index.js' or its corresponding type declarations.",
+  "packages/performance-optimizer/src/thermal/ThermalManager.ts:198 TS2307 Cannot find module '/mnt/c/users/casey/smartCRDT/demo/packages/protocol/src/index.js' or its corresponding type declarations.",
+  "packages/performance-optimizer/src/thermal/ThermalManager.ts:310 TS2322 Type '\"critical\" | \"hot\"' is not assignable to type 'ThermalStatus'.   Type '\"critical\"' is not assignable to type 'ThermalStatus'.",
+  "packages/performance-optimizer/src/thermal/ThermalManager.ts:344 TS2304 Cannot find name 'reading'.",
+  "packages/performance-optimizer/src/thermal/ThermalManager.ts:387 TS2307 Cannot find module '/mnt/c/users/casey/smartCRDT/demo/packages/protocol/src/index.js' or its corresponding type declarations.",
+  "packages/performance-optimizer/src/thermal/ThermalManager.ts:416 TS2322 Type '\"critical\" | \"hot\"' is not assignable to type 'ThermalStatus'.   Type '\"critical\"' is not assignable to type 'ThermalStatus'.",
+  "packages/performance-optimizer/src/thermal/ThermalManager.ts:441 TS2322 Type '\"warm\"' is not assignable to type 'ThermalStatus'.",
+  "packages/performance-optimizer/src/thermal/ThrottlingDetector.ts:64 TS2739 Type '{}' is missing the following properties from type 'ThrottlingDetectorConfig': baselineSamples, performanceThreshold, minEventDuration, maxHistorySize"
+ ]
+}

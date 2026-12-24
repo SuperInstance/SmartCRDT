@@ -1,6 +1,10 @@
 /**
  * @fileoverview Zero Knowledge Proof System for Aequor Privacy Suite
  *
+ * **Experimental, and not zero knowledge.** The verifier looks for the secret inside the proof, so
+ * only a proof that gives the secret away is accepted. Protect nothing with it. See
+ * docs/experimental/charts/privacy-zkp.md.
+ *
  * This module provides ZKP (Zero Knowledge Proof) functionality for verifying
  * computations without revealing sensitive data. It implements:
  *

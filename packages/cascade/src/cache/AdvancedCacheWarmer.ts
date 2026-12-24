@@ -37,16 +37,13 @@ import type {
   WarmingStrategyType,
   WarmingProgress,
   WarmingStage,
-  WarmingProgressCallback,
   QueryLogEntry,
   StaticWarmingConfig,
   HistoricalWarmingConfig,
   PredictiveWarmingConfig,
   HybridWarmingConfig,
   AdaptiveWarmingConfig,
-  QueryPattern,
   QueryPrediction,
-  calculateEffectiveness,
 } from "@lsi/protocol";
 import { validateWarmingConfig } from "@lsi/protocol";
 import { PatternLearner } from "./PatternLearner.js";
@@ -65,11 +62,6 @@ interface WarmingSession {
   progressSnapshots: WarmingProgress[];
   memoryUsage: number;
 }
-
-/**
- * Query generator function type
- */
-type QueryGenerator = AsyncGenerator<string, void, unknown>;
 
 /**
  * AdvancedCacheWarmer - Multi-strategy cache warming
@@ -168,7 +160,7 @@ export class AdvancedCacheWarmer {
       };
 
       return result;
-    } catch (error) {
+    } catch  {
       return {
         success: false,
         successful: this.activeSession.queriesWarmed,
@@ -385,11 +377,11 @@ export class AdvancedCacheWarmer {
 
       const batch = queries.slice(i, i + batchSize);
 
-      const results = await Promise.allSettled(
+      await Promise.allSettled(
         batch.map(async query => {
           try {
             // Route query through router (will cache result)
-            await this.router.route(query, {
+            await this.router.routeWithCache(query, {
               timestamp: Date.now(),
               sessionId: "warmup",
               query,

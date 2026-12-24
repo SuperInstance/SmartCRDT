@@ -99,7 +99,6 @@ export class TierManager {
     }
 
     const rpm = requestRate ?? this.rateMonitor.getCurrentRpm();
-    const limits = this.getTierLimits();
 
     // Apply hysteresis
     const threshold =

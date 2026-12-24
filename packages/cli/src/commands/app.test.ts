@@ -22,7 +22,8 @@ import {
 
 // Mock dependencies
 vi.mock('@lsi/app-manager', () => ({
-  AppManager: vi.fn().mockImplementation(() => ({
+  AppManager: vi.fn().mockImplementation(function () {
+ return {
     initialize: vi.fn().mockResolvedValue(undefined),
     pull: vi.fn().mockResolvedValue({
       name: 'test-app',
@@ -74,6 +75,19 @@ vi.mock('@lsi/app-manager', () => ({
         advanced_component_count: 3,
       },
     ]),
+    getAppState: vi.fn().mockResolvedValue({
+      name: 'test-app',
+      version: '1.0.0',
+      status: 'configured',
+      path: '/path/to/app',
+      components: [],
+      updated_at: new Date(),
+    }),
+    loadAppManifestFromPath: vi.fn().mockResolvedValue({
+      metadata: { name: 'test-app', version: '1.0.0', description: 'Test' },
+      components: [],
+      category: 'ai-assistant',
+    }),
     status: vi.fn().mockResolvedValue({
       name: 'test-app',
       version: '1.0.0',
@@ -82,21 +96,26 @@ vi.mock('@lsi/app-manager', () => ({
       components: [],
       updated_at: new Date(),
     }),
-  })),
+  };
+}),
 }));
 
 vi.mock('@lsi/registry', () => ({
-  ComponentRegistry: vi.fn().mockImplementation(() => ({
+  ComponentRegistry: vi.fn().mockImplementation(function () {
+ return {
     initialize: vi.fn().mockResolvedValue(undefined),
-  })),
+  };
+}),
 }));
 
 vi.mock('@lsi/config', () => ({
-  ConfigManager: vi.fn().mockImplementation(() => ({
+  ConfigManager: vi.fn().mockImplementation(function () {
+ return {
     load: vi.fn().mockResolvedValue({
       components_path: '/path/to/components',
     }),
-  })),
+  };
+}),
 }));
 
 vi.mock('../utils/progress.js', () => ({

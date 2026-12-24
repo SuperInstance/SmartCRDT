@@ -1,0 +1,130 @@
+{
+ "name": "health-check",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 210,
+  "failed": 19,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/health-check/test/AlertManager.test.ts",
+    "test": "AlertManager > history > should limit history size",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/health-check/test/AlertManager.test.ts:219:5"
+   },
+   {
+    "file": "packages/health-check/test/AlertManager.test.ts",
+    "test": "AlertManager > edge cases > should handle alerts by severity",
+    "message": "TypeError: alertManager.getAlertsBySeverity is not a function",
+    "at": "packages/health-check/test/AlertManager.test.ts:358:37"
+   },
+   {
+    "file": "packages/health-check/test/CircuitBreaker.test.ts",
+    "test": "CircuitBreaker > recordSuccess > should close circuit after success threshold in half-open",
+    "message": "AssertionError: expected 'half-open' to be 'closed' // Object.is equality",
+    "at": "packages/health-check/test/CircuitBreaker.test.ts:91:40"
+   },
+   {
+    "file": "packages/health-check/test/CircuitBreaker.test.ts",
+    "test": "CircuitBreaker > allowRequest > should allow requests in half-open",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/health-check/test/CircuitBreaker.test.ts:159:38"
+   },
+   {
+    "file": "packages/health-check/test/CircuitBreaker.test.ts",
+    "test": "CircuitBreaker > state transitions > should transition half-open -> closed",
+    "message": "AssertionError: expected 'half-open' to be 'closed' // Object.is equality",
+    "at": "packages/health-check/test/CircuitBreaker.test.ts:326:40"
+   },
+   {
+    "file": "packages/health-check/test/Dashboard.test.ts",
+    "test": "Dashboard > updateCircuitBreakers > should update circuit breaker states",
+    "message": "Error: System health not set",
+    "at": "packages/health-check/src/Dashboard.ts:135:13"
+   },
+   {
+    "file": "packages/health-check/test/Dashboard.test.ts",
+    "test": "Dashboard > getAlertsBySeverity > should filter alerts by severity",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/health-check/test/Dashboard.test.ts:327:27"
+   },
+   {
+    "file": "packages/health-check/test/HealthAggregator.test.ts",
+    "test": "HealthAggregator > aggregate > should use weighted average when configured",
+    "message": "AssertionError: expected 81 to be close to 80, received difference is 1, but expected 0.05",
+    "at": "packages/health-check/test/HealthAggregator.test.ts:68:28"
+   },
+   {
+    "file": "packages/health-check/test/HealthChecker.test.ts",
+    "test": "HealthChecker > edge cases > should handle timeout in checks",
+    "message": "AssertionError: expected 'degraded' to be 'unhealthy' // Object.is equality",
+    "at": "packages/health-check/test/HealthChecker.test.ts:456:29"
+   },
+   {
+    "file": "packages/health-check/test/HealthChecker.test.ts",
+    "test": "HealthChecker > edge cases > should handle exceptions in checks",
+    "message": "AssertionError: expected 'degraded' to be 'unhealthy' // Object.is equality",
+    "at": "packages/health-check/test/HealthChecker.test.ts:467:29"
+   },
+   {
+    "file": "packages/health-check/test/HealthChecker.test.ts",
+    "test": "HealthChecker > edge cases > should handle worker not found",
+    "message": "AssertionError: expected 'healthy' to be 'unknown' // Object.is equality",
+    "at": "packages/health-check/test/HealthChecker.test.ts:475:29"
+   },
+   {
+    "file": "packages/health-check/test/HttpCheck.test.ts",
+    "test": "HttpCheck > executeAsMetric > should mark as degraded when response time is high",
+    "message": "AssertionError: expected 'unhealthy' to be 'degraded' // Object.is equality",
+    "at": "packages/health-check/test/HttpCheck.test.ts:175:29"
+   },
+   {
+    "file": "packages/health-check/test/HttpCheck.test.ts",
+    "test": "HttpCheck > edge cases > should handle empty response",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/health-check/test/HttpCheck.test.ts:329:29"
+   },
+   {
+    "file": "packages/health-check/test/HttpCheck.test.ts",
+    "test": "HttpCheck > edge cases > should handle timeout via AbortController",
+    "message": "AssertionError: expected true to be false // Object.is equality",
+    "at": "packages/health-check/test/HttpCheck.test.ts:349:29"
+   },
+   {
+    "file": "packages/health-check/test/TcpCheck.test.ts",
+    "test": "TcpCheck > constructor > should use default values",
+    "message": "AssertionError: expected undefined to be 5000 // Object.is equality",
+    "at": "packages/health-check/test/TcpCheck.test.ts:35:40"
+   },
+   {
+    "file": "packages/health-check/test/TcpCheck.test.ts",
+    "test": "TcpCheck > toFunction > should create health check function",
+    "message": "TypeError: netModule.createSocket is not a function",
+    "at": "packages/health-check/src/checks/TcpCheck.ts:56:32"
+   },
+   {
+    "file": "packages/health-check/test/TcpCheck.test.ts",
+    "test": "TcpCheck > executeAsMetric > should return health metric",
+    "message": "TypeError: netModule.createSocket is not a function",
+    "at": "packages/health-check/src/checks/TcpCheck.ts:56:32"
+   },
+   {
+    "file": "packages/health-check/test/TcpCheck.test.ts",
+    "test": "TcpCheck > executeMultiple > should execute multiple checks",
+    "message": "TypeError: netModule.createSocket is not a function",
+    "at": "packages/health-check/src/checks/TcpCheck.ts:56:32"
+   },
+   {
+    "file": "packages/health-check/test/TcpCheck.test.ts",
+    "test": "TcpCheck > edge cases > should handle connection timeout",
+    "message": "TypeError: netModule.createSocket is not a function",
+    "at": "packages/health-check/src/checks/TcpCheck.ts:56:32"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": []
+}

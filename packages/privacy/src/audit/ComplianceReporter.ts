@@ -8,14 +8,8 @@
  */
 
 import * as crypto from "crypto";
-import { createHash } from "crypto";
 import { promises as fs } from "fs";
-import {
-  PrivacyAuditEvent,
-  PIIType,
-  PrivacyClassification,
-} from "@lsi/protocol";
-import type { AuditLogFilter } from "./AuditLogger.js";
+import { PrivacyAuditEvent, PIIType } from "@lsi/protocol";
 
 /**
  * Regulation types
@@ -721,9 +715,7 @@ export class ComplianceReporter {
 
     // Calculate compliance score
     let score = 100;
-    for (const v of violations) {
-      score -= 10;
-    }
+    score -= 10 * violations.length;
     for (const g of gaps) {
       score -= g.status === "missing" ? 10 : 5;
     }

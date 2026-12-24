@@ -9,7 +9,6 @@
  * - Alert generation
  */
 
-import { PerformanceMetrics } from "./AutoTuner.js";
 import { SystemMetrics } from "./FeedbackLoop.js";
 
 /**

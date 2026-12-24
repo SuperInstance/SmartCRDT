@@ -355,13 +355,13 @@ export class NoiseMechanismFactory {
       case NoiseType.LAPLACE:
         return new LaplaceMechanism(epsilon, sensitivity, seed);
 
-      case (NoiseType.GAUSSIAN as any):
+      case (NoiseType.GAUSSIAN as unknown):
         if (!delta) {
           throw new Error("Delta is required for Gaussian mechanism");
         }
         return new GaussianMechanism(epsilon, delta, sensitivity, seed);
 
-      case (NoiseType.EXPONENTIAL as any):
+      case (NoiseType.EXPONENTIAL as unknown):
         throw new Error("Exponential mechanism not yet implemented");
 
       default:

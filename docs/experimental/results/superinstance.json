@@ -1,0 +1,738 @@
+{
+ "name": "superinstance",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 52,
+  "failed": 119,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Context Operations > should store embedding",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:20:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Context Operations > should retrieve embedding",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:20:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Context Operations > should search by similarity",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:20:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Context Operations > should handle cache miss",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:20:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Context Operations > should update context",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:20:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Context Operations > should delete context",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:20:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Context Operations > should handle multiple contexts",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:20:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Context Operations > should persist to disk",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:20:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import > should import documents",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:115:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import > should parse AST",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:115:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import > should extract domains",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:115:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import > should handle large imports",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:115:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Cartridges > should use cartridge context",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:161:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Cartridges > should merge cartridge contexts",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:161:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Cartridges > should handle cartridge unload",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:161:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Edge Cases > should handle empty context",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:203:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Edge Cases > should handle corrupted data",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:203:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Edge Cases > should handle unicode",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:203:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "IntentionPlane - Intent Encoding > should encode query to intent",
+    "message": "TypeError: IntentionPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:234:22"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "IntentionPlane - Intent Encoding > should reduce to 768 dimensions",
+    "message": "TypeError: IntentionPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:234:22"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "IntentionPlane - Intent Encoding > should add DP noise",
+    "message": "TypeError: IntentionPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:234:22"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "IntentionPlane - Intent Encoding > should cache encodings",
+    "message": "TypeError: IntentionPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:234:22"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "IntentionPlane - Intent Encoding > should handle batch encoding",
+    "message": "TypeError: IntentionPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:234:22"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "IntentionPlane - Model Selection > should select local model for simple queries",
+    "message": "TypeError: IntentionPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:301:22"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "IntentionPlane - Model Selection > should select cloud model for complex queries",
+    "message": "TypeError: IntentionPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:301:22"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "IntentionPlane - Model Selection > should respect privacy level",
+    "message": "TypeError: IntentionPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:301:22"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "IntentionPlane - Model Selection > should respect constraints",
+    "message": "TypeError: IntentionPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:301:22"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "IntentionPlane - Adapter > should apply adapter if available",
+    "message": "TypeError: IntentionPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:345:22"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "IntentionPlane - Adapter > should fallback to base model",
+    "message": "TypeError: IntentionPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:345:22"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "IntentionPlane - Adapter > should handle multiple adapters",
+    "message": "TypeError: IntentionPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:345:22"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "IntentionPlane - Edge Cases > should handle no encodings",
+    "message": "TypeError: IntentionPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:383:22"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "IntentionPlane - Edge Cases > should handle encoding errors",
+    "message": "TypeError: IntentionPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:383:22"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "LucidDreamer - Shadow Logging > should log interaction",
+    "message": "TypeError: LucidDreamer is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:409:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "LucidDreamer - Shadow Logging > should filter sovereign data",
+    "message": "TypeError: LucidDreamer is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:409:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "LucidDreamer - Shadow Logging > should get shadow logs",
+    "message": "TypeError: LucidDreamer is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:409:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "LucidDreamer - Hypothesis Generation > should generate hypothesis",
+    "message": "TypeError: LucidDreamer is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:504:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "LucidDreamer - Hypothesis Generation > should get learning recommendations",
+    "message": "TypeError: LucidDreamer is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:504:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "SuperInstance - Integration > should transduce input",
+    "message": "TypeError: SuperInstance is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:532:21"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "SuperInstance - Integration > should recall context",
+    "message": "TypeError: SuperInstance is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:532:21"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "SuperInstance - Integration > should cogitate",
+    "message": "TypeError: SuperInstance is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:532:21"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "SuperInstance - Integration > should effect action",
+    "message": "TypeError: SuperInstance is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:532:21"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "SuperInstance - Integration > should handle query",
+    "message": "TypeError: SuperInstance is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:532:21"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "SuperInstance - Integration > should handle empty query",
+    "message": "TypeError: SuperInstance is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:532:21"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "SuperInstance - Integration > should shutdown",
+    "message": "TypeError: SuperInstance is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:532:21"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "Cartridge Operations > should load cartridge",
+    "message": "TypeError: SuperInstance is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:597:27"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "Cartridge Operations > should use cartridge context",
+    "message": "TypeError: SuperInstance is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:607:27"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "Cartridge Operations > should merge cartridge contexts",
+    "message": "TypeError: SuperInstance is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:616:27"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "Cartridge Operations > should handle cartridge unload",
+    "message": "TypeError: SuperInstance is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:627:27"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import Parsing > should parse ES6 imports",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:638:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import Parsing > should parse CommonJS requires",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:638:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import Parsing > should parse dynamic imports",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:638:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import Parsing > should detect file type",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:638:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import Parsing > should extract primary domain",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:638:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import Parsing > should handle mixed import types",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:638:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import Parsing > should handle relative imports",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:638:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import Parsing > should handle default, named, and namespace imports",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:638:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import Parsing > should build dependency graph",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:638:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import Parsing > should store import relationships",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:638:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import Parsing > should retrieve import metadata",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:638:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import Parsing > should handle no imports",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:638:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import Parsing > should handle comments and empty lines",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:638:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import Parsing > should handle with options",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:638:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import Parsing > should get reverse dependencies",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:638:20"
+   },
+   {
+    "file": "packages/superinstance/test/SuperInstanceTests.test.ts",
+    "test": "ContextPlane - Import Parsing > should handle large number of imports",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/superinstance/test/SuperInstanceTests.test.ts:638:20"
+   },
+   {
+    "file": "packages/superinstance/src/federated/AggregationStrategy.test.ts",
+    "test": "FederatedAggregator > Byzantine Resilience > should handle malicious updates with Trimmed Mean",
+    "message": "AssertionError: expected -270.2607496370864 to be greater than -100",
+    "at": "packages/superinstance/src/federated/AggregationStrategy.test.ts:495:43"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedClient.test.ts",
+    "test": "FederatedClient > Local Training > should perform local training and submit update",
+    "message": "AssertionError: expected +0 to be 100 // Object.is equality",
+    "at": "packages/superinstance/src/federated/FederatedClient.test.ts:157:53"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedClient.test.ts",
+    "test": "FederatedClient > Local Training > should compute gradients correctly",
+    "message": "AssertionError: expected +0 to be 50 // Object.is equality",
+    "at": "packages/superinstance/src/federated/FederatedClient.test.ts:186:51"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedClient.test.ts",
+    "test": "FederatedClient > Statistics > should update statistics after training",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/superinstance/src/federated/FederatedClient.test.ts:553:48"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Training Execution > should execute training rounds successfully",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:126:30"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Training Execution > should update model version after each round",
+    "message": "TypeError: Cannot read properties of undefined (reading 'modelVersionAfter')",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:139:25"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Training Execution > should track round statistics",
+    "message": "TypeError: Cannot read properties of undefined (reading 'metrics')",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:149:20"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Training Execution > should track server statistics",
+    "message": "AssertionError: expected +0 to be 3 // Object.is equality",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:159:42"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Client Selection Strategies > should use random client selection",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:181:30"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Client Selection Strategies > should use weighted client selection",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:192:30"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Client Selection Strategies > should use cyclic client selection",
+    "message": "TypeError: connection.getClientState is not a function",
+    "at": "packages/superinstance/src/federated/FederatedServer.ts:178:36"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Aggregation Strategies > should use FedAvg aggregation",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:218:30"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Aggregation Strategies > should use FedAvgM aggregation",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:226:30"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Aggregation Strategies > should use FedProx aggregation",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:234:30"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Byzantine Resilience > should enable Byzantine resilience",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:264:30"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Byzantine Resilience > should use robust aggregation methods",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:287:30"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Differential Privacy > should track privacy budget",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:319:51"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Error Handling > should handle training timeout",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:345:30"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Progress Tracking > should call progress callback",
+    "message": "AssertionError: expected \"vi.fn()\" to be called 3 times, but got 1 times",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:360:27"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Logging > should log server events",
+    "message": "AssertionError: expected \"vi.fn()\" to be called with arguments: [ StringContaining{…}, 'info' ]\n\nReceived:\n\n  1st vi.fn() call:\n\n  [\n-   StringContaining \"Round 1 completed\",\n+   \"[FederatedServer test-server-1] Federated server initialized\",\n    \"info\",\n  ]\n\n  2nd vi.fn() call:\n\n  [\n-   StringContaining \"Round 1 completed\",\n+   \"[FederatedServer test-server-1] Registered client: client-0\",\n    \"info\",\n  ]\n\n  3rd vi.fn() call:\n\n  [\n-   StringContaining \"Round 1 completed\",\n+   \"[FederatedServer test-server-1] Registered client: client-1\",\n    \"info\",\n  ]\n\n  4th vi.fn() call:\n\n  [\n-   StringCon",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:382:22"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Training History > should maintain training history",
+    "message": "AssertionError: expected [] to have a length of 3 but got +0",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:399:23"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Training History > should preserve round metadata",
+    "message": "TypeError: Cannot read properties of undefined (reading 'roundId')",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:417:20"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Model Updates > should update global weights after aggregation",
+    "message": "AssertionError: expected [ 0.3445801182530961, …(99) ] to not deeply equal [ 0.3445801182530961, …(99) ]",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:452:32"
+   },
+   {
+    "file": "packages/superinstance/src/federated/FederatedServer.test.ts",
+    "test": "FederatedServer > Model Updates > should update model version after each round",
+    "message": "AssertionError: expected '1.0.0' not to be '1.0.0' // Object.is equality",
+    "at": "packages/superinstance/src/federated/FederatedServer.test.ts:460:32"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantRegistry > should register a new tenant",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantRegistry > should get tenant by ID",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantRegistry > should update tenant",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantRegistry > should suspend tenant",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantRegistry > should delete tenant",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantRegistry > should get registry statistics",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantRegistry > should validate tenant input",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantRegistry > should filter tenants by status",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantRegistry > should filter tenants by plan",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantResolver > should resolve tenant by API key",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantResolver > should resolve tenant by domain",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantResolver > should resolve tenant by header",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantResolver > should use fallback methods",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantResolver > should cache resolution results",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantResolver > should reject inactive tenants",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantContextManager > should create execution context",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantContextManager > should create request context",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantContextManager > should check quotas",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantContextManager > should track usage",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "TenantContextManager > should invalidate context",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "ResourceQuotaEnforcer > should check rate limits",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "ResourceQuotaEnforcer > should track requests",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "ResourceQuotaEnforcer > should track token usage",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "ResourceQuotaEnforcer > should track storage usage",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "ResourceQuotaEnforcer > should check all quotas",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "BillingManager > should track usage",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "BillingManager > should calculate cost",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "BillingManager > should generate invoice",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "BillingManager > should get invoice",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "BillingManager > should mark invoice as paid",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   },
+   {
+    "file": "packages/superinstance/src/tenant/tenant.test.ts",
+    "test": "BillingManager > should reset usage",
+    "message": "TypeError: (0 , createTenantId) is not a function",
+    "at": "packages/superinstance/src/tenant/tenant.test.ts:32:18"
+   }
+  ],
+  "unloadable": [
+   {
+    "file": "packages/superinstance/benchmarks/embeddings-benchmark.test.ts",
+    "message": "bench is not a function"
+   }
+  ],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/superinstance/benchmarks/run-benchmarks.ts:103 TS2345 Argument of type 'K | undefined' is not assignable to parameter of type 'K'.   'K' could be instantiated with an arbitrary type which could be unrelated to 'K | undefined'.",
+  "packages/superinstance/demo-file-watching.ts:7 TS2305 Module '\"./src/index.js\"' has no exported member 'ContextPlane'."
+ ]
+}

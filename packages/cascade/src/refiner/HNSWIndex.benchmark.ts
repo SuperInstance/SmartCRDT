@@ -17,14 +17,13 @@
  *   npx vitest run HNSWIndex.benchmark.ts
  */
 
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll } from "vitest";
 import {
   HNSWIndex,
   DEFAULT_HNSW_CONFIG_768,
   DEFAULT_HNSW_CONFIG_1536,
   PERFORMANCE_HNSW_CONFIG,
   MEMORY_OPTIMIZED_HNSW_CONFIG,
-  type HNSWMetrics,
 } from "./HNSWIndex.js";
 
 /**
@@ -458,7 +457,6 @@ describe("HNSWIndex Benchmarks", () => {
       // Exact search using high ef
       const query = randomVector(dimension);
       const exactResults = baseIndex.search(query, 10);
-      baseIndex.delete; // We'll create new indexes
 
       console.log(`[Accuracy vs Speed] Query distance: ${exactResults[0].distance.toFixed(4)}`);
 

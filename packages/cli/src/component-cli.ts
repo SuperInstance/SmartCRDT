@@ -19,23 +19,14 @@
 import { Command } from 'commander';
 import chalk from 'chalk';
 import { ConfigManager } from '@lsi/config';
-import {
-  pullCommand,
-  pullAll,
-  pullMultiple,
-} from './commands/pull.js';
+import { pullCommand, pullAll } from './commands/pull.js';
 import {
   listCommand,
   listInstalledCommand,
   listUpdatesCommand,
   listTypesCommand,
 } from './commands/list.js';
-import {
-  runCommand,
-  runMultiple,
-  runInteractive,
-  runAsService,
-} from './commands/run.js';
+import { runCommand, runInteractive, runAsService } from './commands/run.js';
 import {
   infoCommand,
   infoVerifyCommand,
@@ -45,18 +36,8 @@ import {
   checkUpdatesCommand,
   rollbackCommand,
 } from './commands/update.js';
-import {
-  removeCommand,
-  removeAllCommand,
-  cleanCommand,
-  purgeCommand,
-} from './commands/remove.js';
-import {
-  searchCommand,
-  searchByTypeCommand,
-  fuzzySearchCommand,
-  discoverCommand,
-} from './commands/search.js';
+import { removeCommand, cleanCommand, purgeCommand } from './commands/remove.js';
+import { searchCommand, fuzzySearchCommand, discoverCommand } from './commands/search.js';
 import { handleCliError } from './utils/errors.js';
 
 // ============================================================================

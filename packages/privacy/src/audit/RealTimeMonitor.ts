@@ -8,11 +8,7 @@
  */
 
 import { EventEmitter } from "events";
-import type {
-  PrivacyAuditEvent,
-  PIIType,
-  PrivacyClassification,
-} from "@lsi/protocol";
+import type { PrivacyAuditEvent, PIIType } from "@lsi/protocol";
 import type { AuditLogger } from "./AuditLogger.js";
 
 /**
@@ -821,7 +817,7 @@ export class RealTimeMonitor extends EventEmitter {
    */
   private async sendPagerDuty(
     alert: Alert,
-    config: Record<string, unknown>
+    _config: Record<string, unknown>
   ): Promise<void> {
     // Placeholder for PagerDuty integration
     // In production, integrate with PagerDuty API

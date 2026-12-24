@@ -1,0 +1,43 @@
+{
+ "name": "vljepa-registry",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 46,
+  "failed": 2,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vljepa-registry/test/RegistryIntegration.test.ts",
+    "test": "DeploymentTracker > getCurrentDeployment > should get current deployment for environment",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa-registry/test/RegistryIntegration.test.ts:388:26"
+   },
+   {
+    "file": "packages/vljepa-registry/test/RegistryIntegration.test.ts",
+    "test": "DriftDetector > PSI method > should calculate PSI",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa-registry/test/RegistryIntegration.test.ts:717:22"
+   }
+  ],
+  "unloadable": [
+   {
+    "file": "packages/vljepa-registry/test/ModelRegistry.test.ts",
+    "message": "Cannot find package '@aws-sdk/client-s3' imported from packages/vljepa-registry/src/storage/S3Storage.ts"
+   }
+  ],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/vljepa-registry/src/api/RegistryAPI.ts:237 TS2322 Type '(req: any, res: any, next: any) => void' is not assignable to type 'RequestHandler'.   Target signature provides too few arguments. Expected 3 or more, but got 2.",
+  "packages/vljepa-registry/src/api/RegistryAPI.ts:237 TS7006 Parameter 'req' implicitly has an 'any' type.",
+  "packages/vljepa-registry/src/api/RegistryAPI.ts:237 TS7006 Parameter 'res' implicitly has an 'any' type.",
+  "packages/vljepa-registry/src/api/RegistryAPI.ts:237 TS7006 Parameter 'next' implicitly has an 'any' type.",
+  "packages/vljepa-registry/src/registry/ModelRegistry.ts:56 TS2554 Expected 1 arguments, but got 2.",
+  "packages/vljepa-registry/src/storage/S3Storage.ts:12 TS2307 Cannot find module '@aws-sdk/client-s3' or its corresponding type declarations.",
+  "packages/vljepa-registry/src/storage/S3Storage.ts:13 TS2307 Cannot find module '@aws-sdk/s3-request-presigner' or its corresponding type declarations.",
+  "packages/vljepa-registry/src/storage/S3Storage.ts:133 TS7022 'response' implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer.",
+  "packages/vljepa-registry/src/storage/S3Storage.ts:252 TS7022 'response' implicitly has type 'any' because it does not have a type annotation and is referenced directly or indirectly in its own initializer."
+ ]
+}

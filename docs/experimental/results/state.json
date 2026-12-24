@@ -1,0 +1,29 @@
+{
+ "name": "state",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 85,
+  "failed": 0,
+  "skipped": 0,
+  "failures": [],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/state/src/core/StateManager.ts:394 TS2862 Type 'T' is generic and can only be indexed for reading.",
+  "packages/state/src/core/StateManager.ts:395 TS2345 Argument of type 'Record<string, unknown>' is not assignable to parameter of type 'T'.   'Record<string, unknown>' is assignable to the constraint of type 'T', but 'T' could be instantiated with a dif",
+  "packages/state/src/core/StateManager.ts:399 TS2862 Type 'T' is generic and can only be indexed for reading.",
+  "packages/state/src/core/StateManager.ts:423 TS2345 Argument of type 'object' is not assignable to parameter of type 'T'.   'T' could be instantiated with an arbitrary type which could be unrelated to 'object'.",
+  "packages/state/src/core/StateStore.ts:29 TS2344 Type 'S' does not satisfy the constraint 'Record<string, unknown>'.",
+  "packages/state/src/index.ts:83 TS2305 Module '\"./core/index.js\"' has no exported member 'HistoryEntry'.",
+  "packages/state/src/index.ts:84 TS2305 Module '\"./core/index.js\"' has no exported member 'HistoryStatistics'.",
+  "packages/state/src/index.ts:86 TS2305 Module '\"./core/index.js\"' has no exported member 'StorageBackend'.",
+  "packages/state/src/index.ts:87 TS2305 Module '\"./core/index.js\"' has no exported member 'PersistenceConfig'.",
+  "packages/state/src/index.ts:88 TS2305 Module '\"./core/index.js\"' has no exported member 'StateSerializer'.",
+  "packages/state/src/utils/deepMerge.ts:27 TS2862 Type 'T' is generic and can only be indexed for reading.",
+  "packages/state/src/utils/deepMerge.ts:33 TS2862 Type 'T' is generic and can only be indexed for reading.",
+  "packages/state/src/utils/deepMerge.ts:47 TS2322 Type 'Partial<T>' is not assignable to type 'T'.   'Partial<T>' is assignable to the constraint of type 'T', but 'T' could be instantiated with a different subtype of constraint 'Record<string, unknow"
+ ]
+}

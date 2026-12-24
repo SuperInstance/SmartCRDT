@@ -273,6 +273,10 @@ export class CircuitBreaker {
   /**
    * Handle failed execution
    */
+  recordFailure(): void {
+    this.onFailure();
+  }
+
   private onFailure(): void {
     this.totalFailures++;
     this.lastFailureTime = Date.now();
@@ -295,7 +299,6 @@ export class CircuitBreaker {
    * Transition to a new state
    */
   private transitionTo(newState: CircuitState): void {
-    const oldState = this.state;
     this.state = newState;
 
     if (newState === "open") {

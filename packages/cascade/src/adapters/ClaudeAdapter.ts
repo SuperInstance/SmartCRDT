@@ -297,7 +297,7 @@ export class ClaudeAdapter {
                   }
                 }
               }
-            } catch (e) {
+            } catch  {
               // Ignore parse errors for non-JSON lines
             }
           }
@@ -556,7 +556,7 @@ export class ClaudeAdapter {
    */
   getConfig(): Omit<ClaudeAdapterConfig, "apiKey"> & { apiKey: string };
   getConfig(): ClaudeAdapterConfig;
-  getConfig(): any {
+  getConfig(): unknown {
     return {
       ...this.config,
       apiKey: this.config.apiKey ? "***REDACTED***" : "",

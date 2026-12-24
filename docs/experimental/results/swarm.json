@@ -1,0 +1,28 @@
+{
+ "name": "swarm",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 221,
+  "failed": 2,
+  "skipped": 1,
+  "failures": [
+   {
+    "file": "packages/swarm/src/rollback/RollbackExecutor.test.ts",
+    "test": "RollbackExecutor > component rollbacks > should rollback model component",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/swarm/src/rollback/RollbackExecutor.test.ts:381:5"
+   },
+   {
+    "file": "packages/swarm/src/rollback/RollbackProtocol.test.ts",
+    "test": "ConsensusManager > Proposal Management > should track proposal status",
+    "message": "AssertionError: expected 'pending' to match /^(approved|rejected)$/",
+    "at": "packages/swarm/src/rollback/RollbackProtocol.test.ts:121:37"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": []
+}

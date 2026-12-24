@@ -99,9 +99,6 @@ export class VotingMechanism {
     if (validResponses.length === 0) {
       return this.emptyResult();
     }
-
-    // Group similar responses (simple hashing for grouping)
-    const groups = this.groupResponses(validResponses);
     const votes: Vote[] = [];
 
     // Count votes for each group

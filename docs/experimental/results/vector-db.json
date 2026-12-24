@@ -1,0 +1,101 @@
+{
+ "name": "vector-db",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 8,
+  "failed": 9,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vector-db/test/adapters.performance.test.ts",
+    "test": "Vector Database Performance Tests > should benchmark insert performance",
+    "message": "TypeError: adapter.upsert is not a function",
+    "at": "packages/vector-db/test/adapters.performance.test.ts:92:19"
+   },
+   {
+    "file": "packages/vector-db/test/adapters.performance.test.ts",
+    "test": "Vector Database Performance Tests > should benchmark batch insert performance",
+    "message": "TypeError: adapter.upsertBatch is not a function",
+    "at": "packages/vector-db/test/adapters.performance.test.ts:204:19"
+   },
+   {
+    "file": "packages/vector-db/test/adapters.performance.test.ts",
+    "test": "Vector Database Performance Tests > should compare performance across adapters",
+    "message": "TypeError: adapter.upsert is not a function",
+    "at": "packages/vector-db/test/adapters.performance.test.ts:92:19"
+   },
+   {
+    "file": "packages/vector-db/test/quantization.test.ts",
+    "test": "ProductQuantization > should train PQ model",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vector-db/test/quantization.test.ts:30:3"
+   },
+   {
+    "file": "packages/vector-db/test/quantization.test.ts",
+    "test": "ProductQuantization > should encode and decode vectors",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vector-db/test/quantization.test.ts:46:3"
+   },
+   {
+    "file": "packages/vector-db/test/quantization.test.ts",
+    "test": "ProductQuantization > should encode batch of vectors",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vector-db/test/quantization.test.ts:70:3"
+   },
+   {
+    "file": "packages/vector-db/test/quantization.test.ts",
+    "test": "OptimizedProductQuantization > should train OPQ model",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vector-db/test/quantization.test.ts:138:3"
+   },
+   {
+    "file": "packages/vector-db/test/quantization.test.ts",
+    "test": "OptimizedProductQuantization > should encode and decode with rotation",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vector-db/test/quantization.test.ts:154:3"
+   },
+   {
+    "file": "packages/vector-db/test/quantization.test.ts",
+    "test": "OptimizedProductQuantization > should have lower error than PQ",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/vector-db/test/quantization.test.ts:172:3"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/vector-db/examples/usage.ts:80 TS2322 Type '\"cosine\"' is not assignable to type 'DistanceMetric | undefined'.",
+  "packages/vector-db/examples/usage.ts:164 TS2322 Type '\"cosine\"' is not assignable to type 'DistanceMetric | undefined'.",
+  "packages/vector-db/examples/usage.ts:216 TS2353 Object literal may only specify known properties, and 'credentials' does not exist in type 'Omit<VectorDatabaseConfig, \"credentials\"> & { name: string; priority?: number | undefined; }'.",
+  "packages/vector-db/examples/usage.ts:226 TS2353 Object literal may only specify known properties, and 'credentials' does not exist in type 'Omit<VectorDatabaseConfig, \"credentials\"> & { name: string; priority?: number | undefined; }'.",
+  "packages/vector-db/src/VectorDBFactory.ts:40 TS2339 Property 'credentials' does not exist on type 'Omit<VectorDatabaseConfig, \"credentials\"> & { name: string; priority?: number | undefined; }'.",
+  "packages/vector-db/src/VectorDBFactory.ts:353 TS2322 Type '(id: string) => Promise<{ id: string; vector: any; metadata: any; } | null>' is not assignable to type '(id: VectorId, namespace?: NamespaceId | undefined) => Promise<VectorRecord | null>'.   Ty",
+  "packages/vector-db/src/VectorDBFactory.ts:362 TS2322 Type '(ids: string[]) => Promise<{ id: string; vector: any; metadata: any; }[]>' is not assignable to type '(ids: VectorId[], namespace?: NamespaceId | undefined) => Promise<VectorRecord[]>'.   Type '",
+  "packages/vector-db/src/adapters/PineconeAdapter.ts:49 TS2307 Cannot find module '@pinecone-database/pinecone' or its corresponding type declarations.",
+  "packages/vector-db/src/adapters/PineconeAdapter.ts:315 TS2322 Type 'string | NamespaceId' is not assignable to type 'NamespaceId | undefined'.   Type 'string' is not assignable to type 'NamespaceId'.     Type 'string' is not assignable to type '{ __brand: \"Names",
+  "packages/vector-db/src/adapters/PineconeAdapter.ts:348 TS2322 Type 'string | NamespaceId' is not assignable to type 'NamespaceId | undefined'.   Type 'string' is not assignable to type 'NamespaceId'.     Type 'string' is not assignable to type '{ __brand: \"Names",
+  "packages/vector-db/src/adapters/WeaviateAdapter.ts:69 TS2307 Cannot find module 'weaviate-ts-client' or its corresponding type declarations.",
+  "packages/vector-db/src/adapters/WeaviateAdapter.ts:445 TS2322 Type 'string | NamespaceId' is not assignable to type 'NamespaceId | undefined'.   Type 'string' is not assignable to type 'NamespaceId'.     Type 'string' is not assignable to type '{ __brand: \"Names",
+  "packages/vector-db/src/index.ts:23 TS2300 Duplicate identifier 'VectorDatabaseConfig'.",
+  "packages/vector-db/src/index.ts:72 TS2300 Duplicate identifier 'VectorDatabaseConfig'.",
+  "packages/vector-db/src/migration.ts:115 TS2322 Type 'Record<string, unknown> | undefined' is not assignable to type 'Record<string, string | number | boolean | string[]> | undefined'.   Type 'Record<string, unknown>' is not assignable to type 'Rec",
+  "packages/vector-db/src/quantization/DistanceCalculator.ts:178 TS2740 Type 'Uint32Array<ArrayBuffer>' is missing the following properties from type '(string | number)[]': pop, push, concat, shift, and 5 more.",
+  "packages/vector-db/src/quantization/OptimizedProductQuantization.ts:272 TS2322 Type 'number | undefined' is not assignable to type 'number'.   Type 'undefined' is not assignable to type 'number'.",
+  "packages/vector-db/src/quantization/OptimizedProductQuantization.ts:291 TS2322 Type 'number | undefined' is not assignable to type 'number'.   Type 'undefined' is not assignable to type 'number'.",
+  "packages/vector-db/src/quantization/OptimizedProductQuantization.ts:292 TS2322 Type 'number | undefined' is not assignable to type 'number'.   Type 'undefined' is not assignable to type 'number'.",
+  "packages/vector-db/src/quantization/OptimizedProductQuantization.ts:293 TS2322 Type 'boolean | undefined' is not assignable to type 'boolean'.   Type 'undefined' is not assignable to type 'boolean'.",
+  "packages/vector-db/src/quantization/OptimizedProductQuantization.ts:527 TS2339 Property 'sqnr' does not exist on type '{ quantizationError: number; compressionRatio: number; memorySaved: number; }'.",
+  "packages/vector-db/src/quantization/ProductQuantization.ts:95 TS2345 Argument of type 'number[][]' is not assignable to parameter of type 'Float32Array<ArrayBufferLike>[]'.   Type 'number[]' is missing the following properties from type 'Float32Array<ArrayBufferLike>':",
+  "packages/vector-db/src/quantization/ProductQuantization.ts:110 TS2322 Type 'Float32Array<ArrayBuffer>[][]' is not assignable to type 'Float32Array<ArrayBufferLike>[]'.   Type 'Float32Array<ArrayBuffer>[]' is missing the following properties from type 'Float32Array<Array",
+  "packages/vector-db/src/quantization/ProductQuantization.ts:148 TS2345 Argument of type 'Float32Array<ArrayBuffer>' is not assignable to parameter of type 'number[]'.   Type 'Float32Array<ArrayBuffer>' is missing the following properties from type 'number[]': pop, push, ",
+  "packages/vector-db/src/quantization/ProductQuantization.ts:300 TS2740 Type 'Uint32Array<ArrayBuffer>' is missing the following properties from type '(string | number)[]': pop, push, concat, shift, and 5 more.",
+  "packages/vector-db/src/quantization/ProductQuantization.ts:300 TS2322 Type 'string | number' is not assignable to type 'number'.   Type 'string' is not assignable to type 'number'.",
+  "packages/vector-db/src/quantization/ProductQuantization.ts:373 TS2322 Type 'number | undefined' is not assignable to type 'number'.   Type 'undefined' is not assignable to type 'number'.",
+  "packages/vector-db/src/quantization/benchmark.ts:157 TS2345 Argument of type 'Float32Array<ArrayBufferLike>[]' is not assignable to parameter of type 'Float32Array<ArrayBufferLike>[][]'.   Type 'Float32Array<ArrayBufferLike>' is missing the following propertie",
+  "packages/vector-db/src/quantization/benchmark.ts:242 TS2551 Property 'opqMetrics' does not exist on type 'PQTrainingResult & { rotationMatrix: Float32Array<ArrayBufferLike>; }'. Did you mean 'metrics'?",
+  "packages/vector-db/src/quantization/benchmark.ts:243 TS2551 Property 'opqMetrics' does not exist on type 'PQTrainingResult & { rotationMatrix: Float32Array<ArrayBufferLike>; }'. Did you mean 'metrics'?"
+ ]
+}

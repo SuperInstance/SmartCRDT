@@ -1,0 +1,81 @@
+{
+ "name": "sso",
+ "measured": "2026-12-24",
+ "commit": "0a70394-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 11,
+  "failed": 3,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/sso/src/SSOService.test.ts",
+    "test": "SSOService > OAuth Provider > should generate OAuth authorization request",
+    "message": "Error: Promise returned by `expect(actual).resolves.toHaveProperty(expected)` was not awaited. This assertion is asynchronous and must be awaited; otherwise, it is not guaranteed to complete before the test finishes:\n\nawait expect(actual).resolves.toHaveProperty(expected)",
+    "at": "packages/sso/src/SSOService.test.ts:190:26"
+   },
+   {
+    "file": "packages/sso/src/SSOService.test.ts",
+    "test": "SSOService > RBAC > should check user permissions",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/sso/src/SSOService.test.ts:275:29"
+   },
+   {
+    "file": "packages/sso/src/SSOService.test.ts",
+    "test": "RBACManager > should check permissions for admin role",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/sso/src/SSOService.test.ts:421:28"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/sso/examples/azure-saml.ts:102 TS2339 Property 'idpUrl' does not exist on type 'SAMLAuthRequest | OAuthAuthRequest'.   Property 'idpUrl' does not exist on type 'OAuthAuthRequest'.",
+  "packages/sso/examples/azure-saml.ts:103 TS2339 Property 'samlRequest' does not exist on type 'SAMLAuthRequest | OAuthAuthRequest'.   Property 'samlRequest' does not exist on type 'OAuthAuthRequest'.",
+  "packages/sso/examples/azure-saml.ts:104 TS2339 Property 'relayState' does not exist on type 'SAMLAuthRequest | OAuthAuthRequest'.   Property 'relayState' does not exist on type 'OAuthAuthRequest'.",
+  "packages/sso/examples/azure-saml.ts:147 TS2339 Property 'sloUrl' does not exist on type 'ProviderConfig'.   Property 'sloUrl' does not exist on type 'OAuthProviderConfig'.",
+  "packages/sso/examples/azure-saml.ts:178 TS7006 Parameter 'req' implicitly has an 'any' type.",
+  "packages/sso/examples/azure-saml.ts:178 TS7006 Parameter 'res' implicitly has an 'any' type.",
+  "packages/sso/examples/azure-saml.ts:190 TS2339 Property 'idpUrl' does not exist on type 'SAMLAuthRequest | OAuthAuthRequest'.   Property 'idpUrl' does not exist on type 'OAuthAuthRequest'.",
+  "packages/sso/examples/azure-saml.ts:191 TS2339 Property 'samlRequest' does not exist on type 'SAMLAuthRequest | OAuthAuthRequest'.   Property 'samlRequest' does not exist on type 'OAuthAuthRequest'.",
+  "packages/sso/examples/azure-saml.ts:192 TS2339 Property 'relayState' does not exist on type 'SAMLAuthRequest | OAuthAuthRequest'.   Property 'relayState' does not exist on type 'OAuthAuthRequest'.",
+  "packages/sso/examples/azure-saml.ts:192 TS2339 Property 'relayState' does not exist on type 'SAMLAuthRequest | OAuthAuthRequest'.   Property 'relayState' does not exist on type 'OAuthAuthRequest'.",
+  "packages/sso/examples/azure-saml.ts:203 TS7006 Parameter 'req' implicitly has an 'any' type.",
+  "packages/sso/examples/azure-saml.ts:203 TS7006 Parameter 'res' implicitly has an 'any' type.",
+  "packages/sso/examples/azure-saml.ts:209 TS2339 Property 'sessionId' does not exist on type 'SAMLAuthResult | OAuthAuthResult'.   Property 'sessionId' does not exist on type 'SAMLAuthResult'.",
+  "packages/sso/examples/azure-saml.ts:210 TS2339 Property 'sessionId' does not exist on type 'SAMLAuthResult | OAuthAuthResult'.   Property 'sessionId' does not exist on type 'SAMLAuthResult'.",
+  "packages/sso/examples/azure-saml.ts:225 TS7006 Parameter 'req' implicitly has an 'any' type.",
+  "packages/sso/examples/azure-saml.ts:225 TS7006 Parameter 'res' implicitly has an 'any' type.",
+  "packages/sso/examples/azure-saml.ts:236 TS7006 Parameter 'req' implicitly has an 'any' type.",
+  "packages/sso/examples/azure-saml.ts:236 TS7006 Parameter 'res' implicitly has an 'any' type.",
+  "packages/sso/examples/azure-saml.ts:241 TS2339 Property 'spEntityId' does not exist on type 'ProviderConfig'.   Property 'spEntityId' does not exist on type 'OAuthProviderConfig'.",
+  "packages/sso/examples/azure-saml.ts:245 TS2339 Property 'nameIdFormat' does not exist on type 'ProviderConfig'.   Property 'nameIdFormat' does not exist on type 'OAuthProviderConfig'.",
+  "packages/sso/examples/azure-saml.ts:247 TS2339 Property 'acsUrl' does not exist on type 'ProviderConfig'.   Property 'acsUrl' does not exist on type 'OAuthProviderConfig'.",
+  "packages/sso/examples/azure-saml.ts:249 TS2339 Property 'slsUrl' does not exist on type 'ProviderConfig'.   Property 'slsUrl' does not exist on type 'OAuthProviderConfig'.",
+  "packages/sso/examples/azure-saml.ts:250 TS2339 Property 'slsUrl' does not exist on type 'ProviderConfig'.   Property 'slsUrl' does not exist on type 'OAuthProviderConfig'.",
+  "packages/sso/examples/okta-oidc.ts:70 TS2339 Property 'authorizationUrl' does not exist on type 'SAMLAuthRequest | OAuthAuthRequest'.   Property 'authorizationUrl' does not exist on type 'SAMLAuthRequest'.",
+  "packages/sso/examples/okta-oidc.ts:71 TS2339 Property 'state' does not exist on type 'SAMLAuthRequest | OAuthAuthRequest'.   Property 'state' does not exist on type 'SAMLAuthRequest'.",
+  "packages/sso/examples/okta-oidc.ts:95 TS2339 Property 'sessionId' does not exist on type 'SAMLAuthResult | OAuthAuthResult'.   Property 'sessionId' does not exist on type 'SAMLAuthResult'.",
+  "packages/sso/examples/okta-oidc.ts:135 TS2353 Object literal may only specify known properties, and 'startDate' does not exist in type '{ provider?: IdentityProvider | undefined; action?: ProvisioningAction | undefined; userId?: string | undefine",
+  "packages/sso/examples/okta-oidc.ts:158 TS7006 Parameter 'req' implicitly has an 'any' type.",
+  "packages/sso/examples/okta-oidc.ts:158 TS7006 Parameter 'res' implicitly has an 'any' type.",
+  "packages/sso/examples/okta-oidc.ts:161 TS2339 Property 'authorizationUrl' does not exist on type 'SAMLAuthRequest | OAuthAuthRequest'.   Property 'authorizationUrl' does not exist on type 'SAMLAuthRequest'.",
+  "packages/sso/examples/okta-oidc.ts:168 TS7006 Parameter 'req' implicitly has an 'any' type.",
+  "packages/sso/examples/okta-oidc.ts:168 TS7006 Parameter 'res' implicitly has an 'any' type.",
+  "packages/sso/examples/okta-oidc.ts:173 TS2339 Property 'sessionId' does not exist on type 'SAMLAuthResult | OAuthAuthResult'.   Property 'sessionId' does not exist on type 'SAMLAuthResult'.",
+  "packages/sso/examples/okta-oidc.ts:174 TS2339 Property 'sessionId' does not exist on type 'SAMLAuthResult | OAuthAuthResult'.   Property 'sessionId' does not exist on type 'SAMLAuthResult'.",
+  "packages/sso/examples/okta-oidc.ts:189 TS7006 Parameter 'req' implicitly has an 'any' type.",
+  "packages/sso/examples/okta-oidc.ts:189 TS7006 Parameter 'res' implicitly has an 'any' type.",
+  "packages/sso/src/SSOService.ts:296 TS2741 Property 'expiresAt' is missing in type '{ accessToken: string; idToken?: string | undefined; refreshToken: string; expiresIn: number; }' but required in type '{ accessToken: string; refreshToken: str",
+  "packages/sso/src/jwt/JWTValidator.ts:289 TS2339 Property 'kid' does not exist on type 'JsonWebKey'.",
+  "packages/sso/src/jwt/JWTValidator.ts:410 TS2322 Type 'Uint8Array<ArrayBuffer>' is not assignable to type 'ArrayBuffer'.   Types of property '[Symbol.toStringTag]' are incompatible.     Type '\"Uint8Array\"' is not assignable to type '\"ArrayBuffer\"'.",
+  "packages/sso/src/oauth/OAuthProvider.ts:212 TS2345 Argument of type 'Promise<string>' is not assignable to parameter of type 'string'.",
+  "packages/sso/src/oauth/OAuthProvider.ts:333 TS2339 Property 'codeVerifier' does not exist on type 'OAuthAuthResponse'.",
+  "packages/sso/src/oauth/OAuthProvider.ts:578 TS2339 Property 'roleAttribute' does not exist on type 'OAuthProviderConfig'.",
+  "packages/sso/src/oauth/OAuthProvider.ts:581 TS2339 Property 'groupsAttribute' does not exist on type 'OAuthProviderConfig'.",
+  "packages/sso/src/provisioning/UserProvisioner.ts:440 TS2322 Type '\"User\"' is not assignable to type 'SCIMResourceType'.",
+  "packages/sso/src/saml/SAMLServiceProvider.ts:16 TS2305 Module '\"@lsi/protocol\"' has no exported member 'SAMLConfig'.",
+  "packages/sso/src/saml/SAMLServiceProvider.ts:146 TS2322 Type 'string | undefined' is not assignable to type 'string'.   Type 'undefined' is not assignable to type 'string'."
+ ]
+}

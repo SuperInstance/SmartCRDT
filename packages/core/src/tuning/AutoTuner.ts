@@ -8,15 +8,8 @@
  * - Rolling back on performance degradation
  */
 
-import {
-  WorkloadAnalyzer,
-  WorkloadPattern,
-  WorkloadState,
-} from "./WorkloadAnalyzer.js";
-import {
-  ParameterOptimizer,
-  OptimizationResult,
-} from "./ParameterOptimizer.js";
+import { WorkloadAnalyzer, WorkloadState } from "./WorkloadAnalyzer.js";
+import { ParameterOptimizer } from "./ParameterOptimizer.js";
 
 /**
  * Parameter category for grouping related parameters
@@ -732,25 +725,28 @@ export class AutoTuner {
     let degradation = 0;
 
     switch (this.config.objective.primary) {
-      case "latency":
+      case "latency": {
         const latencyChange =
           (after.latency.p95 - before.latency.p95) / before.latency.p95;
         degradation = Math.max(0, latencyChange);
         break;
+      }
 
-      case "throughput":
+      case "throughput": {
         const throughputChange =
           (before.throughput - after.throughput) / before.throughput;
         degradation = Math.max(0, throughputChange);
         break;
+      }
 
-      case "quality":
+      case "quality": {
         const qualityChange =
           (before.qualityScore - after.qualityScore) / before.qualityScore;
         degradation = Math.max(0, qualityChange);
         break;
+      }
 
-      case "efficiency":
+      case "efficiency": {
         // Combined metric
         const latencyDeg = Math.max(
           0,
@@ -763,13 +759,15 @@ export class AutoTuner {
         );
         degradation = (latencyDeg + costDeg) / 2;
         break;
+      }
 
-      case "cost":
+      case "cost": {
         const costChange =
           (after.costPerRequest - before.costPerRequest) /
           (before.costPerRequest || 0.001);
         degradation = Math.max(0, costChange);
         break;
+      }
     }
 
     return degradation;

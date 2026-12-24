@@ -189,7 +189,7 @@ export class IntentRouter {
   /**
    * Calculate confidence in intent detection
    */
-  private calculateConfidence(query: string, intent: IntentCategory): number {
+  private calculateConfidence(query: string, _intent: IntentCategory): number {
     const length = query.trim().length;
     const wordCount = query.split(/\s+/).length;
 

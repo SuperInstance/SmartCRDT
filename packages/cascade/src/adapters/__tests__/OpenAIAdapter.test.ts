@@ -258,6 +258,7 @@ describe("OpenAIAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
 
       // Advance timers for retries
       await vi.runAllTimersAsync();
@@ -280,6 +281,7 @@ describe("OpenAIAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       await expect(promise).rejects.toThrow();
@@ -343,6 +345,7 @@ describe("OpenAIAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       const result = await promise;
@@ -625,6 +628,7 @@ describe("OpenAIAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       await expect(promise).rejects.toThrow(OpenAIAdapterError);
@@ -646,6 +650,7 @@ describe("OpenAIAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       await expect(promise).rejects.toThrow(OpenAIAdapterError);
@@ -669,6 +674,7 @@ describe("OpenAIAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
 
       await expect(promise).rejects.toThrow(OpenAIAdapterError);
@@ -724,6 +730,7 @@ describe("OpenAIAdapter", () => {
       };
 
       const promise = adapter.execute(decision, "test");
+      promise.catch(() => {}); // Looked at below, after the timers
       await vi.runAllTimersAsync();
       await promise;
 

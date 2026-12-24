@@ -353,6 +353,17 @@ describe("Cache Warming Effectiveness", () => {
       }
 
       const warmupTime = Date.now() - startTime;
+
+      // Ask the logged queries
+      for (const { query } of queryLogs) {
+        await cache.get({
+          cacheKey: `cache:${query.toLowerCase()}`,
+          original: query,
+          semanticFeatures: { embedding: generateMockEmbedding(query) },
+          staticFeatures: { queryType: "question" },
+        } as RefinedQuery);
+      }
+
       const stats = cache.getStats();
       const memoryUsage = stats.size * 1024;
 
@@ -461,7 +472,7 @@ function generateMockQueryLogsWithSequences(count: number): QueryLogEntry[] {
     logs.push({
       query: sequences[seqIndex][queryIndex],
       timestamp: Date.now() - (count - i) * 1000,
-      sessionId: `session-${i}`,
+      sessionId: `session-${seqIndex}`,
       cacheHit: false,
       queryType: "question",
     });
