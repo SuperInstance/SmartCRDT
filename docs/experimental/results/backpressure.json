@@ -1,0 +1,141 @@
+{
+ "name": "backpressure",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 321,
+  "failed": 19,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/backpressure/test/BackpressureDetector.test.ts",
+    "test": "BackpressureDetector > Pressure Level Detection > should detect low pressure level",
+    "message": "AssertionError: expected [ 'none', 'low' ] to include 'critical'",
+    "at": "packages/backpressure/test/BackpressureDetector.test.ts:82:31"
+   },
+   {
+    "file": "packages/backpressure/test/BackpressureDetector.test.ts",
+    "test": "BackpressureDetector > Latency Recording > should detect slow client based on latency",
+    "message": "AssertionError: expected true to be false // Object.is equality",
+    "at": "packages/backpressure/test/BackpressureDetector.test.ts:216:55"
+   },
+   {
+    "file": "packages/backpressure/test/BackpressureDetector.test.ts",
+    "test": "BackpressureDetector > Latency Recording > should reset slow detection on good latency",
+    "message": "AssertionError: expected true to be false // Object.is equality",
+    "at": "packages/backpressure/test/BackpressureDetector.test.ts:235:55"
+   },
+   {
+    "file": "packages/backpressure/test/BackpressureDetector.test.ts",
+    "test": "BackpressureDetector > Bandwidth Recording > should estimate bandwidth from samples",
+    "message": "AssertionError: expected 166666.66666666666 to be close to 150000, received difference is 16666.666666666657, but expected 5",
+    "at": "packages/backpressure/test/BackpressureDetector.test.ts:254:25"
+   },
+   {
+    "file": "packages/backpressure/test/BufferManager.test.ts",
+    "test": "BufferManager > Buffer Overflow > should drop based on lowest-priority strategy",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/backpressure/test/BufferManager.test.ts:103:53"
+   },
+   {
+    "file": "packages/backpressure/test/BufferManager.test.ts",
+    "test": "BufferManager > Dequeue Operations > should dequeue multiple events",
+    "message": "AssertionError: expected 3 to be 5 // Object.is equality",
+    "at": "packages/backpressure/test/BufferManager.test.ts:136:49"
+   },
+   {
+    "file": "packages/backpressure/test/BufferManager.test.ts",
+    "test": "BufferManager > Flush Operations > should flush buffer",
+    "message": "AssertionError: expected 8 to be 10 // Object.is equality",
+    "at": "packages/backpressure/test/BufferManager.test.ts:157:28"
+   },
+   {
+    "file": "packages/backpressure/test/BufferManager.test.ts",
+    "test": "BufferManager > Buffer Management > should check if buffer is full",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/backpressure/test/BufferManager.test.ts:274:47"
+   },
+   {
+    "file": "packages/backpressure/test/FlowController.test.ts",
+    "test": "FlowController > Strategy Management > should track strategy history",
+    "message": "AssertionError: expected [ { strategy: 'buffer', …(2) }, …(3) ] to have a length of 3 but got 4",
+    "at": "packages/backpressure/test/FlowController.test.ts:83:38"
+   },
+   {
+    "file": "packages/backpressure/test/PriorityQueue.test.ts",
+    "test": "PriorityQueue > Dequeue Operations > should peek at highest priority event",
+    "message": "AssertionError: expected { data: 'critical' } to be 'critical' // Object.is equality",
+    "at": "packages/backpressure/test/PriorityQueue.test.ts:59:28"
+   },
+   {
+    "file": "packages/backpressure/test/PriorityQueue.test.ts",
+    "test": "PriorityQueue > Get Events > should get events by priority",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/backpressure/test/PriorityQueue.test.ts:218:68"
+   },
+   {
+    "file": "packages/backpressure/test/PriorityQueue.test.ts",
+    "test": "PriorityQueue > Update Priority > should update event priority",
+    "message": "AssertionError: expected { data: 'test' } to be 'test' // Object.is equality",
+    "at": "packages/backpressure/test/PriorityQueue.test.ts:232:28"
+   },
+   {
+    "file": "packages/backpressure/test/SlowClientDetector.test.ts",
+    "test": "SlowClientDetector > Slow Client Detection > should detect slow client based on latency",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/backpressure/test/SlowClientDetector.test.ts:34:55"
+   },
+   {
+    "file": "packages/backpressure/test/SlowClientDetector.test.ts",
+    "test": "SlowClientDetector > Slow Client Detection > should require multiple detections before marking as slow",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/backpressure/test/SlowClientDetector.test.ts:49:49"
+   },
+   {
+    "file": "packages/backpressure/test/SlowClientDetector.test.ts",
+    "test": "SlowClientDetector > Slow Client Detection > should unmark slow client when performance improves",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/backpressure/test/SlowClientDetector.test.ts:60:55"
+   },
+   {
+    "file": "packages/backpressure/test/SlowClientDetector.test.ts",
+    "test": "SlowClientDetector > Client Throughput > should detect slow client based on throughput",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/backpressure/test/SlowClientDetector.test.ts:117:62"
+   },
+   {
+    "file": "packages/backpressure/test/SlowClientDetector.test.ts",
+    "test": "SlowClientDetector > Inactive Clients > should detect inactive clients",
+    "message": "AssertionError: expected [] to include 'client-1'",
+    "at": "packages/backpressure/test/SlowClientDetector.test.ts:241:53"
+   },
+   {
+    "file": "packages/backpressure/test/SlowClientDetector.test.ts",
+    "test": "SlowClientDetector > Inactive Clients > should remove inactive clients",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/backpressure/test/SlowClientDetector.test.ts:252:23"
+   },
+   {
+    "file": "packages/backpressure/test/SlowClientDetector.test.ts",
+    "test": "SlowClientDetector > Event Handlers > should call handlers on slow detection",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/backpressure/test/SlowClientDetector.test.ts:362:24"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/backpressure/src/BackpressureDetector.ts:123 TS2339 Property 'flow_control' does not exist on type 'BackpressureDetectorConfig'.",
+  "packages/backpressure/src/index.ts:71 TS2459 Module '\"./FlowController.js\"' declares 'ClientFlowState' locally, but it is not exported.",
+  "packages/backpressure/src/index.ts:77 TS2459 Module '\"./BufferManager.js\"' declares 'BufferedEvent' locally, but it is not exported.",
+  "packages/backpressure/src/index.ts:78 TS2459 Module '\"./BufferManager.js\"' declares 'ClientBuffer' locally, but it is not exported.",
+  "packages/backpressure/src/index.ts:86 TS2459 Module '\"./AdaptiveThrottler.js\"' declares 'ClientThrottleState' locally, but it is not exported.",
+  "packages/backpressure/src/index.ts:90 TS2459 Module '\"./SlowClientDetector.js\"' declares 'ClientMonitoringData' locally, but it is not exported.",
+  "packages/backpressure/src/index.ts:159 TS2740 Type 'BackpressureDetector' is missing the following properties from type 'SlowClientDetector': latencyThreshold, throughputThreshold, detectionCount, slowDuration, and 25 more.",
+  "packages/backpressure/src/index.ts:159 TS2345 Argument of type 'Partial<SlowClientDetectorOptions> | undefined' is not assignable to parameter of type 'Partial<BackpressureDetectorConfig> | undefined'.   Type 'Partial<SlowClientDetectorOptions>' ",
+  "packages/backpressure/src/index.ts:176 TS2300 Duplicate identifier 'Detector'.",
+  "packages/backpressure/src/index.ts:181 TS2300 Duplicate identifier 'Detector'."
+ ]
+}

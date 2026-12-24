@@ -1,0 +1,49 @@
+{
+ "name": "manifest",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 26,
+  "failed": 5,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/manifest/src/validate.test.ts",
+    "test": "validateManifest > should validate native section correctly",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/manifest/src/validate.test.ts:254:26"
+   },
+   {
+    "file": "packages/manifest/src/validate.test.ts",
+    "test": "mergeManifests > should merge manifests by default",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/manifest/src/validate.test.ts:591:51"
+   },
+   {
+    "file": "packages/manifest/src/validate.test.ts",
+    "test": "mergeManifests > should not override when override option is false",
+    "message": "AssertionError: expected '2.0.0' to be '1.0.0' // Object.is equality",
+    "at": "packages/manifest/src/validate.test.ts:606:37"
+   },
+   {
+    "file": "packages/manifest/src/validate.test.ts",
+    "test": "mergeManifests > should merge arrays when mergeArrays option is true",
+    "message": "AssertionError: expected [ 'tag3' ] to deeply equal [ 'tag1', 'tag2', 'tag3' ]",
+    "at": "packages/manifest/src/validate.test.ts:628:34"
+   },
+   {
+    "file": "packages/manifest/src/validate.test.ts",
+    "test": "createManifestTemplate > should set runtime based on language",
+    "message": "AssertionError: expected undefined to be 'cpython' // Object.is equality",
+    "at": "packages/manifest/src/validate.test.ts:667:32"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/manifest/src/index.ts:11 TS2459 Module '\"./validate.js\"' declares 'ValidationResult' locally, but it is not exported.",
+  "packages/manifest/src/index.ts:12 TS2459 Module '\"./validate.js\"' declares 'ValidationError' locally, but it is not exported."
+ ]
+}

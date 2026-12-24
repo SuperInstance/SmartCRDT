@@ -1,0 +1,250 @@
+{
+ "name": "webgpu-memory",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 169,
+  "failed": 35,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/webgpu-memory/test/BufferPool.test.ts",
+    "test": "BufferPool > Construction > should create pool with custom config",
+    "message": "TypeError: Cannot read properties of undefined (reading 'FirstFit')",
+    "at": "packages/webgpu-memory/test/BufferPool.test.ts:49:32"
+   },
+   {
+    "file": "packages/webgpu-memory/test/BufferPool.test.ts",
+    "test": "BufferPool > Pool Strategies > should use first-fit strategy",
+    "message": "TypeError: Cannot read properties of undefined (reading 'FirstFit')",
+    "at": "packages/webgpu-memory/test/BufferPool.test.ts:145:32"
+   },
+   {
+    "file": "packages/webgpu-memory/test/BufferPool.test.ts",
+    "test": "BufferPool > Pool Strategies > should use best-fit strategy",
+    "message": "TypeError: Cannot read properties of undefined (reading 'BestFit')",
+    "at": "packages/webgpu-memory/test/BufferPool.test.ts:155:32"
+   },
+   {
+    "file": "packages/webgpu-memory/test/BufferPool.test.ts",
+    "test": "BufferPool > Pool Strategies > should use worst-fit strategy",
+    "message": "TypeError: Cannot read properties of undefined (reading 'WorstFit')",
+    "at": "packages/webgpu-memory/test/BufferPool.test.ts:165:32"
+   },
+   {
+    "file": "packages/webgpu-memory/test/BufferPool.test.ts",
+    "test": "BufferPool > shrink > should throw when shrinking with allocations at end",
+    "message": "AssertionError: expected [Function] to throw an error",
+    "at": "packages/webgpu-memory/test/BufferPool.test.ts:212:10"
+   },
+   {
+    "file": "packages/webgpu-memory/test/BufferPool.test.ts",
+    "test": "BufferPool > hasSpace > should account for existing allocations",
+    "message": "AssertionError: expected true to be false // Object.is equality",
+    "at": "packages/webgpu-memory/test/BufferPool.test.ts:247:35"
+   },
+   {
+    "file": "packages/webgpu-memory/test/MemoryAllocator.test.ts",
+    "test": "ArenaAllocator > allocate > should grow arena when full",
+    "message": "AssertionError: expected 4096 to be greater than 4096",
+    "at": "packages/webgpu-memory/test/MemoryAllocator.test.ts:68:31"
+   },
+   {
+    "file": "packages/webgpu-memory/test/MemoryAllocator.test.ts",
+    "test": "StackAllocator > pop > should pop top allocation",
+    "message": "AssertionError: expected 1024 to be +0 // Object.is equality",
+    "at": "packages/webgpu-memory/test/MemoryAllocator.test.ts:167:19"
+   },
+   {
+    "file": "packages/webgpu-memory/test/MemoryAllocator.test.ts",
+    "test": "PoolAllocator > allocate > should reuse freed blocks",
+    "message": "AssertionError: expected +0 to be 1 // Object.is equality",
+    "at": "packages/webgpu-memory/test/MemoryAllocator.test.ts:244:20"
+   },
+   {
+    "file": "packages/webgpu-memory/test/MemoryAllocator.test.ts",
+    "test": "PoolAllocator > getUtilization > should return utilization ratio",
+    "message": "AssertionError: expected 0.19999999999999996 to be 0.2 // Object.is equality",
+    "at": "packages/webgpu-memory/test/MemoryAllocator.test.ts:285:20"
+   },
+   {
+    "file": "packages/webgpu-memory/test/MemoryLimits.test.ts",
+    "test": "MemoryLimits > getMemoryPressure > should return high for critical usage",
+    "message": "AssertionError: expected 'critical' to be 'high' // Object.is equality",
+    "at": "packages/webgpu-memory/test/MemoryLimits.test.ts:126:42"
+   },
+   {
+    "file": "packages/webgpu-memory/test/MemoryManager.test.ts",
+    "test": "MemoryManager > Event Handling > should emit allocation events",
+    "message": "AssertionError: expected [] to have a length of 1 but got +0",
+    "at": "packages/webgpu-memory/test/MemoryManager.test.ts:254:22"
+   },
+   {
+    "file": "packages/webgpu-memory/test/MemoryManager.test.ts",
+    "test": "MemoryManager > Event Handling > should emit free events",
+    "message": "AssertionError: expected 0 to be greater than or equal to 2",
+    "at": "packages/webgpu-memory/test/MemoryManager.test.ts:269:29"
+   },
+   {
+    "file": "packages/webgpu-memory/test/SmartEviction.test.ts",
+    "test": "SmartEviction > register > should register cache entry",
+    "message": "TypeError: Cannot read properties of undefined (reading 'LRU')",
+    "at": "packages/webgpu-memory/test/SmartEviction.test.ts:31:64"
+   },
+   {
+    "file": "packages/webgpu-memory/test/SmartEviction.test.ts",
+    "test": "SmartEviction > register > should track memory usage",
+    "message": "TypeError: Cannot read properties of undefined (reading 'LRU')",
+    "at": "packages/webgpu-memory/test/SmartEviction.test.ts:31:64"
+   },
+   {
+    "file": "packages/webgpu-memory/test/SmartEviction.test.ts",
+    "test": "SmartEviction > register > should replace existing entry",
+    "message": "TypeError: Cannot read properties of undefined (reading 'LRU')",
+    "at": "packages/webgpu-memory/test/SmartEviction.test.ts:31:64"
+   },
+   {
+    "file": "packages/webgpu-memory/test/SmartEviction.test.ts",
+    "test": "SmartEviction > register > should evict when over capacity",
+    "message": "TypeError: Cannot read properties of undefined (reading 'LRU')",
+    "at": "packages/webgpu-memory/test/SmartEviction.test.ts:31:64"
+   },
+   {
+    "file": "packages/webgpu-memory/test/SmartEviction.test.ts",
+    "test": "SmartEviction > touch > should update access time",
+    "message": "TypeError: Cannot read properties of undefined (reading 'LRU')",
+    "at": "packages/webgpu-memory/test/SmartEviction.test.ts:31:64"
+   },
+   {
+    "file": "packages/webgpu-memory/test/SmartEviction.test.ts",
+    "test": "SmartEviction > touch > should return false for non-existent key",
+    "message": "TypeError: Cannot read properties of undefined (reading 'LRU')",
+    "at": "packages/webgpu-memory/test/SmartEviction.test.ts:31:64"
+   },
+   {
+    "file": "packages/webgpu-memory/test/SmartEviction.test.ts",
+    "test": "SmartEviction > get > should get cache entry",
+    "message": "TypeError: Cannot read properties of undefined (reading 'LRU')",
+    "at": "packages/webgpu-memory/test/SmartEviction.test.ts:31:64"
+   },
+   {
+    "file": "packages/webgpu-memory/test/SmartEviction.test.ts",
+    "test": "SmartEviction > get > should return undefined for non-existent key",
+    "message": "TypeError: Cannot read properties of undefined (reading 'LRU')",
+    "at": "packages/webgpu-memory/test/SmartEviction.test.ts:31:64"
+   },
+   {
+    "file": "packages/webgpu-memory/test/SmartEviction.test.ts",
+    "test": "SmartEviction > has > should check if key exists",
+    "message": "TypeError: Cannot read properties of undefined (reading 'LRU')",
+    "at": "packages/webgpu-memory/test/SmartEviction.test.ts:31:64"
+   },
+   {
+    "file": "packages/webgpu-memory/test/SmartEviction.test.ts",
+    "test": "SmartEviction > unregister > should unregister entry",
+    "message": "TypeError: Cannot read properties of undefined (reading 'LRU')",
+    "at": "packages/webgpu-memory/test/SmartEviction.test.ts:31:64"
+   },
+   {
+    "file": "packages/webgpu-memory/test/SmartEviction.test.ts",
+    "test": "SmartEviction > unregister > should return false for non-existent key",
+    "message": "TypeError: Cannot read properties of undefined (reading 'LRU')",
+    "at": "packages/webgpu-memory/test/SmartEviction.test.ts:31:64"
+   },
+   {
+    "file": "packages/webgpu-memory/test/SmartEviction.test.ts",
+    "test": "SmartEviction > evict > should evict entries",
+    "message": "TypeError: Cannot read properties of undefined (reading 'LRU')",
+    "at": "packages/webgpu-memory/test/SmartEviction.test.ts:31:64"
+   },
+   {
+    "file": "packages/webgpu-memory/test/SmartEviction.test.ts",
+    "test": "SmartEviction > evict > should use LRU strategy",
+    "message": "TypeError: Cannot read properties of undefined (reading 'LRU')",
+    "at": "packages/webgpu-memory/test/SmartEviction.test.ts:31:64"
+   },
+   {
+    "file": "packages/webgpu-memory/test/SmartEviction.test.ts",
+    "test": "SmartEviction > setStrategy > should change eviction strategy",
+    "message": "TypeError: Cannot read properties of undefined (reading 'LRU')",
+    "at": "packages/webgpu-memory/test/SmartEviction.test.ts:31:64"
+   },
+   {
+    "file": "packages/webgpu-memory/test/SmartEviction.test.ts",
+    "test": "SmartEviction > setMaxMemory > should set max memory",
+    "message": "TypeError: Cannot read properties of undefined (reading 'LRU')",
+    "at": "packages/webgpu-memory/test/SmartEviction.test.ts:31:64"
+   },
+   {
+    "file": "packages/webgpu-memory/test/SmartEviction.test.ts",
+    "test": "SmartEviction > clear > should clear all entries",
+    "message": "TypeError: Cannot read properties of undefined (reading 'LRU')",
+    "at": "packages/webgpu-memory/test/SmartEviction.test.ts:31:64"
+   },
+   {
+    "file": "packages/webgpu-memory/test/SmartEviction.test.ts",
+    "test": "SmartEviction > getStats > should return cache statistics",
+    "message": "TypeError: Cannot read properties of undefined (reading 'LRU')",
+    "at": "packages/webgpu-memory/test/SmartEviction.test.ts:31:64"
+   },
+   {
+    "file": "packages/webgpu-memory/test/integration.test.ts",
+    "test": "VLJEPAMemoryAllocator > allocateEmbeddingBuffer > should allocate embedding buffer",
+    "message": "TypeError: (0 , getEmbeddingSize) is not a function",
+    "at": "packages/webgpu-memory/test/integration.test.ts:48:31"
+   },
+   {
+    "file": "packages/webgpu-memory/test/integration.test.ts",
+    "test": "VLJEPAMemoryAllocator > allocateEmbeddingBuffer > should allocate batch embedding buffer",
+    "message": "TypeError: (0 , getEmbeddingSize) is not a function",
+    "at": "packages/webgpu-memory/test/integration.test.ts:55:31"
+   },
+   {
+    "file": "packages/webgpu-memory/test/integration.test.ts",
+    "test": "VLJEPAMemoryAllocator > allocateBatchEmbeddings > should allocate batch embeddings",
+    "message": "TypeError: (0 , getEmbeddingSize) is not a function",
+    "at": "packages/webgpu-memory/test/integration.test.ts:81:31"
+   },
+   {
+    "file": "packages/webgpu-memory/test/integration.test.ts",
+    "test": "VLJEPAMemoryAllocator > allocateEncoderOutput > should allocate encoder output buffer",
+    "message": "Error: Pool vljepa_embeddings: No space for allocation of 1572864 bytes",
+    "at": "packages/webgpu-memory/src/BufferPool.ts:79:13"
+   },
+   {
+    "file": "packages/webgpu-memory/test/integration.test.ts",
+    "test": "VLJEPAMemoryAllocator > allocatePredictorBuffer > should allocate predictor buffer",
+    "message": "TypeError: (0 , getEmbeddingSize) is not a function",
+    "at": "packages/webgpu-memory/test/integration.test.ts:108:31"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/webgpu-memory/src/MemoryAllocator.ts:41 TS2339 Property 'device' does not exist on type 'ArenaAllocator'.",
+  "packages/webgpu-memory/src/MemoryAllocator.ts:71 TS2339 Property 'arena' does not exist on type 'ArenaAllocator'.",
+  "packages/webgpu-memory/src/MemoryAllocator.ts:93 TS2339 Property 'arena' does not exist on type 'ArenaAllocator'.",
+  "packages/webgpu-memory/src/MemoryAllocator.ts:93 TS2339 Property 'device' does not exist on type 'ArenaAllocator'.",
+  "packages/webgpu-memory/src/MemoryAllocator.ts:103 TS2339 Property 'arena' does not exist on type 'ArenaAllocator'.",
+  "packages/webgpu-memory/src/MemoryAllocator.ts:142 TS2339 Property 'arena' does not exist on type 'ArenaAllocator'.",
+  "packages/webgpu-memory/src/MemoryAllocator.ts:143 TS2339 Property 'arena' does not exist on type 'ArenaAllocator'.",
+  "packages/webgpu-memory/src/MemoryAllocator.ts:144 TS2339 Property 'arena' does not exist on type 'ArenaAllocator'.",
+  "packages/webgpu-memory/src/MemoryAllocator.ts:342 TS2345 Argument of type 'number | undefined' is not assignable to parameter of type 'number'.   Type 'undefined' is not assignable to type 'number'.",
+  "packages/webgpu-memory/src/MemoryAllocator.ts:345 TS2538 Type 'undefined' cannot be used as an index type.",
+  "packages/webgpu-memory/src/MemoryAllocator.ts:346 TS2538 Type 'undefined' cannot be used as an index type.",
+  "packages/webgpu-memory/src/MemoryAllocator.ts:355 TS2538 Type 'undefined' cannot be used as an index type.",
+  "packages/webgpu-memory/src/MemoryAllocator.ts:355 TS2322 Type 'number | undefined' is not assignable to type 'number'.   Type 'undefined' is not assignable to type 'number'.",
+  "packages/webgpu-memory/src/MemoryLimits.ts:40 TS2339 Property 'adapter' does not exist on type 'MemoryLimits'.",
+  "packages/webgpu-memory/src/MemoryLimits.ts:54 TS2339 Property 'device' does not exist on type 'MemoryLimits'.",
+  "packages/webgpu-memory/src/MemoryLimits.ts:61 TS2339 Property 'adapter' does not exist on type 'MemoryLimits'.",
+  "packages/webgpu-memory/src/MemoryLimits.ts:65 TS2339 Property 'adapter' does not exist on type 'MemoryLimits'.",
+  "packages/webgpu-memory/src/MemoryLimits.ts:71 TS2339 Property 'adapter' does not exist on type 'MemoryLimits'.",
+  "packages/webgpu-memory/src/MemoryLimits.ts:72 TS2339 Property 'adapter' does not exist on type 'MemoryLimits'.",
+  "packages/webgpu-memory/src/MemoryLimits.ts:74 TS2339 Property 'adapter' does not exist on type 'MemoryLimits'.",
+  "packages/webgpu-memory/src/MemoryLimits.ts:76 TS2339 Property 'adapter' does not exist on type 'MemoryLimits'.",
+  "packages/webgpu-memory/src/MemoryManager.ts:151 TS18004 No value exists in scope for the shorthand property 'type'. Either declare one or provide an initializer.",
+  "packages/webgpu-memory/src/MemoryManager.ts:298 TS2345 Argument of type '{ size: number; mappedAtCreation: false; }' is not assignable to parameter of type '{ size: number; usage: number; mappedAtCreation?: boolean | undefined; }'.   Property 'usage' is m"
+ ]
+}

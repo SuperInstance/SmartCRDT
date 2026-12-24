@@ -1,0 +1,96 @@
+{
+ "name": "preload-strategy",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 253,
+  "failed": 11,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/preload-strategy/test/EventTrigger.test.ts",
+    "test": "EventTriggerManager > Max Triggers > should track trigger count",
+    "message": "AssertionError: expected 1 to be 3 // Object.is equality",
+    "at": "packages/preload-strategy/test/EventTrigger.test.ts:397:21"
+   },
+   {
+    "file": "packages/preload-strategy/test/EventTrigger.test.ts",
+    "test": "EventTriggerManager > Statistics > should respect execution history limit",
+    "message": "AssertionError: expected +0 to be 100 // Object.is equality",
+    "at": "packages/preload-strategy/test/EventTrigger.test.ts:459:30"
+   },
+   {
+    "file": "packages/preload-strategy/test/PredictiveEngine.test.ts",
+    "test": "PredictiveEngine > Session-Based Predictions > should use co-access patterns",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/preload-strategy/test/PredictiveEngine.test.ts:214:34"
+   },
+   {
+    "file": "packages/preload-strategy/test/PredictiveEngine.test.ts",
+    "test": "PredictiveEngine > Model Training > should detect sequence patterns",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/preload-strategy/test/PredictiveEngine.test.ts:297:31"
+   },
+   {
+    "file": "packages/preload-strategy/test/UsageTracker.test.ts",
+    "test": "UsageTracker > Co-Access Patterns > should detect co-accessed modules",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/preload-strategy/test/UsageTracker.test.ts:219:31"
+   },
+   {
+    "file": "packages/preload-strategy/test/UsageTracker.test.ts",
+    "test": "UsageTracker > Co-Access Patterns > should calculate co-access probability",
+    "message": "TypeError: Cannot read properties of undefined (reading 'probability')",
+    "at": "packages/preload-strategy/test/UsageTracker.test.ts:229:26"
+   },
+   {
+    "file": "packages/preload-strategy/test/UsageTracker.test.ts",
+    "test": "UsageTracker > Statistics > should include top modules in stats",
+    "message": "AssertionError: expected 2 to be 5 // Object.is equality",
+    "at": "packages/preload-strategy/test/UsageTracker.test.ts:329:39"
+   },
+   {
+    "file": "packages/preload-strategy/test/UsageTracker.test.ts",
+    "test": "UsageTracker > Data Management > should merge imported data with existing",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/preload-strategy/test/UsageTracker.test.ts:451:52"
+   },
+   {
+    "file": "packages/preload-strategy/test/federation.test.ts",
+    "test": "FederationPreloadManager > HMR Awareness > should invalidate cache on HMR update",
+    "message": "AssertionError: expected { container: {}, version: '1.0.0' } to be undefined",
+    "at": "packages/preload-strategy/test/federation.test.ts:225:22"
+   },
+   {
+    "file": "packages/preload-strategy/test/federation.test.ts",
+    "test": "FederationPreloadManager > Edge Cases > should handle zero cache TTL",
+    "message": "Error: Remote module not found: remote-module-1",
+    "at": "packages/preload-strategy/src/federation.ts:50:13"
+   },
+   {
+    "file": "packages/preload-strategy/test/federation.test.ts",
+    "test": "Federation Utilities > createFederationPreloadManager > should create manager with default config",
+    "message": "AssertionError: expected +0 to be 1 // Object.is equality",
+    "at": "packages/preload-strategy/test/federation.test.ts:465:49"
+   }
+  ],
+  "unloadable": [
+   {
+    "file": "packages/preload-strategy/test/PreloadManager.test.ts",
+    "message": "Cannot find package 'cron' imported from packages/preload-strategy/src/TimeScheduler.ts"
+   },
+   {
+    "file": "packages/preload-strategy/test/TimeScheduler.test.ts",
+    "message": "Cannot find package 'cron' imported from packages/preload-strategy/src/TimeScheduler.ts"
+   }
+  ],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/preload-strategy/src/TimeScheduler.ts:8 TS2307 Cannot find module 'cron' or its corresponding type declarations.",
+  "packages/preload-strategy/src/TimeScheduler.ts:217 TS18048 's.applicationCount' is possibly 'undefined'.",
+  "packages/preload-strategy/src/TimeScheduler.ts:276 TS18048 'schedule.applicationCount' is possibly 'undefined'.",
+  "packages/preload-strategy/src/TimeScheduler.ts:306 TS18048 'schedule.applicationCount' is possibly 'undefined'."
+ ]
+}

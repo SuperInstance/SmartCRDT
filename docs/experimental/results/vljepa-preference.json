@@ -1,0 +1,246 @@
+{
+ "name": "vljepa-preference",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 96,
+  "failed": 37,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vljepa-preference/test/CollaborativeFilter.test.ts",
+    "test": "CollaborativeFilter > Similarity Calculation > should calculate item similarity",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-preference/test/CollaborativeFilter.test.ts:112:26"
+   },
+   {
+    "file": "packages/vljepa-preference/test/InteractionCollector.test.ts",
+    "test": "InteractionCollector > Session Management > should end a session",
+    "message": "AssertionError: expected 1798076293344 to be greater than 1798076293344",
+    "at": "packages/vljepa-preference/test/InteractionCollector.test.ts:33:32"
+   },
+   {
+    "file": "packages/vljepa-preference/test/InteractionCollector.test.ts",
+    "test": "InteractionCollector > Interaction Queries > should get interactions by type",
+    "message": "AssertionError: expected [] to have a length of 2 but got +0",
+    "at": "packages/vljepa-preference/test/InteractionCollector.test.ts:202:22"
+   },
+   {
+    "file": "packages/vljepa-preference/test/InteractionCollector.test.ts",
+    "test": "InteractionCollector > Session Statistics > should calculate session stats",
+    "message": "AssertionError: expected +0 to be 3 // Object.is equality",
+    "at": "packages/vljepa-preference/test/InteractionCollector.test.ts:251:39"
+   },
+   {
+    "file": "packages/vljepa-preference/test/InteractionCollector.test.ts",
+    "test": "InteractionCollector > Data Management > should get total interaction count",
+    "message": "AssertionError: expected +0 to be 2 // Object.is equality",
+    "at": "packages/vljepa-preference/test/InteractionCollector.test.ts:284:52"
+   },
+   {
+    "file": "packages/vljepa-preference/test/PatternAnalyzer.test.ts",
+    "test": "PatternAnalyzer > Pattern Analysis > should find sequential patterns",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-preference/test/PatternAnalyzer.test.ts:42:41"
+   },
+   {
+    "file": "packages/vljepa-preference/test/PatternAnalyzer.test.ts",
+    "test": "PatternAnalyzer > Pattern Analysis > should find temporal patterns",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-preference/test/PatternAnalyzer.test.ts:74:39"
+   },
+   {
+    "file": "packages/vljepa-preference/test/PatternAnalyzer.test.ts",
+    "test": "PatternAnalyzer > Pattern Analysis > should find spatial patterns",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-preference/test/PatternAnalyzer.test.ts:102:38"
+   },
+   {
+    "file": "packages/vljepa-preference/test/PatternAnalyzer.test.ts",
+    "test": "PatternAnalyzer > Pattern Analysis > should find contextual patterns",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-preference/test/PatternAnalyzer.test.ts:134:41"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > Personalization > should personalize UI for user",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > Personalization > should update layout if needed",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > Personalization > should update theme if needed",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > Personalization > should personalize styles",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > Preference Management > should create default preferences for new users",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > Personalization Changes > should track changes with confidence",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > Personalization Changes > should handle no changes needed",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > History Tracking > should record personalization history",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > History Tracking > should keep limited history",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > Confidence Calculation > should calculate overall confidence",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > Confidence Calculation > should have higher confidence with preferences",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > Reason Generation > should generate meaningful reasons",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > Reason Generation > should include context in reason",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > Data Management > should clear user data",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > Data Management > should clear all data",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > Statistics > should calculate statistics",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > Edge Cases > should handle empty available options",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > Edge Cases > should handle minimal state",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/Personalizer.test.ts",
+    "test": "Personalizer > Edge Cases > should handle extreme viewport sizes",
+    "message": "TypeError: availableComponents is not iterable",
+    "at": "packages/vljepa-preference/src/recommenders/ComponentRecommender.ts:131:29"
+   },
+   {
+    "file": "packages/vljepa-preference/test/PreferenceIntegration.test.ts",
+    "test": "Preference Learning System Integration > End-to-End Flow > should update model and generate recommendations",
+    "message": "AssertionError: expected undefined to be 'integration-test-user' // Object.is equality",
+    "at": "packages/vljepa-preference/test/PreferenceIntegration.test.ts:92:27"
+   },
+   {
+    "file": "packages/vljepa-preference/test/PreferenceIntegration.test.ts",
+    "test": "Preference Learning System Integration > Pattern-Aware Recommendations > should analyze patterns and influence recommendations",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-preference/test/PreferenceIntegration.test.ts:120:40"
+   },
+   {
+    "file": "packages/vljepa-preference/test/PreferenceIntegration.test.ts",
+    "test": "Preference Learning System Integration > Full Personalization Pipeline > should complete full pipeline from collection to personalization",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-preference/test/PreferenceIntegration.test.ts:213:40"
+   },
+   {
+    "file": "packages/vljepa-preference/test/PreferenceIntegration.test.ts",
+    "test": "Preference Learning System Integration > Collaborative + Content-Based Hybrid > should combine collaborative and content-based filtering",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa-preference/test/PreferenceIntegration.test.ts:275:26"
+   },
+   {
+    "file": "packages/vljepa-preference/test/PreferenceIntegration.test.ts",
+    "test": "Preference Learning System Integration > Feedback Loop > should incorporate feedback and update recommendations",
+    "message": "AssertionError: expected 1798076293658 to be greater than 1798076293658",
+    "at": "packages/vljepa-preference/test/PreferenceIntegration.test.ts:330:41"
+   },
+   {
+    "file": "packages/vljepa-preference/test/PreferenceIntegration.test.ts",
+    "test": "Preference Learning System Integration > Edge Cases and Error Handling > should handle new users with no history",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa-preference/test/PreferenceIntegration.test.ts:370:26"
+   },
+   {
+    "file": "packages/vljepa-preference/test/PreferenceModel.test.ts",
+    "test": "PreferenceModel > Similarity Calculation > should return 1 for identical preferences",
+    "message": "AssertionError: expected 0.9999999999999999 to be 1 // Object.is equality",
+    "at": "packages/vljepa-preference/test/PreferenceModel.test.ts:196:26"
+   },
+   {
+    "file": "packages/vljepa-preference/test/UIRecommender.test.ts",
+    "test": "UIRecommender > Component Recommendations > should recommend components",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa-preference/test/UIRecommender.test.ts:96:28"
+   },
+   {
+    "file": "packages/vljepa-preference/test/UIRecommender.test.ts",
+    "test": "UIRecommender > Content Recommendations > should recommend content",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa-preference/test/UIRecommender.test.ts:158:26"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/vljepa-preference/src/analyzers/TrendAnalyzer.ts:113 TS2339 Property 'layout' does not exist on type 'PreferenceSnapshot'.",
+  "packages/vljepa-preference/src/analyzers/TrendAnalyzer.ts:416 TS2339 Property 'layout' does not exist on type 'PreferenceSnapshot'.",
+  "packages/vljepa-preference/src/analyzers/TrendAnalyzer.ts:417 TS2339 Property 'visual' does not exist on type 'PreferenceSnapshot'.",
+  "packages/vljepa-preference/src/analyzers/TrendAnalyzer.ts:418 TS2339 Property 'typography' does not exist on type 'PreferenceSnapshot'.",
+  "packages/vljepa-preference/src/analyzers/TrendAnalyzer.ts:419 TS2339 Property 'components' does not exist on type 'PreferenceSnapshot'.",
+  "packages/vljepa-preference/src/analyzers/TrendAnalyzer.ts:420 TS2339 Property 'navigation' does not exist on type 'PreferenceSnapshot'.",
+  "packages/vljepa-preference/src/personalization/Personalizer.ts:107 TS2322 Type '{ id: string; type: string; name: string; category: any; tags: string[]; properties: any; compatibility: string[]; requirements: any[]; }[]' is not assignable to type 'UIOption[]'.   Property 'v"
+ ]
+}

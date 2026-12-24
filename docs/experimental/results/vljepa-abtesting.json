@@ -1,0 +1,19 @@
+{
+ "name": "vljepa-abtesting",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 246,
+  "failed": 0,
+  "skipped": 0,
+  "failures": [],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/vljepa-abtesting/src/integration/A2UIIntegration.ts:7 TS2724 '\"@lsi/protocol\"' has no exported member named 'A2UIEvent'. Did you mean 'A2UISSEEvent'?",
+  "packages/vljepa-abtesting/src/reporting/Dashboard.ts:449 TS18048 'experiment.targetSampleSize' is possibly 'undefined'.",
+  "packages/vljepa-abtesting/src/storage/ExperimentStore.ts:166 TS2339 Property 'experimentId' does not exist on type 'A2UIEvent'."
+ ]
+}

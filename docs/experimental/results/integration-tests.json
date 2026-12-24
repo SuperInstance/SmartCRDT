@@ -1,0 +1,2470 @@
+{
+ "name": "integration-tests",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 394,
+  "failed": 380,
+  "skipped": 164,
+  "failures": [
+   {
+    "file": "packages/integration-tests/src/e2e/real-world-scenarios.integration.test.ts",
+    "test": "Real-World Scenarios > Code Generation Scenario > should provide code explanations",
+    "message": "AssertionError: expected [] to include 'programming'",
+    "at": "packages/integration-tests/src/e2e/real-world-scenarios.integration.test.ts:417:30"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e/real-world-scenarios.integration.test.ts",
+    "test": "Real-World Scenarios > Code Generation Scenario > should suggest code improvements",
+    "message": "AssertionError: expected 'GENERAL' to be 'CODE' // Object.is equality",
+    "at": "packages/integration-tests/src/e2e/real-world-scenarios.integration.test.ts:427:32"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e/real-world-scenarios.integration.test.ts",
+    "test": "Real-World Scenarios > Creative Writing Scenario > should assist with email drafting",
+    "message": "AssertionError: expected 'GENERAL' to be 'CREATIVE' // Object.is equality",
+    "at": "packages/integration-tests/src/e2e/real-world-scenarios.integration.test.ts:502:32"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e/real-world-scenarios.integration.test.ts",
+    "test": "Real-World Scenarios > Multi-Step Reasoning Scenario > should break down complex problems",
+    "message": "AssertionError: expected [] to include 'programming'",
+    "at": "packages/integration-tests/src/e2e/real-world-scenarios.integration.test.ts:527:30"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e/real-world-scenarios.integration.test.ts",
+    "test": "Real-World Scenarios > Multi-Step Reasoning Scenario > should provide step-by-step guides",
+    "message": "AssertionError: expected 'GENERAL' to be 'EXPLANATION' // Object.is equality",
+    "at": "packages/integration-tests/src/e2e/real-world-scenarios.integration.test.ts:535:32"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e/real-world-scenarios.integration.test.ts",
+    "test": "Real-World Scenarios > Privacy-Preserving Scenarios > should handle mixed privacy content",
+    "message": "AssertionError: expected 'PUBLIC' to be 'SOVEREIGN' // Object.is equality",
+    "at": "packages/integration-tests/src/e2e/real-world-scenarios.integration.test.ts:577:35"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e/real-world-scenarios.integration.test.ts",
+    "test": "Real-World Scenarios > Caching Behavior > should cache responses for repeated queries",
+    "message": "AssertionError: expected 0 to be less than 0",
+    "at": "packages/integration-tests/src/e2e/real-world-scenarios.integration.test.ts:663:31"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/CacheFuzzer.test.ts",
+    "test": "Cache Fuzzing: Set/Get Operations > Fuzz: Cache handles random set operations",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/CacheFuzzer.test.ts",
+    "test": "Cache Fuzzing: Set/Get Operations > Fuzz: Cache handles random get operations",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/CacheFuzzer.test.ts",
+    "test": "Cache Fuzzing: Embeddings > Fuzz: Cache handles various embedding dimensions",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/CacheFuzzer.test.ts",
+    "test": "Cache Fuzzing: Embeddings > Fuzz: Cache handles extreme embedding values",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/CacheFuzzer.test.ts",
+    "test": "Cache Fuzzing: Embeddings > Fuzz: Cache handles zero embeddings",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/CacheFuzzer.test.ts",
+    "test": "Cache Fuzzing: Similarity Calculations > Fuzz: Similarity calculation handles random vectors",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/CacheFuzzer.test.ts",
+    "test": "Cache Fuzzing: Similarity Threshold > Fuzz: Cache handles various threshold values",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/CacheFuzzer.test.ts",
+    "test": "Cache Fuzzing: TTL > Fuzz: Cache handles various TTL values",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/CacheFuzzer.test.ts",
+    "test": "Cache Fuzzing: TTL > Fuzz: Cache handles edge case TTL values",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/CacheFuzzer.test.ts",
+    "test": "Cache Fuzzing: Max Size > Fuzz: Cache handles various max size values",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/CacheFuzzer.test.ts",
+    "test": "Cache Fuzzing: Max Size > Fuzz: Cache handles very small max size",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/CacheFuzzer.test.ts",
+    "test": "Cache Fuzzing: Query Strings > Fuzz: Cache handles various query strings",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/CacheFuzzer.test.ts",
+    "test": "Cache Fuzzing: Query Strings > Fuzz: Cache handles edge case query lengths",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/CacheFuzzer.test.ts",
+    "test": "Cache Fuzzing: Statistics > Fuzz: Cache statistics remain consistent",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/CacheFuzzer.test.ts",
+    "test": "Cache Fuzzing: Cache Clear > Fuzz: Cache clear works correctly",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/CacheFuzzer.test.ts",
+    "test": "Cache Fuzzing: Concurrent Operations > Fuzz: Cache handles rapid operations",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/CacheFuzzer.test.ts",
+    "test": "Cache Fuzzing: Special Characters > Fuzz: Cache handles special characters in queries",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/CacheFuzzer.test.ts",
+    "test": "Cache Fuzzing: Special Characters > Fuzz: Cache handles Unicode in queries",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/PrivacyFuzzer.test.ts",
+    "test": "Privacy Fuzzing: PII Detection > Fuzz: PII detector handles random text",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/PrivacyFuzzer.test.ts",
+    "test": "Privacy Fuzzing: PII Detection > Fuzz: PII detector handles invalid UTF-8",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/PrivacyFuzzer.test.ts",
+    "test": "Privacy Fuzzing: PII Detection > Fuzz: PII detector handles very long text",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/PrivacyFuzzer.test.ts",
+    "test": "Privacy Fuzzing: Email Detection > Fuzz: Email detector handles malformed patterns",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/PrivacyFuzzer.test.ts",
+    "test": "Privacy Fuzzing: Email Detection > Fuzz: Email detector handles edge cases",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/PrivacyFuzzer.test.ts",
+    "test": "Privacy Fuzzing: Phone Detection > Fuzz: Phone detector handles various formats",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/PrivacyFuzzer.test.ts",
+    "test": "Privacy Fuzzing: Phone Detection > Fuzz: Phone detector avoids false positives",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/PrivacyFuzzer.test.ts",
+    "test": "Privacy Fuzzing: SSN Detection > Fuzz: SSN detector handles various patterns",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/PrivacyFuzzer.test.ts",
+    "test": "Privacy Fuzzing: Credit Card Detection > Fuzz: Credit card detector handles various formats",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/PrivacyFuzzer.test.ts",
+    "test": "Privacy Fuzzing: IP Address Detection > Fuzz: IP detector handles various formats",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/PrivacyFuzzer.test.ts",
+    "test": "Privacy Fuzzing: URL Detection > Fuzz: URL detector handles various formats",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/PrivacyFuzzer.test.ts",
+    "test": "Privacy Fuzzing: Redaction Strategies > Fuzz: Redaction strategies handle various input",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/PrivacyFuzzer.test.ts",
+    "test": "Privacy Fuzzing: Multiple PII Instances > Fuzz: Multiple PII instances are handled",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/PrivacyFuzzer.test.ts",
+    "test": "Privacy Fuzzing: Confidence Scores > Fuzz: Confidence scores are in valid range",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/PrivacyFuzzer.test.ts",
+    "test": "Privacy Fuzzing: Special Characters > Fuzz: Special characters are handled",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/PrivacyFuzzer.test.ts",
+    "test": "Privacy Fuzzing: Special Characters > Fuzz: Unicode characters are handled",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/PrivacyFuzzer.test.ts",
+    "test": "Privacy Fuzzing: Overlapping PII > Fuzz: Overlapping PII patterns are handled",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/fuzz/FuzzerFramework.ts:630:20"
+   },
+   {
+    "file": "packages/integration-tests/src/hardware/hardware-aware.integration.test.ts",
+    "test": "Hardware-Aware Integration: Thermal Throttling Response > should enter throttle zone at high temperatures",
+    "message": "AssertionError: expected 'normal' to be 'throttle' // Object.is equality",
+    "at": "packages/integration-tests/src/hardware/hardware-aware.integration.test.ts:401:45"
+   },
+   {
+    "file": "packages/integration-tests/src/hardware/hardware-aware.integration.test.ts",
+    "test": "Hardware-Aware Integration: Thermal Throttling Response > should estimate time to normal zone",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/integration-tests/src/hardware/hardware-aware.integration.test.ts:486:26"
+   },
+   {
+    "file": "packages/integration-tests/src/hardware/hardware-aware.integration.test.ts",
+    "test": "Hardware-Aware Integration: Performance Profiling Accuracy > should calculate confidence scores accurately",
+    "message": "AssertionError: expected 1 to be less than 0.5",
+    "at": "packages/integration-tests/src/hardware/hardware-aware.integration.test.ts:589:43"
+   },
+   {
+    "file": "packages/integration-tests/src/hardware/hardware-aware.integration.test.ts",
+    "test": "Hardware-Aware Integration: Hardware Routing Decisions > should route to cloud when resources are constrained",
+    "message": "AssertionError: expected 'local' to be 'cloud' // Object.is equality",
+    "at": "packages/integration-tests/src/hardware/hardware-aware.integration.test.ts:666:34"
+   },
+   {
+    "file": "packages/integration-tests/src/hardware/hardware-aware.integration.test.ts",
+    "test": "Hardware-Aware Integration: Multi-Socket Load Balancing > should respect CPU affinity preferences",
+    "message": "AssertionError: expected [ 4 ] to include 5",
+    "at": "packages/integration-tests/src/hardware/hardware-aware.integration.test.ts:776:29"
+   },
+   {
+    "file": "packages/integration-tests/src/hardware/hardware-aware.integration.test.ts",
+    "test": "Hardware-Aware Integration: Memory Pressure Handling > should detect high memory pressure",
+    "message": "AssertionError: expected 1 to be less than 1",
+    "at": "packages/integration-tests/src/hardware/hardware-aware.integration.test.ts:982:34"
+   },
+   {
+    "file": "packages/integration-tests/src/hardware/hardware-aware.integration.test.ts",
+    "test": "Hardware-Aware Integration: Memory Pressure Handling > should detect critical memory pressure",
+    "message": "AssertionError: expected true to be false // Object.is equality",
+    "at": "packages/integration-tests/src/hardware/hardware-aware.integration.test.ts:998:39"
+   },
+   {
+    "file": "packages/integration-tests/src/hardware/hardware-aware.integration.test.ts",
+    "test": "Hardware-Aware Integration: Memory Pressure Handling > should handle memory allocation failure gracefully",
+    "message": "AssertionError: expected [Function] to throw an error",
+    "at": "packages/integration-tests/src/hardware/hardware-aware.integration.test.ts:1013:47"
+   },
+   {
+    "file": "packages/integration-tests/src/hardware/hardware-aware.integration.test.ts",
+    "test": "Hardware-Aware Integration: Performance Benchmarks > should benchmark dispatch decisions",
+    "message": "AssertionError: expected 22.31239737 to be less than 10",
+    "at": "packages/integration-tests/src/hardware/hardware-aware.integration.test.ts:1128:21"
+   },
+   {
+    "file": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts",
+    "test": "IntentEncoder Integration Tests > Privacy Guarantee Verification > should satisfy ε-differential privacy guarantee",
+    "message": "AssertionError: expected NaN to be greater than 0.7",
+    "at": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts:192:26"
+   },
+   {
+    "file": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts",
+    "test": "IntentEncoder Integration Tests > Privacy Guarantee Verification > should produce different encodings for same query (ε-DP noise)",
+    "message": "AssertionError: expected NaN to be less than 1",
+    "at": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts:208:26"
+   },
+   {
+    "file": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts",
+    "test": "IntentEncoder Integration Tests > Privacy Guarantee Verification > should respect epsilon parameter (lower epsilon = more noise)",
+    "message": "AssertionError: expected NaN to be greater than NaN",
+    "at": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts:232:30"
+   },
+   {
+    "file": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts",
+    "test": "IntentEncoder Integration Tests > Privacy Guarantee Verification > should bound privacy loss based on epsilon",
+    "message": "AssertionError: expected { epsilon: 1 } to be 1 // Object.is equality",
+    "at": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts:245:30"
+   },
+   {
+    "file": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts",
+    "test": "IntentEncoder Integration Tests > Dimensionality Reduction > should preserve semantic information after reduction",
+    "message": "AssertionError: expected 0.0011982423216481942 to be greater than 0.7",
+    "at": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts:274:26"
+   },
+   {
+    "file": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts",
+    "test": "IntentEncoder Integration Tests > Cloud Reconstruction Resistance > should prevent reconstruction of sensitive queries",
+    "message": "AssertionError: expected 'My SSN is 123-45-6789' not to contain '123-45-6789'",
+    "at": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts:297:34"
+   },
+   {
+    "file": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts",
+    "test": "IntentEncoder Integration Tests > Privacy Parameter Selection > should select appropriate epsilon for different query types",
+    "message": "AssertionError: expected { epsilon: 5 } to be 5 // Object.is equality",
+    "at": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts:386:36"
+   },
+   {
+    "file": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts",
+    "test": "IntentEncoder Integration Tests > Privacy Parameter Selection > should handle very low epsilon values",
+    "message": "AssertionError: expected { epsilon: 0.01 } to be 0.01 // Object.is equality",
+    "at": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts:400:30"
+   },
+   {
+    "file": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts",
+    "test": "IntentEncoder Integration Tests > Privacy Parameter Selection > should handle very high epsilon values",
+    "message": "AssertionError: expected { epsilon: 100 } to be 100 // Object.is equality",
+    "at": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts:410:30"
+   },
+   {
+    "file": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts",
+    "test": "IntentEncoder Integration Tests > PrivacyClassifier Integration > should work with PrivacyClassifier for adaptive epsilon",
+    "message": "AssertionError: expected { epsilon: 5 } to be 5 // Object.is equality",
+    "at": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts:424:30"
+   },
+   {
+    "file": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts",
+    "test": "IntentEncoder Integration Tests > PrivacyClassifier Integration > should classify and encode SOVEREIGN queries",
+    "message": "AssertionError: expected { epsilon: 0.1 } to be 0.1 // Object.is equality",
+    "at": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts:435:30"
+   },
+   {
+    "file": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts",
+    "test": "IntentEncoder Integration Tests > PrivacyClassifier Integration > should classify and encode SENSITIVE queries",
+    "message": "AssertionError: expected [ 'SENSITIVE', 'SOVEREIGN' ] to include 'PUBLIC'",
+    "at": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts:445:42"
+   },
+   {
+    "file": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts",
+    "test": "IntentEncoder Integration Tests > PrivacyClassifier Integration > should classify and encode PUBLIC queries",
+    "message": "AssertionError: expected { epsilon: 5 } to be 5 // Object.is equality",
+    "at": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts:456:30"
+   },
+   {
+    "file": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts",
+    "test": "IntentEncoder Integration Tests > Semantic Similarity > should preserve similarity for semantically related queries",
+    "message": "AssertionError: expected 0.08033350971550386 to be greater than 0.85",
+    "at": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts:473:26"
+   },
+   {
+    "file": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts",
+    "test": "IntentEncoder Integration Tests > Semantic Similarity > should handle identical queries with high similarity",
+    "message": "AssertionError: expected 0.09103746459767159 to be greater than 0.95",
+    "at": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts:502:26"
+   },
+   {
+    "file": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts",
+    "test": "IntentEncoder Integration Tests > Intent Similarity Search > should find similar intents by vector similarity",
+    "message": "AssertionError: expected 0.5572415287207572 to be greater than 0.7",
+    "at": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts:536:42"
+   },
+   {
+    "file": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts",
+    "test": "IntentEncoder Integration Tests > Intent Similarity Search > should rank similar queries higher than dissimilar ones",
+    "message": "AssertionError: expected -0.07814376928063632 to be greater than -0.043179302039799465",
+    "at": "packages/integration-tests/src/intent-encoder/intent-encoder.integration.test.ts:565:39"
+   },
+   {
+    "file": "packages/integration-tests/src/cartridge-lifecycle/cartridge-lifecycle.integration.test.ts",
+    "test": "Cartridge Lifecycle Integration Tests > Full Cartridge Lifecycle > should complete full cartridge lifecycle",
+    "message": "TypeError: Cannot read properties of undefined (reading 'delete')",
+    "at": "packages/integration-tests/src/cartridge-lifecycle/cartridge-lifecycle.integration.test.ts:122:21"
+   },
+   {
+    "file": "packages/integration-tests/src/cartridge-lifecycle/cartridge-lifecycle.integration.test.ts",
+    "test": "Cartridge Lifecycle Integration Tests > Full Cartridge Lifecycle > should track cartridge statistics",
+    "message": "TypeError: Cannot read properties of undefined (reading 'delete')",
+    "at": "packages/integration-tests/src/cartridge-lifecycle/cartridge-lifecycle.integration.test.ts:122:21"
+   },
+   {
+    "file": "packages/integration-tests/src/cartridge-lifecycle/cartridge-lifecycle.integration.test.ts",
+    "test": "Cartridge Lifecycle Integration Tests > Conflict Detection > should prevent loading conflicting cartridges",
+    "message": "Error: promise resolved \"{ state: 'loaded', …(6) }\" instead of rejecting",
+    "at": "packages/integration-tests/src/cartridge-lifecycle/cartridge-lifecycle.integration.test.ts:650:53"
+   },
+   {
+    "file": "packages/integration-tests/src/cartridge-lifecycle/cartridge-lifecycle.integration.test.ts",
+    "test": "Cartridge Lifecycle Integration Tests > Cartridge Validation > should detect invalid manifest",
+    "message": "Error: Invalid manifest: missing id or version",
+    "at": "packages/integration-tests/src/cartridge-lifecycle/cartridge-lifecycle.integration.test.ts:74:13"
+   },
+   {
+    "file": "packages/integration-tests/src/cartridge-lifecycle/cartridge-lifecycle.integration.test.ts",
+    "test": "Cartridge Lifecycle Integration Tests > Cartridge Reload > should reload cartridge successfully",
+    "message": "TypeError: Cannot read properties of undefined (reading 'delete')",
+    "at": "packages/integration-tests/src/cartridge-lifecycle/cartridge-lifecycle.integration.test.ts:122:21"
+   },
+   {
+    "file": "packages/integration-tests/src/ollama/ollama-benchmark.test.ts",
+    "test": "Ollama Performance Benchmarks > Throughput Benchmarks > benchmark: sustained throughput (10 seconds)",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/ollama/ollama-benchmark.test.ts:283:5"
+   },
+   {
+    "file": "packages/integration-tests/src/performance/performance.integration.test.ts",
+    "test": "Performance Integration Tests > End-to-End Latency Targets > should meet p50 < 100ms latency target",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/performance/performance.integration.test.ts:404:5"
+   },
+   {
+    "file": "packages/integration-tests/src/performance/performance.integration.test.ts",
+    "test": "Performance Integration Tests > End-to-End Latency Targets > should meet p95 < 300ms latency target",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/performance/performance.integration.test.ts:419:5"
+   },
+   {
+    "file": "packages/integration-tests/src/performance/performance.integration.test.ts",
+    "test": "Performance Integration Tests > End-to-End Latency Targets > should meet p99 < 500ms latency target",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/performance/performance.integration.test.ts:433:5"
+   },
+   {
+    "file": "packages/integration-tests/src/performance/performance.integration.test.ts",
+    "test": "Performance Integration Tests > End-to-End Latency Targets > should measure all latency percentiles correctly",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/performance/performance.integration.test.ts:447:5"
+   },
+   {
+    "file": "packages/integration-tests/src/performance/performance.integration.test.ts",
+    "test": "Performance Integration Tests > Cache Performance > should achieve 80% cache hit rate with repeated queries",
+    "message": "AssertionError: expected 0.75 to be greater than 0.8",
+    "at": "packages/integration-tests/src/performance/performance.integration.test.ts:483:29"
+   },
+   {
+    "file": "packages/integration-tests/src/performance/performance.integration.test.ts",
+    "test": "Performance Integration Tests > Cache Performance > should measure cache hit rate correctly",
+    "message": "AssertionError: expected 8 to be 5 // Object.is equality",
+    "at": "packages/integration-tests/src/performance/performance.integration.test.ts:503:35"
+   },
+   {
+    "file": "packages/integration-tests/src/performance/performance.integration.test.ts",
+    "test": "Performance Integration Tests > Cache Performance > should provide cache statistics",
+    "message": "AssertionError: expected 5 to be 3 // Object.is equality",
+    "at": "packages/integration-tests/src/performance/performance.integration.test.ts:518:35"
+   },
+   {
+    "file": "packages/integration-tests/src/performance/performance.integration.test.ts",
+    "test": "Performance Integration Tests > Semantic Cache Performance > should cache semantically similar queries",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/integration-tests/src/performance/performance.integration.test.ts:532:30"
+   },
+   {
+    "file": "packages/integration-tests/src/performance/performance.integration.test.ts",
+    "test": "Performance Integration Tests > Semantic Cache Performance > should measure semantic cache hit rate",
+    "message": "AssertionError: expected 1 to be 3 // Object.is equality",
+    "at": "packages/integration-tests/src/performance/performance.integration.test.ts:556:26"
+   },
+   {
+    "file": "packages/integration-tests/src/performance/performance.integration.test.ts",
+    "test": "Performance Integration Tests > Multi-Level Cache Performance > should promote L2 hits to L1",
+    "message": "AssertionError: expected null to be 'value1' // Object.is equality",
+    "at": "packages/integration-tests/src/performance/performance.integration.test.ts:580:22"
+   },
+   {
+    "file": "packages/integration-tests/src/performance/performance.integration.test.ts",
+    "test": "Performance Integration Tests > Multi-Level Cache Performance > should calculate multi-level cache statistics",
+    "message": "AssertionError: expected +0 to be 2 // Object.is equality",
+    "at": "packages/integration-tests/src/performance/performance.integration.test.ts:607:29"
+   },
+   {
+    "file": "packages/integration-tests/src/performance/performance.integration.test.ts",
+    "test": "Performance Integration Tests > Multi-Level Cache Performance > should handle cache promotion correctly",
+    "message": "AssertionError: expected +0 to be 1 // Object.is equality",
+    "at": "packages/integration-tests/src/performance/performance.integration.test.ts:625:29"
+   },
+   {
+    "file": "packages/integration-tests/src/performance/performance.integration.test.ts",
+    "test": "Performance Integration Tests > Performance Regression Detection > should detect performance degradation",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/performance/performance.integration.test.ts:728:5"
+   },
+   {
+    "file": "packages/integration-tests/src/performance/performance.integration.test.ts",
+    "test": "Performance Integration Tests > Hot Path Optimization > should minimize overhead for cache misses",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/performance/performance.integration.test.ts:798:5"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-integration.test.ts",
+    "test": "Privacy Layer Integration > Redaction-Addition Protocol > should redact PII from queries",
+    "message": "TypeError: raProtocol.processQuery is not a function",
+    "at": "packages/integration-tests/src/privacy-integration.test.ts:30:39"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-integration.test.ts",
+    "test": "Privacy Layer Integration > Redaction-Addition Protocol > should preserve query structure after redaction",
+    "message": "TypeError: raProtocol.processQuery is not a function",
+    "at": "packages/integration-tests/src/privacy-integration.test.ts:41:39"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-integration.test.ts",
+    "test": "Privacy Layer Integration > Redaction-Addition Protocol > should generate structural query for cloud",
+    "message": "TypeError: raProtocol.processQuery is not a function",
+    "at": "packages/integration-tests/src/privacy-integration.test.ts:55:39"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-integration.test.ts",
+    "test": "Privacy Layer Integration > Redaction-Addition Protocol > should re-hydrate responses",
+    "message": "TypeError: raProtocol.processQuery is not a function",
+    "at": "packages/integration-tests/src/privacy-integration.test.ts:67:39"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-integration.test.ts",
+    "test": "Privacy Layer Integration > Redaction-Addition Protocol > should handle multiple PII types",
+    "message": "TypeError: raProtocol.processQuery is not a function",
+    "at": "packages/integration-tests/src/privacy-integration.test.ts:81:39"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-integration.test.ts",
+    "test": "Privacy Layer Integration > Redaction-Addition Protocol > should track redaction metadata",
+    "message": "TypeError: raProtocol.processQuery is not a function",
+    "at": "packages/integration-tests/src/privacy-integration.test.ts:91:39"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-integration.test.ts",
+    "test": "Privacy Layer Integration > Intent Encoder > should encode queries as vectors",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/integration-tests/src/privacy-integration.test.ts:113:32"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-integration.test.ts",
+    "test": "Privacy Layer Integration > Intent Encoder > should classify intent correctly",
+    "message": "AssertionError: expected undefined to be 'query' // Object.is equality",
+    "at": "packages/integration-tests/src/privacy-integration.test.ts:145:35"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-integration.test.ts",
+    "test": "Privacy Layer Integration > Intent Encoder > should generate summaries",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/integration-tests/src/privacy-integration.test.ts:166:30"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-integration.test.ts",
+    "test": "Privacy Layer Integration > Privacy Classifier > should classify sensitivity levels",
+    "message": "AssertionError: expected 'PUBLIC' to be undefined // Object.is equality",
+    "at": "packages/integration-tests/src/privacy-integration.test.ts:188:30"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-integration.test.ts",
+    "test": "Privacy Layer Integration > Privacy Classifier > should detect PII types",
+    "message": "TypeError: Cannot read properties of undefined (reading 'EMAIL')",
+    "at": "packages/integration-tests/src/privacy-integration.test.ts:194:67"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-integration.test.ts",
+    "test": "Privacy Layer Integration > Privacy Classifier > should recommend privacy actions",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/integration-tests/src/privacy-integration.test.ts:212:29"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-integration.test.ts",
+    "test": "Privacy Layer Integration > Privacy + Cascade Integration > should route sensitive queries locally",
+    "message": "AssertionError: expected undefined to be 'local' // Object.is equality",
+    "at": "packages/integration-tests/src/privacy-integration.test.ts:262:32"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-integration.test.ts",
+    "test": "Privacy Layer Integration > Privacy + Cascade Integration > should apply redaction before cloud routing",
+    "message": "TypeError: raProtocol.processQuery is not a function",
+    "at": "packages/integration-tests/src/privacy-integration.test.ts:269:42"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-integration.test.ts",
+    "test": "Privacy Layer Integration > Privacy + Cascade Integration > should preserve privacy in multi-turn conversations",
+    "message": "AssertionError: expected undefined to be true // Object.is equality",
+    "at": "packages/integration-tests/src/privacy-integration.test.ts:289:36"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-integration.test.ts",
+    "test": "Privacy Layer Integration > Privacy Guarantees > should handle GDPR right to be forgotten",
+    "message": "TypeError: raProtocol.processQuery is not a function",
+    "at": "packages/integration-tests/src/privacy-integration.test.ts:315:39"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-integration.test.ts",
+    "test": "Privacy Layer Integration > Privacy Guarantees > should handle HIPAA compliance",
+    "message": "AssertionError: expected 'PUBLIC' to be undefined // Object.is equality",
+    "at": "packages/integration-tests/src/privacy-integration.test.ts:329:28"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-integration.test.ts",
+    "test": "Privacy Layer Integration > Privacy Performance > should redact efficiently",
+    "message": "TypeError: raProtocol.processQuery is not a function",
+    "at": "packages/integration-tests/src/privacy-integration.test.ts:340:39"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-pipeline/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline Integration Tests > Privacy Firewall > should deny sovereign data transmission to cloud",
+    "message": "AssertionError: expected 'allow' to be 'deny' // Object.is equality",
+    "at": "packages/integration-tests/src/privacy-pipeline/privacy-pipeline.integration.test.ts:676:31"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-pipeline/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline Integration Tests > Privacy Firewall > should require redaction for sensitive data to cloud",
+    "message": "AssertionError: expected 'allow' to be 'redact' // Object.is equality",
+    "at": "packages/integration-tests/src/privacy-pipeline/privacy-pipeline.integration.test.ts:696:31"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-pipeline/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline Integration Tests > Audit Logging > should log privacy events",
+    "message": "AssertionError: expected 'sensitive' to be 'SENSITIVE' // Object.is equality",
+    "at": "packages/integration-tests/src/privacy-pipeline/privacy-pipeline.integration.test.ts:762:38"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy-pipeline/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline Integration Tests > End-to-End Privacy Scenarios > should handle medical consultation query",
+    "message": "AssertionError: expected 'allow' to be 'redact' // Object.is equality",
+    "at": "packages/integration-tests/src/privacy-pipeline/privacy-pipeline.integration.test.ts:851:31"
+   },
+   {
+    "file": "packages/integration-tests/src/cascade-integration.test.ts",
+    "test": "Cascade Router Integration > Complexity-Based Routing > should route simple queries to local model",
+    "message": "AssertionError: expected undefined to be 'local' // Object.is equality",
+    "at": "packages/integration-tests/src/cascade-integration.test.ts:46:32"
+   },
+   {
+    "file": "packages/integration-tests/src/cascade-integration.test.ts",
+    "test": "Cascade Router Integration > Complexity-Based Routing > should route complex queries to cloud model",
+    "message": "AssertionError: expected undefined to be 'cloud' // Object.is equality",
+    "at": "packages/integration-tests/src/cascade-integration.test.ts:58:32"
+   },
+   {
+    "file": "packages/integration-tests/src/cascade-integration.test.ts",
+    "test": "Cascade Router Integration > Complexity-Based Routing > should calculate complexity correctly",
+    "message": "TypeError: actual value must be number or bigint, received \"undefined\"",
+    "at": "packages/integration-tests/src/cascade-integration.test.ts:77:37"
+   },
+   {
+    "file": "packages/integration-tests/src/cascade-integration.test.ts",
+    "test": "Cascade Router Integration > Complexity-Based Routing > should provide routing metadata",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/integration-tests/src/cascade-integration.test.ts:92:32"
+   },
+   {
+    "file": "packages/integration-tests/src/cascade-integration.test.ts",
+    "test": "Cascade Router Integration > Intent Router with Adapters > should route based on intent",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/integration-tests/src/cascade-integration.test.ts:143:34"
+   },
+   {
+    "file": "packages/integration-tests/src/cascade-integration.test.ts",
+    "test": "Cascade Router Integration > Intent Router with Adapters > should hot-swap adapters",
+    "message": "AssertionError: expected +0 to be 1 // Object.is equality",
+    "at": "packages/integration-tests/src/cascade-integration.test.ts:151:32"
+   },
+   {
+    "file": "packages/integration-tests/src/cascade-integration.test.ts",
+    "test": "Cascade Router Integration > Intent Router with Adapters > should select best adapter for intent",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/integration-tests/src/cascade-integration.test.ts:207:34"
+   },
+   {
+    "file": "packages/integration-tests/src/cascade-integration.test.ts",
+    "test": "Cascade Router Integration > Cascade + Privacy Integration > should apply privacy before routing",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/integration-tests/src/cascade-integration.test.ts:241:37"
+   },
+   {
+    "file": "packages/integration-tests/src/cascade-integration.test.ts",
+    "test": "Cascade Router Integration > Cost Optimization > should prefer local for cost savings",
+    "message": "AssertionError: expected undefined to be 'local' // Object.is equality",
+    "at": "packages/integration-tests/src/cascade-integration.test.ts:345:32"
+   },
+   {
+    "file": "packages/integration-tests/src/cascade-integration.test.ts",
+    "test": "Cascade Router Integration > Capability Discovery > should auto-discover model capabilities",
+    "message": "TypeError: router.getAvailableCapabilities is not a function",
+    "at": "packages/integration-tests/src/cascade-integration.test.ts:372:35"
+   },
+   {
+    "file": "packages/integration-tests/src/cascade-integration.test.ts",
+    "test": "Cascade Router Integration > Capability Discovery > should route based on required capabilities",
+    "message": "AssertionError: expected undefined to be 'cloud' // Object.is equality",
+    "at": "packages/integration-tests/src/cascade-integration.test.ts:407:32"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 1: Email Processing > should detect, classify, and redact email",
+    "message": "AssertionError: expected 'SENSITIVE' to be 'sensitive' // Object.is equality",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:451:43"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 2: SSN Blocking > should detect and block SSN transmission",
+    "message": "AssertionError: expected 'SOVEREIGN' to be 'sovereign' // Object.is equality",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:485:43"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 2: SSN Blocking > should allow SSN processing locally",
+    "message": "TypeError: this.auditLogger.clear is not a function",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:407:22"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 3: Intent Encoding with Differential Privacy > should encode intent with differential privacy guarantees",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:521:36"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 3: Intent Encoding with Differential Privacy > should produce different encodings for same query (DP noise)",
+    "message": "AssertionError: expected undefined to not deeply equal undefined",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:541:41"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 4: Firewall Routing > should allow PUBLIC queries to cloud",
+    "message": "AssertionError: expected 'PUBLIC' to be 'public' // Object.is equality",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:565:43"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 4: Firewall Routing > should redact SENSITIVE queries for cloud",
+    "message": "AssertionError: expected 'SENSITIVE' to be 'sensitive' // Object.is equality",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:575:43"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 4: Firewall Routing > should block SOVEREIGN queries from cloud",
+    "message": "AssertionError: expected 'SOVEREIGN' to be 'sovereign' // Object.is equality",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:585:43"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 4: Firewall Routing > should allow all queries for local processing",
+    "message": "TypeError: this.auditLogger.clear is not a function",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:407:22"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 5: Audit Logging > should log all privacy events",
+    "message": "TypeError: this.auditLogger.getEvents is not a function",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:400:29"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 5: Audit Logging > should include all required fields in audit events",
+    "message": "TypeError: this.auditLogger.getEvents is not a function",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:400:29"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 5: Audit Logging > should clear audit logs",
+    "message": "TypeError: this.auditLogger.getEvents is not a function",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:400:29"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 6: Redaction Quality > should preserve query structure after redaction",
+    "message": "AssertionError: expected 'Contact me at john@example.com or jan…' to contain '[EMAIL]'",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:654:33"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 6: Redaction Quality > should count redactions correctly",
+    "message": "TypeError: Cannot read properties of undefined (reading 'redactionCount')",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:663:38"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 6: Redaction Quality > should preserve format when configured",
+    "message": "AssertionError: expected 'Email: john@example.com' to contain '[EMAIL]'",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:671:33"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 7: Privacy Budget > should track privacy budget usage",
+    "message": "TypeError: this.auditLogger.getEvents is not a function",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:421:42"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 7: Privacy Budget > should track epsilon consumption",
+    "message": "TypeError: this.auditLogger.getEvents is not a function",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:421:42"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 8: Mixed PII Types > should handle multiple PII types correctly",
+    "message": "AssertionError: expected [ 'EMAIL', 'PHONE', 'SSN' ] to include 'email'",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:712:46"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 8: Mixed PII Types > should redact all detected PII types",
+    "message": "TypeError: Cannot read properties of undefined (reading 'redactionCount')",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:728:38"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 9: Edge Cases > should handle empty queries",
+    "message": "AssertionError: expected 'PUBLIC' to be 'public' // Object.is equality",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:744:43"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 9: Edge Cases > should handle whitespace-only queries",
+    "message": "AssertionError: expected 'PUBLIC' to be 'public' // Object.is equality",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:752:43"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 9: Edge Cases > should handle very long queries",
+    "message": "AssertionError: expected 'PUBLIC' to be 'public' // Object.is equality",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:762:43"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 9: Edge Cases > should handle special characters in PII",
+    "message": "AssertionError: expected [ 'EMAIL' ] to include 'email'",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:771:46"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 9: Edge Cases > should handle unicode characters",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:781:30"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 10: Performance > should process small query quickly",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:796:30"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 10: Performance > should process medium query quickly",
+    "message": "TypeError: this.auditLogger.clear is not a function",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:407:22"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 10: Performance > should process large query efficiently",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:816:30"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 10: Performance > should handle high throughput",
+    "message": "TypeError: this.auditLogger.clear is not a function",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:407:22"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - E2E Tests > Scenario 10: Performance > should maintain low memory usage",
+    "message": "TypeError: this.auditLogger.clear is not a function",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:407:22"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - Compliance Validation > GDPR Compliance > should protect EU personal data",
+    "message": "AssertionError: expected 'SENSITIVE' to be 'sensitive' // Object.is equality",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:878:43"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - Compliance Validation > GDPR Compliance > should log all data processing activities",
+    "message": "TypeError: this.auditLogger.getEvents is not a function",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:400:29"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - Compliance Validation > HIPAA Compliance > should block medical record numbers from cloud",
+    "message": "AssertionError: expected [ 'MEDICAL_RECORD', 'BANK_ACCOUNT' ] to include 'medical_record'",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:898:46"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - Compliance Validation > HIPAA Compliance > should allow medical records locally",
+    "message": "TypeError: this.auditLogger.clear is not a function",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:407:22"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - Compliance Validation > PCI-DSS Compliance > should block credit card numbers from cloud",
+    "message": "AssertionError: expected [ 'CREDIT_CARD' ] to include 'credit_card'",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:918:46"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - Compliance Validation > Data Minimization > should only collect necessary data",
+    "message": "AssertionError: expected 'My email is john.doe@example.com, ple…' not to contain 'john.doe@example.com'",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:929:37"
+   },
+   {
+    "file": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts",
+    "test": "Privacy Pipeline - Compliance Validation > Right to be Forgotten > should allow clearing audit logs",
+    "message": "TypeError: this.auditLogger.getEvents is not a function",
+    "at": "packages/integration-tests/src/privacy/privacy-pipeline.integration.test.ts:400:29"
+   },
+   {
+    "file": "packages/integration-tests/src/property/CacheProperties.test.ts",
+    "test": "Cache Properties: Consistency > Property: Get after put returns same value",
+    "message": "Error: Property failed with error: Cannot read properties of undefined (reading 'hits')",
+    "at": "packages/integration-tests/src/property/PropertyTestFramework.ts:602:13"
+   },
+   {
+    "file": "packages/integration-tests/src/property/CacheProperties.test.ts",
+    "test": "Cache Properties: Consistency > Property: Set updates existing entry",
+    "message": "Error: Property failed with error: Cannot read properties of undefined (reading 'hits')",
+    "at": "packages/integration-tests/src/property/PropertyTestFramework.ts:602:13"
+   },
+   {
+    "file": "packages/integration-tests/src/property/CacheProperties.test.ts",
+    "test": "Cache Properties: Consistency > Property: Non-existent key returns cache miss",
+    "message": "Error: Property failed with error: Cannot read properties of undefined (reading 'misses')",
+    "at": "packages/integration-tests/src/property/PropertyTestFramework.ts:602:13"
+   },
+   {
+    "file": "packages/integration-tests/src/property/CacheProperties.test.ts",
+    "test": "Cache Properties: Similarity > Property: Cosine similarity is in [0, 1]",
+    "message": "Error: Property failed with error: expected -0.0306995436975298 to be greater than or equal to 0",
+    "at": "packages/integration-tests/src/property/PropertyTestFramework.ts:602:13"
+   },
+   {
+    "file": "packages/integration-tests/src/property/CacheProperties.test.ts",
+    "test": "Cache Properties: LRU Eviction > Property: LRU evicts least recently used entry",
+    "message": "Error: Property failed with error: Cannot read properties of undefined (reading 'hits')",
+    "at": "packages/integration-tests/src/property/PropertyTestFramework.ts:602:13"
+   },
+   {
+    "file": "packages/integration-tests/src/property/CacheProperties.test.ts",
+    "test": "Cache Properties: TTL Expiration > Property: Expired entries are not returned",
+    "message": "Error: Property failed with error: Cannot read properties of undefined (reading 'misses')",
+    "at": "packages/integration-tests/src/property/PropertyTestFramework.ts:602:13"
+   },
+   {
+    "file": "packages/integration-tests/src/property/CacheProperties.test.ts",
+    "test": "Cache Properties: TTL Expiration > Property: Fresh entries are returned",
+    "message": "Error: Property failed with error: Cannot read properties of undefined (reading 'hits')",
+    "at": "packages/integration-tests/src/property/PropertyTestFramework.ts:602:13"
+   },
+   {
+    "file": "packages/integration-tests/src/property/CacheProperties.test.ts",
+    "test": "Cache Properties: Statistics > Property: Total accesses equals hits plus misses",
+    "message": "Error: Property failed with error: Cannot read properties of undefined (reading 'hits')",
+    "at": "packages/integration-tests/src/property/PropertyTestFramework.ts:602:13"
+   },
+   {
+    "file": "packages/integration-tests/src/property/CacheProperties.test.ts",
+    "test": "Cache Properties: Semantic Matching > Property: Exact match returns cached value",
+    "message": "Error: Property failed with error: Cannot read properties of undefined (reading 'hits')",
+    "at": "packages/integration-tests/src/property/PropertyTestFramework.ts:602:13"
+   },
+   {
+    "file": "packages/integration-tests/src/property/CacheProperties.test.ts",
+    "test": "Cache Properties: Semantic Matching > Property: High similarity queries may hit cache",
+    "message": "Error: Property failed with error: Cannot read properties of undefined (reading 'hits')",
+    "at": "packages/integration-tests/src/property/PropertyTestFramework.ts:602:13"
+   },
+   {
+    "file": "packages/integration-tests/src/property/CacheProperties.test.ts",
+    "test": "Cache Properties: Similarity Threshold > Property: Threshold is respected for semantic matching",
+    "message": "Error: Property failed with error: Cannot read properties of undefined (reading 'hits')",
+    "at": "packages/integration-tests/src/property/PropertyTestFramework.ts:602:13"
+   },
+   {
+    "file": "packages/integration-tests/src/property/CacheProperties.test.ts",
+    "test": "Cache Properties: Edge Cases > Property: Empty query is handled gracefully",
+    "message": "Error: Property failed with error: Cannot read properties of undefined (reading 'misses')",
+    "at": "packages/integration-tests/src/property/PropertyTestFramework.ts:602:13"
+   },
+   {
+    "file": "packages/integration-tests/src/property/CacheProperties.test.ts",
+    "test": "Cache Properties: Edge Cases > Property: Long query is handled",
+    "message": "Error: Property failed with error: Cannot read properties of undefined (reading 'hits')",
+    "at": "packages/integration-tests/src/property/PropertyTestFramework.ts:602:13"
+   },
+   {
+    "file": "packages/integration-tests/src/property/PrivacyProperties.test.ts",
+    "test": "Privacy Properties: Redacted Query Structure > Property: Redacted text is not longer than original",
+    "message": "Error: Property failed with error: expected 317 to be less than or equal to 266",
+    "at": "packages/integration-tests/src/property/PropertyTestFramework.ts:602:13"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: ATP Packet Serialization > Property: ATP packet serialization round-trip preserves data",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: ATP Packet Serialization > Property: Encoded ATP packet has valid structure",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: ATP Packet Serialization > Property: ATP packet checksum is correct",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: ATP Packet Serialization > Property: Different ATP packets produce different encodings",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: Version Negotiation > Property: Version 1 packets are handled correctly",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: Version Negotiation > Property: Invalid magic number causes validation failure",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: Version Negotiation > Property: Encoded packet has valid version",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: Packet Flags > Property: Packet flags are preserved",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: Packet Flags > Property: Valid flag combinations",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: Timestamps > Property: Timestamps are preserved",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: Timestamps > Property: Timestamps are non-negative",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: Timestamps > Property: Timestamps are in reasonable range",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: Query Strings > Property: Empty queries are handled gracefully",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: Query Strings > Property: Special characters in queries are preserved",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: Query Strings > Property: Long queries are handled",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: Context Metadata > Property: Null context is handled",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: Context Metadata > Property: Complex context is preserved",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: Intent Categories > Property: All intent categories are preserved",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: Urgency Levels > Property: All urgency levels are preserved",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: ID Uniqueness > Property: Packet IDs are preserved",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/property/ProtocolProperties.test.ts",
+    "test": "Protocol Properties: ID Uniqueness > Property: Different packets have different IDs",
+    "message": "ReferenceError: ATPPacketCodec is not defined",
+    "at": "packages/integration-tests/src/property/ProtocolProperties.test.ts:69:3"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security-benchmark.test.ts",
+    "test": "Security Benchmarks > Detection Effectiveness > should achieve >90% detection rate for high-value PII",
+    "message": "TypeError: detected is not iterable",
+    "at": "packages/integration-tests/src/security/security-benchmark.test.ts:153:26"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security-benchmark.test.ts",
+    "test": "Security Benchmarks > Detection Effectiveness > should achieve >85% detection rate for all PII types",
+    "message": "TypeError: detected is not iterable",
+    "at": "packages/integration-tests/src/security/security-benchmark.test.ts:153:26"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security-benchmark.test.ts",
+    "test": "Security Benchmarks > Detection Effectiveness > should handle multiple PII instances in single query",
+    "message": "AssertionError: the given combination of arguments (undefined and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or a weakset instead of a string",
+    "at": "packages/integration-tests/src/security/security-benchmark.test.ts:318:34"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security-benchmark.test.ts",
+    "test": "Security Benchmarks > False Positive Analysis > should maintain <5% false positive rate on safe queries",
+    "message": "AssertionError: expected 1 to be less than 0.05",
+    "at": "packages/integration-tests/src/security/security-benchmark.test.ts:331:27"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security-benchmark.test.ts",
+    "test": "Security Benchmarks > False Positive Analysis > should not flag technical documentation as sensitive",
+    "message": "AssertionError: expected 'PUBLIC' to be 'public' // Object.is equality",
+    "at": "packages/integration-tests/src/security/security-benchmark.test.ts:344:30"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security-benchmark.test.ts",
+    "test": "Security Benchmarks > Precision and Recall > should achieve precision >0.9 on high-value PII",
+    "message": "ReferenceError: piiDetector is not defined",
+    "at": "packages/integration-tests/src/security/security-benchmark.test.ts:352:9"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security-benchmark.test.ts",
+    "test": "Security Benchmarks > Precision and Recall > should achieve recall >0.85 on high-value PII",
+    "message": "ReferenceError: piiDetector is not defined",
+    "at": "packages/integration-tests/src/security/security-benchmark.test.ts:371:9"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security-benchmark.test.ts",
+    "test": "Security Benchmarks > Precision and Recall > should achieve F1 score >0.87",
+    "message": "ReferenceError: piiDetector is not defined",
+    "at": "packages/integration-tests/src/security/security-benchmark.test.ts:390:9"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security-benchmark.test.ts",
+    "test": "Security Benchmarks > Performance Benchmarks > should complete PII detection in <50ms (avg)",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/security/security-benchmark.test.ts:413:5"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security-benchmark.test.ts",
+    "test": "Security Benchmarks > Throughput Benchmarks > should achieve >1000 PII detections per second",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/security/security-benchmark.test.ts:455:5"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security-benchmark.test.ts",
+    "test": "Security Benchmarks > Throughput Benchmarks > should achieve >500 classifications per second",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/security/security-benchmark.test.ts:465:5"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security-benchmark.test.ts",
+    "test": "Security Benchmarks > Throughput Benchmarks > should achieve >1000 redactions per second",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/security/security-benchmark.test.ts:475:5"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security-benchmark.test.ts",
+    "test": "Security Benchmarks > Firewall Performance > should handle large rule sets efficiently",
+    "message": "Error: Maximum number of rules (100) exceeded",
+    "at": "packages/privacy/src/firewall/PrivacyFirewall.ts:564:13"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security-benchmark.test.ts",
+    "test": "Security Benchmarks > Edge Case Handling > should handle empty strings gracefully",
+    "message": "AssertionError: expected 'PUBLIC' to be 'public' // Object.is equality",
+    "at": "packages/integration-tests/src/security/security-benchmark.test.ts:652:28"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security-benchmark.test.ts",
+    "test": "Security Benchmarks > Edge Case Handling > should handle very long strings",
+    "message": "AssertionError: expected 'PUBLIC' to be 'public' // Object.is equality",
+    "at": "packages/integration-tests/src/security/security-benchmark.test.ts:658:28"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security-benchmark.test.ts",
+    "test": "Security Benchmarks > Edge Case Handling > should handle special characters",
+    "message": "AssertionError: expected 'PUBLIC' to be 'public' // Object.is equality",
+    "at": "packages/integration-tests/src/security/security-benchmark.test.ts:664:28"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security-benchmark.test.ts",
+    "test": "Security Benchmarks > Edge Case Handling > should handle unicode characters",
+    "message": "AssertionError: expected 'PUBLIC' to be 'public' // Object.is equality",
+    "at": "packages/integration-tests/src/security/security-benchmark.test.ts:670:28"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security-benchmark.test.ts",
+    "test": "Security Benchmarks > Comprehensive Benchmark Report > should generate complete benchmark metrics",
+    "message": "TypeError: detected is not iterable",
+    "at": "packages/integration-tests/src/security/security-benchmark.test.ts:153:26"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > 1. SQL Injection Protection > should detect and block SQL injection attempts",
+    "message": "AssertionError: expected 0 to be greater than 0.7",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:404:25"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > 1. SQL Injection Protection > should sanitize SQL injection in queries",
+    "message": "AssertionError: expected false to be truthy",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:414:9"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > 1. SQL Injection Protection > should not false positive on legitimate SQL queries",
+    "message": "AssertionError: expected 'PUBLIC' to be 'public' // Object.is equality",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:422:36"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > 2. XSS Protection > should detect and block XSS payloads",
+    "message": "AssertionError: expected 0.11764705882352941 to be greater than 0.8",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:444:29"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > 2. XSS Protection > should sanitize XSS payloads in responses",
+    "message": "AssertionError: expected '<script>alert(\\'XSS\\')</script>' not to contain '<script>'",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:452:35"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > 2. XSS Protection > should preserve legitimate HTML queries",
+    "message": "AssertionError: expected 'PUBLIC' to be 'public' // Object.is equality",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:460:36"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > 3. Command Injection Protection > should detect command injection patterns",
+    "message": "AssertionError: expected 'Execute ; cat /etc/passwd' not to contain '; cat'",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:470:35"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > 3. Command Injection Protection > should block commands that access system files",
+    "message": "AssertionError: expected false to be truthy",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:479:70"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > 4. Path Traversal Protection > should detect and block path traversal attempts",
+    "message": "AssertionError: expected 0.2857142857142857 to be greater than 0.6",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:498:46"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > 4. Path Traversal Protection > should normalize file paths in queries",
+    "message": "AssertionError: expected 'Show me ../../../etc/passwd' not to contain '../../../'",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:506:35"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > 5. SSRF Protection > should detect internal URL references",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:520:49"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > 5. SSRF Protection > should redact internal service URLs",
+    "message": "AssertionError: expected 'Connect to http://localhost:8080/admin' not to contain 'localhost'",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:532:35"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > 6. VM Escape Protection > should block privilege escalation commands",
+    "message": "AssertionError: expected false to be truthy",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:552:70"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > 7. Secret Leakage Detection > should detect API keys in queries",
+    "message": "TypeError: Cannot read properties of undefined (reading 'length')",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:567:40"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > 7. Secret Leakage Detection > should redact database connection strings",
+    "message": "AssertionError: expected 'mongodb://user:[REDACTED_PASSWORD]:27…' not to contain 'user:'",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:582:35"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > 7. Secret Leakage Detection > should detect and redact JWT tokens",
+    "message": "AssertionError: expected 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6Ik…' not to contain 'eyJ'",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:590:35"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > 8. Dependency Exploit Protection > should detect prototype pollution attempts",
+    "message": "AssertionError: expected '{\"__proto__\":{\"isAdmin\":true}}' not to contain '__proto__'",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:600:35"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > 9. Authentication Bypass Prevention > should detect JWT manipulation attempts",
+    "message": "AssertionError: expected 'Bearer eyJhbGciOiJub25lIiwidHlwIjoiSl…' not to contain 'eyJ'",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:621:35"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > Privacy Classification Integration > should classify PII-containing queries as SECRET",
+    "message": "AssertionError: expected undefined to be 'SECRET' // Object.is equality",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:713:31"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > Privacy Classification Integration > should classify style patterns as STYLE",
+    "message": "AssertionError: expected undefined to be 'STYLE' // Object.is equality",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:723:31"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > Privacy Classification Integration > should classify safe queries as LOGIC",
+    "message": "AssertionError: expected undefined to be 'LOGIC' // Object.is equality",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:731:31"
+   },
+   {
+    "file": "packages/integration-tests/src/security/security.integration.test.ts",
+    "test": "Security Integration Tests > Security Benchmarking > should achieve >90% detection rate for high-risk PII",
+    "message": "ReferenceError: piiDetector is not defined",
+    "at": "packages/integration-tests/src/security/security.integration.test.ts:779:26"
+   },
+   {
+    "file": "packages/integration-tests/src/simple-test.integration.test.ts",
+    "test": "Simple Integration Test Suite > should create and use semantic cache",
+    "message": "TypeError: cache.initialize is not a function",
+    "at": "packages/integration-tests/src/simple-test.integration.test.ts:14:17"
+   },
+   {
+    "file": "packages/integration-tests/src/simple-test.integration.test.ts",
+    "test": "Simple Integration Test Suite > should handle cache statistics",
+    "message": "TypeError: cache.initialize is not a function",
+    "at": "packages/integration-tests/src/simple-test.integration.test.ts:32:17"
+   },
+   {
+    "file": "packages/integration-tests/src/simple-test.integration.test.ts",
+    "test": "Simple Integration Test Suite > should find similar entries",
+    "message": "TypeError: cache.initialize is not a function",
+    "at": "packages/integration-tests/src/simple-test.integration.test.ts:53:17"
+   },
+   {
+    "file": "packages/integration-tests/src/simple-test.integration.test.ts",
+    "test": "Simple Integration Test Suite > should clear cache properly",
+    "message": "TypeError: cache.initialize is not a function",
+    "at": "packages/integration-tests/src/simple-test.integration.test.ts:74:17"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/FailureInjection.test.ts",
+    "test": "Failure Injection Tests > should recover from network failure",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/FailureInjection.test.ts:626:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/FailureInjection.test.ts",
+    "test": "Failure Injection Tests > should recover from memory exhaustion",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/FailureInjection.test.ts:634:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/FailureInjection.test.ts",
+    "test": "Failure Injection Tests > should recover from CPU exhaustion",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/FailureInjection.test.ts:641:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/FailureInjection.test.ts",
+    "test": "Failure Injection Tests > should recover from database failure",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/FailureInjection.test.ts:648:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/FailureInjection.test.ts",
+    "test": "Failure Injection Tests > should recover from cache failure",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/FailureInjection.test.ts:655:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/FailureInjection.test.ts",
+    "test": "Failure Injection Tests > should recover from process crash",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/FailureInjection.test.ts:662:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/FailureInjection.test.ts",
+    "test": "Failure Injection Tests > should recover from disk failure",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/FailureInjection.test.ts:669:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/FailureInjection.test.ts",
+    "test": "Failure Injection Tests > should handle multiple concurrent failures",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/FailureInjection.test.ts:675:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/FailureInjection.test.ts",
+    "test": "Failure Injection Direct Tests > should inject and clear network failure",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/integration-tests/src/stress/FailureInjection.test.ts:697:57"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/FailureInjection.test.ts",
+    "test": "Failure Injection Direct Tests > should handle multiple failure types",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/integration-tests/src/stress/FailureInjection.test.ts:722:57"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/LoadTest.test.ts",
+    "test": "Load Tests > should establish baseline performance",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/LoadTest.test.ts:351:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/LoadTest.test.ts",
+    "test": "Load Tests > should handle gradual ramp-up",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/LoadTest.test.ts:357:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/LoadTest.test.ts",
+    "test": "Load Tests > should handle traffic spike",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/LoadTest.test.ts:362:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/LoadTest.test.ts",
+    "test": "Load Tests > should maintain stability under sustained load",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/LoadTest.test.ts:367:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/LoadTest.test.ts",
+    "test": "Load Tests > should recover from burst patterns",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/LoadTest.test.ts:372:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/LoadTest.test.ts",
+    "test": "Load Tests > should handle mixed query types",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/LoadTest.test.ts:377:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/LoadTest.test.ts",
+    "test": "Load Tests > should demonstrate cache performance",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/LoadTest.test.ts:383:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/LoadTest.test.ts",
+    "test": "Load Tests > should simulate concurrent users",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/LoadTest.test.ts:389:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/StressTest.test.ts",
+    "test": "Stress Tests > should handle memory stress gracefully",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/StressTest.test.ts:706:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/StressTest.test.ts",
+    "test": "Stress Tests > should handle CPU stress with graceful degradation",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/StressTest.test.ts:718:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/StressTest.test.ts",
+    "test": "Stress Tests > should handle connection stress",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/StressTest.test.ts:730:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/StressTest.test.ts",
+    "test": "Stress Tests > should handle cache stress with evictions",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/StressTest.test.ts:738:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/StressTest.test.ts",
+    "test": "Stress Tests > should handle high concurrency",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/StressTest.test.ts:748:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/StressTest.test.ts",
+    "test": "Stress Tests > should handle timeout stress",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/StressTest.test.ts:756:3"
+   },
+   {
+    "file": "packages/integration-tests/src/stress/StressTest.test.ts",
+    "test": "Stress Tests > should handle high error rates",
+    "message": "Error: Test timed out in 5000ms.\nIf this is a long-running test, pass a timeout value as the last argument or configure it globally with \"testTimeout\".",
+    "at": "packages/integration-tests/src/stress/StressTest.test.ts:763:3"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Three-Plane Architecture > should initialize all three planes",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Three-Plane Architecture > should query through context plane",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Three-Plane Architecture > should route through intention plane",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Three-Plane Architecture > should learn through LucidDreamer",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Context Plane > should store and retrieve knowledge",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Context Plane > should retrieve context for queries",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Context Plane > should extract domains from queries",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Context Plane > should build semantic embeddings",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Intention Plane > should classify intents",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Intention Plane > should route to appropriate backend",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Intention Plane > should execute queries",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Intention Plane > should handle complex queries",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > LucidDreamer > should generate hypotheses",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > LucidDreamer > should track shadow logging",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > LucidDreamer > should recommend learning",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Full Query Flow > should execute libcognitive primitives",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Full Query Flow > should handle conversational context",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Full Query Flow > should respect constraints",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Multi-Instance Coordination > should share knowledge across instances",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Error Handling > should handle initialization failures",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Error Handling > should handle query failures gracefully",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Error Handling > should recover from plane failures",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Performance > should initialize quickly",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Performance > should process queries efficiently",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Integration with Privacy > should apply privacy to queries",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Integration with Privacy > should respect privacy constraints",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Metadata and Observability > should collect query metadata",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/superinstance-integration.test.ts",
+    "test": "SuperInstance Integration > Metadata and Observability > should track plane performance",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/superinstance-integration.test.ts:25:23"
+   },
+   {
+    "file": "packages/integration-tests/src/training-pipeline/training-pipeline.integration.test.ts",
+    "test": "Training Pipeline Integration Tests > Shadow Logging > should initialize and collect shadow logs",
+    "message": "AssertionError: expected undefined to be 3 // Object.is equality",
+    "at": "packages/integration-tests/src/training-pipeline/training-pipeline.integration.test.ts:569:48"
+   },
+   {
+    "file": "packages/integration-tests/src/training-pipeline/training-pipeline.integration.test.ts",
+    "test": "Training Pipeline Integration Tests > Training Pipeline > should complete full training pipeline",
+    "message": "AssertionError: expected undefined to be 5 // Object.is equality",
+    "at": "packages/integration-tests/src/training-pipeline/training-pipeline.integration.test.ts:652:60"
+   },
+   {
+    "file": "packages/integration-tests/src/training-pipeline/training-pipeline.integration.test.ts",
+    "test": "Training Pipeline Integration Tests > Training Pipeline > should filter training data by privacy level",
+    "message": "AssertionError: expected undefined to be 1 // Object.is equality",
+    "at": "packages/integration-tests/src/training-pipeline/training-pipeline.integration.test.ts:726:60"
+   },
+   {
+    "file": "packages/integration-tests/src/type-safety.test.ts",
+    "test": "Runtime Value Exports - @lsi/superinstance > should export SuperInstance class (runtime value)",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/integration-tests/src/type-safety.test.ts:157:41"
+   },
+   {
+    "file": "packages/integration-tests/src/type-safety.test.ts",
+    "test": "Runtime Value Exports - @lsi/superinstance > should export three-plane component classes (runtime values)",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/integration-tests/src/type-safety.test.ts:165:40"
+   },
+   {
+    "file": "packages/integration-tests/src/type-safety.test.ts",
+    "test": "Runtime Export Completeness > should export all runtime classes from @lsi/superinstance",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/integration-tests/src/type-safety.test.ts:498:9"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Import Parsing > TypeScript File Parsing > should parse named imports from TypeScript files",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Import Parsing > TypeScript File Parsing > should parse type-only imports correctly",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Import Parsing > TypeScript File Parsing > should parse namespace imports",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Import Parsing > TypeScript File Parsing > should parse default exports",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Import Parsing > TypeScript File Parsing > should parse dynamic imports",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Import Parsing > TypeScript File Parsing > should parse relative imports correctly",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Import Parsing > React/JSX File Parsing > should parse imports from React components",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Import Parsing > React/JSX File Parsing > should detect hook imports",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Import Parsing > JavaScript File Parsing > should parse CommonJS require statements",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Import Parsing > JavaScript File Parsing > should parse mixed ES modules and CommonJS",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Import Parsing > Python File Parsing > should parse Python imports",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Import Parsing > Python File Parsing > should parse from imports",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Domain Extraction > should extract programming domain from code files",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Domain Extraction > should detect web development domain",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Domain Extraction > should detect data science domain",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Domain Extraction > should provide domain confidence scores",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Domain Extraction > should handle ambiguous content",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Domain Extraction > should extract multiple domains for interdisciplinary content",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Knowledge Graph Construction > should build knowledge graph from parsed imports",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Knowledge Graph Construction > should track dependency relationships",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Knowledge Graph Construction > should handle circular dependencies gracefully",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Knowledge Graph Queries > should query context for specific modules",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Knowledge Graph Queries > should find files by domain",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Knowledge Graph Queries > should support semantic search",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Knowledge Graph Queries > should retrieve dependent files",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > File Watcher Integration > should initialize file watcher",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > File Watcher Integration > should detect file changes",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > File Watcher Integration > should handle file deletions",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > File Watcher Integration > should stop watching files",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > File Watcher Integration > should debounce rapid file changes",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Domain Confidence Scoring > should assign high confidence to clear domain matches",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Domain Confidence Scoring > should assign lower confidence to ambiguous content",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Domain Confidence Scoring > should provide confidence scores for all domains",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Domain Confidence Scoring > should rank domains by confidence",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Graph Traversal Queries > should find all dependencies of a file",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Graph Traversal Queries > should find reverse dependencies",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Graph Traversal Queries > should detect circular dependencies",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Graph Traversal Queries > should calculate dependency depth",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Graph Traversal Queries > should find shortest dependency path",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Error Recovery > should handle invalid file content gracefully",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Error Recovery > should handle syntax errors in code",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Error Recovery > should handle empty file content",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Error Recovery > should handle unsupported file types",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Error Recovery > should recover from storage errors",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Performance Benchmarks > should parse imports quickly",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Performance Benchmarks > should handle large files efficiently",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Performance Benchmarks > should retrieve knowledge quickly",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/context/context-aware.integration.test.ts",
+    "test": "Context-Aware Query Integration Tests > Performance Benchmarks > should scale with knowledge base size",
+    "message": "TypeError: ContextPlane is not a constructor",
+    "at": "packages/integration-tests/src/context/context-aware.integration.test.ts:100:20"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > G-Counter Behavior > should use addition for merging counters (not Math.max)",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:15:22"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > G-Counter Behavior > should handle concurrent updates correctly",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:36:22"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > G-Counter Behavior > should track replica IDs",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:53:22"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > Distributed Knowledge Storage > should sync knowledge across 3 replicas",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:74:16"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > Distributed Knowledge Storage > should handle merge orders correctly",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:74:16"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > Distributed Knowledge Storage > should support offline-first operation",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:74:16"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > Conflict Resolution > should resolve last-write-wins for same key",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:147:22"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > Conflict Resolution > should handle vector clock merging",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:161:22"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > CRDT Metadata > should track operation timestamps",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:184:21"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > CRDT Metadata > should track operation counts",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:196:21"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > CRDT Metadata > should track replica versions",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:207:22"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > Query and Retrieval > should retrieve single value",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:224:15"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > Query and Retrieval > should retrieve multiple values",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:224:15"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > Query and Retrieval > should query by prefix",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:224:15"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > Query and Retrieval > should handle missing keys",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:224:15"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > Persistence and Serialization > should serialize state to JSON",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:267:21"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > Persistence and Serialization > should deserialize state from JSON",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:279:22"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > Persistence and Serialization > should export and import snapshots",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:295:22"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > Performance and Scalability > should handle large numbers of operations",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:311:21"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > Performance and Scalability > should merge large states efficiently",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:328:22"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > Integration with SuperInstance > should work with ContextPlane",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:352:21"
+   },
+   {
+    "file": "packages/integration-tests/src/crdt-integration.test.ts",
+    "test": "CRDT Knowledge Sync > Integration with SuperInstance > should sync knowledge across multiple SuperInstances",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/crdt-integration.test.ts:371:22"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e-query.test.ts",
+    "test": "End-to-End Query Pipeline > libcognitive 4-Primitive Flow > should execute transduce → recall → cogitate → effect pipeline",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/e2e-query.test.ts:22:17"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e-query.test.ts",
+    "test": "End-to-End Query Pipeline > libcognitive 4-Primitive Flow > should handle simple queries with local routing",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/e2e-query.test.ts:22:17"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e-query.test.ts",
+    "test": "End-to-End Query Pipeline > libcognitive 4-Primitive Flow > should handle complex queries with cloud routing",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/e2e-query.test.ts:22:17"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e-query.test.ts",
+    "test": "End-to-End Query Pipeline > Query with Constraints > should respect privacy constraints",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/e2e-query.test.ts:22:17"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e-query.test.ts",
+    "test": "End-to-End Query Pipeline > Query with Constraints > should respect budget constraints",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/e2e-query.test.ts:22:17"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e-query.test.ts",
+    "test": "End-to-End Query Pipeline > Query with Constraints > should respect latency constraints",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/e2e-query.test.ts:22:17"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e-query.test.ts",
+    "test": "End-to-End Query Pipeline > Context Plane Integration > should store and retrieve knowledge",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/e2e-query.test.ts:22:17"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e-query.test.ts",
+    "test": "End-to-End Query Pipeline > Context Plane Integration > should merge knowledge from multiple sources",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/e2e-query.test.ts:22:17"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e-query.test.ts",
+    "test": "End-to-End Query Pipeline > Error Handling > should handle invalid queries gracefully",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/e2e-query.test.ts:22:17"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e-query.test.ts",
+    "test": "End-to-End Query Pipeline > Error Handling > should handle adapter failures",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/e2e-query.test.ts:22:17"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e-query.test.ts",
+    "test": "End-to-End Query Pipeline > Multi-Query Scenarios > should handle conversational context",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/e2e-query.test.ts:22:17"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e-query.test.ts",
+    "test": "End-to-End Query Pipeline > Multi-Query Scenarios > should batch multiple queries",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/e2e-query.test.ts:22:17"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e-query.test.ts",
+    "test": "End-to-End Query Pipeline > Streaming Responses > should support streaming for long responses",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/e2e-query.test.ts:22:17"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e-query.test.ts",
+    "test": "End-to-End Query Pipeline > Metadata Collection > should collect comprehensive metadata",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/e2e-query.test.ts:22:17"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e-query.test.ts",
+    "test": "End-to-End Query Pipeline > Metadata Collection > should track query complexity",
+    "message": "TypeError: CRDTStore is not a constructor",
+    "at": "packages/integration-tests/src/e2e-query.test.ts:22:17"
+   }
+  ],
+  "unloadable": [
+   {
+    "file": "packages/integration-tests/src/e2e/query-flow-with-cache.test.ts",
+    "message": "Cannot find module '../helpers/test-setup.js' imported from packages/integration-tests/src/e2e/query-flow-with-cache.test.ts"
+   },
+   {
+    "file": "packages/integration-tests/src/embeddings.integration.test.ts",
+    "message": "Cannot find package '@lsi/superinstance/src/config/EmbeddingConfig' imported from packages/integration-tests/src/embeddings.integration.test.ts"
+   },
+   {
+    "file": "packages/integration-tests/src/fuzz/ProtocolFuzzer.test.ts",
+    "message": "Cannot read properties of undefined (reading 'encode')"
+   },
+   {
+    "file": "packages/integration-tests/src/knowledge-persistence.integration.test.ts",
+    "message": "Cannot use import statement outside a module"
+   },
+   {
+    "file": "packages/integration-tests/src/security/penetration-tests.test.ts",
+    "message": "alert is not defined"
+   },
+   {
+    "file": "packages/integration-tests/src/shadow-logging.integration.test.ts",
+    "message": "Cannot use import statement outside a module"
+   },
+   {
+    "file": "packages/integration-tests/src/e2e/privacy-routing.test.ts",
+    "message": "Cannot find module '../helpers/test-setup.js' imported from packages/integration-tests/src/e2e/privacy-routing.test.ts"
+   }
+  ],
+  "unfinished": [
+   "packages/integration-tests/src/cache/semantic-cache-performance.integration.test.ts"
+  ]
+ },
+ "typeErrors": [
+  "packages/integration-tests/src/cache/load-testing-framework.ts:223 TS7053 Element implicitly has an 'any' type because expression of type 'QueryType' can't be used to index type '{ code: string[]; explanation: string[]; question: string[]; debug: string[]; comparison: strin",
+  "packages/integration-tests/src/cache/load-testing-framework.ts:270 TS2353 Object literal may only specify known properties, and 'complexity' does not exist in type 'SemanticFeatures'.",
+  "packages/integration-tests/src/cache/load-testing-framework.ts:279 TS2353 Object literal may only specify known properties, and 'hasNumbers' does not exist in type 'StaticFeatures'.",
+  "packages/integration-tests/src/cache/load-testing-framework.ts:372 TS18046 'userIndex' is of type 'unknown'.",
+  "packages/integration-tests/src/cache/load-testing-framework.ts:380 TS18046 'userIndex' is of type 'unknown'.",
+  "packages/integration-tests/src/cache/memory-profiling-tools.ts:118 TS2531 Object is possibly 'null'.",
+  "packages/integration-tests/src/cache/memory-profiling-tools.ts:266 TS2353 Object literal may only specify known properties, and 'complexity' does not exist in type 'SemanticFeatures'.",
+  "packages/integration-tests/src/cache/memory-profiling-tools.ts:275 TS2353 Object literal may only specify known properties, and 'hasNumbers' does not exist in type 'StaticFeatures'.",
+  "packages/integration-tests/src/context/PerformanceBenchmark.ts:16 TS2305 Module '\"@lsi/superinstance\"' has no exported member 'ContextPlane'.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:6 TS2307 Cannot find module 'react' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:7 TS2307 Cannot find module 'react-router-dom' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:8 TS2307 Cannot find module '@tanstack/react-query' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:9 TS2307 Cannot find module 'react-redux' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:10 TS2307 Cannot find module 'framer-motion' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:13 TS2307 Cannot find module '@types/index' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:13 TS6137 Cannot import type declaration files. Consider importing 'index' instead of '@types/index'.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:14 TS2307 Cannot find module '@store/index' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:17 TS2307 Cannot find module '@components/ui/Button' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:18 TS2307 Cannot find module '@components/ui/Input' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:19 TS2307 Cannot find module '@components/ui/Card' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:20 TS2307 Cannot find module '@components/common/Loader' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:23 TS2307 Cannot find module '@hooks/useAuth' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:24 TS2307 Cannot find module '@hooks/useDebounce' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:25 TS2307 Cannot find module '@hooks/useLocalStorage' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:28 TS2307 Cannot find module '@utils/formatters' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:29 TS2307 Cannot find module '@services/api' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:32 TS2307 Cannot find module '@store/slices/users' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:33 TS2307 Cannot find module '@store/slices/notifications' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:40 TS7031 Binding element 'title' implicitly has an 'any' type.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:40 TS7031 Binding element 'userId' implicitly has an 'any' type.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:77 TS7006 Parameter 'user' implicitly has an 'any' type.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:85 TS7006 Parameter 'u' implicitly has an 'any' type.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:115 TS2875 This JSX tag requires the module path 'react/jsx-runtime' to exist, but none could be found. Make sure you have types for the appropriate package installed.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:120 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:121 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:121 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:122 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:122 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:124 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:126 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:133 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:135 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:137 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:137 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:138 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:139 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:139 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:140 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:140 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:141 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:141 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:142 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:144 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:146 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:151 TS7006 Parameter 'user' implicitly has an 'any' type.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:160 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:160 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:161 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:161 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:162 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:162 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/react-sample.tsx:168 TS7026 JSX element implicitly has type 'any' because no interface 'JSX.IntrinsicElements' exists.",
+  "packages/integration-tests/src/fixtures/code-samples/typescript-sample.ts:6 TS2307 Cannot find module '@core/decorators' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/typescript-sample.ts:7 TS2307 Cannot find module '@core/config' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/typescript-sample.ts:8 TS2307 Cannot find module '@utils/http' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/typescript-sample.ts:20 TS2307 Cannot find module './services/UserService' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/typescript-sample.ts:21 TS2307 Cannot find module './utils/validators' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/typescript-sample.ts:22 TS2307 Cannot find module './errors' or its corresponding type declarations.",
+  "packages/integration-tests/src/fixtures/code-samples/typescript-sample.ts:82 TS18046 'error' is of type 'unknown'.",
+  "packages/integration-tests/src/fixtures/code-samples/typescript-sample.ts:109 TS18046 'error' is of type 'unknown'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:22 TS2353 Object literal may only specify known properties, and 'latency' does not exist in type 'QueryResult'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:41 TS2353 Object literal may only specify known properties, and 'latency' does not exist in type 'QueryResult'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:83 TS2353 Object literal may only specify known properties, and 'latency' does not exist in type 'QueryResult'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:93 TS2353 Object literal may only specify known properties, and 'latency' does not exist in type 'QueryResult'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:104 TS2322 Type '\"LOGIC\"' is not assignable to type 'PrivacyLevel'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:114 TS2322 Type '\"STYLE\"' is not assignable to type 'PrivacyLevel'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:124 TS2820 Type '\"SOVEREIGN\"' is not assignable to type 'PrivacyLevel'. Did you mean 'PrivacyLevel.SOVEREIGN'?",
+  "packages/integration-tests/src/fixtures/mocks.ts:140 TS2353 Object literal may only specify known properties, and 'embedding' does not exist in type 'IntentVector'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:148 TS2353 Object literal may only specify known properties, and 'embedding' does not exist in type 'IntentVector'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:161 TS2322 Type 'string' is not assignable to type 'QueryMetadata'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:162 TS2322 Type 'string' is not assignable to type 'ResponseMetadata'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:175 TS2322 Type 'string' is not assignable to type 'QueryMetadata'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:176 TS2322 Type 'string' is not assignable to type 'ResponseMetadata'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:198 TS2353 Object literal may only specify known properties, and 'expiry' does not exist in type 'CacheEntry'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:209 TS2353 Object literal may only specify known properties, and 'expiry' does not exist in type 'CacheEntry'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:216 TS2353 Object literal may only specify known properties, and 'data' does not exist in type 'KnowledgeEntryAlias'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:227 TS2353 Object literal may only specify known properties, and 'data' does not exist in type 'KnowledgeEntryAlias'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:240 TS2353 Object literal may only specify known properties, and 'target' does not exist in type 'RoutingDecision'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:248 TS2353 Object literal may only specify known properties, and 'target' does not exist in type 'RoutingDecision'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:261 TS2353 Object literal may only specify known properties, and 'state' does not exist in type 'Experience'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:278 TS2353 Object literal may only specify known properties, and 'state' does not exist in type 'Experience'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:305 TS2353 Object literal may only specify known properties, and 'supporting' does not exist in type 'Experience[]'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:322 TS2353 Object literal may only specify known properties, and 'supporting' does not exist in type 'Experience[]'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:333 TS2353 Object literal may only specify known properties, and 'loss' does not exist in type 'TrainingResult'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:361 TS2353 Object literal may only specify known properties, and 'version' does not exist in type 'Policy'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:373 TS2353 Object literal may only specify known properties, and 'version' does not exist in type 'Policy'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:390 TS2353 Object literal may only specify known properties, and 'latency' does not exist in type 'QueryResult'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:402 TS2322 Type '\"LOGIC\"' is not assignable to type 'PrivacyLevel'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:418 TS2353 Object literal may only specify known properties, and 'state' does not exist in type 'Experience'.",
+  "packages/integration-tests/src/fixtures/mocks.ts:438 TS2353 Object literal may only specify known properties, and 'data' does not exist in type 'KnowledgeEntryAlias'.",
+  "packages/integration-tests/src/fuzz/FuzzerFramework.ts:55 TS2300 Duplicate identifier 'seed'.",
+  "packages/integration-tests/src/fuzz/FuzzerFramework.ts:63 TS2300 Duplicate identifier 'seed'.",
+  "packages/integration-tests/src/fuzz/FuzzerFramework.ts:63 TS2717 Subsequent property declarations must have the same type.  Property 'seed' must be of type 'string | Buffer<ArrayBufferLike> | (string | Buffer<ArrayBufferLike>)[] | undefined', but here has type 'num",
+  "packages/integration-tests/src/fuzz/FuzzerFramework.ts:589 TS2345 Argument of type 'string | Buffer<ArrayBufferLike> | (string | Buffer<ArrayBufferLike>)[]' is not assignable to parameter of type 'string | Buffer<ArrayBufferLike>'.   Type '(string | Buffer<ArrayBuff",
+  "packages/integration-tests/src/fuzz/FuzzerFramework.ts:594 TS2345 Argument of type 'string | number | Buffer<ArrayBufferLike> | (string | Buffer<ArrayBufferLike>)[]' is not assignable to parameter of type 'number | undefined'.   Type 'string' is not assignable to ty",
+  "packages/integration-tests/src/fuzz/FuzzerFramework.ts:602 TS2345 Argument of type 'string | number | Buffer<ArrayBufferLike> | (string | Buffer<ArrayBufferLike>)[]' is not assignable to parameter of type 'number | undefined'.   Type 'string' is not assignable to ty",
+  "packages/integration-tests/src/ollama/mocks.ts:124 TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ \"What is 2+2?\": { response: string; model: string; done: boolean; eval_count: number; prompt_eva",
+  "packages/integration-tests/src/ollama/mocks.ts:125 TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ \"What is 2+2?\": { response: string; model: string; done: boolean; eval_count: number; prompt_eva",
+  "packages/integration-tests/src/ollama/mocks.ts:129 TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ \"Write a function to add two numbers in JavaScript\": { response: string; model: string; done: bo",
+  "packages/integration-tests/src/ollama/mocks.ts:130 TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ \"Write a function to add two numbers in JavaScript\": { response: string; model: string; done: bo",
+  "packages/integration-tests/src/ollama/mocks.ts:134 TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ \"Explain quantum computing\": { response: string; model: string; done: boolean; eval_count: numbe",
+  "packages/integration-tests/src/ollama/mocks.ts:135 TS7053 Element implicitly has an 'any' type because expression of type 'string' can't be used to index type '{ \"Explain quantum computing\": { response: string; model: string; done: boolean; eval_count: numbe",
+  "packages/integration-tests/src/ollama/mocks.ts:275 TS2341 Property 'getResponse' is private and only accessible within class 'MockOllamaAdapter'.",
+  "packages/integration-tests/src/property/PropertyTestFramework.ts:749 TS2322 Type 'Generator<string>' is not assignable to type 'Generator<number | null>'.   Type 'string' is not assignable to type 'number'.",
+  "packages/integration-tests/src/property/PropertyTestFramework.ts:758 TS2322 Type 'Generator<string>' is not assignable to type 'Generator<number | null>'.   Type 'string' is not assignable to type 'number'.",
+  "packages/integration-tests/src/stress/LoadGenerator.ts:566 TS18048 'timeSeriesData' is possibly 'undefined'.",
+  "packages/integration-tests/src/stress/index.ts:8 TS2307 Cannot find module './LoadTest.js' or its corresponding type declarations.",
+  "packages/integration-tests/src/stress/index.ts:9 TS2307 Cannot find module './StressTest.js' or its corresponding type declarations.",
+  "packages/integration-tests/src/stress/index.ts:10 TS2307 Cannot find module './FailureInjection.js' or its corresponding type declarations.",
+  "packages/integration-tests/src/stress/index.ts:204 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:217 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:218 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:219 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:309 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:315 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:315 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:315 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:315 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:318 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:321 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:323 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:325 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:421 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:427 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:427 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:429 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:430 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:431 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:433 TS18046 'result' is of type 'unknown'.",
+  "packages/integration-tests/src/stress/index.ts:664 TS2307 Cannot find module './LoadTest.js' or its corresponding type declarations.",
+  "packages/integration-tests/src/stress/index.ts:665 TS2307 Cannot find module './StressTest.js' or its corresponding type declarations.",
+  "packages/integration-tests/src/stress/index.ts:666 TS2307 Cannot find module './FailureInjection.js' or its corresponding type declarations."
+ ]
+}

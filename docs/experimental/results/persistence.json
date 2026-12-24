@@ -1,0 +1,33 @@
+{
+ "name": "persistence",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 14,
+  "failed": 0,
+  "skipped": 0,
+  "failures": [],
+  "unloadable": [
+   {
+    "file": "packages/persistence/test/index.test.ts",
+    "message": "Cannot find package 'better-sqlite3' imported from packages/persistence/src/database/SQLitePersistence.ts"
+   },
+   {
+    "file": "packages/persistence/src/database/DatabaseMigrations.test.ts",
+    "message": "Cannot find package 'better-sqlite3' imported from packages/persistence/src/database/DatabaseMigrations.ts"
+   },
+   {
+    "file": "packages/persistence/src/database/SQLitePersistence.test.ts",
+    "message": "Cannot find package 'better-sqlite3' imported from packages/persistence/src/database/SQLitePersistence.ts"
+   }
+  ],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/persistence/src/database/DatabaseMigrations.ts:1 TS2307 Cannot find module 'better-sqlite3' or its corresponding type declarations.",
+  "packages/persistence/src/database/SQLitePersistence.ts:1 TS2307 Cannot find module 'better-sqlite3' or its corresponding type declarations.",
+  "packages/persistence/src/database/SQLitePersistence.ts:274 TS2739 Type '{ id: any; content: any; embedding: Float32Array<ArrayBufferLike>; domain: any; source: any; created_at: any; updated_at: any; }' is missing the following properties from type 'KnowledgeEntry': ",
+  "packages/persistence/src/index.ts:9 TS2305 Module '\"@lsi/protocol\"' has no exported member 'SearchResult'."
+ ]
+}

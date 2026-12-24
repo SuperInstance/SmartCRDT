@@ -1,0 +1,27 @@
+{
+ "name": "federated-learning",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 123,
+  "failed": 0,
+  "skipped": 0,
+  "failures": [],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/federated-learning/src/client/FLClient.ts:188 TS2322 Type '\"fedavg\"' is not assignable to type 'AggregationStrategy'.",
+  "packages/federated-learning/src/client/FLClient.ts:188 TS2322 Type '\"adaptive_fedavg\"' is not assignable to type 'AggregationStrategy'.",
+  "packages/federated-learning/src/privacy.ts:45 TS2300 Duplicate identifier 'NoiseMechanism'.",
+  "packages/federated-learning/src/privacy.ts:376 TS2300 Duplicate identifier 'NoiseMechanism'.",
+  "packages/federated-learning/src/privacy.ts:506 TS2719 Type 'import(\"packages/federated-learning/src/privacy\").NoiseMechanism' is not assignable to type 'import(\"packages/federated-learning/src/privacy\").NoiseMechanism'. Two different types with this name",
+  "packages/federated-learning/src/privacy.ts:552 TS2339 Property 'addNoise' does not exist on type 'NoiseMechanism'.   Property 'addNoise' does not exist on type '\"gaussian\"'.",
+  "packages/federated-learning/src/privacy.ts:671 TS2719 Type 'import(\"packages/federated-learning/src/privacy\").NoiseMechanism' is not assignable to type 'import(\"packages/federated-learning/src/privacy\").NoiseMechanism'. Two different types with this name",
+  "packages/federated-learning/src/privacy.ts:689 TS2339 Property 'addNoise' does not exist on type 'NoiseMechanism'.   Property 'addNoise' does not exist on type '\"gaussian\"'.",
+  "packages/federated-learning/src/privacy.ts:724 TS2719 Type 'import(\"packages/federated-learning/src/privacy\").NoiseMechanism' is not assignable to type 'import(\"packages/federated-learning/src/privacy\").NoiseMechanism'. Two different types with this name",
+  "packages/federated-learning/src/privacy.ts:759 TS2339 Property 'addNoise' does not exist on type 'NoiseMechanism'.   Property 'addNoise' does not exist on type '\"gaussian\"'.",
+  "packages/federated-learning/src/server/FLServer.ts:681 TS2322 Type '\"continue\"' is not assignable to type '\"wait\" | \"disconnect\" | \"update_capabilities\"'."
+ ]
+}

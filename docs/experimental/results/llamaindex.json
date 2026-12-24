@@ -1,0 +1,73 @@
+{
+ "name": "llamaindex",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 16,
+  "failed": 3,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/llamaindex/src/cache/AequorCache.test.ts",
+    "test": "AequorCache > analytics > should provide detailed analytics",
+    "message": "TypeError: this.analyzeQueryTypes is not a function",
+    "at": "packages/llamaindex/src/cache/AequorCache.ts:298:31"
+   },
+   {
+    "file": "packages/llamaindex/src/cache/AequorCache.test.ts",
+    "test": "AequorCache > top entries > should get top accessed entries",
+    "message": "TypeError: actual value must be number or bigint, received \"undefined\"",
+    "at": "packages/llamaindex/src/cache/AequorCache.test.ts:222:41"
+   },
+   {
+    "file": "packages/llamaindex/src/cache/AequorCache.test.ts",
+    "test": "AequorCache > keys > should return all keys",
+    "message": "AssertionError: expected [ 'key1:general:0.03:none', …(2) ] to include 'key1'",
+    "at": "packages/llamaindex/src/cache/AequorCache.test.ts:252:20"
+   }
+  ],
+  "unloadable": [
+   {
+    "file": "packages/llamaindex/src/integration.test.ts",
+    "message": "Cannot find package 'llamaindex' imported from packages/llamaindex/src/llm/AequorLLM.ts"
+   },
+   {
+    "file": "packages/llamaindex/src/embeddings/AequorEmbedding.test.ts",
+    "message": "Cannot find package 'llamaindex' imported from packages/llamaindex/src/embeddings/AequorEmbedding.ts"
+   },
+   {
+    "file": "packages/llamaindex/src/llm/AequorLLM.test.ts",
+    "message": "Cannot find package 'llamaindex' imported from packages/llamaindex/src/llm/AequorLLM.ts"
+   }
+  ],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/llamaindex/examples/rag-example.ts:18 TS2307 Cannot find module 'llamaindex' or its corresponding type declarations.",
+  "packages/llamaindex/examples/rag-example.ts:22 TS2305 Module '\"@lsi/superinstance\"' has no exported member 'ContextPlane'.",
+  "packages/llamaindex/examples/rag-example.ts:76 TS2322 Type '{ complexityThreshold: number; enableCache: boolean; enableCostAware: boolean; costAware: { budget: number; period: \"daily\"; }; }' is not assignable to type 'RouterConfig'.   Types of property '",
+  "packages/llamaindex/examples/rag-example.ts:97 TS2322 Type 'number' is not assignable to type '1536 | 256 | 1024 | 3072 | undefined'.",
+  "packages/llamaindex/examples/rag-example.ts:245 TS7006 Parameter 'k' implicitly has an 'any' type.",
+  "packages/llamaindex/examples/rag-example.ts:329 TS2339 Property 'total' does not exist on type '{ budgetLimit: number; currentSpending: number; remaining: number; percentageUsed: number; requestCount: number; averageCost: number; spendingRate: number; ses",
+  "packages/llamaindex/examples/rag-example.ts:330 TS2339 Property 'period' does not exist on type '{ budgetLimit: number; currentSpending: number; remaining: number; percentageUsed: number; requestCount: number; averageCost: number; spendingRate: number; se",
+  "packages/llamaindex/examples/rag-example.ts:331 TS2339 Property 'requests' does not exist on type '{ budgetLimit: number; currentSpending: number; remaining: number; percentageUsed: number; requestCount: number; averageCost: number; spendingRate: number; ",
+  "packages/llamaindex/src/cache/AequorCache.ts:33 TS2307 Cannot find module 'llamaindex' or its corresponding type declarations.",
+  "packages/llamaindex/src/cache/AequorCache.ts:298 TS2551 Property 'analyzeQueryTypes' does not exist on type 'AequorCache'. Did you mean 'analyzeQueryTypeStats'?",
+  "packages/llamaindex/src/cache/AequorCache.ts:452 TS2322 Type '{ query: string; hitCount: number; }[]' is not assignable to type '{ key: string; accessCount: number; }[]'.   Type '{ query: string; hitCount: number; }' is missing the following properties fro",
+  "packages/llamaindex/src/embeddings/AequorEmbedding.ts:29 TS2307 Cannot find module 'llamaindex' or its corresponding type declarations.",
+  "packages/llamaindex/src/embeddings/AequorEmbedding.ts:30 TS2307 Cannot find module 'llamaindex' or its corresponding type declarations.",
+  "packages/llamaindex/src/embeddings/AequorEmbedding.ts:31 TS2305 Module '\"@lsi/cascade/services\"' has no exported member 'OpenAIEmbeddingService'.",
+  "packages/llamaindex/src/embeddings/AequorEmbedding.ts:125 TS2345 Argument of type '{ dim: 1536 | 256 | 1024 | 3072; M: number; efConstruction: number; efSearch: number; }' is not assignable to parameter of type 'HNSWConfig'.   Property 'dimension' is missing in typ",
+  "packages/llamaindex/src/embeddings/AequorEmbedding.ts:308 TS2339 Property 'getSize' does not exist on type 'HNSWIndex'.",
+  "packages/llamaindex/src/embeddings/index.ts:8 TS2459 Module '\"./AequorEmbedding.js\"' declares 'EmbeddingCacheEntry' locally, but it is not exported.",
+  "packages/llamaindex/src/index.ts:48 TS2459 Module '\"./embeddings/AequorEmbedding.js\"' declares 'EmbeddingCacheEntry' locally, but it is not exported.",
+  "packages/llamaindex/src/llm/AequorLLM.ts:39 TS2307 Cannot find module 'llamaindex' or its corresponding type declarations.",
+  "packages/llamaindex/src/llm/AequorLLM.ts:40 TS2307 Cannot find module 'llamaindex' or its corresponding type declarations.",
+  "packages/llamaindex/src/llm/AequorLLM.ts:167 TS2345 Argument of type '{ timestamp: number; sessionId: string; }' is not assignable to parameter of type 'QueryContext'.   Property 'query' is missing in type '{ timestamp: number; sessionId: string; }' bu",
+  "packages/llamaindex/src/llm/AequorLLM.ts:174 TS2322 Type '\"local\" | \"cloud\" | \"hybrid\"' is not assignable to type '\"local\" | \"cloud\"'.   Type '\"hybrid\"' is not assignable to type '\"local\" | \"cloud\"'.",
+  "packages/llamaindex/src/llm/AequorLLM.ts:198 TS2345 Argument of type '{ timestamp: number; sessionId: string; }' is not assignable to parameter of type 'QueryContext'.   Property 'query' is missing in type '{ timestamp: number; sessionId: string; }' bu",
+  "packages/llamaindex/src/llm/AequorLLM.ts:281 TS2345 Argument of type '{ baseURL: string; model: string; temperature: number; maxTokens: number; }' is not assignable to parameter of type 'string'.",
+  "packages/llamaindex/src/llm/AequorLLM.ts:302 TS2345 Argument of type '{ apiKey: string; model: string; temperature: number; maxTokens: number; }' is not assignable to parameter of type 'string'."
+ ]
+}

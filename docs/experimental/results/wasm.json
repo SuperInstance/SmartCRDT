@@ -1,0 +1,23 @@
+{
+ "name": "wasm",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 0,
+  "failed": 0,
+  "skipped": 0,
+  "failures": [],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/wasm/src/browser.ts:26 TS2307 Cannot find module '../../native/wasm/pkg/superinstance_wasm.js' or its corresponding type declarations.",
+  "packages/wasm/src/cache.ts:16 TS2307 Cannot find module '../../native/wasm/pkg/superinstance_wasm.js' or its corresponding type declarations.",
+  "packages/wasm/src/crdt.ts:13 TS2307 Cannot find module '../../native/wasm/pkg/superinstance_wasm.js' or its corresponding type declarations.",
+  "packages/wasm/src/hnsw.ts:16 TS2307 Cannot find module '../../native/wasm/pkg/superinstance_wasm.js' or its corresponding type declarations.",
+  "packages/wasm/src/index.ts:43 TS2305 Module '\"./hnsw.js\"' has no exported member 'default'.",
+  "packages/wasm/src/index.ts:44 TS2305 Module '\"./crdt.js\"' has no exported member 'default'.",
+  "packages/wasm/src/similarity.ts:20 TS2307 Cannot find module '../../native/wasm/pkg/superinstance_wasm.js' or its corresponding type declarations."
+ ]
+}

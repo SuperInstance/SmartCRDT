@@ -1,0 +1,64 @@
+{
+ "name": "vljepa-worldmodel",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 150,
+  "failed": 8,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vljepa-worldmodel/test/AffordanceDetector.test.ts",
+    "test": "AffordanceDetector > Clickable Detection > should detect bordered element as clickable",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa-worldmodel/test/AffordanceDetector.test.ts:60:25"
+   },
+   {
+    "file": "packages/vljepa-worldmodel/test/AffordanceDetector.test.ts",
+    "test": "AffordanceDetector > Clickable Detection > should detect icon as clickable",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa-worldmodel/test/AffordanceDetector.test.ts:79:25"
+   },
+   {
+    "file": "packages/vljepa-worldmodel/test/ObjectPermanence.test.ts",
+    "test": "ObjectPermanence > Object Permanence > should predict position during occlusion",
+    "message": "AssertionError: expected 0 to be greater than 1",
+    "at": "packages/vljepa-worldmodel/test/ObjectPermanence.test.ts:101:28"
+   },
+   {
+    "file": "packages/vljepa-worldmodel/test/ObjectPermanence.test.ts",
+    "test": "ObjectPermanence > Removal > should auto-remove after max occlusion time",
+    "message": "AssertionError: expected true to be false // Object.is equality",
+    "at": "packages/vljepa-worldmodel/test/ObjectPermanence.test.ts:280:45"
+   },
+   {
+    "file": "packages/vljepa-worldmodel/test/ObjectPermanence.test.ts",
+    "test": "ObjectPermanence > Trajectory Update > should update trajectory on each observation",
+    "message": "AssertionError: expected 4 to be 3 // Object.is equality",
+    "at": "packages/vljepa-worldmodel/test/ObjectPermanence.test.ts:322:53"
+   },
+   {
+    "file": "packages/vljepa-worldmodel/test/PhysicsEngine.test.ts",
+    "test": "PhysicsEngine > Ground Collision > should bounce when hitting ground",
+    "message": "AssertionError: expected 0 to be less than 0",
+    "at": "packages/vljepa-worldmodel/test/PhysicsEngine.test.ts:150:30"
+   },
+   {
+    "file": "packages/vljepa-worldmodel/test/PhysicsEngine.test.ts",
+    "test": "PhysicsEngine > Prediction > should not modify current state when predicting",
+    "message": "AssertionError: expected 1.8674131383857486 to be 2 // Object.is equality",
+    "at": "packages/vljepa-worldmodel/test/PhysicsEngine.test.ts:310:38"
+   },
+   {
+    "file": "packages/vljepa-worldmodel/test/WorldModelIntegration.test.ts",
+    "test": "World Model Integration > Physics + Causal Reasoning > should learn causal relationships from collisions",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-worldmodel/test/WorldModelIntegration.test.ts:139:42"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": []
+}

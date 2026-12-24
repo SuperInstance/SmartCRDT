@@ -1,0 +1,103 @@
+# Lessons and rocks in the required packages
+
+The required packages pass their type check, lint and tests. That does not make them finished. This page keeps what is still
+wrong in them, what was measured, and which mistakes were found while getting them to pass, since each of those had survived
+for months behind a green or an ignored test.
+
+## Still wrong
+
+### Privacy
+
+- **Differentially private intent vectors say almost nothing at the default setting.** With ε = 1 the noise is far larger than
+  the signal. The two columns are the cosine similarity of two encodings of the same query, and of two unrelated ones:
+
+  | ε | same query | unrelated |
+  |---:|---:|---:|
+  | 0.1 | 0.000 | 0.003 |
+  | **1 (default)** | **0.073** | **0.008** |
+  | 2 | 0.230 | 0.003 |
+  | 5 | 0.655 | −0.006 |
+  | 10 | 0.883 | −0.003 |
+  | 50 | 0.995 | −0.002 |
+  | 200 and more | 1.000 | −0.003 |
+
+  20 pairs, 768 dimensions, with the offline embedder, which hashes words. The noise does not depend on the embedder, so a
+  better one will not help. Useful routing starts at about ε = 5, which is weak privacy. There is no setting here that is both.
+- **The guarantee itself is not established.** `satisfiesDP` is always `true`. The Gaussian noise lacks the factor
+  √(2 ln(1.25/δ)), the Laplacian noise is scaled to the wrong norm (L2 for L1), and both come from `Math.random`, which can be
+  predicted. The reduction in dimensions uses a placeholder matrix.
+- **The text still leaves the machine** if the embedder is a cloud service: it is embedded first and blurred afterwards.
+- **Encrypted embeddings are slow**: about 20 ms per dimension, so 15 to 20 seconds to encrypt 768, and 5 to 6 to decrypt.
+- Vectors with negative numbers that were encrypted before December 2026 decrypt to other values now. The old values were wrong
+  as soon as two of them were added.
+- `privacy/zkp` and `privacy/vm` are experimental: [zkp](charts/privacy-zkp.md), [vm](charts/privacy-vm.md).
+
+### Command line and components
+
+- **`aequor pull` installs only a manifest.** `ComponentRegistry.download` and `install` are not written. The working installer
+  is in `@lsi/manager`, and the command does not call it.
+- **`aequor app run` starts nothing.** It marks the components as running, and prints a warning that says so. The checks of
+  ports and of health always succeed.
+- `aequor status` reads fields that the services do not have.
+- Several options are accepted and have no effect. Their parameters begin with `_`, so `grep -rn "_[a-z]*:" packages/*/src`
+  finds them. One is `includeSearch` of the documentation generator.
+
+### Hardware
+
+- The NUMA strategies in `core` ignore what they are asked for.
+- The native cache in `cascade` falls back to TypeScript, always, because [the binding does not compile](charts/native.md).
+
+### Style
+
+- ESLint reports `any` as an error, except in 65 older files (177 places) that `.eslintrc.cjs` lists, and in tests. There it
+  is a warning. Take a file off the list when you have cleaned it; do not add any.
+
+## Measurements
+
+**The vector index in `cascade`** was a list with links that a search walked greedily, and `efConstruction` was ignored.
+Random vectors, which are the hardest case; ten neighbours; one core:
+
+| Vectors | recall@10 before | after | search before | after | adding before | after |
+|---|---:|---:|---:|---:|---:|---:|
+| 100 × 64 | 100% | 100% | 0.2 ms | 0.1 ms | 0.17 ms | 0.18 ms |
+| 1,000 × 64 | 85% | 100% | 2.0 ms | 0.3 ms | 0.14 ms | 0.39 ms |
+| 5,000 × 64 | 46% | 97% | 3.4 ms | 0.8 ms | 0.17 ms | 1.08 ms |
+| 1,000 × 768 | 75% | 97% | 3.2 ms | 1.1 ms | 0.49 ms | 1.09 ms |
+
+Adding is up to six times slower, which is the price. A function that compared this index with the native one returned numbers
+that somebody had made up; it was removed.
+
+**Slow tests** are skipped unless `RUN_SLOW_TESTS=1` is set: the memory of a cache of 100,000 entries, and encryption in 768
+dimensions.
+
+## Mistakes that were found, December 2026
+
+**Data that went where it must not**
+
+- The cascade router sent queries marked *sovereign* to the cloud, and to a cloud embedder.
+- The classifiers returned `SOVEREIGN` and `SSN` where the protocol has other values, so the firewall and the router did not
+  recognise them. Two parts that agree only by spelling need a test that runs both.
+- `PIIDetector` missed personal data on every other call: `test()` on a shared regular expression with the `g` flag remembers
+  where it stopped.
+- `PHEIntentEncoder` returned plain text with encryption switched on.
+- The redactor left half of an e-mail address when a second pattern matched the domain as a URL.
+- The privacy budget was counted and never enforced.
+- Firewalls shared one list of default rules, so switching a rule off in one switched it off in all.
+
+**Results that were wrong and looked right**
+
+- Adding two encrypted negative numbers gave 9,007,199,232.
+- One vector with a `NaN` in it spoiled every later search of the index.
+- Three cache warmers warmed nothing, and the native cache stored nothing.
+- Every hit in the cache changed the cached decision, since callers were given the object itself.
+
+**Things that stopped or destroyed**
+
+- After three fallbacks the fallback manager refused for good. Its test was merged failing in pull request #97, and is
+  corrected now.
+- `ComponentManager.pull` waited for a lock that it held itself. Resuming a download damaged the file, and repairing returned
+  the broken copy.
+- An export could not be imported again.
+- Watching a configuration file that was deleted created it anew with the defaults.
+- Automatic recovery of an application had no end.
+- An identifier in an import could name a path outside the directory of the cache.

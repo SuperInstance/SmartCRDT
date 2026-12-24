@@ -1,0 +1,280 @@
+{
+ "name": "vljepa-synthetic",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 223,
+  "failed": 44,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/vljepa-synthetic/test/ComponentGenerator.test.ts",
+    "test": "ComponentGenerator > generate > should generate card component",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/generators/ComponentGenerator.ts:655:31"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/ComponentGenerator.test.ts",
+    "test": "ComponentGenerator > generate > should generate navbar component",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/generators/ComponentGenerator.ts:1035:29"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/ComponentGenerator.test.ts",
+    "test": "ComponentGenerator > generateAllVariations > should include different state variations",
+    "message": "AssertionError: expected 1 to be greater than 1",
+    "at": "packages/vljepa-synthetic/test/ComponentGenerator.test.ts:251:27"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/ComponentGenerator.test.ts",
+    "test": "ComponentGenerator > input generation > should generate text input",
+    "message": "AssertionError: expected '<input id=\"input_my0wetmtz1mygr9\" typ…' to contain 'type=\"text\"'",
+    "at": "packages/vljepa-synthetic/test/ComponentGenerator.test.ts:324:26"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/ComponentGenerator.test.ts",
+    "test": "ComponentGenerator > card generation > should generate card with image",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/generators/ComponentGenerator.ts:655:31"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/ComponentGenerator.test.ts",
+    "test": "ComponentGenerator > card generation > should generate card with stats",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/generators/ComponentGenerator.ts:655:31"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/ComponentGenerator.test.ts",
+    "test": "ComponentGenerator > card generation > should include card title",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/generators/ComponentGenerator.ts:655:31"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/ComponentGenerator.test.ts",
+    "test": "ComponentGenerator > card generation > should include card content",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/generators/ComponentGenerator.ts:655:31"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts",
+    "test": "GenerationPipeline > run > should run pipeline successfully",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts:92:30"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts",
+    "test": "GenerationPipeline > run > should generate requested count",
+    "message": "AssertionError: expected +0 to be 5 // Object.is equality",
+    "at": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts:102:38"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts",
+    "test": "GenerationPipeline > run > should include stats",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts:110:38"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts",
+    "test": "GenerationPipeline > run > should split dataset correctly",
+    "message": "AssertionError: expected +0 to be 100 // Object.is equality",
+    "at": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts:159:49"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts",
+    "test": "GenerationPipeline > run > should calculate total duration",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts:174:42"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts",
+    "test": "GenerationPipeline > run > should calculate average duration",
+    "message": "AssertionError: expected 0 to be greater than 0",
+    "at": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts:181:40"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts",
+    "test": "GenerationPipeline > run > should skip mutation stage when not in stages",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts:208:30"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts",
+    "test": "GenerationPipeline > run > should skip rendering when not in stages",
+    "message": "TypeError: Cannot read properties of undefined (reading 'render')",
+    "at": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts:216:32"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts",
+    "test": "BatchProcessor > process > should reach 100% completion",
+    "message": "AssertionError: expected 120 to be 100 // Object.is equality",
+    "at": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts:369:40"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts",
+    "test": "BatchProcessor > process > should include completed count",
+    "message": "AssertionError: expected 12 to be 10 // Object.is equality",
+    "at": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts:380:39"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts",
+    "test": "BatchProcessor > process > should calculate ETA",
+    "message": "AssertionError: expected -0.00016666666666666666 to be greater than or equal to 0",
+    "at": "packages/vljepa-synthetic/test/GenerationPipeline.test.ts:403:30"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/LayoutGenerator.test.ts",
+    "test": "LayoutGenerator > responsive styles > should generate different styles for xs breakpoint",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/vljepa-synthetic/test/LayoutGenerator.test.ts:303:36"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/ScreenshotRenderer.test.ts",
+    "test": "ScreenshotRenderer > renderBatch > should render components in different states",
+    "message": "AssertionError: expected 1 to be greater than 1",
+    "at": "packages/vljepa-synthetic/test/ScreenshotRenderer.test.ts:261:27"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/ScreenshotRenderer.test.ts",
+    "test": "ReactRenderer > should render component to JavaScript",
+    "message": "AssertionError: expected 'import React from \\'react\\';\\n\\n' to contain 'export default'",
+    "at": "packages/vljepa-synthetic/test/ScreenshotRenderer.test.ts:346:18"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/ScreenshotRenderer.test.ts",
+    "test": "ReactRenderer > should render component to TypeScript",
+    "message": "AssertionError: expected 'import React from \\'react\\';\\n\\n' to contain 'interface'",
+    "at": "packages/vljepa-synthetic/test/ScreenshotRenderer.test.ts:361:18"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/ScreenshotRenderer.test.ts",
+    "test": "ReactRenderer > should convert inline styles to JSX",
+    "message": "AssertionError: expected 'import React from \\'react\\';\\n\\nconst…' to contain 'styles: React.CSSProperties'",
+    "at": "packages/vljepa-synthetic/test/ScreenshotRenderer.test.ts:392:18"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/ScreenshotRenderer.test.ts",
+    "test": "ReactRenderer > should use PascalCase for component names",
+    "message": "AssertionError: expected 'import React from \\'react\\';\\n\\n' to contain 'Button'",
+    "at": "packages/vljepa-synthetic/test/ScreenshotRenderer.test.ts:407:18"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/StyleMutator.test.ts",
+    "test": "StyleMutator > should mutate typography properties",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/mutators/StyleMutator.ts:93:18"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/StyleMutator.test.ts",
+    "test": "StyleMutator > should mutate fontSize",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/mutators/StyleMutator.ts:93:18"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/StyleMutator.test.ts",
+    "test": "StyleMutator > should mutate fontWeight",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/mutators/StyleMutator.ts:93:18"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/StyleMutator.test.ts",
+    "test": "StyleMutator > should mutate lineHeight",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/mutators/StyleMutator.ts:93:18"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/StyleMutator.test.ts",
+    "test": "StyleMutator > should mutate fontFamily",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/mutators/StyleMutator.ts:93:18"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/StyleMutator.test.ts",
+    "test": "StyleMutator > should mutate border properties",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/mutators/StyleMutator.ts:93:18"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/StyleMutator.test.ts",
+    "test": "StyleMutator > should mutate borderStyle",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/mutators/StyleMutator.ts:93:18"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/StyleMutator.test.ts",
+    "test": "StyleMutator > should mutate borderWidth",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/mutators/StyleMutator.ts:93:18"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/StyleMutator.test.ts",
+    "test": "StyleMutator > should mutate borderColor",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/mutators/StyleMutator.ts:93:18"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/StyleMutator.test.ts",
+    "test": "StyleMutator > should mutate boxShadow",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/mutators/StyleMutator.ts:93:18"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/StyleMutator.test.ts",
+    "test": "StyleMutator > should mutate borderRadius",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/mutators/StyleMutator.ts:93:18"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/StyleMutator.test.ts",
+    "test": "StyleMutator > should handle empty styles",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/mutators/StyleMutator.ts:93:18"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/StyleMutator.test.ts",
+    "test": "ContentMutator > should mutate card content",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/generators/ComponentGenerator.ts:655:31"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/StyleMutator.test.ts",
+    "test": "Mutation integration > should apply multiple mutations to component",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/mutators/StyleMutator.ts:93:18"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/SyntheticIntegration.test.ts",
+    "test": "Synthetic Integration Tests > full pipeline integration > should generate complete page with multiple components",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/generators/ComponentGenerator.ts:655:31"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/SyntheticIntegration.test.ts",
+    "test": "Synthetic Integration Tests > mutator integration > should apply multiple mutations to UI state",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/mutators/StyleMutator.ts:93:18"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/SyntheticIntegration.test.ts",
+    "test": "Synthetic Integration Tests > renderer integration > should render page with all components",
+    "message": "TypeError: this.rng.boolean is not a function",
+    "at": "packages/vljepa-synthetic/src/generators/ComponentGenerator.ts:655:31"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/SyntheticIntegration.test.ts",
+    "test": "Synthetic Integration Tests > pipeline integration > should generate 50K+ synthetic UIs",
+    "message": "AssertionError: expected false to be true // Object.is equality",
+    "at": "packages/vljepa-synthetic/test/SyntheticIntegration.test.ts:403:30"
+   },
+   {
+    "file": "packages/vljepa-synthetic/test/utils.test.ts",
+    "test": "camelToKebab > should handle consecutive caps",
+    "message": "AssertionError: expected 'xmlhttp-request' to be 'xml-http-request' // Object.is equality",
+    "at": "packages/vljepa-synthetic/test/utils.test.ts:257:44"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": []
+}

@@ -1,0 +1,26 @@
+{
+ "name": "crdt-native",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 0,
+  "failed": 0,
+  "skipped": 0,
+  "failures": [],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": [
+  "packages/crdt-native/src/index.ts:96 TS2322 Type 'unknown' is not assignable to type 'number'.",
+  "packages/crdt-native/src/index.ts:96 TS18046 'a' is of type 'unknown'.",
+  "packages/crdt-native/src/index.ts:96 TS18046 'b' is of type 'unknown'.",
+  "packages/crdt-native/src/index.ts:200 TS18046 'a' is of type 'unknown'.",
+  "packages/crdt-native/src/index.ts:200 TS18046 'b' is of type 'unknown'.",
+  "packages/crdt-native/src/index.ts:201 TS18046 'a' is of type 'unknown'.",
+  "packages/crdt-native/src/index.ts:201 TS18046 'b' is of type 'unknown'.",
+  "packages/crdt-native/src/index.ts:202 TS18046 'pSum' is of type 'unknown'.",
+  "packages/crdt-native/src/index.ts:202 TS18046 'nSum' is of type 'unknown'.",
+  "packages/crdt-native/src/index.ts:420 TS2345 Argument of type '([k, v]: [any, any]) => any[]' is not assignable to parameter of type '(value: unknown, index: number, array: unknown[]) => any[]'.   Types of parameters '__0' and 'value' are incomp"
+ ]
+}

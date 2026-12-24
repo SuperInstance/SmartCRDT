@@ -1,0 +1,22 @@
+{
+ "name": "app-registry",
+ "measured": "2026-12-23",
+ "commit": "1a317ca-dirty",
+ "node": "v22.24.0",
+ "tests": {
+  "passed": 33,
+  "failed": 1,
+  "skipped": 0,
+  "failures": [
+   {
+    "file": "packages/app-registry/src/AppRegistry.test.ts",
+    "test": "AppRegistry > Config Generation > should generate default config from manifest",
+    "message": "AssertionError: expected undefined to be defined",
+    "at": "packages/app-registry/src/AppRegistry.test.ts:453:42"
+   }
+  ],
+  "unloadable": [],
+  "unfinished": []
+ },
+ "typeErrors": []
+}
