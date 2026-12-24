@@ -113,5 +113,9 @@ dimensions.
 - One test of the Laplacian noise failed about one time in six: the average of 100 samples was held to a limit of 0.2 and
   varies by 0.14. Work out how much a statistic varies before choosing its limit.
 - Three tests read the clock twice and expected the same millisecond (making `Date.now` advance at every call finds these), and one expected the machine to be idle.
+- 440 requests in every run went to `api.openai.com` with the key `test-key`. The tests passed because each was refused and
+  the encoder fell back to its offline embedder, and one ran out of time in CI, where being refused takes longer. Tests can
+  no longer reach other machines (`tests/setup/no-network.mjs`). The first guess, that the arithmetic was slow, was wrong:
+  it takes 1 ms per query. Measure before correcting.
 - All of these passed for whoever wrote them. Running the tests three times while other work kept both cores busy found them
   within minutes. Do that before calling a test reliable.

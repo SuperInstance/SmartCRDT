@@ -38,7 +38,7 @@ export default defineConfig({
   test: {
     globals: true,
     environment: 'node',
-    setupFiles: ['./tests/setup/browser-globals.mjs'],
+    setupFiles: ['./tests/setup/browser-globals.mjs', './tests/setup/no-network.mjs'],
     include: ['packages/**/*.test.ts', 'tests/**/*.ts'],
     exclude: ['**/node_modules/**', '**/dist/**', '**/build/**'],
     coverage: {
