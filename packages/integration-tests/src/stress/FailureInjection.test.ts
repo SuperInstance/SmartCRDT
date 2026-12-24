@@ -141,7 +141,7 @@ export class FailureInjector {
     let recovered = false;
     let systemHealthy = false;
     let degraded = false;
-    let dataLoss = false;
+    const dataLoss = false;
     let lostRequests = 0;
 
     try {

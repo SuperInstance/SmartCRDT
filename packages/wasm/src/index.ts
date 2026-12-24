@@ -12,12 +12,12 @@ export type {
   SearchResult,
   CacheHit,
   SearchOptions,
-} from './types';
+} from './types.js';
 
 // Re-export all functions and classes
 export {
   ensureFloat32Array,
-} from './types';
+} from './types.js';
 
 export {
   cosineSimilarity,
@@ -25,20 +25,20 @@ export {
   dotProduct,
   batchCosineSimilarity,
   normalize,
-} from './similarity';
+} from './similarity.js';
 
 export {
   HNSWIndex,
-} from './hnsw';
+} from './hnsw.js';
 
 export {
   GCounter,
-} from './crdt';
+} from './crdt.js';
 
 export {
   SemanticCache,
-} from './cache';
+} from './cache.js';
 
 // Convenience exports
-export { default as SemanticSearch } from './hnsw';
-export { default as CollaborativeCounter } from './crdt';
+export { default as SemanticSearch } from './hnsw.js';
+export { default as CollaborativeCounter } from './crdt.js';

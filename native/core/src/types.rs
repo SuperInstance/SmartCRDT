@@ -191,7 +191,7 @@ mod tests {
     fn test_vector_creation() {
         let v = Vector::new(vec![1.0, 2.0, 3.0]);
         assert_eq!(v.dim(), 3);
-        assert_eq!(v.norm().sqrt(), (14.0_f32).sqrt()); // sqrt(1+4+9)
+        assert_eq!(v.norm(), (14.0_f32).sqrt()); // sqrt(1+4+9)
     }
 
     #[test]

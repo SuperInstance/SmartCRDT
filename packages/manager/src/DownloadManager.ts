@@ -6,13 +6,13 @@
  */
 
 import axios, { AxiosProgressEvent } from 'axios';
-import * as fs from 'fs-extra';
+import fs from 'fs-extra';
 import * as path from 'path';
 import * as crypto from 'crypto';
 import { createHash } from 'crypto';
 import { Readable } from 'stream';
 import { pipeline } from 'stream/promises';
-import tar from 'tar';
+import * as tar from 'tar';
 import archiver from 'archiver';
 
 // ============================================================================
@@ -260,7 +260,7 @@ export class DownloadManager {
   /**
    * Verify file integrity using checksum
    */
-  async verify(filePath: string, checksum: string): boolean {
+  async verify(filePath: string, checksum: string): Promise<boolean> {
     try {
       const fileHash = await this.calculateChecksum(filePath);
       const expectedHash = checksum.replace(/^sha256?:/i, '');
@@ -479,7 +479,7 @@ export class DownloadManager {
       const hash = createHash('sha256');
       const stream = fs.createReadStream(filePath);
 
-      stream.on('data', (data: Buffer) => {
+      stream.on('data', (data: Buffer | string) => {
         hash.update(data);
       });
 

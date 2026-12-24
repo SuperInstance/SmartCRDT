@@ -109,7 +109,7 @@ export async function pullCommand(
     console.log(chalk.bold('Component:'), chalk.cyan(manifest.name));
     console.log(chalk.bold('Version:'), chalk.yellow(targetVersion));
     console.log(chalk.bold('Type:'), manifest.type);
-    console.log(chalk.bold('Size:'), formatBytes(manifest.download?.archive?.size_mb * 1024 * 1024 || 0));
+    console.log(chalk.bold('Size:'), formatBytes((manifest.download?.archive?.size_mb ?? 0) * 1024 * 1024));
     console.log('');
 
     // Download component

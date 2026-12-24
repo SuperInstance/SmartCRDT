@@ -18,7 +18,7 @@ export {
   DEFAULT_KEY_SIZE,
   DEFAULT_PRECISION,
   MAX_SAFE_VALUE,
-} from "../phe";
+} from "../phe.js";
 
 export type {
   PaillierPublicKey,
@@ -27,22 +27,22 @@ export type {
   EncryptedEmbedding,
   PHEConfig,
   PHEStats,
-} from "../phe";
+} from "../phe.js";
 
 // PHE Intent Encoder
-export { PHEIntentEncoder } from "./PHEIntentEncoder";
+export { PHEIntentEncoder } from "./PHEIntentEncoder.js";
 
 export type {
   PHEIntentEncoderConfig,
   EncryptedIntentVector,
   PHEEncodeResult,
-} from "./PHEIntentEncoder";
+} from "./PHEIntentEncoder.js";
 
 // PHE Key Manager
 export {
   PHEKeyManager,
   InMemoryKeyStorage,
-} from "./PHEKeyManager";
+} from "./PHEKeyManager.js";
 
 export type {
   KeySize,
@@ -55,10 +55,10 @@ export type {
   KeyExportResult,
   KeyImportResult,
   KeyManagerStats,
-} from "./PHEKeyManager";
+} from "./PHEKeyManager.js";
 
 // PHE Operations
-export { PHEOperations } from "./PHEOperations";
+export { PHEOperations } from "./PHEOperations.js";
 
 export type {
   OperationResult,
@@ -66,13 +66,13 @@ export type {
   StatisticsResult,
   ComparisonResult,
   BatchConfig,
-} from "./PHEOperations";
+} from "./PHEOperations.js";
 
 // PHE Utils
 export {
   PHEUtils,
   PHEPerformanceProfiler,
-} from "./PHEUtils";
+} from "./PHEUtils.js";
 
 export type {
   ValidationResult,
@@ -80,4 +80,4 @@ export type {
   PerformanceMetrics,
   SecurityCheckResult,
   ConversionOptions,
-} from "./PHEUtils";
+} from "./PHEUtils.js";

@@ -239,7 +239,7 @@ export {
   DEFAULT_KEY_SIZE,
   DEFAULT_PRECISION,
   MAX_SAFE_VALUE,
-} from "./phe/index";
+} from "./phe/index.js";
 
 export type {
   PaillierPublicKey,
@@ -269,7 +269,7 @@ export type {
   KeyComparisonResult,
   PerformanceMetrics,
   SecurityCheckResult,
-} from "./phe/index";
+} from "./phe/index.js";
 
 // Zero Knowledge Proofs for verifiable computation without revealing data
 export {

@@ -1,0 +1,29 @@
+{
+  "name": "@lsi/config",
+  "version": "1.0.0",
+  "description": "Configuration files for SuperInstance tools",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*/index.d.ts",
+      "default": "./dist/*/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "fs-extra": "^11.2.0",
+    "yaml": "^2.5.0"
+  },
+  "devDependencies": {
+    "@types/fs-extra": "^11.0.4"
+  },
+  "license": "MIT"
+}

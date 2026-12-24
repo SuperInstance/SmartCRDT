@@ -249,7 +249,7 @@ export class QueryRefiner {
     const embeddingDim = this.config?.embeddingDim ?? 1536;
 
     // Try to get from cache first (convert Float32Array to number[])
-    let cachedEmbedding = this.embeddingCache.get(query);
+    const cachedEmbedding = this.embeddingCache.get(query);
     let embedding: number[];
 
     if (cachedEmbedding) {

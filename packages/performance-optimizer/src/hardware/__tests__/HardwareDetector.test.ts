@@ -11,11 +11,8 @@
 
 import { describe, it, expect, beforeEach, vi } from "vitest";
 import { HardwareDetector } from "../HardwareDetector.js";
-import type {
-  GPUType,
-  HardwareProfile,
-  ThermalState,
-} from "@lsi/protocol";
+import { GPUType } from "@lsi/protocol";
+import type { HardwareProfile, ThermalState } from "@lsi/protocol";
 
 describe("HardwareDetector", () => {
   let detector: HardwareDetector;

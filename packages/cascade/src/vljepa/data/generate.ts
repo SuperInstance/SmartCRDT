@@ -6,8 +6,8 @@
  * @package vljepa/data
  */
 
-import { QueryDataGenerator } from "./generator";
-import { DataExporter } from "./exporter";
+import { QueryDataGenerator } from "./generator.js";
+import { DataExporter } from "./exporter.js";
 import * as fs from "fs/promises";
 import * as path from "path";
 

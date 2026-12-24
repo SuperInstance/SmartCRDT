@@ -63,7 +63,7 @@ jobs:
           fail-on-cache-miss: true
 
       - name: Run TypeScript compilation check
-        run: npm run build -- --noEmit
+        run: npm run typecheck
 
       - name: Generate TypeScript diagnostics report
         if: failure()
@@ -233,7 +233,8 @@ jobs:
         run: |
           echo "Verifying build outputs..."
           ls -la packages/*/dist
-          for pkg in packages/*/; do
+          # The packages that are built are the references of the root tsconfig.json.
+          for pkg in $(node -p "JSON.parse(require('fs').readFileSync('tsconfig.json','utf8')).references.map(r => r.path + '/').join(' ')"); do
             if [ -d "${pkg}dist" ]; then
               echo "✓ Build output exists for ${pkg}"
             else

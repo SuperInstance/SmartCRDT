@@ -5,7 +5,8 @@
  * Uses cli-progress for download bars and ora for spinners.
  */
 
-import * as cliProgress from 'cli-progress';
+import ora from 'ora';
+import cliProgress from 'cli-progress';
 import chalk from 'chalk';
 
 // ============================================================================
@@ -276,7 +277,6 @@ class SimpleSpinner implements SpinnerState {
 export function createSpinner(text?: string): SpinnerState {
   try {
     // Try to use ora
-    const ora = require('ora');
     return ora(text);
   } catch {
     // Fall back to simple spinner

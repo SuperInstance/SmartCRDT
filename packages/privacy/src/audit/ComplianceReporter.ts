@@ -7,6 +7,7 @@
  * @packageDocumentation
  */
 
+import * as crypto from "crypto";
 import { createHash } from "crypto";
 import { promises as fs } from "fs";
 import {
@@ -1076,5 +1077,5 @@ export class ComplianceReporter {
 
 // Helper function for random bytes
 function randomBytes(length: number): Buffer {
-  return require("crypto").randomBytes(length);
+  return crypto.randomBytes(length);
 }

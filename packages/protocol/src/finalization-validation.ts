@@ -923,8 +923,8 @@ export class ProtocolValidator {
    */
   aggregateResults(results: ValidationResult[]): AggregateValidationResult {
     const individualResults = new Map<string, ValidationResult>();
-    let allErrors: ValidationError[] = [];
-    let allWarnings: ValidationError[] = [];
+    const allErrors: ValidationError[] = [];
+    const allWarnings: ValidationError[] = [];
 
     results.forEach((result, index) => {
       individualResults.set(`validation_${index}`, result);

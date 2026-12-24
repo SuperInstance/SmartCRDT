@@ -32,8 +32,9 @@
  */
 
 import { IntentVector } from "@lsi/protocol";
-import { OnDevicePolicy, SanitizedEmbedding } from "./OnDevicePolicy";
-import { VisualPrivacyAnalyzer, VisualDataType } from "./VisualPrivacyAnalyzer";
+import { OnDevicePolicy, SanitizedEmbedding } from "./OnDevicePolicy.js";
+import { VisualPrivacyAnalyzer, VisualDataType } from "./VisualPrivacyAnalyzer.js";
+import { createBalancedOnDevicePolicy } from "./OnDevicePolicy.js";
 
 /**
  * Configuration for Visual Intent Encoder
@@ -178,7 +179,7 @@ export class VisualIntentEncoder {
     // Step 1: Privacy analysis (if enabled)
     let piiDetected = false;
     let riskLevel: string | undefined;
-    let analyzedFrame = frame;
+    const analyzedFrame = frame;
 
     if (this.config.enablePrivacyAnalysis && !skipPrivacy) {
       const analysis = await this.privacyAnalyzer.analyze(frame, dataType);
@@ -405,7 +406,7 @@ export class VisualIntentEncoder {
  */
 export function createDefaultVisualIntentEncoder(): VisualIntentEncoder {
   return new VisualIntentEncoder({
-    onDevicePolicy: require("./OnDevicePolicy").createBalancedOnDevicePolicy(),
+    onDevicePolicy: createBalancedOnDevicePolicy(),
     enablePrivacyAnalysis: true,
     enableCache: true,
     cacheTTL: 60000,

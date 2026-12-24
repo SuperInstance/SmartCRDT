@@ -250,7 +250,7 @@ export class ClaudeAdapter {
       });
 
       let content = "";
-      let tokensUsed = 0;
+      const tokensUsed = 0;
 
       // Process stream
       return new Promise((resolve, reject) => {

@@ -7,7 +7,7 @@
  * @package vljepa/data
  */
 
-import { GeneratedQuery } from "./generator";
+import { GeneratedQuery } from "./generator.js";
 
 // Local IntentCategory enum to avoid module resolution issues
 // TODO: Use @lsi/protocol import when package is properly set up

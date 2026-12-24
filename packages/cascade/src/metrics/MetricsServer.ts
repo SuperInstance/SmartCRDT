@@ -15,6 +15,7 @@
  * ```
  */
 
+import * as crypto from "crypto";
 import type { MetricsCollector } from "./MetricsCollector.js";
 import type {
   MetricsConfig,
@@ -516,7 +517,6 @@ export class MetricsServer {
    * Generate WebSocket accept key
    */
   private generateWebSocketAccept(key: string): string {
-    const crypto = require("crypto");
     const GUID = "258EAFA5-E914-47DA-95CA-C5AB0DC85B11";
     const hash = crypto
       .createHash("sha1")

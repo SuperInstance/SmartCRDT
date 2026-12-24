@@ -9,7 +9,7 @@
  * - Hot reloading support
  */
 
-import * as fs from 'fs-extra';
+import fs from 'fs-extra';
 import * as path from 'path';
 import * as os from 'os';
 import YAML from 'yaml';
@@ -164,6 +164,9 @@ export class ConfigManager {
       } else {
         // Create default configuration
         await this.save(this.config);
+
+        // After saving: a token from the environment does not belong in the file
+        this.applyEnvOverrides();
         return this.config;
       }
     } catch (error) {
@@ -223,7 +226,7 @@ export class ConfigManager {
    */
   set<T = unknown>(path: string, value: T): void {
     const keys = path.split('.');
-    let current: Record<string, unknown> = this.config as Record<string, unknown>;
+    let current: Record<string, unknown> = this.config as unknown as Record<string, unknown>;
 
     for (let i = 0; i < keys.length - 1; i++) {
       const key = keys[i];
@@ -495,7 +498,7 @@ export class ConfigManager {
         this.config.proxy = {};
       }
       const noProxy = process.env.NO_PROXY || process.env.no_proxy;
-      this.config.proxy.no_proxy = noProxy.split(',').map(s => s.trim());
+      this.config.proxy.no_proxy = noProxy?.split(',').map(s => s.trim());
     }
 
     // Auth settings

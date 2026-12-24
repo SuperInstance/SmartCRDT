@@ -1,0 +1,37 @@
+{
+  "name": "@lsi/manager",
+  "version": "1.0.0",
+  "description": "Installs and updates components",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*/index.d.ts",
+      "default": "./dist/*/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "archiver": "^7.0.1",
+    "axios": "^1.7.7",
+    "fs-extra": "^11.2.0",
+    "semver": "^7.6.3",
+    "tar": "^8.1.12",
+    "uuid": "^10.0.0",
+    "yaml": "^2.5.0"
+  },
+  "devDependencies": {
+    "@types/archiver": "^6.0.2",
+    "@types/fs-extra": "^11.0.4",
+    "@types/semver": "^7.5.8",
+    "@types/uuid": "^10.0.0"
+  },
+  "license": "MIT"
+}

@@ -3,6 +3,7 @@
  */
 
 import type { Event, Filter, DateRange, QueryOptions } from "../types.js";
+import type { EventType } from "../types.js";
 
 export class EventStore {
   private events: Map<string, Event> = new Map();

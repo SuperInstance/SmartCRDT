@@ -320,7 +320,7 @@ export class MultiModalQuery {
     }
 
     // Convert to array and filter by threshold
-    let results = Array.from(combined.values()).filter(
+    const results = Array.from(combined.values()).filter(
       m => m.similarity >= config.threshold
     );
 

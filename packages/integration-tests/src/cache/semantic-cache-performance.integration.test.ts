@@ -324,7 +324,7 @@ async function executeQueriesWithRateLimit(
 
 describe("Semantic Cache Performance Integration Tests", () => {
   let cache: SemanticCache;
-  let testResults: PerformanceTestResult[] = [];
+  const testResults: PerformanceTestResult[] = [];
 
   beforeAll(() => {
     // Create cache with production config

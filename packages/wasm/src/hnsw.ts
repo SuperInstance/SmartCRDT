@@ -2,8 +2,8 @@
  * HNSW Index for fast approximate nearest neighbor search
  */
 
-import type { Vector, SearchResult, SearchOptions } from './types';
-import { ensureFloat32Array } from './types';
+import type { Vector, SearchResult, SearchOptions } from './types.js';
+import { ensureFloat32Array } from './types.js';
 
 let wasmModule: any = null;
 

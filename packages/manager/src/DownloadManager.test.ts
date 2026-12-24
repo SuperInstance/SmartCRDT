@@ -183,7 +183,7 @@ describe('DownloadManager', () => {
       const testFile = path.join(testCacheDir, 'test.txt');
       await fs.writeFile(testFile, 'test content');
 
-      const valid = await downloadManager.verify(testFile, '916f0023ca53832d722dc6704aafa69af044ee79d65b04728695fc355099e71c');
+      const valid = await downloadManager.verify(testFile, '6ae8a75555209fd6c44157c0aed8016e763ff435a19cf186f76863140143ff72');
 
       expect(valid).toBe(true);
     });
@@ -201,8 +201,8 @@ describe('DownloadManager', () => {
       const testFile = path.join(testCacheDir, 'test.txt');
       await fs.writeFile(testFile, 'test content');
 
-      const valid1 = await downloadManager.verify(testFile, 'sha256:916f0023ca53832d722dc6704aafa69af044ee79d65b04728695fc355099e71c');
-      const valid2 = await downloadManager.verify(testFile, '916f0023ca53832d722dc6704aafa69af044ee79d65b04728695fc355099e71c');
+      const valid1 = await downloadManager.verify(testFile, 'sha256:6ae8a75555209fd6c44157c0aed8016e763ff435a19cf186f76863140143ff72');
+      const valid2 = await downloadManager.verify(testFile, '6ae8a75555209fd6c44157c0aed8016e763ff435a19cf186f76863140143ff72');
 
       expect(valid1).toBe(true);
       expect(valid2).toBe(true);
@@ -343,7 +343,7 @@ describe('DownloadManager', () => {
   });
 
   describe('Utility Functions', () => {
-    it('should format bytes correctly', () => {
+    it('should format bytes correctly', async () => {
       const { formatBytes } = await import('./DownloadManager.js');
 
       expect(formatBytes(0)).toBe('0 Bytes');
@@ -352,7 +352,7 @@ describe('DownloadManager', () => {
       expect(formatBytes(1024 * 1024 * 1024)).toBe('1 GB');
     });
 
-    it('should format duration correctly', () => {
+    it('should format duration correctly', async () => {
       const { formatDuration } = await import('./DownloadManager.js');
 
       expect(formatDuration(30)).toBe('30s');

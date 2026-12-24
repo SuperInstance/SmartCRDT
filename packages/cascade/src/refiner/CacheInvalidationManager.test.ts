@@ -576,7 +576,7 @@ describe("CacheInvalidationManager", () => {
 
   describe("Event Listeners", () => {
     it("should emit events on invalidation", async () => {
-      let eventReceived = false;
+      const eventReceived = false;
       const listener = vi.fn();
 
       manager.onInvalidation(listener);

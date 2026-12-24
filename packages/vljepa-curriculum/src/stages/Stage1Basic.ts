@@ -396,7 +396,7 @@ class BasicConceptsGenerator implements DataGenerator {
     const color = [100, 150, 200];
 
     if (concept.name === "circle") {
-      const radius = (variation.parameters.radius as number[])[0] || 20;
+      const radius = (variation.parameters.radius as number[] | undefined)?.[0] || 20;
       for (let y = 0; y < height; y++) {
         for (let x = 0; x < width; x++) {
           const dist = Math.sqrt((x - centerX) ** 2 + (y - centerY) ** 2);
@@ -409,7 +409,7 @@ class BasicConceptsGenerator implements DataGenerator {
         }
       }
     } else if (concept.name === "square") {
-      const size = (variation.parameters.size as number[])[0] || 40;
+      const size = (variation.parameters.size as number[] | undefined)?.[0] || 40;
       const halfSize = Math.floor(size / 2);
       for (let y = centerY - halfSize; y < centerY + halfSize; y++) {
         for (let x = centerX - halfSize; x < centerX + halfSize; x++) {
@@ -422,7 +422,7 @@ class BasicConceptsGenerator implements DataGenerator {
         }
       }
     } else if (concept.name === "triangle") {
-      const size = (variation.parameters.size as number[])[0] || 30;
+      const size = (variation.parameters.size as number[] | undefined)?.[0] || 30;
       for (let y = 0; y < height; y++) {
         for (let x = 0; x < width; x++) {
           // Simple triangle check
@@ -448,7 +448,7 @@ class BasicConceptsGenerator implements DataGenerator {
     variation: ConceptVariation
   ): void {
     if (concept.name.includes("gradient")) {
-      const direction = (variation.parameters.direction as number[])[0] || 0;
+      const direction = (variation.parameters.direction as number[] | undefined)?.[0] || 0;
       for (let y = 0; y < height; y++) {
         for (let x = 0; x < width; x++) {
           const t = direction === 90 ? y / height : x / width;
@@ -480,7 +480,7 @@ class BasicConceptsGenerator implements DataGenerator {
 
     if (concept.name === "stripes") {
       const orientation = variation.parameters.orientation as string;
-      const spacing = (variation.parameters.spacing as number[])[0] || 10;
+      const spacing = (variation.parameters.spacing as number[] | undefined)?.[0] || 10;
 
       for (let y = 0; y < height; y++) {
         for (let x = 0; x < width; x++) {
@@ -502,7 +502,7 @@ class BasicConceptsGenerator implements DataGenerator {
         }
       }
     } else if (concept.name === "checks") {
-      const cellSize = (variation.parameters.cellSize as number[])[0] || 10;
+      const cellSize = (variation.parameters.cellSize as number[] | undefined)?.[0] || 10;
       for (let y = 0; y < height; y++) {
         for (let x = 0; x < width; x++) {
           const cellX = Math.floor(x / cellSize);
@@ -516,8 +516,8 @@ class BasicConceptsGenerator implements DataGenerator {
         }
       }
     } else if (concept.name === "dots") {
-      const spacing = (variation.parameters.spacing as number[])[0] || 12;
-      const radius = (variation.parameters.radius as number[])[0] || 3;
+      const spacing = (variation.parameters.spacing as number[] | undefined)?.[0] || 12;
+      const radius = (variation.parameters.radius as number[] | undefined)?.[0] || 3;
 
       for (let cy = radius; cy < height - radius; cy += spacing) {
         for (let cx = radius; cx < width - radius; cx += spacing) {
@@ -545,7 +545,7 @@ class BasicConceptsGenerator implements DataGenerator {
     variation: ConceptVariation
   ): void {
     // Simple text representation (horizontal line with varying thickness)
-    const weight = (variation.parameters.weight as number[])[0] || 400;
+    const weight = (variation.parameters.weight as number[] | undefined)?.[0] || 400;
     const thickness = Math.floor(weight / 100);
 
     for (

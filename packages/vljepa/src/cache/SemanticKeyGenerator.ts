@@ -19,7 +19,6 @@
  * @version 1.0.0
  */
 
-import type { Float32Array } from "../types.js";
 
 // ============================================================================
 // SEMANTIC KEY TYPES

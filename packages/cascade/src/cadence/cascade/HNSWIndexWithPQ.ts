@@ -10,7 +10,7 @@
  * - <5% accuracy loss with proper training
  */
 
-import { ProductQuantizer, BatchQuantizer } from './ProductQuantization';
+import { ProductQuantizer, BatchQuantizer } from './ProductQuantization.js';
 
 /**
  * Configuration for HNSW with PQ
@@ -160,7 +160,7 @@ export class HNSWIndexWithPQ {
     } else {
       // Search from top level down
       let current = this.entryPoint!;
-      let currDist = this.distance(vector, current);
+      const currDist = this.distance(vector, current);
 
       // Greedy search from top level down to level 1
       for (let l = this.maxLevel; l > Math.min(level, this.maxLevel); l--) {
@@ -168,9 +168,9 @@ export class HNSWIndexWithPQ {
       }
 
       // Search at level 0 with efConstruction
-      let candidates = new Set<string>([current]);
-      let visited = new Set<string>([current]);
-      let W = new Set<string>([current]);
+      const candidates = new Set<string>([current]);
+      const visited = new Set<string>([current]);
+      const W = new Set<string>([current]);
 
       for (const curr of W) {
         const currNode = this.nodes.get(curr)!;
@@ -241,9 +241,9 @@ export class HNSWIndexWithPQ {
     }
 
     // Final search at level 0 with ef candidates
-    let candidates = new Map<string, number>();
-    let visited = new Set<string>([current]);
-    let W = new Set<string>([current]);
+    const candidates = new Map<string, number>();
+    const visited = new Set<string>([current]);
+    const W = new Set<string>([current]);
 
     candidates.set(current, this.distance(query, current));
 
@@ -396,8 +396,8 @@ export class HNSWIndexWithPQ {
     entryPoint: string,
     k: number
   ): string {
-    let visited = new Set<string>([entryPoint]);
-    let candidates = new Set<string>([entryPoint]);
+    const visited = new Set<string>([entryPoint]);
+    const candidates = new Set<string>([entryPoint]);
     let nearest = entryPoint;
     let minDist = this.distance(query, nearest);
 

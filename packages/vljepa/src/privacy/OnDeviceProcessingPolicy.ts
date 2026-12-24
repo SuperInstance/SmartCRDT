@@ -15,9 +15,9 @@
  * @packageDocumentation
  */
 
-import { VisualPrivacyClassification } from "./VisualPrivacyClassifier";
-import { RedactionResult } from "./EmbeddingRedactionProtocol";
-import { ProcessingLocation, VisualDataType } from "./VisualPrivacyAnalyzer";
+import { VisualPrivacyClassification } from "./VisualPrivacyClassifier.js";
+import { RedactionResult } from "./EmbeddingRedactionProtocol.js";
+import { ProcessingLocation, VisualDataType } from "./VisualPrivacyAnalyzer.js";
 
 /**
  * Privacy mode preset

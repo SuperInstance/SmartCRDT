@@ -343,7 +343,7 @@ export async function appListCommand(options: AppListOptions = {}): Promise<void
 /**
  * Format apps as table
  */
-function formatTable(apps: any[], verbose: boolean): void {
+function formatTable(apps: any[], verbose?: boolean): void {
   if (apps.length === 0) {
     console.log(chalk.yellow('No apps found.'));
     return;

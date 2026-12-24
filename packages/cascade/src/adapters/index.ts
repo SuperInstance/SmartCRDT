@@ -6,30 +6,30 @@ export {
   OllamaAdapter,
   OllamaAdapterError,
   createOllamaAdapter,
-} from "./OllamaAdapter";
+} from "./OllamaAdapter.js";
 export {
   OpenAIAdapter,
   OpenAIAdapterError,
   createOpenAIAdapter,
-} from "./OpenAIAdapter";
+} from "./OpenAIAdapter.js";
 export {
   ClaudeAdapter,
   ClaudeAdapterError,
   createClaudeAdapter,
   CLAUDE_MODELS,
-} from "./ClaudeAdapter";
+} from "./ClaudeAdapter.js";
 export {
   GeminiAdapter,
   GeminiAdapterError,
   createGeminiAdapter,
   GEMINI_MODELS,
-} from "./GeminiAdapter";
+} from "./GeminiAdapter.js";
 export {
   CohereAdapter,
   CohereAdapterError,
   createCohereAdapter,
   COHERE_MODELS,
-} from "./CohereAdapter";
+} from "./CohereAdapter.js";
 export {
   AdapterFactory,
   createAdapter,
@@ -38,4 +38,4 @@ export {
   type AdapterProvider,
   type Adapter,
   type AdapterFactoryConfig,
-} from "./AdapterFactory";
+} from "./AdapterFactory.js";

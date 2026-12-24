@@ -9,14 +9,8 @@
  */
 
 import { EventEmitter } from "events";
-import type {
-  ThrottlingEvent,
-  ThrottlingType,
-  ThrottlingDetectionResult,
-  ThermalComponent,
-  TemperatureReading,
-  ThermalAction,
-} from "@lsi/protocol";
+import { ThrottlingType, ThermalComponent, ThermalAction } from "@lsi/protocol";
+import type { ThrottlingEvent, ThrottlingDetectionResult, TemperatureReading } from "@lsi/protocol";
 
 /**
  * Throttling detection configuration

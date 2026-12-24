@@ -15,6 +15,7 @@
  * @packageDocumentation
  */
 
+import * as crypto from "crypto";
 import {
   EncryptedEmbedding,
   PaillierPublicKey,
@@ -26,7 +27,7 @@ import {
   deserializePrivateKey,
   serializeEncryptedEmbedding,
   deserializeEncryptedEmbedding,
-} from "../phe";
+} from "../phe.js";
 
 /**
  * Validation result
@@ -548,7 +549,6 @@ export class PHEUtils {
    * @returns Fingerprint string
    */
   static generateFingerprint(publicKey: PaillierPublicKey): string {
-    const crypto = require("crypto");
     const hash = crypto.createHash("sha256");
 
     // Hash the modulus n

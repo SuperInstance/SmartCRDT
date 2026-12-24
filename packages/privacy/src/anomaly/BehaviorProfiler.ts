@@ -649,7 +649,7 @@ export class BehaviorProfiler {
     }
 
     // Assign profiles to nearest centroid
-    let maxIterations = 10;
+    const maxIterations = 10;
     for (let iter = 0; iter < maxIterations; iter++) {
       // Clear assignments
       for (const cluster of clusters) {

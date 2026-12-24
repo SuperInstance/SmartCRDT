@@ -569,6 +569,8 @@ export interface ComponentManifest {
   dependencies?: ComponentDependency[];
   /** Peer dependencies (optional) */
   peer_dependencies?: ComponentDependency[];
+  /** For an app (a manifest named app-…): the components it is made of */
+  components?: string[];
   /** Compatibility specification */
   compatibility?: CompatibilitySpec;
   /** Performance metrics */

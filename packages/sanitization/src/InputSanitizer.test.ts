@@ -4,7 +4,8 @@
 
 import { describe, it, expect, beforeEach } from "vitest";
 import { InputSanitizer } from "./InputSanitizer.js";
-import type { InjectionType, SanitizationMethod, InputSource, InputContext } from "@lsi/protocol";
+import { InputSource } from "@lsi/protocol";
+import type { InjectionType, SanitizationMethod, InputContext } from "@lsi/protocol";
 
 describe("InputSanitizer", () => {
   let sanitizer: InputSanitizer;

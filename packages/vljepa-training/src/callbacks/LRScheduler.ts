@@ -162,7 +162,7 @@ export class LRScheduler {
         this.currentLR *= gamma;
         this.wait = 0;
         this.bestValue = null;
-        console.log(`[LRScheduler] Reducing LR to ${this.currentLR:.6f}`);
+        console.log(`[LRScheduler] Reducing LR to ${this.currentLR.toFixed(6)}`);
       }
     }
 
@@ -181,7 +181,7 @@ export class LRScheduler {
    */
   setLR(lr: number): void {
     this.currentLR = lr;
-    console.log(`[LRScheduler] Set LR to ${lr:.6f}`);
+    console.log(`[LRScheduler] Set LR to ${lr.toFixed(6)}`);
   }
 
   /**

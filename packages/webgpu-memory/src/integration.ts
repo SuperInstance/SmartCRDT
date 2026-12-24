@@ -5,8 +5,10 @@
  * Specialized allocators for neural network workloads.
  */
 
-import { GPUDevice, GPUBuffer, GPUBufferUsage, PoolStrategy, EvictionStrategy };
+import { GPUBufferUsage, PoolStrategy, EvictionStrategy } from './types.js';
 import type {
+  GPUDevice,
+  GPUBuffer,
   MemoryType,
   VLJEPAMemoryConfig,
   Allocation,
@@ -32,7 +34,7 @@ export class VLJEPAMemoryAllocator {
   // Embedding size: 768 dimensions * 4 bytes (float32) = 3072 bytes
   private static readonly EMBEDDING_SIZE = 768 * 4;
 
-    this.device = device;
+  constructor(device: GPUDevice, config: Partial<VLJEPAMemoryConfig> = {}) {
     this.config = {
       embeddingDim: 768,
       maxBatchSize: 32,
@@ -450,7 +452,7 @@ export class NNMemoryLayout {
 
     const buffer = this.device.createBuffer({
       size,
-      usage: number.STORAGE | GPUBufferUsage.COPY_DST,
+      usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST,
     });
 
     this.parameterBuffers.set(key, buffer);
@@ -469,7 +471,7 @@ export class NNMemoryLayout {
 
     const buffer = this.device.createBuffer({
       size,
-      usage: number.STORAGE | GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST,
+      usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC | GPUBufferUsage.COPY_DST,
     });
 
     this.activationBuffers.set(key, buffer);

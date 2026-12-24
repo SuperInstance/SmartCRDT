@@ -23,6 +23,8 @@
  *   superinstance config list          - List all config
  */
 
+import { once } from 'events';
+import type { ChildProcess } from 'child_process';
 import { Command } from 'commander';
 import chalk from 'chalk';
 import { getGlobalRegistry } from '@lsi/registry';
@@ -66,6 +68,19 @@ class CliError extends Error {
   }
 }
 
+/** A component manager with the user's settings and the saved state. */
+async function createManager(): Promise<ComponentManager> {
+  const manager = new ComponentManager(await new ConfigManager().load());
+  await manager.initialize();
+  return manager;
+}
+
+/** Waits for a process to end. A signal gives null. */
+async function exitCode(child: ChildProcess): Promise<number | null> {
+  const [code] = await once(child, 'exit');
+  return code;
+}
+
 function handleError(error: unknown, debug: boolean = false): void {
   if (error instanceof CliError) {
     console.error(chalk.red(`Error: ${error.message}`));
@@ -99,7 +114,6 @@ async function pullComponent(
 ): Promise<void> {
   try {
     const registry = await getGlobalRegistry();
-    const manager = new ComponentManager();
 
     // Show what we're pulling
     if (!options.quiet) {
@@ -224,7 +238,7 @@ async function runComponent(
   }
 ): Promise<void> {
   try {
-    const manager = new ComponentManager();
+    const manager = await createManager();
 
     // Check if component is installed
     const installed = await manager.list();
@@ -240,15 +254,14 @@ async function runComponent(
     // Run the component
     console.log(chalk.cyan(`Running ${componentName}...`));
 
-    const result = await manager.run(componentName, {
-      args,
+    const child = await manager.run(componentName, args, {
       cwd: options.cwd,
       env: options.env,
       timeout: options.timeout,
     });
 
     if (!options.detach) {
-      console.log(chalk.green(`✔ ${componentName} exited with code ${result.exitCode}`));
+      console.log(chalk.green(`✔ ${componentName} exited with code ${await exitCode(child)}`));
     }
   } catch (error) {
     throw new CliError(`Failed to run component: ${componentName}`, 'RUN_FAILED', error);
@@ -284,8 +297,8 @@ async function showComponentInfo(
     console.log(`${chalk.bold('Type:')}        ${manifest.type}`);
     console.log(`${chalk.bold('Language:')}    ${manifest.language}`);
 
-    if (manifest.author) {
-      console.log(`${chalk.bold('Author:')}      ${manifest.author}`);
+    if (manifest.authors && manifest.authors.length > 0) {
+      console.log(`${chalk.bold('Authors:')}     ${manifest.authors.map((a) => a.name).join(', ')}`);
     }
 
     if (manifest.keywords && manifest.keywords.length > 0) {
@@ -420,7 +433,6 @@ async function installApp(
     console.log(chalk.cyan(`Installing app: ${appName}`));
 
     const registry = await getGlobalRegistry();
-    const manager = new ComponentManager();
 
     // Get app manifest
     const appManifest = await registry.get(`app-${appName}`);
@@ -459,10 +471,10 @@ async function runApp(
   try {
     console.log(chalk.cyan(`Running app: ${appName}`));
 
-    const manager = new ComponentManager();
-    const result = await manager.run(`app-${appName}`, { args });
+    const manager = await createManager();
+    const child = await manager.run(`app-${appName}`, args);
 
-    console.log(chalk.green(`✔ App exited with code ${result.exitCode}`));
+    console.log(chalk.green(`✔ App exited with code ${await exitCode(child)}`));
   } catch (error) {
     throw new CliError(`Failed to run app: ${appName}`, 'APP_RUN_FAILED', error);
   }

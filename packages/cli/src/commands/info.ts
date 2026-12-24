@@ -24,6 +24,8 @@ import { formatBytes } from '../utils/progress.js';
 export interface InfoOptions {
   /** Show installed version only (if installed) */
   installed?: boolean;
+  /** Show this version's details (default: latest) */
+  version?: string;
   /** Show all available versions */
   allVersions?: boolean;
   /** Output format (pretty, json) */
@@ -56,7 +58,7 @@ export async function infoCommand(
     const info = await registry.info(componentName);
 
     // Get manifest for detailed info
-    const manifest = await registry.get(componentName);
+    const manifest = await registry.get(componentName, options.version);
 
     // Check if installed
     const installed = await registry.listInstalled();
@@ -267,7 +269,7 @@ function formatStability(stability: string): string {
     case 'beta':
       return chalk.yellow(stability);
     case 'alpha':
-      return chalk.orange(stability);
+      return chalk.hex('#ff8800')(stability);
     case 'experimental':
       return chalk.red(stability);
     case 'deprecated':

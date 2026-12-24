@@ -12,7 +12,7 @@ export {
   isCloudAvailable,
   getConfigurationSummary,
   ConfigurationError,
-} from "./Configuration";
+} from "./Configuration.js";
 
 export type {
   Configuration,
@@ -21,6 +21,6 @@ export type {
   InferenceModel,
   OllamaModel,
   LogLevel,
-} from "./Configuration";
+} from "./Configuration.js";
 
-export { default } from "./Configuration";
+export { default } from "./Configuration.js";

@@ -11,24 +11,24 @@
 export {
   CascadeRouter,
   DEFAULT_ROUTER_CONFIG,
-} from "./router/CascadeRouter";
-export { ComplexityScorer } from "./router/ComplexityScorer";
-export { IntentRouter, DEFAULT_INTENT_ROUTER_CONFIG } from "./router/IntentRouter";
-export type { IntentRouterConfig, IntentRoutingResult } from "./router/IntentRouter";
+} from "./router/CascadeRouter.js";
+export { ComplexityScorer } from "./router/ComplexityScorer.js";
+export { IntentRouter, DEFAULT_INTENT_ROUTER_CONFIG } from "./router/IntentRouter.js";
+export type { IntentRouterConfig, IntentRoutingResult } from "./router/IntentRouter.js";
 
 // Cadence detection exports
 export {
   ProsodyDetector,
   ProsodyFeatures,
   TrendAnalysis,
-} from "./cadence/ProsodyDetector";
+} from "./cadence/ProsodyDetector.js";
 
 // Psychology/Motivation exports
 export {
   MotivationEncoder,
   UserMotivation,
   MotivationDetector,
-} from "./psychology/MotivationEncoder";
+} from "./psychology/MotivationEncoder.js";
 
 // Refiner exports
 export {
@@ -36,7 +36,7 @@ export {
   SemanticCache,
   DEFAULT_REFINER_CONFIG,
   DEFAULT_SEMANTIC_CACHE_CONFIG,
-} from "./refiner/index";
+} from "./refiner/index.js";
 
 // Configuration exports
 export {
@@ -49,7 +49,7 @@ export {
   isCloudAvailable,
   getConfigurationSummary,
   ConfigurationError,
-} from "./config/index";
+} from "./config/index.js";
 
 export type {
   Configuration,
@@ -58,14 +58,14 @@ export type {
   InferenceModel,
   OllamaModel,
   LogLevel,
-} from "./config/index";
+} from "./config/index.js";
 
 // Adapter exports
 export {
   OllamaAdapter,
   OllamaAdapterError,
   createOllamaAdapter,
-} from "./adapters/index";
+} from "./adapters/index.js";
 
 // Service exports
 export {
@@ -74,13 +74,13 @@ export {
   OllamaModelFingerprinter,
   createOllamaModelFingerprinter,
   defaultFingerprinter,
-} from "./services/index";
+} from "./services/index.js";
 
 // Health check exports
 export {
   OllamaHealthChecker,
   createOllamaHealthChecker,
-} from "./health/OllamaHealthChecker";
+} from "./health/OllamaHealthChecker.js";
 
 // Rate limiting exports
 export {
@@ -91,7 +91,7 @@ export {
   DEFAULT_RATE_LIMIT_CONFIG,
   createTokenBucketLimiter,
   createSlidingWindowLimiter,
-} from "./ratelimit/index";
+} from "./ratelimit/index.js";
 
 export type {
   RateLimiter,
@@ -99,7 +99,7 @@ export type {
   RateLimitStats,
   TokenBucketConfig,
   SlidingWindowConfig,
-} from "./ratelimit/index";
+} from "./ratelimit/index.js";
 
 // Types
 export type {
@@ -115,7 +115,7 @@ export type {
   RefinementSuggestion,
   RefinedQuery,
   SemanticCacheEntry,
-} from "./types";
+} from "./types.js";
 
 // Tiering exports
 export {
@@ -127,9 +127,9 @@ export {
   DEFAULT_TIER_LIMITS,
   DEFAULT_TIER_CONFIG,
   routeByTier,
-} from "./tiering/index";
+} from "./tiering/index.js";
 
-export { DEFAULT_ENTERPRISE_CONFIG } from "./tiering/EnterpriseRouter";
+export { DEFAULT_ENTERPRISE_CONFIG } from "./tiering/EnterpriseRouter.js";
 
 export type {
   Tier,
@@ -143,7 +143,7 @@ export type {
   RequestRateMetrics,
   TierRouter,
   RoutingDecision,
-} from "./tiering/types";
+} from "./tiering/types.js";
 
 // Shadow logging exports
 export {
@@ -155,7 +155,7 @@ export {
   PreferencePairGenerator,
   PreferencePair,
   ScoringConfig,
-} from "./shadow/export";
+} from "./shadow/export.js";
 
 export type {
   ShadowLogEntry,
@@ -164,7 +164,7 @@ export type {
   PrivacyFilterResult,
   PrivacyFilterConfig,
   PIIDetection,
-} from "./shadow/index";
+} from "./shadow/index.js";
 
 // ============================================================================
 // ADAPTER TYPES (For Type Compatibility Tests)

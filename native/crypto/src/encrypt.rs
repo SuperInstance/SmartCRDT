@@ -94,12 +94,12 @@ pub fn decrypt_aead(
 
 /// Generate a random nonce
 pub fn generate_nonce() -> [u8; NONCE_SIZE] {
-    ChaCha20Poly1305::generate_nonce().into()
+    ChaCha20Poly1305::generate_nonce(&mut OsRng).into()
 }
 
 /// Generate a random key
 pub fn generate_key() -> [u8; KEY_SIZE] {
-    ChaCha20Poly1305::generate_key().into()
+    ChaCha20Poly1305::generate_key(&mut OsRng).into()
 }
 
 #[cfg(test)]

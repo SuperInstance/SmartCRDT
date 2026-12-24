@@ -14,6 +14,7 @@
  * @version 1.0.0
  */
 
+import { ShaderCompilationError } from "./types.js";
 import type {
   WebGPUContext,
   ComputeShader,
@@ -22,7 +23,6 @@ import type {
   DispatchConfig,
   WorkgroupSize,
   BindGroupConfig,
-  ShaderCompilationError,
   DispatchError,
   ComputeStats,
 } from "./types.js";

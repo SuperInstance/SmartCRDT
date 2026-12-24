@@ -76,12 +76,12 @@ describe("CLI Commands", () => {
   });
 
   describe("createConfigCommand", () => {
-    it("should create _config command", () => {
+    it("should create config command", () => {
       const cmd = createConfigCommand();
 
       expect(cmd).toBeInstanceOf(Command);
-      expect(cmd.name()).toBe("_config");
-      expect(cmd.description()).toContain("_config");
+      expect(cmd.name()).toBe("config");
+      expect(cmd.description()).toContain("configuration");
     });
   });
 

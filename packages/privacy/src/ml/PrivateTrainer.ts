@@ -486,7 +486,7 @@ export class PrivateTrainer {
     training_data: TrainingData[],
     model: Model
   ): Promise<TrainingResult> {
-    let total_privacy_cost: PrivacyCost = { epsilon: 0, delta: 0 };
+    const total_privacy_cost: PrivacyCost = { epsilon: 0, delta: 0 };
     let final_loss = Infinity;
 
     for (let epoch = 0; epoch < this.config.max_epochs; epoch++) {

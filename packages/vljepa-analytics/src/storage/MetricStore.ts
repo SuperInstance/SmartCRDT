@@ -115,7 +115,7 @@ export class MetricStore {
     labels: Record<string, string> = {},
     dateRange?: DateRange
   ): number {
-    let metrics = this.getByDateRange(
+    const metrics = this.getByDateRange(
       name,
       dateRange || { start: new Date(0), end: new Date() },
       labels

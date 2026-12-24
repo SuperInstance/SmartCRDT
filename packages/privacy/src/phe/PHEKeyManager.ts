@@ -23,8 +23,9 @@
  * @packageDocumentation
  */
 
+import * as crypto from "crypto";
 import { randomBytes } from "crypto";
-import { PHE, PaillierKeyPair, PaillierPublicKey, PaillierPrivateKey } from "../phe";
+import { PHE, PaillierKeyPair, PaillierPublicKey, PaillierPrivateKey } from "../phe.js";
 
 /**
  * Key size options for Paillier encryption
@@ -684,7 +685,6 @@ export class PHEKeyManager {
    */
   private computeFingerprint(publicKey: PaillierPublicKey): string {
     // Simple fingerprint: SHA-256 hash of n
-    const crypto = require("crypto");
     const hash = crypto.createHash("sha256");
     hash.update(publicKey.n.toString(16));
     return hash.digest("hex").substring(0, 16);

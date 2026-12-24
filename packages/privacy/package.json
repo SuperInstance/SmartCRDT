@@ -1,0 +1,26 @@
+{
+  "name": "@lsi/privacy",
+  "version": "1.0.0",
+  "description": "Privacy classification, redaction and sandboxing",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./*": {
+      "types": "./dist/*/index.d.ts",
+      "default": "./dist/*/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "dependencies": {
+    "@lsi/embeddings": "1.0.0",
+    "@lsi/protocol": "1.0.0"
+  },
+  "license": "MIT"
+}

@@ -11,7 +11,7 @@
  * - Single Logout (SLO)
  */
 
-import { randomUUID } from "uuid";
+import { randomUUID } from "crypto";
 import {
   SAMLConfig,
   SAMLProviderConfig,

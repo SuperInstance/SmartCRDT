@@ -134,7 +134,7 @@
 
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
-import type { LangGraphAdapter } from "../adapters/LangGraphAdapter.js";
+import { LangGraphAdapter } from "../adapters/LangGraphAdapter.js";
 
 /**
  * Agent state interface
@@ -410,7 +410,6 @@ export class SharedStateManager {
    */
   private createAdapter(): LangGraphAdapter {
     // Dynamic import to avoid circular dependency
-    const { LangGraphAdapter } = require("../adapters/LangGraphAdapter.js");
     return new LangGraphAdapter({
       backendUrl: this.config.langgraphUrl,
       enableCheckpoints: this.config.enableCheckpoints,
@@ -465,7 +464,7 @@ function createStateStore(config: StateManagerConfig) {
 
         // Invoke LangGraph
         const adapter =
-          new (require("../adapters/LangGraphAdapter.js").LangGraphAdapter)({
+          new LangGraphAdapter({
             backendUrl: config.langgraphUrl,
           });
 

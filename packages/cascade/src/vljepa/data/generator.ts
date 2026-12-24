@@ -33,7 +33,7 @@ import {
   DEBUGGING_TEMPLATES,
   LEARNING_TEMPLATES,
   OPTIMIZATION_TEMPLATES,
-} from "./templates";
+} from "./templates.js";
 
 /**
  * Generated query with metadata

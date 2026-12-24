@@ -12,7 +12,7 @@ import type {
   BenchmarkConfiguration,
   WebGPUMetrics,
   VLMComparisonResult,
-} from "./types";
+} from "./types.js";
 
 /**
  * WebGPU Benchmark Configuration

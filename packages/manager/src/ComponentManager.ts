@@ -12,7 +12,7 @@
  */
 
 import { spawn, ChildProcess } from 'child_process';
-import * as fs from 'fs-extra';
+import fs from 'fs-extra';
 import * as path from 'path';
 import * as os from 'os';
 import * as crypto from 'crypto';
@@ -20,7 +20,7 @@ import { v4 as uuidv4 } from 'uuid';
 import semver from 'semver';
 import YAML from 'yaml';
 import axios from 'axios';
-import tar from 'archiver';
+import * as tar from 'tar';
 
 // ============================================================================
 // TYPE DEFINITIONS
@@ -169,6 +169,18 @@ export interface AequorConfig {
 }
 
 /**
+ * How to run a component
+ */
+export interface RunOptions {
+  /** Working directory (default: this process's) */
+  cwd?: string;
+  /** Extra environment variables */
+  env?: Record<string, string>;
+  /** Stop the process after this many milliseconds */
+  timeout?: number;
+}
+
+/**
  * Component info (detailed metadata)
  */
 export interface ComponentInfo {
@@ -214,7 +226,7 @@ export type EventListener = (event: ComponentEvent) => void;
 /**
  * Manages persistent state database for components
  */
-class ComponentStateDatabase {
+export class ComponentStateDatabase {
   private dbPath: string;
   private state: Map<string, ComponentState>;
 
@@ -260,7 +272,7 @@ class ComponentStateDatabase {
           state: state.status,
         };
       }
-      (components[name] as Record<string, unknown>).versions[version] = state;
+      (components[name] as { versions: Record<string, ComponentState> }).versions[version] = state;
     }
 
     const content = YAML.stringify({ version: '1.0', components });
@@ -311,9 +323,9 @@ class ComponentStateDatabase {
 /**
  * Manages file-based locks for concurrent operations
  */
-class ComponentLockManager {
+export class ComponentLockManager {
   private locksPath: string;
-  private locks: Map<string, fs.FileHandle>;
+  private locks: Map<string, number>;
 
   constructor(cachePath: string) {
     this.locksPath = path.join(cachePath, 'locks');
@@ -356,8 +368,8 @@ class ComponentLockManager {
    */
   async release(name: string): Promise<void> {
     const handle = this.locks.get(name);
-    if (handle) {
-      await handle.close();
+    if (handle !== undefined) {
+      await fs.close(handle);
       this.locks.delete(name);
     }
     const lockPath = path.join(this.locksPath, `${name}.lock`);
@@ -566,7 +578,7 @@ export class ComponentManager {
   /**
    * Run component as process
    */
-  async run(name: string, args: string[] = []): Promise<ChildProcess> {
+  async run(name: string, args: string[] = [], options: RunOptions = {}): Promise<ChildProcess> {
     const state = await this.getLatestState(name);
     if (!state) {
       throw new Error(`Component ${name} not found`);
@@ -590,7 +602,9 @@ export class ComponentManager {
     // Spawn process
     const childProcess = spawn('node', [entryPoint, ...args], {
       stdio: 'inherit',
-      env: { ...process.env, AEQUOR_COMPONENT: name, AEQUOR_VERSION: state.version },
+      cwd: options.cwd,
+      timeout: options.timeout,
+      env: { ...process.env, ...options.env, AEQUOR_COMPONENT: name, AEQUOR_VERSION: state.version },
     });
 
     // Track process
@@ -1016,7 +1030,7 @@ export class ComponentManager {
       timeout: this.config.timeout,
     });
 
-    const totalLength = parseInt(response.headers['content-length'] || '0', 10);
+    const totalLength = parseInt(String(response.headers['content-length'] ?? '0'), 10);
     let downloadedLength = 0;
 
     response.data.on('data', (chunk: Buffer) => {
@@ -1043,8 +1057,8 @@ export class ComponentManager {
 
     response.data.pipe(writer);
 
-    await new Promise((resolve, reject) => {
-      writer.on('finish', resolve);
+    await new Promise<void>((resolve, reject) => {
+      writer.on('finish', () => resolve());
       writer.on('error', reject);
     });
 
@@ -1074,13 +1088,7 @@ export class ComponentManager {
     await fs.remove(componentPath);
 
     // Extract archive
-    await new Promise<void>((resolve, reject) => {
-      const tar = require('tar');
-      tar.x({
-        file: archivePath,
-        cwd: tempPath,
-      }).then(() => resolve()).catch(reject);
-    });
+    await tar.x({ file: archivePath, cwd: tempPath });
 
     // Move to final location
     await fs.move(tempPath, componentPath);

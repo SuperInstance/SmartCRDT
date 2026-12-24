@@ -20,7 +20,7 @@ import {
   type ValidationConstraint,
   type ValidationResult,
   type ValidationError,
-  ValidationErrorCode,
+  InputValidationErrorCode as ValidationErrorCode,
 } from "@lsi/protocol";
 import { ValidationFramework } from "./ValidationFramework.js";
 

@@ -2,27 +2,27 @@
  * @lsi/cascade/router - Core routing logic
  */
 
-export { CascadeRouter, DEFAULT_ROUTER_CONFIG } from "./CascadeRouter";
+export { CascadeRouter, DEFAULT_ROUTER_CONFIG } from "./CascadeRouter.js";
 
-export { ComplexityScorer, ComplexityScore } from "./ComplexityScorer";
+export { ComplexityScorer, ComplexityScore } from "./ComplexityScorer.js";
 
 // Cost-aware routing
 export {
   CostAwareRouter,
   createCostAwareRouter,
   defaultCostAwareRouter,
-} from "./CostAwareRouter";
+} from "./CostAwareRouter.js";
 
-export { PricingService, defaultPricingService } from "./PricingService";
+export { PricingService, defaultPricingService } from "./PricingService.js";
 
 export {
   TokenEstimator,
   defaultTokenEstimator,
   estimateTokens,
   estimateConversationTokens,
-} from "./TokenEstimator";
+} from "./TokenEstimator.js";
 
-export { BudgetTracker, createBudgetTracker } from "./BudgetTracker";
+export { BudgetTracker, createBudgetTracker } from "./BudgetTracker.js";
 
 // Re-export types
 export type {
@@ -32,15 +32,15 @@ export type {
   CostAwareRoutingResult,
   CostMode,
   ModelRecommendation,
-} from "../types";
+} from "../types.js";
 
-export type { ModelPricing, CostEstimate } from "./PricingService";
+export type { ModelPricing, CostEstimate } from "./PricingService.js";
 
-export type { TokenEstimate } from "./TokenEstimator";
+export type { TokenEstimate } from "./TokenEstimator.js";
 
 export type {
   BudgetAlert,
   BudgetAlertLevel,
   BudgetState,
   BudgetConfig,
-} from "./BudgetTracker";
+} from "./BudgetTracker.js";

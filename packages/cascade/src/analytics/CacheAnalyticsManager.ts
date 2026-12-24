@@ -36,6 +36,7 @@ import { AnomalyDetector } from "./AnomalyDetector.js";
 import { OptimizationRecommender } from "./OptimizationRecommender.js";
 import { EfficiencyScoreCalculator } from "./EfficiencyScoreCalculator.js";
 import { DashboardGenerator } from "./DashboardGenerator.js";
+import { DEFAULT_CACHE_ANALYTICS_CONFIG } from "@lsi/protocol";
 
 /**
  * Analytics event listener
@@ -81,7 +82,7 @@ export class CacheAnalyticsManager {
 
   constructor(cacheId: string, config: Partial<CacheAnalyticsConfig> = {}) {
     this.config = {
-      ...require("@lsi/protocol").DEFAULT_CACHE_ANALYTICS_CONFIG,
+      ...DEFAULT_CACHE_ANALYTICS_CONFIG,
       ...config,
     };
 

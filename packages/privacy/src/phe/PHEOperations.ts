@@ -31,7 +31,7 @@ import {
   PaillierPublicKey,
   PaillierPrivateKey,
   DEFAULT_PRECISION,
-} from "../phe";
+} from "../phe.js";
 
 /**
  * Operation result metadata

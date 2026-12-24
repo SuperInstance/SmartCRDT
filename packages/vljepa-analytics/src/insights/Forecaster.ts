@@ -185,7 +185,7 @@ export class Forecaster {
     const forecasts = [];
     const interval =
       data.length > 1 ? data[1].timestamp - data[0].timestamp : 1;
-    let lastSmoothed = smoothed[smoothed.length - 1];
+    const lastSmoothed = smoothed[smoothed.length - 1];
 
     for (let i = 1; i <= periods; i++) {
       // For exponential smoothing, forecast is the last smoothed value

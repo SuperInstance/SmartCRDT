@@ -14,8 +14,8 @@
  * @package vljepa/data
  */
 
-import { QueryDataGenerator } from "./generator";
-import { DataExporter } from "./exporter";
+import { QueryDataGenerator } from "./generator.js";
+import { DataExporter } from "./exporter.js";
 
 interface CLIOptions {
   count: number;

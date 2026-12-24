@@ -11,6 +11,7 @@ import { configManager } from "../config/manager.js";
 import {
   PreferencePairGenerator,
   DataSensitivity,
+  type PreferencePair,
   type ShadowLogEntry,
 } from "@lsi/cascade";
 import { createTable, formatNumber } from "../utils/formatting.js";
@@ -70,12 +71,16 @@ async function executeTrain(_options: TrainOptions): Promise<void> {
     const shadowPath = _config.logging?.shadowPath || "./shadow-logs";
 
     logger.info("Loading shadow logs...");
-    const logs = await loadShadowLogs(shadowPath);
+    // The logger never writes SOVEREIGN entries. If a file holds one anyway, leave it out here.
+    const allLogs = await loadShadowLogs(shadowPath);
+    const logs = allLogs.filter(
+      entry => entry.sensitivity !== DataSensitivity.SOVEREIGN
+    );
 
-    if (logs.length === 0) {
+    if (allLogs.length === 0) {
       logger.warn("No shadow logs found. Enable shadow logging first:");
       console.log(
-        `  ${chalk.cyan("aequor _config --set logging.shadowEnabled true")}`
+        `  ${chalk.cyan("aequor config set logging.shadowEnabled true")}`
       );
       logger.blank();
       logger.info(
@@ -144,15 +149,15 @@ async function executeTrain(_options: TrainOptions): Promise<void> {
 
       // Privacy breakdown
       console.log(chalk.cyan("Privacy Breakdown:"));
-      const privacyStats = analyzePrivacy(pairs);
+      const privacyStats = analyzePrivacy(allLogs);
       console.log(
-        `  ${chalk.grey("•")} SOVEREIGN: ${chalk.red(formatNumber(privacyStats.sovereign))} pairs (excluded)`
+        `  ${chalk.grey("•")} SOVEREIGN: ${chalk.red(formatNumber(privacyStats.sovereign))} entries (excluded)`
       );
       console.log(
-        `  ${chalk.grey("•")} SENSITIVE: ${chalk.yellow(formatNumber(privacyStats.sensitive))} pairs (redacted)`
+        `  ${chalk.grey("•")} SENSITIVE: ${chalk.yellow(formatNumber(privacyStats.sensitive))} entries (redacted)`
       );
       console.log(
-        `  ${chalk.grey("•")} PUBLIC: ${chalk.green(formatNumber(privacyStats.public))} pairs (as-is)`
+        `  ${chalk.grey("•")} PUBLIC: ${chalk.green(formatNumber(privacyStats.public))} entries (as-is)`
       );
       logger.blank();
     }
@@ -235,23 +240,22 @@ async function loadShadowLogs(shadowPath: string): Promise<ShadowLogEntry[]> {
  * Filter pairs by minimum quality
  */
 function filterByQuality(
-  pairs: Array<{ chosen: { quality: number }; rejected: { quality: number } }>,
+  pairs: PreferencePair[],
   minQuality: number
-): typeof pairs {
+): PreferencePair[] {
   return pairs.filter(
     pair =>
-      pair.chosen.quality >= minQuality || pair.rejected.quality >= minQuality
+      pair.chosenMetadata.quality >= minQuality ||
+      pair.rejectedMetadata.quality >= minQuality
   );
 }
 
 /**
  * Balance pairs by backend (equal local/cloud)
  */
-function balanceByBackend(
-  pairs: Array<{ chosen: { backend: string }; rejected: { backend: string } }>
-): typeof pairs {
-  const localPairs = pairs.filter(p => p.chosen.backend === "local");
-  const cloudPairs = pairs.filter(p => p.chosen.backend === "cloud");
+function balanceByBackend(pairs: PreferencePair[]): PreferencePair[] {
+  const localPairs = pairs.filter(p => p.chosenMetadata.backend === "local");
+  const cloudPairs = pairs.filter(p => p.chosenMetadata.backend === "cloud");
 
   const targetSize = Math.min(localPairs.length, cloudPairs.length);
   const balanced = [
@@ -271,12 +275,7 @@ function balanceByBackend(
 /**
  * Calculate statistics
  */
-function calculateStats(
-  pairs: Array<{
-    chosen: { quality: number; backend: string };
-    rejected: { quality: number; backend: string };
-  }>
-) {
+function calculateStats(pairs: PreferencePair[]) {
   if (pairs.length === 0) {
     return {
       total: 0,
@@ -292,9 +291,9 @@ function calculateStats(
   let cloudCount = 0;
 
   for (const pair of pairs) {
-    totalChosenQuality += pair.chosen.quality;
-    totalRejectedQuality += pair.rejected.quality;
-    if (pair.chosen.backend === "local") {
+    totalChosenQuality += pair.chosenMetadata.quality;
+    totalRejectedQuality += pair.rejectedMetadata.quality;
+    if (pair.chosenMetadata.backend === "local") {
       localCount++;
     } else {
       cloudCount++;
@@ -310,78 +309,39 @@ function calculateStats(
 }
 
 /**
- * Analyze privacy distribution
+ * Count the log entries by sensitivity
  */
-function analyzePrivacy(
-  pairs: Array<{
-    chosen: { sensitivity?: DataSensitivity };
-    rejected: { sensitivity?: DataSensitivity };
-  }>
-): { sovereign: number; sensitive: number; public: number } {
-  let sovereign = 0;
-  let sensitive = 0;
-  let public_ = 0;
-
-  for (const pair of pairs) {
-    const chosenSens = pair.chosen.sensitivity ?? DataSensitivity.PUBLIC;
-    const rejectedSens = pair.rejected.sensitivity ?? DataSensitivity.PUBLIC;
-
-    if (
-      chosenSens === DataSensitivity.SOVEREIGN ||
-      rejectedSens === DataSensitivity.SOVEREIGN
-    ) {
-      sovereign++;
-    } else if (
-      chosenSens === DataSensitivity.SENSITIVE ||
-      rejectedSens === DataSensitivity.SENSITIVE
-    ) {
-      sensitive++;
-    } else {
-      public_++;
-    }
+function analyzePrivacy(logs: ShadowLogEntry[]): Record<DataSensitivity, number> {
+  const counts = {
+    [DataSensitivity.SOVEREIGN]: 0,
+    [DataSensitivity.SENSITIVE]: 0,
+    [DataSensitivity.PUBLIC]: 0,
+  };
+  for (const entry of logs) {
+    counts[entry.sensitivity]++;
   }
-
-  return { sovereign, sensitive, public: public_ };
+  return counts;
 }
 
 /**
  * Export pairs for ORPO training
  */
-function exportForORPO(
-  pairs: Array<{
-    prompt: string;
-    chosen: {
-      response: string;
-      model: string;
-      quality: number;
-      backend?: string;
-    };
-    rejected: {
-      response: string;
-      model: string;
-      quality: number;
-      backend?: string;
-    };
-  }>
-): string {
-  const lines: string[] = [];
-
-  for (const pair of pairs) {
-    const orpoPair = {
-      prompt: pair.prompt,
-      chosen: {
-        response: pair.chosen.response,
-        model: pair.chosen.model,
-        quality: pair.chosen.quality,
-      },
-      rejected: {
-        response: pair.rejected.response,
-        model: pair.rejected.model,
-        quality: pair.rejected.quality,
-      },
-    };
-    lines.push(JSON.stringify(orpoPair));
-  }
-
-  return lines.join("\n");
+function exportForORPO(pairs: PreferencePair[]): string {
+  return pairs
+    .map(pair =>
+      JSON.stringify({
+        prompt: pair.query,
+        chosen: {
+          response: pair.chosen,
+          model: pair.chosenMetadata.model,
+          quality: pair.chosenMetadata.quality,
+        },
+        rejected: {
+          response: pair.rejected,
+          model: pair.rejectedMetadata.model,
+          quality: pair.rejectedMetadata.quality,
+        },
+      })
+    )
+    .join("\n");
 }

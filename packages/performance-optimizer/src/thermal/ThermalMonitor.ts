@@ -10,13 +10,11 @@
  */
 
 import { EventEmitter } from "events";
+import { ThermalComponent, ThermalStatus, ThermalTrend } from "@lsi/protocol";
 import type {
   TemperatureReading,
-  ThermalComponent,
-  ThermalStatus,
   ThermalZoneConfig,
   ThermalState,
-  ThermalTrend,
   ThermalDataPoint,
   WorkloadCharacteristics,
 } from "@lsi/protocol";

@@ -20,7 +20,7 @@ export function createPrivacySubCommands(): Command {
   // Classify subcommand
   const classifyCmd = new Command("classify");
   classifyCmd
-    .description("Classify query privacy _level")
+    .description("Classify query privacy level")
     .argument("<query>", "The query to classify")
     .option("-d, --detailed", "Show detailed classification")
     .option("-f, --format <format>", "Output format", "text")
@@ -123,6 +123,8 @@ async function executePrivacyClassify(
     });
 
     const result = await privacyFilter.filter(query, "");
+    // The types only: the matches themselves are what must not be repeated.
+    const piiTypes = [...new Set(result.detectedPII.map(pii => pii.type))];
 
     if (_options.format === "json") {
       console.log(
@@ -130,11 +132,11 @@ async function executePrivacyClassify(
           {
             query,
             sensitivity: result.sensitivity,
-            confidence: result.confidence,
-            piiDetected: result.detectedPII,
+            reason: result.reason,
+            piiDetected: piiTypes,
             reasoning: getSensitivityReasoning(
               result.sensitivity,
-              result.detectedPII ?? []
+              piiTypes
             ),
           },
           null,
@@ -149,13 +151,13 @@ async function executePrivacyClassify(
       const sensitivityBadge = getSensitivityBadge(result.sensitivity);
       console.log(`  ${chalk.cyan("Level:")} ${sensitivityBadge}`);
       console.log(
-        `  ${chalk.cyan("Confidence:")} ${(result.confidence ? result.confidence * 100 : 0).toFixed(1)}%`
+        `  ${chalk.cyan("Reason:")} ${result.reason}`
       );
 
-      if (result.detectedPII && result.detectedPII.length > 0) {
+      if (piiTypes.length > 0) {
         logger.blank();
         console.log(`  ${chalk.cyan("Detected PII:")}`);
-        for (const pii of result.detectedPII) {
+        for (const pii of piiTypes) {
           console.log(
             `    ${chalk.red("•")} ${pii} (${getPiiDescription(pii)})`
           );
@@ -203,19 +205,22 @@ async function executePrivacyRedact(
       enablePIIDetection: true,
       enableSemanticAnalysis: true,
       redactionToken,
-      redactionStrategy: strategy,
     });
 
     const result = await privacyFilter.filter(query, "");
+    const piiTypes = [...new Set(result.detectedPII.map(pii => pii.type))];
+    // SOVEREIGN text is not redacted: it may not leave this machine in any form.
+    const sovereign = result.sensitivity === DataSensitivity.SOVEREIGN;
+    const redacted = sovereign ? null : (result.redactedQuery ?? query);
 
     if (_options.format === "json") {
       console.log(
         JSON.stringify(
           {
             original: query,
-            redacted: result.redactedQuery,
+            redacted,
             sensitivity: result.sensitivity,
-            piiDetected: result.detectedPII,
+            piiDetected: piiTypes,
             strategy,
           },
           null,
@@ -228,15 +233,21 @@ async function executePrivacyRedact(
       logger.blank();
       console.log(`  ${chalk.cyan("Strategy:")} ${strategy}`);
       console.log(`  ${chalk.cyan("Original:")} ${query}`);
-      console.log(`  ${chalk.cyan("Redacted:")} ${result.redactedQuery}`);
+      console.log(`  ${chalk.cyan("Redacted:")} ${redacted ?? chalk.red("(none: keep this query local)")}`);
       logger.blank();
 
-      if (result.detectedPII && result.detectedPII.length > 0) {
-        console.log(`  ${chalk.cyan("Redacted PII:")}`);
-        for (const pii of result.detectedPII) {
-          console.log(`    ${chalk.red("•")} ${pii}`);
+      if (piiTypes.length > 0) {
+        console.log(`  ${chalk.cyan(sovereign ? "Detected PII:" : "Redacted PII:")}`);
+        for (const pii of piiTypes) {
+          console.log(`    ${chalk.red("•")} ${pii} (${getPiiDescription(pii)})`);
         }
         logger.blank();
+      }
+
+      if (sovereign) {
+        console.log(`  ${result.reason}`);
+        logger.blank();
+        return;
       }
 
       console.log(chalk.cyan("Privacy Guarantee:"));
@@ -281,7 +292,7 @@ async function executePrivacyEncode(
       logger.error("OpenAI API key not configured");
       logger.info("Set it using:");
       console.log(
-        `  ${chalk.cyan("aequor _config set backend.cloud.apiKey <key>")}`
+        `  ${chalk.cyan("aequor config set backend.cloud.apiKey <key>")}`
       );
       process.exit(1);
     }
@@ -373,7 +384,7 @@ async function executePrivacyAudit(
     console.log(chalk.yellow("Audit logging not yet implemented"));
     logger.info("Enable audit logging in configuration:");
     console.log(
-      `  ${chalk.cyan("aequor _config set logging.auditEnabled true")}`
+      `  ${chalk.cyan("aequor config set logging.auditEnabled true")}`
     );
     logger.blank();
 
@@ -433,18 +444,19 @@ function getSensitivityDescription(sensitivity: DataSensitivity): string {
  */
 function getPiiDescription(pii: PIIType): string {
   const descriptions: Record<PIIType, string> = {
-    [PIIType.EMAIL_ADDRESS]: "Email address",
-    [PIIType.PHONE_NUMBER]: "Phone number",
+    [PIIType.EMAIL]: "Email address",
+    [PIIType.PHONE]: "Phone number",
     [PIIType.SSN]: "Social Security Number",
+    [PIIType.PASSWORD]: "Password",
     [PIIType.CREDIT_CARD]: "Credit card number",
-    [PIIType.DATE_OF_BIRTH]: "Date of birth",
+    [PIIType.NAME]: "Name",
     [PIIType.ADDRESS]: "Physical address",
-    [PIIType.PASSPORT_NUMBER]: "Passport number",
-    [PIIType.DRIVER_LICENSE]: "Driver's license number",
+    [PIIType.API_KEY]: "API key",
     [PIIType.BANK_ACCOUNT]: "Bank account number",
+    [PIIType.MEDICAL_RECORD]: "Medical record number",
+    [PIIType.HEALTH_ID]: "Health ID",
     [PIIType.IP_ADDRESS]: "IP address",
     [PIIType.URL]: "URL with sensitive info",
-    [PIIType.OTHER]: "Other PII",
   };
   return descriptions[pii] || "Unknown";
 }
@@ -464,7 +476,7 @@ function getSensitivityReasoning(
     case DataSensitivity.PUBLIC:
       return "Query contains no sensitive information and is safe for cloud processing.";
     default:
-      return "Unable to determine sensitivity _level.";
+      return "Unable to determine sensitivity level.";
   }
 }
 

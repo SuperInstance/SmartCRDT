@@ -8,14 +8,8 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import { HardwareRouter } from "../HardwareRouter.js";
 import { HardwareDetector } from "../HardwareDetector.js";
 import { CapabilityProfiler } from "../CapabilityProfiler.js";
-import type {
-  HardwareProfile,
-  OperationType,
-  HardwareTarget,
-  RoutingPriority,
-  HardwareRoutingConstraints,
-  GPUType,
-} from "@lsi/protocol";
+import { OperationType, RoutingPriority, GPUType } from "@lsi/protocol";
+import type { HardwareProfile, HardwareTarget, HardwareRoutingConstraints } from "@lsi/protocol";
 
 describe("HardwareRouter", () => {
   let router: HardwareRouter;

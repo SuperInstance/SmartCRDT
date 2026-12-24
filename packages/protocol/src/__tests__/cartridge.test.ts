@@ -5,6 +5,7 @@
  */
 
 import { describe, it, expect, beforeEach } from "vitest";
+import { CartridgeState } from "../cartridge.js";
 import type {
   CartridgeManifest,
   CartridgeFileEntry,
@@ -12,7 +13,6 @@ import type {
   CartridgeNegotiation,
   CartridgeVersion,
   CompatibilityResult,
-  CartridgeState,
   CartridgeLifecycle,
   ValidationResult,
   DependencyNode,

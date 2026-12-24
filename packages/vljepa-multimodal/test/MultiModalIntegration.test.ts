@@ -14,6 +14,7 @@ import {
   StateSerializer,
   StateDeserializer,
 } from '../src/index.js';
+import { ConsistencyChecker } from '../src/synchronization/index.js';
 
 function createTestState(id: string): MultiModalStateManager {
   const manager = new MultiModalStateManager();
@@ -378,7 +379,6 @@ describe('MultiModal Integration', () => {
     });
 
     it('should maintain consistency through operations', () => {
-      const { ConsistencyChecker } = require('../src/synchronization/index');
       const checker = new ConsistencyChecker();
 
       const state = createTestState('test');

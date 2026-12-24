@@ -73,9 +73,7 @@ describe("Import Command", () => {
       const cmdObj = new Command().addCommand(cmd);
 
       mockFs.access.mockResolvedValue(undefined);
-      mockFs.readFile.mockResolvedValue('{"data":{}}
-
-{"data":{}}');
+      mockFs.readFile.mockResolvedValue('{"data":{}}\n\n{"data":{}}');
 
       await cmdObj.parseAsync(["node", "aequor", "import", "test.jsonl"]);
 

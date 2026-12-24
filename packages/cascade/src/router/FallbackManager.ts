@@ -30,9 +30,8 @@ import type {
   FallbackManagerConfig,
   FallbackTrigger,
   RouteDecisionWithFallback,
-  classifyError,
-  createDefaultFallbackStrategy,
 } from "@lsi/protocol";
+import { classifyError, createDefaultFallbackStrategy } from "@lsi/protocol";
 import {
   CircuitBreaker,
   createCircuitBreaker,
@@ -474,8 +473,6 @@ export class FallbackManager {
     retry: boolean;
     retryDelay?: number;
   } {
-    // Import classifyError dynamically to avoid circular dependency
-    const { classifyError } = require("@lsi/protocol");
     return classifyError(error);
   }
 
@@ -619,13 +616,12 @@ export class FallbackManager {
 export function createFallbackManager(
   config?: Partial<FallbackManagerConfig>
 ): FallbackManager {
-  const { createDefaultFallbackStrategy } = require("@lsi/protocol");
-
   return new FallbackManager({
-    defaultStrategy: createDefaultFallbackStrategy(),
     enableAdaptive: true,
     enableMetrics: true,
     maxFallbackDepth: 3,
     ...config,
+    // After the spread: CascadeRouter passes undefined when no strategy is set.
+    defaultStrategy: config?.defaultStrategy ?? createDefaultFallbackStrategy(),
   });
 }

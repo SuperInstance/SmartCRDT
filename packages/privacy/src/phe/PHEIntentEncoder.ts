@@ -46,7 +46,7 @@
  * @packageDocumentation
  */
 
-import { IntentEncoder } from "../intention/IntentEncoder";
+import { IntentEncoder } from "../intention/IntentEncoder.js";
 import { IntentVector, IntentEncoderConfig } from "@lsi/protocol";
 
 /**
@@ -74,7 +74,7 @@ import {
   PaillierKeyPair,
   DEFAULT_KEY_SIZE,
   DEFAULT_PRECISION,
-} from "../phe";
+} from "../phe.js";
 
 /**
  * Configuration for PHEIntentEncoder

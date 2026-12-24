@@ -54,7 +54,7 @@ mod tests {
     #[test]
     fn test_derive_key() {
         let password = b"my_password";
-        let salt = b"my_salt";
+        let salt = b"my salt, eight or more";
         let key = derive_key(password, salt, 32).unwrap();
         assert_eq!(key.len(), 32);
     }

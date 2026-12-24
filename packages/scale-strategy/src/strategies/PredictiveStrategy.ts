@@ -14,6 +14,7 @@ import type {
   PredictiveModelInput,
   PredictiveModelOutput,
 } from "../types.js";
+import type { ScaleDirection } from "../types.js";
 
 /**
  * Predictive strategy configuration

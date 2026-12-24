@@ -110,9 +110,9 @@ function formatTable(results: any[], query: any, verbose?: boolean): void {
       chalk.cyan('Version'),
       chalk.cyan('Type'),
       chalk.cyan('Score'),
-      ...[verbose ? chalk.cyan('Description') : []],
-      ...[verbose ? chalk.cyan('Installed') : []],
-    ].filter(Boolean),
+      ...(verbose ? [chalk.cyan('Description')] : []),
+      ...(verbose ? [chalk.cyan('Installed')] : []),
+    ],
     style: {
       head: [],
       border: ['gray'],
@@ -215,7 +215,7 @@ function formatScore(score: number): string {
   } else if (percentage >= 70) {
     return chalk.yellow(percentage + '%');
   } else if (percentage >= 50) {
-    return chalk.orange(percentage + '%');
+    return chalk.hex('#ff8800')(percentage + '%');
   } else {
     return chalk.gray(percentage + '%');
   }

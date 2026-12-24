@@ -24,6 +24,7 @@ import type {
 
 import { INT8Quantizer, type INT8QuantizerConfig } from "./INT8Quantizer.js";
 import { CalibrationError } from "../types.js";
+import type { LayerInfo } from "../types.js";
 
 // ============================================================================
 // POST-TRAINING QUANTIZATION CONFIG
