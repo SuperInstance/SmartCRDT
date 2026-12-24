@@ -273,6 +273,10 @@ export class CircuitBreaker {
   /**
    * Handle failed execution
    */
+  recordFailure(): void {
+    this.onFailure();
+  }
+
   private onFailure(): void {
     this.totalFailures++;
     this.lastFailureTime = Date.now();

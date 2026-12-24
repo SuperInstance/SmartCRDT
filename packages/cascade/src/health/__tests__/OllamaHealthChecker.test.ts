@@ -172,7 +172,7 @@ describe("OllamaHealthChecker", () => {
         data: { models: [{ name: "llama2" }] },
       });
       mockAxiosInstance.post.mockImplementation(async () => {
-        await new Promise(resolve => setTimeout(resolve, 200));
+        await new Promise(resolve => setTimeout(resolve, 250));
         return {};
       });
 

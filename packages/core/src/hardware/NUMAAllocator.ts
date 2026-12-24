@@ -1105,7 +1105,16 @@ export class NUMAAllocator {
         return true;
       }
     }
-    return this.config.allowCrossNode ?? true;
+    if (!(this.config.allowCrossNode ?? true)) {
+      return false;
+    }
+
+    // Across nodes, all of them together must be enough
+    const nodes = this.topology.nodes;
+    return (
+      nodes.reduce((sum, n) => sum + n.memory.free, 0) >= request.memoryBytes &&
+      nodes.reduce((sum, n) => sum + n.cpus.length, 0) >= request.cpuCount
+    );
   }
 
   /**

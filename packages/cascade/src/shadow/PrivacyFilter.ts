@@ -94,7 +94,7 @@ export interface PrivacyFilterConfig {
  */
 const DEFAULT_PII_PATTERNS: Record<PIIType, RegExp> = {
   // Email: standard email format
-  [PIIType.EMAIL]: /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b/gi,
+  [PIIType.EMAIL]: /(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.\p{L}{2,}/gu,
 
   // Phone: US phone formats with optional country code
   [PIIType.PHONE]:

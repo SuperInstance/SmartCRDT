@@ -18,21 +18,25 @@ vi.mock('@lsi/registry', () => ({
 }));
 
 vi.mock('@lsi/config', () => ({
-  ConfigManager: vi.fn(() => ({
+  ConfigManager: vi.fn(function () {
+ return {
     load: vi.fn(),
     get: vi.fn(),
     set: vi.fn(),
     save: vi.fn(),
     getAll: vi.fn(() => ({})),
     validate: vi.fn(() => ({ valid: true, errors: [], warnings: [] })),
-  })),
+  };
+}),
 }));
 
 vi.mock('@lsi/manager', () => ({
-  ComponentManager: vi.fn(() => ({
+  ComponentManager: vi.fn(function () {
+ return {
     list: vi.fn(() => []),
     run: vi.fn(() => ({ exitCode: 0 })),
-  })),
+  };
+}),
 }));
 
 vi.mock('@lsi/resolver', () => ({
@@ -40,6 +44,14 @@ vi.mock('@lsi/resolver', () => ({
 }));
 
 describe('SuperInstance CLI', () => {
+  /** With what addHelpText added, which helpInformation leaves out */
+  const fullHelp = () => {
+    let text = '';
+    program.configureOutput({ writeOut: (part: string) => (text += part) });
+    program.outputHelp();
+    return text;
+  };
+
   let program: Command;
   let consoleErrorSpy: any;
   let consoleLogSpy: any;
@@ -213,7 +225,7 @@ describe('SuperInstance CLI', () => {
 
   describe('Help System', () => {
     it('should have help text with examples', async () => {
-      const helpText = program.helpInformation();
+      const helpText = fullHelp();
       expect(helpText).toContain('Examples:');
       expect(helpText).toContain('superinstance pull');
     });
@@ -231,8 +243,7 @@ describe('SuperInstance CLI', () => {
 
   describe('Error Handling', () => {
     it('should have unhandledRejection handler', () => {
-      const hooks = program.hooks;
-      expect(hooks).toHaveProperty('preAction');
+      expect(program._lifeCycleHooks.preAction).toHaveLength(1);
     });
 
     it('should export createProgram function', () => {
@@ -302,22 +313,22 @@ describe('SuperInstance CLI', () => {
 
   describe('Command Examples', () => {
     it('should document pull command example', () => {
-      const helpText = program.helpInformation();
+      const helpText = fullHelp();
       expect(helpText).toMatch(/superinstance pull/);
     });
 
     it('should document list command example', () => {
-      const helpText = program.helpInformation();
+      const helpText = fullHelp();
       expect(helpText).toMatch(/superinstance list/);
     });
 
     it('should document app command examples', () => {
-      const helpText = program.helpInformation();
+      const helpText = fullHelp();
       expect(helpText).toMatch(/superinstance app/);
     });
 
     it('should document config command examples', () => {
-      const helpText = program.helpInformation();
+      const helpText = fullHelp();
       expect(helpText).toMatch(/superinstance config/);
     });
   });

@@ -29,7 +29,7 @@ describe("CLI Commands", () => {
 
     it("should have expected _options", () => {
       const cmd = createQueryCommand();
-      const _options = cmd._options.map(opt => opt.long);
+      const _options = cmd.options.map(opt => opt.long);
 
       expect(_options).toContain("--model");
       expect(_options).toContain("--local");
@@ -51,7 +51,7 @@ describe("CLI Commands", () => {
 
     it("should have model option", () => {
       const cmd = createChatCommand();
-      const _options = cmd._options.map(opt => opt.long);
+      const _options = cmd.options.map(opt => opt.long);
 
       expect(_options).toContain("--model");
     });
@@ -63,12 +63,12 @@ describe("CLI Commands", () => {
 
       expect(cmd).toBeInstanceOf(Command);
       expect(cmd.name()).toBe("status");
-      expect(cmd.description()).toContain("status");
+      expect(cmd.description()).toContain("health");
     });
 
     it("should have format and health _options", () => {
       const cmd = createStatusCommand();
-      const _options = cmd._options.map(opt => opt.long);
+      const _options = cmd.options.map(opt => opt.long);
 
       expect(_options).toContain("--format");
       expect(_options).toContain("--health");
@@ -96,7 +96,7 @@ describe("CLI Commands", () => {
 
     it("should have format and _verbose _options", () => {
       const cmd = createModelsCommand();
-      const _options = cmd._options.map(opt => opt.long);
+      const _options = cmd.options.map(opt => opt.long);
 
       expect(_options).toContain("--format");
       expect(_options).toContain("--_verbose");
@@ -115,7 +115,7 @@ describe("CLI Commands", () => {
 
     it("should have _period and format _options", () => {
       const cmd = createCostCommand();
-      const _options = cmd._options.map(opt => opt.long);
+      const _options = cmd.options.map(opt => opt.long);
 
       expect(_options).toContain("--_period");
       expect(_options).toContain("--format");
@@ -133,13 +133,11 @@ describe("CLI Commands", () => {
       expect(cmd.description()).toContain("cache");
     });
 
-    it("should have clear and stats _options", () => {
-      const cmd = createCacheCommand();
-      const _options = cmd._options.map(opt => opt.long);
+    it("should have clear and stats subcommands", () => {
+      const names = createCacheCommand().commands.map(c => c.name());
 
-      expect(_options).toContain("--format");
-      expect(_options).toContain("--clear");
-      expect(_options).toContain("--stats");
+      expect(names).toContain("clear");
+      expect(names).toContain("stats");
     });
   });
 
@@ -154,7 +152,7 @@ describe("CLI Commands", () => {
 
     it("should have test, _verbose, and format _options", () => {
       const cmd = createTestCommand();
-      const _options = cmd._options.map(opt => opt.long);
+      const _options = cmd.options.map(opt => opt.long);
 
       expect(_options).toContain("--test");
       expect(_options).toContain("--_verbose");
@@ -173,7 +171,7 @@ describe("CLI Commands", () => {
 
     it("should have encode, epsilon, detailed, classify, and format _options", () => {
       const cmd = createPrivacyCommand();
-      const _options = cmd._options.map(opt => opt.long);
+      const _options = cmd.options.map(opt => opt.long);
 
       expect(_options).toContain("--encode");
       expect(_options).toContain("--epsilon");
@@ -194,7 +192,7 @@ describe("CLI Commands", () => {
 
     it("should have output, min-quality, balance, format, and stats _options", () => {
       const cmd = createTrainCommand();
-      const _options = cmd._options.map(opt => opt.long);
+      const _options = cmd.options.map(opt => opt.long);
 
       expect(_options).toContain("--output");
       expect(_options).toContain("--min-quality");

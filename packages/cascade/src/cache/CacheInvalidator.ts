@@ -132,15 +132,15 @@ export class CacheInvalidator {
         break;
 
       case InvalidationStrategy.LFU:
-        count = this.invalidateLFU(options as any).count;
+        count = this.invalidateLFU(options, entries);
         break;
 
       case InvalidationStrategy.TTL:
-        count = this.invalidateByTTL(options as any).count;
+        count = this.invalidateTTL(options, entries);
         break;
 
       case InvalidationStrategy.ADAPTIVE:
-        count = this.invalidateAdaptive(options as any).count;
+        count = this.invalidateAdaptive(options, entries);
         break;
 
       case InvalidationStrategy.MANUAL:
@@ -161,61 +161,111 @@ export class CacheInvalidator {
   }
 
   /**
-   * Invalidate least recently used entries
-   *
-   * Evicts entries that haven't been accessed in a while.
-   * Uses the lastAccessed timestamp to determine age.
+   * Evict the entries that `isStale` gives a reason for, worst first
    *
    * @param options - Invalidation options
-   * @param entries - Array to collect invalidated entries
+   * @param entries - Array to collect the evicted entries (at most 100)
+   * @param rank - Order of eviction, lowest first
+   * @param isStale - The reason to evict an entry, or null to keep it
    * @returns Number of entries invalidated
    */
+  private evict(
+    options: InvalidationOptions,
+    entries: Array<{ key: string; query: string; reason: string }>,
+    rank: (entry: SemanticCacheEntry) => number,
+    isStale: (key: string, entry: SemanticCacheEntry) => string | null
+  ): number {
+    const stale: Array<{ key: string; query: string; reason: string; rank: number }> = [];
+    for (const [key, entry] of this.getCacheEntries()) {
+      const reason = isStale(key, entry);
+      if (reason !== null) {
+        stale.push({ key, query: entry.query, reason, rank: rank(entry) });
+      }
+    }
+    stale.sort((a, b) => a.rank - b.rank);
+
+    const evicted = stale.slice(0, options.maxEntries ?? Infinity);
+    for (const { key, query, reason } of evicted) {
+      if (!options.dryRun) {
+        this.cache.delete(key);
+      }
+      if (entries.length < 100) {
+        entries.push({ key, query, reason });
+      }
+    }
+    return evicted.length;
+  }
+
+  /** Least recently used: entries that nobody asked for in `maxAge` */
   private invalidateLRU(
     options: InvalidationOptions,
     entries: Array<{ key: string; query: string; reason: string }>
   ): number {
     const maxAge = options.maxAge ?? 300000; // 5 minutes default
-    const maxEntries = options.maxEntries ?? Infinity;
     const now = Date.now();
-    let count = 0;
-
-    // Collect entries to invalidate
-    const toInvalidate: Array<{ key: string; age: number }> = [];
-
-    for (const [key, entry] of this.getCacheEntries()) {
-      const age = now - entry.lastAccessed;
-
-      if (age > maxAge) {
-        toInvalidate.push({ key, age });
-
-        if (entries.length < 100) {
-          // Limit entries array size
-          entries.push({
-            key,
-            query: entry.query,
-            reason: `LRU: age ${(age / 1000).toFixed(1)}s > ${(maxAge / 1000).toFixed(1)}s`,
-          });
-        }
-      }
-    }
-
-    // Sort by age (oldest first) and limit
-    toInvalidate.sort((a, b) => b.age - a.age);
-
-    for (const { key } of toInvalidate.slice(0, maxEntries)) {
-      if (!options.dryRun) {
-        this.cache.delete(key);
-      }
-      count++;
-    }
-
-    console.log(
-      `[CacheInvalidator] LRU: Invalidated ${count} entries older than ${maxAge}ms`
-    );
-
-    return count;
+    return this.evict(options, entries, e => e.lastAccessed, (_key, e) => {
+      const age = now - e.lastAccessed;
+      return age > maxAge ? `LRU: not used for ${age}ms > ${maxAge}ms` : null;
+    });
   }
 
+  /** Least frequently used: entries with fewer than `minHitCount` hits */
+  private invalidateLFU(
+    options: InvalidationOptions,
+    entries: Array<{ key: string; query: string; reason: string }>
+  ): number {
+    const minHitCount = options.minHitCount ?? 2;
+    return this.evict(options, entries, e => e.hitCount, (_key, e) =>
+      e.hitCount < minHitCount
+        ? `LFU: hitCount ${e.hitCount} < ${minHitCount}`
+        : null
+    );
+  }
+
+  /** Time to live: entries made at least `maxAge` ago, however often they are used */
+  private invalidateTTL(
+    options: InvalidationOptions,
+    entries: Array<{ key: string; query: string; reason: string }>
+  ): number {
+    const maxAge = options.maxAge ?? 300000; // 5 minutes default
+    const now = Date.now();
+    return this.evict(options, entries, e => e.createdAt, (_key, e) => {
+      const age = now - e.createdAt;
+      return age >= maxAge ? `TTL: age ${age}ms >= ${maxAge}ms` : null;
+    });
+  }
+
+  /** Adaptive: entries whose hit rate is below half of the cache's */
+  private invalidateAdaptive(
+    options: InvalidationOptions,
+    entries: Array<{ key: string; query: string; reason: string }>
+  ): number {
+    const threshold = this.cache.getStats().hitRate * 0.5;
+    // An estimate: the cache does not count misses per entry.
+    const hitRate = (e: SemanticCacheEntry) => e.hitCount / (e.hitCount + 1);
+    return this.evict(options, entries, hitRate, (_key, e) =>
+      hitRate(e) < threshold
+        ? `Adaptive: hit rate ${hitRate(e).toFixed(2)} < ${threshold.toFixed(2)}`
+        : null
+    );
+  }
+
+  /** Manual: entries whose key or query matches `pattern` */
+  private invalidateManual(
+    options: InvalidationOptions,
+    entries: Array<{ key: string; query: string; reason: string }>
+  ): number {
+    const pattern = options.pattern;
+    if (!pattern) {
+      return 0;
+    }
+    // Not `test`: with a global pattern it remembers where it stopped.
+    return this.evict(options, entries, () => 0, (key, e) =>
+      key.search(pattern) >= 0 || e.query.search(pattern) >= 0
+        ? `Manual: matched pattern ${pattern.source}`
+        : null
+    );
+  }
 
   /**
    * Get all cache entries
@@ -656,7 +706,8 @@ export class CacheInvalidator {
    * @returns Invalidation result
    */
   invalidateFIFO(
-    config: FIFOInvalidationConfig
+    config: FIFOInvalidationConfig,
+    entryMetadata?: Map<string, CacheEntryMetadata>
   ): ProtocolInvalidationResult {
     const startTime = Date.now();
     const entries: ProtocolInvalidationEntry[] = [];
@@ -676,11 +727,13 @@ export class CacheInvalidator {
     const currentSize = allEntries.length;
     const toInvalidate = Math.max(0, currentSize - maxSize);
 
-    for (let i = 0; i < toInvalidate && i < allEntries.length; i++) {
-      const [key, entry] = allEntries[i];
+    // A pinned entry stays, and the next oldest goes in its place.
+    for (const [key, entry] of allEntries) {
+      if (count >= toInvalidate) break;
       examined++;
 
-      const metadata = this.getEntryMetadata(key, entry);
+      const metadata =
+        entryMetadata?.get(key) ?? this.getEntryMetadata(key, entry);
 
       if (respectPinned && metadata.pinned) {
         skipped++;
@@ -694,7 +747,7 @@ export class CacheInvalidator {
       entries.push({
         key,
         query: entry.query,
-        reason: `FIFO: position ${i + 1} of ${toInvalidate} to evict`,
+        reason: `FIFO: ${count + 1} of ${toInvalidate} to evict`,
         trigger: "cache-full",
         timestamp: now,
         wasPinned: metadata.pinned,
@@ -828,12 +881,14 @@ export class CacheInvalidator {
    * @param config - Invalidation configuration
    * @returns Invalidation result
    */
-  private async invalidateWithConfig(
+  async invalidateWithConfig(
     config: InvalidationConfig
   ): Promise<ProtocolInvalidationResult> {
     switch (config.strategy) {
       case "ttl":
-        return this.invalidateByTTL(config as TTLInvalidationConfig);
+        return this.invalidateSimply(InvalidationStrategy.TTL, config, {
+          maxAge: config.ttl,
+        });
       case "sliding":
         return this.invalidateSliding(config as SlidingExpirationConfig);
       case "semantic-drift":
@@ -843,16 +898,58 @@ export class CacheInvalidator {
       case "dependency":
         return this.invalidateByDependency(config as DependencyInvalidationConfig);
       case "lru":
-        return this.invalidateByLRU(config as LRUInvalidationConfig);
+        return this.invalidateSimply(InvalidationStrategy.LRU, config, {
+          maxAge: config.maxAge,
+        });
       case "lfu":
-        return this.invalidateLFU(config as LFUInvalidationConfig);
+        return this.invalidateSimply(InvalidationStrategy.LFU, config, {
+          minHitCount: config.minHitCount,
+        });
       case "fifo":
         return this.invalidateFIFO(config as FIFOInvalidationConfig);
       case "adaptive":
-        return this.invalidateAdaptive(config as AdaptiveInvalidationConfig);
+        return this.invalidateSimply(InvalidationStrategy.ADAPTIVE, config, {});
       default:
-        throw new Error(`Unknown strategy: ${(config as any).strategy}`);
+        throw new Error(`Unknown strategy: ${(config as InvalidationConfig).strategy}`);
     }
+  }
+
+  /** Run one of the strategies of `invalidate`, and report it the way the others do */
+  private invalidateSimply(
+    strategy: InvalidationStrategy,
+    config: InvalidationConfig,
+    options: InvalidationOptions
+  ): ProtocolInvalidationResult {
+    const startTime = Date.now();
+    const before = new Map(this.getCacheEntries());
+    const { count, entries } = this.invalidate(strategy, {
+      ...options,
+      maxEntries: config.maxInvalidations,
+      dryRun: config.dryRun,
+    });
+
+    return {
+      strategy: config.strategy,
+      config,
+      count,
+      skipped: 0,
+      examined: before.size,
+      duration: Date.now() - startTime,
+      entries: entries?.map(evicted => {
+        const entry = before.get(evicted.key);
+        return {
+          ...evicted,
+          trigger:
+            strategy === InvalidationStrategy.TTL ? "time-expired" : "cache-full",
+          timestamp: startTime,
+          wasPinned: false,
+          age: entry ? startTime - entry.createdAt : 0,
+          hitCount: entry?.hitCount ?? 0,
+        };
+      }),
+      dryRun: config.dryRun ?? false,
+      success: true,
+    };
   }
 
   /**
@@ -898,7 +995,7 @@ export class CacheInvalidator {
       return;
     }
 
-    if (count >= maxInvalidations) return;
+    if (entries.length >= maxInvalidations) return;
 
     const entry = this.cache.peek(key);
     if (!entry) return;
@@ -1020,178 +1117,6 @@ export class CacheInvalidator {
     };
   }
 
-  /**
-   * Invalidate by TTL (wrapper for existing method)
-   *
-   * @param config - TTL configuration
-   * @returns Invalidation result
-   */
-  private invalidateByTTL(config: TTLInvalidationConfig): ProtocolInvalidationResult {
-    const result = this.invalidate(InvalidationStrategy.TTL, {
-      maxAge: config.ttl,
-      dryRun: config.dryRun,
-    });
-
-    return {
-      strategy: config.strategy,
-      config,
-      count: result.count,
-      skipped: 0,
-      examined: result.entries?.length ?? 0,
-      duration: 0,
-      entries: result.entries?.map((e) => ({
-        key: e.key,
-        query: e.query,
-        reason: e.reason,
-        trigger: "time-expired",
-        timestamp: Date.now(),
-        wasPinned: false,
-        age: 0,
-        hitCount: 0,
-      })),
-      dryRun: result.dryRun,
-      success: true,
-    };
-  }
-
-  /**
-   * Invalidate by LRU (wrapper for existing method)
-   *
-   * @param config - LRU configuration
-   * @returns Invalidation result
-   */
-  private invalidateByLRU(config: LRUInvalidationConfig): ProtocolInvalidationResult {
-    const result = this.invalidate(InvalidationStrategy.LRU, {
-      maxAge: config.maxAge,
-      dryRun: config.dryRun,
-    });
-
-    return {
-      strategy: config.strategy,
-      config,
-      count: result.count,
-      skipped: 0,
-      examined: result.entries?.length ?? 0,
-      duration: 0,
-      entries: result.entries?.map((e) => ({
-        key: e.key,
-        query: e.query,
-        reason: e.reason,
-        trigger: "time-expired",
-        timestamp: Date.now(),
-        wasPinned: false,
-        age: 0,
-        hitCount: 0,
-      })),
-      dryRun: result.dryRun,
-      success: true,
-    };
-  }
-
-  /**
-   * Invalidate by LFU (wrapper for existing method)
-   *
-   * @param config - LFU configuration
-   * @returns Invalidation result
-   */
-  private invalidateLFU(config: LFUInvalidationConfig): ProtocolInvalidationResult {
-    const result = this.invalidate(InvalidationStrategy.LFU, {
-      minHitCount: config.minHitCount,
-      dryRun: config.dryRun,
-    });
-
-    return {
-      strategy: config.strategy,
-      config,
-      count: result.count,
-      skipped: 0,
-      examined: result.entries?.length ?? 0,
-      duration: 0,
-      entries: result.entries?.map((e) => ({
-        key: e.key,
-        query: e.query,
-        reason: e.reason,
-        trigger: "cache-full",
-        timestamp: Date.now(),
-        wasPinned: false,
-        age: 0,
-        hitCount: 0,
-      })),
-      dryRun: result.dryRun,
-      success: true,
-    };
-  }
-
-  /**
-   * Invalidate adaptive (wrapper for existing method)
-   *
-   * @param config - Adaptive configuration
-   * @returns Invalidation result
-   */
-  private invalidateAdaptive(
-    config: AdaptiveInvalidationConfig
-  ): ProtocolInvalidationResult {
-    const result = this.invalidate(InvalidationStrategy.ADAPTIVE, {
-      dryRun: config.dryRun,
-    });
-
-    return {
-      strategy: config.strategy,
-      config,
-      count: result.count,
-      skipped: 0,
-      examined: result.entries?.length ?? 0,
-      duration: 0,
-      entries: result.entries?.map((e) => ({
-        key: e.key,
-        query: e.query,
-        reason: e.reason,
-        trigger: "cache-full",
-        timestamp: Date.now(),
-        wasPinned: false,
-        age: 0,
-        hitCount: 0,
-      })),
-      dryRun: result.dryRun,
-      success: true,
-    };
-  }
-
-  /**
-   * Invalidate manual (pattern-based eviction)
-   *
-   * @param options - Invalidation options
-   * @param entries - Array to collect invalidated entries
-   * @returns Number of entries invalidated
-   */
-  private invalidateManual(
-    options: InvalidationOptions,
-    entries: Array<{ key: string; query: string; reason: string }>
-  ): number {
-    const pattern = options.pattern;
-    if (!pattern) {
-      return 0;
-    }
-
-    let count = 0;
-
-    for (const [key, entry] of this.getCacheEntries()) {
-      if (pattern.test(key) || pattern.test(entry.query)) {
-        this.cache.delete(key);
-        count++;
-
-        if (entries.length < 100) {
-          entries.push({
-            key,
-            query: entry.query,
-            reason: `Manual: matched pattern ${pattern.source}`,
-          });
-        }
-      }
-    }
-
-    return count;
-  }
 }
 
 /**

@@ -35,6 +35,7 @@ import type {
 } from "@lsi/protocol";
 import { OllamaAdapter } from "../adapters/OllamaAdapter.js";
 import axios from "axios";
+import { PARAMETER_SIZE } from "./OllamaModelFingerprinter.js";
 
 /**
  * Well-known model profiles
@@ -574,12 +575,14 @@ export class CapabilityDiscoveryService {
     const family = familyMatch ? familyMatch[1].toLowerCase() : "unknown";
 
     // Extract parameter size
-    const sizeMatch = name.match(/(\d+[bk]?)/i);
-    const parameterSize = sizeMatch ? sizeMatch[1].toUpperCase() : "unknown";
+    const sizeMatch = name.match(PARAMETER_SIZE);
+    const parameterSize = sizeMatch ? `${sizeMatch[1]}B` : "unknown";
 
     // Extract quantization level
-    const quantMatch = name.match(/(q[0-9_]+|f[0-9]+)/i);
-    const quantizationLevel = quantMatch ? quantMatch[1].toUpperCase() : undefined;
+    const quantMatch = name.match(/(?<![a-z])(q\d(?:_[0-9a-z]+)*|f16|f32)/i);
+    const quantizationLevel =
+      quantMatch?.[1].toUpperCase() ??
+      (model.details as { quantization_level?: string } | undefined)?.quantization_level;
 
     // Generate metadata hash
     const metadataStr = JSON.stringify(model.details || {});

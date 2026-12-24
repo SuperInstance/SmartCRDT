@@ -245,7 +245,7 @@ export class ClassifierTrainer {
    */
   private hasDirectPII(query: string): boolean {
     const piiPatterns = [
-      /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/i, // Email
+      /(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.\p{L}{2,}/u, // Email
       /\b\d{3}[-.]?\d{2}[-.]?\d{4}\b/, // SSN
       /\b\d{4}[-\s]?\d{4}[-\s]?\d{4}[-\s]?\d{4}\b/, // Credit card
       /\b(\+?1[-.\s]?)?\(?[0-9]{3}\)?[-.\s]?[0-9]{3}[-.\s]?[0-9]{4}\b/, // Phone
@@ -264,7 +264,7 @@ export class ClassifierTrainer {
     let count = 0;
 
     // Email
-    if (/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/i.test(query)) {
+    if (/(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.\p{L}{2,}/u.test(query)) {
       count++;
     }
     // Phone

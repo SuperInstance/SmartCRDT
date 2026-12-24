@@ -126,10 +126,10 @@ export class RetryHelper {
       } catch (error) {
         lastError = error;
         RetryHelper.stats.totalAttempts++;
+        RetryHelper.stats.failedAttempts++;
 
         // Don't retry if this is the last attempt or error is not retryable
         if (attempt >= maxAttempts || !isRetryable(error)) {
-          RetryHelper.stats.failedAttempts++;
           throw error;
         }
 
@@ -328,8 +328,13 @@ export class RetryHelper {
       return retryableCodes.includes(httpError.code);
     }
 
-    // Don't retry on 4xx errors (except 408 and 429)
-    return false;
+    // Nothing says what went wrong: worth another try, unless it is a mistake in the code
+    return !(
+      error instanceof TypeError ||
+      error instanceof ReferenceError ||
+      error instanceof SyntaxError ||
+      error instanceof RangeError
+    );
   }
 
   /**

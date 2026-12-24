@@ -104,7 +104,7 @@ export class SemanticPIIRedactor {
    */
   private static readonly DEFAULT_PATTERNS: Record<PIIType, RegExp[]> = {
     // Email addresses: user@domain.tld
-    [PIIType.EMAIL]: [/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/gi],
+    [PIIType.EMAIL]: [/(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.\p{L}{2,}/gu],
 
     // Phone numbers: (123) 456-7890, 123-456-7890, +1-123-456-7890
     [PIIType.PHONE]: [
@@ -222,7 +222,7 @@ export class SemanticPIIRedactor {
     [PIIType.PASSWORD]: [/\b(password|pwd|pass)\b/i],
     [PIIType.LICENSE_PLATE]: [/\b(vehicle|car|license)\b/i],
     [PIIType.PASSPORT]: [/\b(passport|passport\s+number|passport\s+id)\b/i],
-    [PIIType.DRIVERS_LICENSE]: [/\b(driver'?s\s*license|dl|license\s*number)\b/i],
+    [PIIType.DRIVERS_LICENSE]: [/\b(driver'?s?\s*license|dl|license\s*number)\b/i],
   };
 
   constructor(config: SemanticPIIRedactorConfig = {}) {
@@ -422,6 +422,11 @@ export class SemanticPIIRedactor {
       }
     }
 
+    // Nothing else looks like an address, while the same text also passes for a URL
+    if (type === PIIType.EMAIL) {
+      confidence = Math.max(confidence, 0.9);
+    }
+
     // Adjust confidence based on PII type
     const highRiskTypes = [
       PIIType.SSN,
@@ -546,7 +551,9 @@ export class SemanticPIIRedactor {
   /**
    * Remove overlapping PII instances
    *
-   * When multiple detections overlap, keep the one with highest confidence.
+   * When multiple detections overlap, keep the longest, as a shorter one leaves the rest
+   * readable: an email address must not become `john@[REDACTED_URL]`. Of two of the same
+   * length, keep the one with the highest confidence.
    *
    * @param instances - All detected instances
    * @returns Non-overlapping instances
@@ -556,13 +563,12 @@ export class SemanticPIIRedactor {
       return [];
     }
 
-    // Sort by start position, then by confidence (descending)
-    const sorted = [...instances].sort((a, b) => {
-      if (a.start !== b.start) {
-        return a.start - b.start;
-      }
-      return b.confidence - a.confidence;
-    });
+    const sorted = [...instances].sort(
+      (a, b) =>
+        b.end - b.start - (a.end - a.start) ||
+        b.confidence - a.confidence ||
+        a.start - b.start
+    );
 
     const nonOverlapping: PIIInstance[] = [];
 

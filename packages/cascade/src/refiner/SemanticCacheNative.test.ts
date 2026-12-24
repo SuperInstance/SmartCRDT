@@ -70,8 +70,11 @@ describe("SemanticCacheNative", () => {
           });
         }
       } else {
-        // Fallback behavior when native is not available
-        expect(result.found).toBe(false);
+        // The TypeScript cache takes its place
+        expect(result).toMatchObject({
+          found: true,
+          result: { answer: "Use TypeScript strict mode" },
+        });
       }
     });
 
@@ -105,7 +108,7 @@ describe("SemanticCacheNative", () => {
         expect(similar.length).toBeGreaterThan(0);
         expect(similar[0].similarity).toBeGreaterThan(0.85);
       } else {
-        expect(similar.length).toBe(0);
+        expect(similar[0].similarity).toBeGreaterThan(0.85);
       }
     });
 

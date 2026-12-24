@@ -722,12 +722,12 @@ export class MetricsCollector {
    */
   getCounters(): {
     hits: number;
-    missCount: number;
+    misses: number;
     evictions: number;
   } {
     return {
       hits: this.hits,
-      missCount: this.missCount,
+      misses: this.missCount,
       evictions: this.evictions,
     };
   }

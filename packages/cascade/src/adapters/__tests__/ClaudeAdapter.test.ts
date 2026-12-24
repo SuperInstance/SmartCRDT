@@ -123,7 +123,10 @@ describe("ClaudeAdapter", () => {
         },
       };
 
-      mockPost.mockResolvedValueOnce({ data: mockResponse });
+      mockPost.mockImplementationOnce(async () => {
+        vi.advanceTimersByTime(5); // the time the request takes
+        return { data: mockResponse };
+      });
 
       const decision: RoutingDecision = {
         backend: "cloud",
@@ -173,7 +176,9 @@ describe("ClaudeAdapter", () => {
         appliedPrinciples: [],
       };
 
-      const result = await adapter.execute(decision, "test");
+      const pending = adapter.execute(decision, "test");
+      await vi.runAllTimersAsync(); // the waits between the tries
+      const result = await pending;
 
       expect(result.content).toBe("42");
       expect(attemptCount).toBe(3);

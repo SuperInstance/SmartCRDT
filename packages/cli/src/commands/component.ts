@@ -366,7 +366,7 @@ export async function componentPullMultiple(names: string[], options: any = {}):
  * Update all components
  */
 export async function componentUpdateAll(options: any = {}): Promise<void> {
-  await pullAll(options);
+  await updateCommand(undefined, { ...options, all: true });
 }
 
 /**

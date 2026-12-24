@@ -500,7 +500,7 @@ describe("ComponentRegistry", () => {
       const result = await registry.checkCompatibility(manifest);
 
       expect(result.compatible).toBe(false);
-      expect(result.issues).toContain("Platform fake-platform not supported");
+      expect(result.issues).toContain(`Platform ${process.platform} not supported`);
     });
 
     it("should check Node.js compatibility", async () => {

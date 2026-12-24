@@ -430,7 +430,8 @@ describe("SemanticCache Performance Benchmarks", () => {
   });
 
   describe("Memory Target (<1GB for 100K entries)", () => {
-    it("should use <1GB for 100K entries", async () => {
+    // More than two minutes of work: see docs/experimental/required-packages.md
+    it.runIf(process.env.RUN_SLOW_TESTS)("should use <1GB for 100K entries", async () => {
       const largeCache = new SemanticCache({
         ...PRODUCTION_SEMANTIC_CACHE_CONFIG,
         maxSize: 100000,

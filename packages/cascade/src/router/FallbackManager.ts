@@ -179,8 +179,6 @@ export class FallbackManager {
       strategy.targetBackend
     );
 
-    const fallbackTime = Date.now() - startTime;
-
     return {
       shouldFallback: true,
       targetRoute: strategy.targetBackend,
@@ -188,6 +186,7 @@ export class FallbackManager {
       confidence: this.calculateFallbackConfidence(classification, strategy),
       estimatedSuccessRate,
       recommendedDelay,
+      retry: classification.retry,
     };
   }
 
@@ -205,8 +204,13 @@ export class FallbackManager {
     trigger: FallbackTrigger,
     fn: () => Promise<T>
   ): Promise<FallbackResult & { result?: T }> {
-    const startTime = Date.now();
+    const startTime = performance.now();
     const attempts = this.state.fallbackDepth + 1;
+
+    // This fallback happens because the original route failed. Enough of those open its circuit.
+    if (originalRoute !== targetRoute) {
+      this.circuitBreakers.get(originalRoute)?.recordFailure();
+    }
 
     try {
       // Update state
@@ -223,7 +227,10 @@ export class FallbackManager {
         result = await fn();
       }
 
-      const fallbackTime = Date.now() - startTime;
+      const fallbackTime = performance.now() - startTime;
+
+      // It worked, so the next error starts a new chain.
+      this.state.fallbackDepth = 0;
 
       // Record successful fallback
       this.recordFallback({
@@ -250,7 +257,7 @@ export class FallbackManager {
         result,
       };
     } catch (error) {
-      const fallbackTime = Date.now() - startTime;
+      const fallbackTime = performance.now() - startTime;
 
       // Record failed fallback
       this.recordFallback({

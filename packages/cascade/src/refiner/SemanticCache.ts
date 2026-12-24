@@ -362,6 +362,9 @@ export class SemanticCache {
       createdAt: now,
     };
 
+    // A new result for the same query replaces the old one
+    this.delete(cacheKey);
+
     // Check if we need to evict
     if (this.cache.size >= (this.config.maxSize ?? 1000)) {
       this.evictLRU();
@@ -785,6 +788,7 @@ export class SemanticCache {
    */
   delete(cacheKey: string): boolean {
     this.lruList = this.lruList.filter(k => k !== cacheKey);
+    this.hnswIndex?.delete(cacheKey);
     return this.cache.delete(cacheKey);
   }
 

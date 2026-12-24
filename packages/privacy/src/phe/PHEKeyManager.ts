@@ -239,7 +239,7 @@ export class PHEKeyManager {
 
     // Create metadata
     const keyId = this.generateKeyId();
-    const version = this.getNextVersion(keyId);
+    const version = this.getNextVersion(purpose);
 
     const metadata: KeyMetadata = {
       keyId,
@@ -406,7 +406,7 @@ export class PHEKeyManager {
     if (gracePeriodMs > 0) {
       setTimeout(() => {
         this.deactivateKey(keyId);
-      }, gracePeriodMs);
+      }, gracePeriodMs).unref(); // Not a reason to keep the process running
     } else {
       this.deactivateKey(keyId);
     }
@@ -671,12 +671,12 @@ export class PHEKeyManager {
   }
 
   /**
-   * Get next version number for a key
+   * Get next version number for a purpose, which its rotated keys share
    */
-  private getNextVersion(keyId: string): number {
-    const currentVersion = this.keyVersions.get(keyId) ?? 0;
+  private getNextVersion(purpose: string): number {
+    const currentVersion = this.keyVersions.get(purpose) ?? 0;
     const nextVersion = currentVersion + 1;
-    this.keyVersions.set(keyId, nextVersion);
+    this.keyVersions.set(purpose, nextVersion);
     return nextVersion;
   }
 

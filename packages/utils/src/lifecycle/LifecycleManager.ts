@@ -140,10 +140,12 @@ export class LifecycleManager {
   private retryCount = 0;
 
   constructor(
-    hooks: LifecycleHooks = {},
-    options: LifecycleManagerOptions = {}
+    hooks: LifecycleManagerOptions = {},
+    overrides: LifecycleManagerOptions = {}
   ) {
-    this.hooks = hooks;
+    // Options and hooks may come together, as LifecycleManagerOptions has both
+    const options = { ...hooks, ...overrides };
+    this.hooks = options;
     this.options = {
       timeout: options.timeout ?? 30000,
       autoRecovery: options.autoRecovery ?? false,
@@ -358,8 +360,9 @@ export class LifecycleManager {
       this.options.autoRecovery &&
       this.retryCount < this.options.maxRetries
     ) {
-      this.retryCount++;
+      const attempt = this.retryCount + 1;
       await this.reset();
+      this.retryCount = attempt; // `reset` forgets it, and the retries would never run out
       await this.initialize();
       await this.start();
     } else {
@@ -521,7 +524,13 @@ export function withLifecycle<T extends new (...args: any[]) => any>(
   hooks: LifecycleHooks
 ): T {
   return class extends Base {
-    private _lifecycle = new LifecycleManager(hooks);
+    private _lifecycle = new LifecycleManager({
+      onInitialize: hooks.onInitialize?.bind(this),
+      onStart: hooks.onStart?.bind(this),
+      onStop: hooks.onStop?.bind(this),
+      onDispose: hooks.onDispose?.bind(this),
+      onError: hooks.onError?.bind(this),
+    });
 
     constructor(...args: any[]) {
       super(...args);

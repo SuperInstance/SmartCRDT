@@ -114,7 +114,7 @@ export class PIIDetector {
    * Only includes PII types defined in the protocol.
    */
   private static readonly DEFAULT_PATTERNS: Record<PIIType, RegExp[]> = {
-    [PIIType.EMAIL]: [/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/gi],
+    [PIIType.EMAIL]: [/(?<![\p{L}\p{N}._%+-])[\p{L}\p{N}._%+-]+@[\p{L}\p{N}.-]+\.\p{L}{2,}/gu],
 
     [PIIType.PHONE]: [
       /\b(\+?1[-.\s]?)?\(?[0-9]{3}\)?[-.\s]?[0-9]{3}[-.\s]?[0-9]{4}\b/g,
@@ -131,7 +131,7 @@ export class PIIDetector {
     [PIIType.NAME]: [/\b[A-Z][a-z]+\s+[A-Z][a-z]+\b/g],
 
     [PIIType.ADDRESS]: [
-      /\b\d+\s+[A-Z][a-z]+(\s+[A-Z][a-z]+)*,?\s*[A-Z]{2}\s+\d{5}\b/g,
+      /\b\d+\s+[A-Z][a-z]+(,?\s+[A-Z][a-z]+)*,?\s*[A-Z]{2}\s+\d{5}\b/g,
     ],
 
     [PIIType.DATE_OF_BIRTH]: [
@@ -139,11 +139,11 @@ export class PIIDetector {
     ],
 
     [PIIType.PASSPORT]: [
-      /\b(passport\s+(num(ber|#?)?|#?)\s*[:=]?\s*|passport\s*)[A-Z0-9]{6,9}\b/gi,
+      /\bpassport\s*(num(ber)?|no\.?|#)?\s*(is|[:=])?\s*(?=[A-Z]*\d)[A-Z0-9]{6,9}\b/gi,
     ],
 
     [PIIType.DRIVERS_LICENSE]: [
-      /\b(driver'?s?\s+license|dl|driver'?s?\s+lic)\s*(num(ber|#?)?|#?)\s*[:=]?\s*[A-Z0-9]{6,13}\b/gi,
+      /\b(driver'?s?\s+license|dl|driver'?s?\s+lic)\s*(num(ber)?|no\.?|#)?\s*(is|[:=])?\s*(?=[A-Z]*\d)[A-Z0-9]{6,13}\b/gi,
     ],
 
     // Empty arrays for types not implemented yet (required by protocol)
@@ -186,7 +186,9 @@ export class PIIDetector {
 
     for (const [type, patterns] of this.patterns.entries()) {
       for (const pattern of patterns) {
-        if (pattern.test(text)) {
+        // Not `test`: a global pattern remembers where it stopped, and would miss the
+        // same thing in the next text.
+        if (text.search(pattern) >= 0) {
           detected.push(type);
           break; // Found one match for this type
         }
@@ -411,7 +413,7 @@ export class PrivacyClassifier {
     ];
 
     for (const { pattern, category, weight } of allPatterns) {
-      if (pattern.test(query)) {
+      if (query.search(pattern) >= 0) {
         matches.push({ category, weight });
       }
     }

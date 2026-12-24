@@ -106,21 +106,7 @@ export class CacheWarmer {
       const results = await Promise.allSettled(
         batch.map(async query => {
           try {
-            // Route the query (this will cache it automatically with routeWithCache)
-            const decision = await this.router.route(
-              query,
-              this.config.context
-            );
-
-            // Explicitly cache if not already cached
-            if (!decision.notes?.includes("Cache hit")) {
-              await this.router.cacheResult?.(
-                (await this.router
-                  .getSessionContext()
-                  ?.getRecentQueries(1)[0]) as any,
-                decision
-              );
-            }
+            await this.router.routeWithCache(query, this.config.context);
 
             return { success: true };
           } catch (error) {

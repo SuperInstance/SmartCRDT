@@ -101,7 +101,7 @@ export class PatternLearner {
    * @returns Pattern learning result
    */
   async learnFromLogs(queryLogs: QueryLogEntry[]): Promise<PatternLearningResult> {
-    const startTime = Date.now();
+    const startTime = performance.now();
 
     // Clear previous learning
     this.patternCache.clear();
@@ -126,7 +126,7 @@ export class PatternLearner {
       await this.clusterPatterns();
     }
 
-    const duration = Date.now() - startTime;
+    const duration = performance.now() - startTime;
 
     // Convert to array and sort by frequency
     const topPatterns = Array.from(this.patternCache.values())

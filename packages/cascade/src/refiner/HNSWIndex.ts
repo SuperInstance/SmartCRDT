@@ -531,7 +531,8 @@ export class HNSWIndex {
         : undefined,
       simdEnabled: this.enableSIMD,
       autoTuneEnabled: this.autoTune,
-      lastAutoTune: this.autoTuneParams
+      // No vectors were counted before the first tuning.
+      lastAutoTune: this.autoTuneParams?.vectorCount
         ? new Date(this.autoTuneParams.lastTune)
         : undefined,
     };
@@ -767,8 +768,14 @@ export class HNSWIndex {
     const node = this.nodes.get(id);
     if (!node) return false;
 
-    // Remove all connections
+    // Remove all connections, and link the neighbors to each other: the only way from one to
+    // another may have been through this node.
     for (const [level, neighbors] of node.connections.entries()) {
+      const former = [...neighbors].filter(n => n !== id && this.nodes.has(n));
+      for (let i = 1; i < former.length; i++) {
+        this.addConnection(former[i - 1], former[i], level);
+      }
+
       for (const neighborId of neighbors) {
         const neighborNode = this.nodes.get(neighborId);
         if (neighborNode) {
@@ -785,13 +792,14 @@ export class HNSWIndex {
 
     // Update entry point if needed
     if (this.entryPoint === id) {
-      this.entryPoint =
-        this.nodes.size > 0 ? Array.from(this.nodes.keys())[0] : null;
-      if (this.entryPoint === null) {
-        this.maxLevel = -1;
-      } else {
-        const newMaxNode = this.nodes.get(this.entryPoint)!;
-        this.maxLevel = newMaxNode.maxLevel;
+      // The search starts at the top level, so the entry point must be there.
+      this.entryPoint = null;
+      this.maxLevel = -1;
+      for (const [other, { maxLevel }] of this.nodes) {
+        if (maxLevel > this.maxLevel) {
+          this.entryPoint = other;
+          this.maxLevel = maxLevel;
+        }
       }
     }
 

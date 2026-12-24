@@ -141,7 +141,7 @@ export class PredictivePreloader {
    * @returns Training metrics
    */
   async train(queryLogs: QueryLogEntry[]): Promise<TrainingMetrics> {
-    const startTime = Date.now();
+    const startTime = performance.now();
 
     // Limit training size
     const trainingData = queryLogs.slice(-this.config.trainingSize);
@@ -156,7 +156,7 @@ export class PredictivePreloader {
       await this.calculateEnsembleWeights(trainingData);
     }
 
-    const trainingTime = Date.now() - startTime;
+    const trainingTime = performance.now() - startTime;
 
     // Calculate training metrics
     this.trainingMetrics = {

@@ -414,7 +414,7 @@ describe("ComplianceReporter", () => {
           queryHash: "test1",
           queryLength: 100,
           classification: { level: PrivacyLevel.SOVEREIGN, confidence: 0.9, piiTypes: [], reason: "Test event" },
-          piiDetected: [PIIType.EMAIL, PIIType.PHONE, PIIType.SSN, PIIType.CREDIT_CARD],
+          piiDetected: [PIIType.EMAIL, PIIType.PHONE, PIIType.SSN, PIIType.CREDIT_CARD, PIIType.NAME],
           decision: { action: "allow", matchedRules: [], confidence: 0.9 },
           destination: "local",
           sessionId: "session1",

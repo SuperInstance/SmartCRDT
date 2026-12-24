@@ -25,6 +25,7 @@
  * @packageDocumentation
  */
 
+import { modPow, modulo } from "./modular.js";
 import {
   PHE,
   EncryptedEmbedding,
@@ -276,12 +277,12 @@ export class PHEOperations {
     const startTime = Date.now();
 
     try {
-      const k = BigInt(scalar);
+      const k = modulo(BigInt(scalar), encrypted.publicKey.n);
       const result: bigint[] = [];
 
       for (let i = 0; i < encrypted.values.length; i++) {
         // Enc(a)^k = Enc(k * a)
-        const scaled = this.modPow(encrypted.values[i], k, encrypted.publicKey.n2);
+        const scaled = modPow(encrypted.values[i], k, encrypted.publicKey.n2);
         result.push(scaled);
       }
 
@@ -725,25 +726,6 @@ export class PHEOperations {
       comparisons: 0,
       totalTime: 0,
     };
-  }
-
-  /**
-   * Modular exponentiation
-   */
-  private modPow(base: bigint, exp: bigint, mod: bigint): bigint {
-    let result = BigInt(1);
-    let b = base % mod;
-    let e = exp;
-
-    while (e > BigInt(0)) {
-      if (e % BigInt(2) === BigInt(1)) {
-        result = (result * b) % mod;
-      }
-      e >>= BigInt(1);
-      b = (b * b) % mod;
-    }
-
-    return result;
   }
 
   /**

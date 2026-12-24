@@ -83,6 +83,11 @@ export class SIMDOptimizer {
    * Detect SIMD capabilities at runtime
    */
   async detectCapabilities(): Promise<SIMDCapabilities> {
+    return this.getCapabilities();
+  }
+
+  /** The capabilities, detected on first use */
+  private getCapabilities(): SIMDCapabilities {
     if (this.capabilities) {
       return this.capabilities;
     }
@@ -137,14 +142,8 @@ export class SIMDOptimizer {
       return false;
     }
 
-    // Check if we have any SIMD support
-    const caps = this.capabilities;
-    if (!caps) {
-      return false;
-    }
-
     // Check if operation is recommended
-    return caps.recommendedOps.includes(op);
+    return this.getCapabilities().recommendedOps.includes(op);
   }
 
   /**
@@ -157,15 +156,13 @@ export class SIMDOptimizer {
   ): Float32Array | number {
     const vectorSize = vectors[0]?.length || 0;
 
+    if (benchmark) {
+      return this.benchmarkOperation(op, vectors, this.getSIMDImplementation(op));
+    }
+
     // Check if SIMD should be used
     if (this.shouldUseSIMD(op, vectorSize)) {
-      const impl = this.getSIMDImplementation(op);
-
-      if (benchmark) {
-        return this.benchmarkOperation(op, vectors, impl);
-      }
-
-      return impl(...vectors);
+      return this.getSIMDImplementation(op)(...vectors);
     }
 
     // Fallback to scalar
@@ -210,6 +207,8 @@ export class SIMDOptimizer {
         impl = (...vectors: Float32Array[]) => this.scalarFallback(op, vectors);
     }
 
+    // Some implementations call others through `this`.
+    impl = impl.bind(this);
     this.cache.set(cacheKey, impl);
     return impl;
   }
@@ -238,7 +237,7 @@ export class SIMDOptimizer {
     }
     const scalarTime = performance.now() - scalarStart;
 
-    const caps = this.capabilities!;
+    const caps = this.getCapabilities();
     const metrics: SIMDPerformanceMetrics = {
       operation: op,
       vectorSize: vectors[0].length,
@@ -570,7 +569,7 @@ export class SIMDOptimizer {
    * Detect available instruction set
    */
   private detectInstructionSet(): string {
-    const caps = this.capabilities!;
+    const caps = this.getCapabilities();
 
     if (caps.AVX512) return "AVX-512";
     if (caps.AVX2) return "AVX2";

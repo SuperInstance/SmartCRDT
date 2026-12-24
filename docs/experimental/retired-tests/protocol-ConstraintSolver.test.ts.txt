@@ -1,0 +1,121 @@
+// Imports as in packages/protocol/test/ConstraintSolver.test.ts
+
+describe('parseConstraint', () => {
+  it('should parse privacy constraint', () => {
+    const constraint = parseConstraint('privacy>=0.8');
+
+    expect(constraint?.type).toBe(ConstraintType.PRIVACY);
+    expect(constraint?.minValue).toBe(0.8);
+  });
+
+  it('should parse budget constraint', () => {
+    const constraint = parseConstraint('budget<=0.1');
+
+    expect(constraint?.type).toBe(ConstraintType.BUDGET);
+    expect(constraint?.maxValue).toBe(0.1);
+  });
+
+  it('should parse latency constraint', () => {
+    const constraint = parseConstraint('latency<=500');
+
+    expect(constraint?.type).toBe(ConstraintType.LATENCY);
+    expect(constraint?.maxValue).toBe(500);
+  });
+
+  it('should parse quality constraint', () => {
+    const constraint = parseConstraint('quality>=0.9');
+
+    expect(constraint?.type).toBe(ConstraintType.QUALITY);
+    expect(constraint?.minValue).toBe(0.9);
+  });
+
+  it('should return null for invalid format', () => {
+    const constraint = parseConstraint('invalid');
+
+    expect(constraint).toBeNull();
+  });
+
+  it('should return null for unknown type', () => {
+    const constraint = parseConstraint('unknown>=0.5');
+
+    expect(constraint).toBeNull();
+  });
+});
+
+describe('validateConstraint', () => {
+  it('should validate valid constraint', () => {
+    const constraint: Constraint = {
+      name: 'Test',
+      type: ConstraintType.PRIVACY,
+      weight: 0.8,
+      minValue: 0.7,
+      isHard: false,
+    };
+
+    const result = validateConstraint(constraint);
+
+    expect(result.valid).toBe(true);
+  });
+
+  it('should reject negative weight', () => {
+    const constraint: Constraint = {
+      name: 'Test',
+      type: ConstraintType.PRIVACY,
+      weight: -0.1,
+      minValue: 0.7,
+      isHard: false,
+    };
+
+    const result = validateConstraint(constraint);
+
+    expect(result.valid).toBe(false);
+  });
+
+  it('should reject weight > 1', () => {
+    const constraint: Constraint = {
+      name: 'Test',
+      type: ConstraintType.PRIVACY,
+      weight: 1.5,
+      minValue: 0.7,
+      isHard: false,
+    };
+
+    const result = validateConstraint(constraint);
+
+    expect(result.valid).toBe(false);
+  });
+
+  it('should reject constraint without bounds or target', () => {
+    const constraint: Constraint = {
+      name: 'Test',
+      type: ConstraintType.PRIVACY,
+      weight: 0.8,
+      isHard: false,
+    };
+
+    const result = validateConstraint(constraint);
+
+    expect(result.valid).toBe(false);
+  });
+});
+
+describe('createDefaultConstraints', () => {
+  it('should create default constraints', () => {
+    const defaults = createDefaultConstraints();
+
+    expect(defaults.length).toBeGreaterThan(0);
+    expect(defaults[0].type).toBeDefined();
+    expect(defaults[0].weight).toBeGreaterThanOrEqual(0);
+    expect(defaults[0].weight).toBeLessThanOrEqual(1);
+  });
+
+  it('should include all constraint types', () => {
+    const defaults = createDefaultConstraints();
+    const types = new Set(defaults.map((c) => c.type));
+
+    expect(types.has(ConstraintType.PRIVACY)).toBe(true);
+    expect(types.has(ConstraintType.BUDGET)).toBe(true);
+    expect(types.has(ConstraintType.LATENCY)).toBe(true);
+    expect(types.has(ConstraintType.QUALITY)).toBe(true);
+  });
+});

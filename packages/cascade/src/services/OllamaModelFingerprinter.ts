@@ -28,44 +28,44 @@ import type {
 } from "@lsi/protocol";
 
 /**
- * Model family patterns
+ * Model families, by how the name starts
  */
-const FAMILY_PATTERNS: Record<string, RegExp> = {
-  llama: /^(llama|llama2|llama3|llama3\.1|llama3\.2)/i,
-  mistral: /^mistral/i,
-  mixtral: /^mixtral/i,
-  qwen: /^qwen/i,
-  gemma: /^gemma/i,
-  phi: /^phi/i,
-  nomic: /^nomic/i,
-  mxbai: /^mxbai/i,
-  "deepseek-coder": /^deepseek-coder/i,
-  codellama: /^codellama/i,
-  "tinyllama": /^tinyllama/i,
-};
+const FAMILIES = [
+  "mistral",
+  "mixtral",
+  "qwen",
+  "gemma",
+  "nomic",
+  "mxbai",
+  "deepseek-coder",
+  "codellama",
+  "tinyllama",
+];
 
 /**
- * Parameter size patterns
+ * Families whose versions differ enough to be kept apart, as in "llama3.1"
  */
-const SIZE_PATTERNS: Record<string, RegExp> = {
-  "70B": /70b/i,
-  "40B": /40b/i,
-  "34B": /34b/i,
-  "32B": /32b/i,
-  "27B": /27b/i,
-  "13B": /13b/i,
-  "12B": /12b/i,
-  "9B": /9b/i,
-  "8B": /8b/i,
-  "7B": /7b/i,
-  "6B": /6b/i,
-  "5B": /5b/i,
-  "4B": /4b/i,
-  "3B": /3b/i,
-  "2B": /2b/i,
-  "1B": /1b/i,
-  "0.5B": /0\.5b/i,
-};
+const VERSIONED_FAMILY = /^(?:llama|phi)\d*(?:\.\d+)?/;
+
+/**
+ * Parameter size, as in "8b", "0.5b" and "8x7b" (the size of one expert)
+ */
+export const PARAMETER_SIZE = /(?<![\d.])(?:\d+x)?(\d+(?:\.\d+)?)b(?![a-z\d])/i;
+
+/**
+ * The value for the largest listed size that is no larger than the model
+ */
+function valueForSize(
+  table: Record<string, number>,
+  parameterSize: string
+): number | undefined {
+  const size = parseFloat(parameterSize);
+  if (Number.isNaN(size)) {
+    return undefined;
+  }
+  const sizes = Object.keys(table).sort((a, b) => parseFloat(b) - parseFloat(a));
+  return table[sizes.find(s => parseFloat(s) <= size) ?? sizes[sizes.length - 1]];
+}
 
 /**
  * Quantization level patterns
@@ -94,8 +94,8 @@ const INTENT_HEURISTICS: Array<{
   intents: ModelIntentType[];
   confidence: number;
 }> = [
-  { pattern: /embed/i, intents: ["embedding"], confidence: 0.95 },
-  { pattern: /coder/i, intents: ["code-generation", "chat", "completion"], confidence: 0.9 },
+  { pattern: /embed|minilm/i, intents: ["embedding"], confidence: 0.95 },
+  { pattern: /code/i, intents: ["code-generation", "chat", "completion"], confidence: 0.9 },
   { pattern: /instruct/i, intents: ["chat", "completion"], confidence: 0.85 },
   { pattern: /chat/i, intents: ["chat"], confidence: 0.8 },
   { pattern: /base/i, intents: ["completion"], confidence: 0.7 },
@@ -262,7 +262,7 @@ export class OllamaModelFingerprinter {
       "0.5B": 0.01,
     };
 
-    score += sizeScore[fingerprint.parameterSize] || 0;
+    score += valueForSize(sizeScore, fingerprint.parameterSize) ?? 0;
 
     // Adjust for quantization (lower quant = better quality)
     if (fingerprint.quantizationLevel) {
@@ -296,6 +296,7 @@ export class OllamaModelFingerprinter {
       "deepseek-coder": 0.10,
       "codellama": 0.06,
       "phi": 0.02,
+      "phi3": 0.02,
       "tinyllama": 0.0,
     };
 
@@ -356,7 +357,7 @@ export class OllamaModelFingerprinter {
       "0.5B": 2048,
     };
 
-    return defaults[fingerprint.parameterSize] || 4096;
+    return valueForSize(defaults, fingerprint.parameterSize) ?? 4096;
   }
 
   // ============================================================================
@@ -367,24 +368,20 @@ export class OllamaModelFingerprinter {
    * Extract model family from name
    */
   private extractFamily(modelName: string): string {
-    for (const [family, pattern] of Object.entries(FAMILY_PATTERNS)) {
-      if (pattern.test(modelName)) {
-        return family;
-      }
-    }
-    return "unknown";
+    const name = modelName.toLowerCase();
+    return (
+      FAMILIES.find(family => name.startsWith(family)) ??
+      VERSIONED_FAMILY.exec(name)?.[0] ??
+      "unknown"
+    );
   }
 
   /**
    * Extract parameter size from name
    */
   private extractParameterSize(modelName: string): string {
-    for (const [size, pattern] of Object.entries(SIZE_PATTERNS)) {
-      if (pattern.test(modelName)) {
-        return size;
-      }
-    }
-    return "unknown";
+    const size = PARAMETER_SIZE.exec(modelName)?.[1];
+    return size ? `${size}B` : "unknown";
   }
 
   /**
@@ -430,30 +427,14 @@ export class OllamaModelFingerprinter {
    * Returns true if they're within 1 quantization step
    */
   private compareQuantization(quant1: string, quant2: string): boolean {
-    const quantOrder = [
-      "F16",
-      "Q8_0",
-      "Q6_K",
-      "Q5_K_M",
-      "Q5_K_S",
-      "Q5_0",
-      "Q4_K_M",
-      "Q4_K_S",
-      "Q4_0",
-      "Q3_K_M",
-      "Q3_K_S",
-      "Q3_K_L",
-      "Q2_K",
-    ];
+    // The number in a level such as Q4_K_M is the number of bits
+    const [bits1, bits2] = [quant1, quant2].map(q => parseInt(q.slice(1), 10));
 
-    const idx1 = quantOrder.indexOf(quant1);
-    const idx2 = quantOrder.indexOf(quant2);
-
-    if (idx1 === -1 || idx2 === -1) {
+    if (Number.isNaN(bits1) || Number.isNaN(bits2)) {
       return true; // Unknown quantization, assume compatible
     }
 
-    return Math.abs(idx1 - idx2) <= 1;
+    return Math.abs(bits1 - bits2) <= 1;
   }
 }
 

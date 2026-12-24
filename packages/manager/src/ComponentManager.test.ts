@@ -15,7 +15,7 @@ let testCacheDir: string;
 let testConfig: any;
 
 function createTestConfig() {
-  const cacheDir = path.join(tmpdir(), `aequor-test-${Date.now()}`);
+  const cacheDir = path.join(tmpdir(), `aequor-test-${Date.now()}-${Math.random()}`);
   return {
     registry_url: 'https://registry.aequor.dev',
     cache_path: cacheDir,
@@ -102,7 +102,7 @@ describe('ComponentManager', () => {
       vi.spyOn(manager as any, 'verifyChecksum').mockResolvedValue(true);
 
       // Mock extractComponent
-      vi.spyOn(manager as any, 'extractComponent').mockResolvedValue('/tmp/extracted');
+      vi.spyOn(manager as any, 'extractComponent').mockResolvedValue(testCacheDir);
 
       // Mock install
       vi.spyOn(manager as any, 'installDependencies').mockResolvedValue(undefined);
@@ -152,7 +152,7 @@ describe('ComponentManager', () => {
         name: 'test-component',
         version: '1.0.0',
         status: 'downloaded',
-        path: '/tmp/test-component',
+        path: path.join(testCacheDir, 'test-component'),
         size_bytes: 1024,
         installed_at: new Date(),
         last_used: new Date(),
@@ -161,6 +161,7 @@ describe('ComponentManager', () => {
       };
 
       // Add to database
+      await fs.ensureDir(state.path);
       (manager as any).db.set('test-component', '1.0.0', state);
 
       vi.spyOn(manager as any, 'installDependencies').mockResolvedValue(undefined);
@@ -177,7 +178,7 @@ describe('ComponentManager', () => {
         name: 'test-component',
         version: '1.0.0',
         status: 'downloaded',
-        path: '/tmp/test-component',
+        path: path.join(testCacheDir, 'test-component'),
         size_bytes: 1024,
         installed_at: new Date(),
         last_used: new Date(),
@@ -185,6 +186,7 @@ describe('ComponentManager', () => {
         dependencies: ['dep1', 'dep2'],
       };
 
+      await fs.ensureDir(state.path);
       (manager as any).db.set('test-component', '1.0.0', state);
 
       const installSpy = vi.spyOn(manager as any, 'installDependencies').mockResolvedValue(undefined);
@@ -289,7 +291,7 @@ describe('ComponentManager', () => {
 
       vi.spyOn(manager as any, 'downloadComponent').mockResolvedValue('/tmp/test-2.0.0.tar.gz');
       vi.spyOn(manager as any, 'verifyChecksum').mockResolvedValue(true);
-      vi.spyOn(manager as any, 'extractComponent').mockResolvedValue('/tmp/extracted-2.0.0');
+      vi.spyOn(manager as any, 'extractComponent').mockResolvedValue(testCacheDir);
       vi.spyOn(manager as any, 'installDependencies').mockResolvedValue(undefined);
       vi.spyOn(manager as any, 'configureComponent').mockResolvedValue(undefined);
 
@@ -475,7 +477,7 @@ describe('ComponentManager', () => {
         name: 'test-component',
         version: '1.0.0',
         status: 'installed',
-        path: '/tmp/test',
+        path: path.join(testCacheDir, 'test'),
         size_bytes: 1024,
         installed_at: new Date(),
         last_used: new Date(),
@@ -483,6 +485,7 @@ describe('ComponentManager', () => {
         dependencies: [],
       };
 
+      await fs.outputFile(path.join(state.path, 'config.yaml'), 'component: test-component');
       (manager as any).db.set('test-component', '1.0.0', state);
 
       vi.spyOn(manager as any, 'verifyChecksum').mockResolvedValue(true);
@@ -599,7 +602,7 @@ describe('ComponentManager', () => {
 
       vi.spyOn(manager as any, 'downloadComponent').mockResolvedValue('/tmp/test.tar.gz');
       vi.spyOn(manager as any, 'verifyChecksum').mockResolvedValue(true);
-      vi.spyOn(manager as any, 'extractComponent').mockResolvedValue('/tmp/extracted');
+      vi.spyOn(manager as any, 'extractComponent').mockResolvedValue(testCacheDir);
       vi.spyOn(manager as any, 'installDependencies').mockResolvedValue(undefined);
       vi.spyOn(manager as any, 'configureComponent').mockResolvedValue(undefined);
 

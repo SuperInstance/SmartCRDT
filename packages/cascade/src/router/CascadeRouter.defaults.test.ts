@@ -9,7 +9,8 @@ describe("defaults", () => {
 
   it("falls back to local when the cloud times out", async () => {
     const manager = createFallbackManager({ defaultStrategy: undefined });
-    const decision = await manager.shouldFallback("cloud", new Error("Request timeout"));
+    const timeout = Object.assign(new Error("Request timeout"), { name: "TimeoutError" });
+    const decision = await manager.shouldFallback("cloud", timeout);
     expect(decision).toMatchObject({ shouldFallback: true, targetRoute: "local" });
   });
 });

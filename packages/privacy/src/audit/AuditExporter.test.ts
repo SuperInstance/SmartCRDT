@@ -316,7 +316,7 @@ describe("AuditExporter", () => {
       const result = await exporter.export(testEvents, {
         format: "JSON",
         filter: {
-          classification: ["PUBLIC"],
+          classification: [PrivacyLevel.PUBLIC],
         },
         outputDir: testOutputDir,
       });

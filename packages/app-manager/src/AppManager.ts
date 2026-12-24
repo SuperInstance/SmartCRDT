@@ -164,7 +164,15 @@ export class AppManager {
           message: `Downloading component: ${component.name}@${component.version}`,
         });
 
-        if (!options.dryRun) {
+        if (options.dryRun) {
+          installedComponents.push({
+            name: component.name,
+            version: component.version,
+            status: "resolved",
+            advanced: this.isAdvancedComponent(manifest, component.name),
+            path: "", // Nothing was installed
+          });
+        } else {
           const installed = await this.registry.install(component.name, {
             version: component.version,
             skip_dependencies: options.skipDependencies,
@@ -182,7 +190,9 @@ export class AppManager {
 
       // Create app directory
       const appPath = path.join(this.appsPath, `${appName}@${manifest.metadata.version}`);
-      await fs.ensureDir(appPath);
+      if (!options.dryRun) {
+        await fs.ensureDir(appPath);
+      }
 
       // Save manifest
       const manifestPath = path.join(appPath, MANIFEST_FILENAME);
@@ -285,6 +295,11 @@ export class AppManager {
 
       // Print app info
       this.printAppInfo(manifest, appState);
+      if (appState.components.length > 0) {
+        console.log(
+          chalk.yellow("Components are marked as running only: starting them is not implemented yet.")
+        );
+      }
     } catch (error) {
       spinner.fail(chalk.red(`Failed to start app: ${appName}`));
       throw error;

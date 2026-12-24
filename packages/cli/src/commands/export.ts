@@ -9,6 +9,14 @@ import { join } from "path";
 import { logger } from "../utils/logger.js";
 import { configManager } from "../config/manager.js";
 import { formatBytes } from "../utils/formatting.js";
+import {
+  REDACTED,
+  dataDirectory,
+  isObject,
+  toJsonl,
+  type Entry,
+  type Section,
+} from "./exportFormat.js";
 
 /**
  * Export command options
@@ -57,7 +65,7 @@ async function executeExport(_options: ExportOptions): Promise<void> {
     logger.info(`Exporting ${_options.what} data...`);
 
     // Prepare export data
-    let exportData: any;
+    let exportData: Section | Record<string, Section>;
 
     switch (_options.what) {
       case "knowledge":
@@ -77,6 +85,7 @@ async function executeExport(_options: ExportOptions): Promise<void> {
         exportData = await exportAll(_options.pattern, _options.metadata);
         break;
     }
+    const sections = isSection(exportData) ? [exportData] : Object.values(exportData);
 
     // Handle different output formats
     let outputContent: string;
@@ -84,16 +93,8 @@ async function executeExport(_options: ExportOptions): Promise<void> {
 
     switch (_options.format) {
       case "jsonl":
-        if (_options.what === "all") {
-          outputContent = Object.entries(exportData)
-            .map(([key, value]) => JSON.stringify({ type: key, data: value }))
-            .join("\n");
-        } else {
-          outputContent = exportData.map((item: any) => JSON.stringify(item)).join("\n");
-        }
-        if (!outputFile.endsWith(".jsonl")) {
-          outputFile += ".jsonl";
-        }
+        outputContent = toJsonl(sections);
+        outputFile = withExtension(outputFile, ".jsonl");
         break;
 
       case "cartridge":
@@ -104,9 +105,7 @@ async function executeExport(_options: ExportOptions): Promise<void> {
           metadata: _options.metadata ? generateMetadata() : undefined,
           exported: new Date().toISOString(),
         }, null, 2);
-        if (!outputFile.endsWith(".cartridge")) {
-          outputFile += ".cartridge";
-        }
+        outputFile = withExtension(outputFile, ".cartridge");
         break;
 
       case "json":
@@ -141,7 +140,7 @@ async function executeExport(_options: ExportOptions): Promise<void> {
     // Show summary
     logger.blank();
     console.log(chalk.cyan("Export Summary:"));
-    const summary = formatExportSummary(exportData, _options.what || "unknown");
+    const summary = formatExportSummary(sections);
     console.log(`  ${chalk.grey("•")} Items exported: ${chalk.green(summary.items)}`);
     console.log(`  ${chalk.grey("•")} Size: ${chalk.green(summary.size)}`);
     console.log(`  ${chalk.grey("•")} Format: ${chalk.green(_options.format)}`);
@@ -149,7 +148,7 @@ async function executeExport(_options: ExportOptions): Promise<void> {
 
     // Show import instructions
     console.log(chalk.cyan("To import this data:"));
-    console.log(`  ${chalk.cyan(`aequor import --file ${outputFile}`)}`);
+    console.log(`  ${chalk.cyan(`aequor import ${outputFile}`)}`);
     if (_options.format === "cartridge") {
       console.log(`  ${chalk.cyan(`aequor cartridge install ${outputFile}`)}`);
     }
@@ -161,33 +160,51 @@ async function executeExport(_options: ExportOptions): Promise<void> {
   }
 }
 
+function isSection(data: Section | Record<string, Section>): data is Section {
+  return typeof data.type === "string";
+}
+
+/** `export.json`, the default, becomes `export.jsonl` */
+function withExtension(file: string, extension: string): string {
+  return file.endsWith(extension) ? file : file.replace(/\.json$/, "") + extension;
+}
+
+/** An entry matches when any text in it does */
+function matches(entry: Entry, pattern?: string): boolean {
+  return !pattern || JSON.stringify(entry).includes(pattern);
+}
+
+/**
+ * Read the JSON objects in a directory. A broken file must not stop the backup of the rest.
+ */
+async function readEntries(directory: string): Promise<Entry[]> {
+  const entries: Entry[] = [];
+
+  for (const file of (await fs.readdir(directory)).filter(f => f.endsWith(".json"))) {
+    try {
+      const entry: unknown = JSON.parse(await fs.readFile(join(directory, file), "utf8"));
+      if (!isObject(entry)) {
+        throw new Error("not an object");
+      }
+      entries.push(entry);
+    } catch (error) {
+      logger.warn(`Not exported: ${file} (${(error as Error).message})`);
+    }
+  }
+
+  return entries;
+}
+
 /**
  * Export knowledge data
  */
-async function exportKnowledge(pattern?: string, includeMetadata?: boolean): Promise<any> {
-  const config = await configManager.getAll() as any;
-  const knowledgeDir = config.knowledge?.directory || "./knowledge";
+async function exportKnowledge(pattern?: string, includeMetadata?: boolean): Promise<Section> {
+  const knowledgeDir = dataDirectory(await configManager.getAll(), "knowledge", "./knowledge");
 
   logger.info(`Exporting knowledge from ${knowledgeDir}...`);
 
-  const entries: any[] = [];
-
   try {
-    const files = await fs.readdir(knowledgeDir);
-    const semanticFiles = files.filter(f => f.endsWith(".json"));
-
-    for (const file of semanticFiles) {
-      const filepath = join(knowledgeDir, file);
-      const content = await fs.readFile(filepath, "utf8");
-      const entry = JSON.parse(content);
-
-      // Filter by pattern if provided
-      if (pattern && !entry.text.includes(pattern)) {
-        continue;
-      }
-
-      entries.push(entry);
-    }
+    const entries = (await readEntries(knowledgeDir)).filter(e => matches(e, pattern));
 
     logger.info(`Found ${entries.length} knowledge entries`);
 
@@ -212,36 +229,21 @@ async function exportKnowledge(pattern?: string, includeMetadata?: boolean): Pro
 /**
  * Export cache data
  */
-async function exportCache(pattern?: string, includeMetadata?: boolean): Promise<any> {
-  const config = await configManager.getAll() as any;
-  const cacheDir = config.cache.directory || "./cache";
+async function exportCache(pattern?: string, includeMetadata?: boolean): Promise<Section> {
+  const cacheDir = dataDirectory(await configManager.getAll(), "cache", "./cache");
 
   logger.info(`Exporting cache from ${cacheDir}...`);
 
-  const entries: any[] = [];
-
   try {
-    const files = await fs.readdir(cacheDir);
-    const cacheFiles = files.filter(f => f.endsWith(".json"));
-
-    for (const file of cacheFiles) {
-      const filepath = join(cacheDir, file);
-      const content = await fs.readFile(filepath, "utf8");
-      const entry = JSON.parse(content);
-
-      // Filter by pattern if provided
-      if (pattern && !entry.query?.includes(pattern) && !entry.response?.includes(pattern)) {
-        continue;
-      }
-
-      entries.push({
+    const entries = (await readEntries(cacheDir))
+      .filter(e => matches(e, pattern))
+      .map(entry => ({
         query: entry.query,
         response: entry.response,
         timestamp: entry.timestamp,
         hits: entry.hits || 0,
-        embedding: entry.embedding ? "..." : null, // Omit embedding for size
-      });
-    }
+        metadata: entry.metadata, // The embedding is large, and can be made again
+      }));
 
     logger.info(`Found ${entries.length} cache entries`);
 
@@ -266,20 +268,20 @@ async function exportCache(pattern?: string, includeMetadata?: boolean): Promise
 /**
  * Export configuration
  */
-async function exportConfig(includeMetadata?: boolean): Promise<any> {
+async function exportConfig(includeMetadata?: boolean): Promise<Section> {
   logger.info("Exporting configuration...");
 
   const config = await configManager.getAll();
 
   // Remove sensitive fields
-  const sanitizedConfig = {
+  const sanitizedConfig: Entry = {
     ...config,
     // Remove sensitive values
     backend: {
       ...config.backend,
       cloud: config.backend.cloud ? {
         ...config.backend.cloud,
-        apiKey: "***REDACTED***"
+        apiKey: REDACTED
       } : undefined
     }
   };
@@ -297,13 +299,12 @@ async function exportConfig(includeMetadata?: boolean): Promise<any> {
 /**
  * Export logs
  */
-async function exportLogs(pattern?: string, includeMetadata?: boolean): Promise<any> {
-  const config = await configManager.getAll() as any;
-  const logDir = config.logging?.directory || "./logs";
+async function exportLogs(pattern?: string, includeMetadata?: boolean): Promise<Section> {
+  const logDir = dataDirectory(await configManager.getAll(), "logging", "./logs");
 
   logger.info(`Exporting logs from ${logDir}...`);
 
-  const logs: any[] = [];
+  const logs: Entry[] = [];
 
   try {
     const files = await fs.readdir(logDir);
@@ -362,10 +363,13 @@ async function exportLogs(pattern?: string, includeMetadata?: boolean): Promise<
 /**
  * Export all data
  */
-async function exportAll(pattern?: string, includeMetadata?: boolean): Promise<any> {
+async function exportAll(
+  pattern?: string,
+  includeMetadata?: boolean
+): Promise<Record<string, Section>> {
   logger.info("Exporting all data...");
 
-  const results: any = {};
+  const results: Record<string, Section> = {};
 
   // Export knowledge
   results.knowledge = await exportKnowledge(pattern, includeMetadata);
@@ -385,7 +389,7 @@ async function exportAll(pattern?: string, includeMetadata?: boolean): Promise<a
 /**
  * Generate metadata
  */
-function generateMetadata(): any {
+function generateMetadata(): Entry {
   return {
     exporter: "aequor-cli",
     version: "1.0.0",
@@ -399,19 +403,14 @@ function generateMetadata(): any {
 /**
  * Format export summary
  */
-function formatExportSummary(data: any, what: string): { items: string; size: string } {
-  let totalItems = 0;
-
-  if (what === "all") {
-    totalItems = Object.values(data).reduce((sum: number, group: any) => {
-      return sum + (group.entries?.length || 0);
-    }, 0);
-  } else if (data.entries) {
-    totalItems = data.entries.length;
-  }
+function formatExportSummary(sections: Section[]): { items: string; size: string } {
+  const totalItems = sections.reduce(
+    (sum, { entries, config }) => sum + (entries?.length ?? (config ? 1 : 0)),
+    0
+  );
 
   return {
     items: totalItems.toLocaleString(),
-    size: formatBytes(JSON.stringify(data).length),
+    size: formatBytes(JSON.stringify(sections).length),
   };
 }

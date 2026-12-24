@@ -12,21 +12,21 @@ import { describe, it, expect, beforeEach, vi } from "vitest";
 import { CascadeRouter } from "../CascadeRouter";
 import type { RouterConfig } from "../../types";
 import type { OllamaHealthCheckResult } from "@lsi/protocol";
-import { createOllamaHealthChecker } from "../../health/OllamaHealthChecker.js";
 
-// Mock OllamaHealthChecker
-vi.mock("../../health/OllamaHealthChecker", () => ({
-  createOllamaHealthChecker: vi.fn(() => ({
-    checkHealth: vi.fn(),
-    quickCheck: vi.fn(),
-    forceCheck: vi.fn(),
-    clearCache: vi.fn(),
-  })),
+// Every router gets the same checker, so that the tests can tell it what to answer.
+const mockHealthChecker = vi.hoisted(() => ({
+  checkHealth: vi.fn(),
+  quickCheck: vi.fn(),
+  forceCheck: vi.fn(),
+  clearCache: vi.fn(),
+}));
+
+vi.mock("../../health/OllamaHealthChecker.js", () => ({
+  createOllamaHealthChecker: () => mockHealthChecker,
 }));
 
 describe("CascadeRouter Health Integration", () => {
   let router: CascadeRouter;
-  let mockHealthChecker: any;
 
   const healthyStatus: OllamaHealthCheckResult = {
     healthy: true,
@@ -83,10 +83,7 @@ describe("CascadeRouter Health Integration", () => {
   };
 
   beforeEach(() => {
-    vi.clearAllMocks();
-
-    // Import after mocking
-    mockHealthChecker = createOllamaHealthChecker();
+    vi.resetAllMocks();
 
     router = new CascadeRouter({
       enableHealthChecks: true,

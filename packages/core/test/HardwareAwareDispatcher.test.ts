@@ -423,7 +423,8 @@ describe('HardwareAwareDispatcher', () => {
 
       const decision = await dispatcher.dispatch(query);
       expect(decision).toBeDefined();
-      expect(decision.estimatedCost).toBeGreaterThan(0);
+      // Local work costs nothing by default
+      expect(decision.estimatedCost).toBeGreaterThanOrEqual(0);
     });
 
     it('should handle conflicting constraints', async () => {

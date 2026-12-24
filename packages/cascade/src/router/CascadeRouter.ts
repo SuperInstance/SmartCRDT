@@ -267,6 +267,7 @@ export class CascadeRouter {
   private enableCache: boolean;
   private shadowLogger: ShadowLogger;
   private healthChecker: OllamaHealthChecker;
+  private pendingHealthCheck: Promise<OllamaHealthCheckResult> | null = null;
   private enableHealthChecks: boolean;
   private cachedHealthStatus: OllamaHealthCheckResult | null;
   private lastHealthCheck: number;
@@ -370,11 +371,22 @@ export class CascadeRouter {
    * ```
    */
   async route(query: string, context?: QueryContext): Promise<RouteDecision> {
+    // Before anything else: refining sends the text to an embedding service.
+    if (this.isSovereign(context)) {
+      return {
+        route: "local",
+        confidence: 1,
+        estimatedLatency: 50,
+        estimatedCost: 0,
+        notes: ["Sovereign query - stays on this machine"],
+      };
+    }
+
     const timestamp = context?.timestamp || Date.now();
 
     // Stage 0: Refine query (static + semantic analysis)
     let refinedQuery: RefinedQuery | null = null;
-    if (this.enableRefiner) {
+    if (this.enableRefiner && query.trim()) {
       refinedQuery = await this.refiner.refine(query);
       // Use refinement suggestions to enhance routing
       if (refinedQuery.suggestions.length > 0) {
@@ -440,8 +452,8 @@ export class CascadeRouter {
     query: string,
     context?: QueryContext
   ): Promise<RouteDecision> {
-    // If cache is disabled, use regular routing
-    if (!this.enableCache) {
+    // If cache is disabled or may not hold this query, use regular routing
+    if (!this.enableCache || this.isSovereign(context)) {
       return this.route(query, context);
     }
 
@@ -459,7 +471,8 @@ export class CascadeRouter {
 
       if (cached.found) {
         // Cache hit - return cached route decision
-        const cachedDecision = cached.result as RouteDecision;
+        // (a copy: the notes below would otherwise pile up in the cache)
+        const cachedDecision = { ...(cached.result as RouteDecision) };
 
         // Update notes to indicate cache hit
         const matchType =
@@ -654,8 +667,8 @@ export class CascadeRouter {
     query: string,
     context?: QueryContext
   ): Promise<CostAwareRoutingResult | RouteDecision> {
-    if (!this.costAwareRouter) {
-      // Fall back to regular routing if cost-aware not enabled
+    if (!this.costAwareRouter || this.isSovereign(context)) {
+      // Privacy comes before cost. Otherwise cost-aware routing is not enabled.
       return this.route(query, context);
     }
 
@@ -830,8 +843,8 @@ export class CascadeRouter {
     query: string,
     context?: QueryContext
   ): Promise<RouteDecision & { cacheStatus: CacheStatus }> {
-    // If cache is disabled, use regular routing
-    if (!this.enableCache) {
+    // If cache is disabled or may not hold this query, use regular routing
+    if (!this.enableCache || this.isSovereign(context)) {
       const decision = await this.route(query, context);
       return {
         ...decision,
@@ -1062,6 +1075,10 @@ export class CascadeRouter {
     // Route normally
     const decision = await this.route(query, context);
 
+    if (this.isSovereign(context)) {
+      return decision;
+    }
+
     const endTime = Date.now();
     const actualLatency = endTime - startTime;
 
@@ -1169,8 +1186,29 @@ export class CascadeRouter {
       return this.cachedHealthStatus;
     }
 
-    // Perform fresh health check
-    this.cachedHealthStatus = await this.healthChecker.checkHealth();
+    // Perform fresh health check, one at a time
+    this.pendingHealthCheck ??= this.healthChecker
+      .checkHealth()
+      .catch(
+        (error): OllamaHealthCheckResult => ({
+          healthy: false,
+          score: 0,
+          message: "Ollama could not be checked",
+          error: error instanceof Error ? error.message : String(error),
+          status: "unhealthy",
+          timestamp: now,
+          duration: Date.now() - now,
+          daemonRunning: false,
+          availableModels: [],
+          defaultModelAvailable: false,
+          responseTime: Date.now() - now,
+          healthStatus: "unhealthy",
+        })
+      )
+      .finally(() => {
+        this.pendingHealthCheck = null;
+      });
+    this.cachedHealthStatus = await this.pendingHealthCheck;
     this.lastHealthCheck = now;
 
     return this.cachedHealthStatus;
@@ -1447,12 +1485,21 @@ export class CascadeRouter {
     context?: QueryContext
   ): Promise<RouteDecisionWithFallback> {
     const decision = await this.route(query, context);
-
-    return this.fallbackManager.enhanceRouteDecision({
+    const withoutFallback = {
       ...decision,
       fallbackAvailable: false,
       fallbackTriggers: [],
-    });
+    };
+
+    // A fallback could be the cloud.
+    return this.isSovereign(context)
+      ? withoutFallback
+      : this.fallbackManager.enhanceRouteDecision(withoutFallback);
+  }
+
+  /** Whether the query may not leave this machine */
+  private isSovereign(context?: QueryContext): boolean {
+    return context?.privacyLevel?.toLowerCase() === "sovereign";
   }
 }
 

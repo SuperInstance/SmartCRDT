@@ -11,6 +11,12 @@ import * as path from 'path';
 import * as os from 'os';
 import YAML from 'yaml';
 
+vi.mock('os', async importOriginal => {
+  const real = await importOriginal<typeof import('os')>();
+  const mocked = { ...real, totalmem: vi.fn(real.totalmem), cpus: vi.fn(real.cpus) };
+  return { ...mocked, default: mocked };
+});
+
 describe('ConfigManager', () => {
   let configManager: ConfigManager;
   let testConfigPath: string;
@@ -420,8 +426,8 @@ describe('ConfigManager', () => {
     });
 
     it('should detect hardware profile', () => {
-      const totalMemSpy = vi.spyOn(os, 'totalmem');
-      const cpuCountSpy = vi.spyOn(os, 'cpus');
+      const totalMemSpy = vi.mocked(os.totalmem);
+      const cpuCountSpy = vi.mocked(os.cpus);
 
       // High profile
       totalMemSpy.mockReturnValue(20 * 1024 * 1024 * 1024); // 20GB

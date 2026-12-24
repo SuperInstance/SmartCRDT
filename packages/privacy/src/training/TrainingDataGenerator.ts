@@ -212,7 +212,7 @@ export class TrainingDataGenerator {
       samples.push({
         text: template,
         labels: [],
-        privacyLevel: 'PUBLIC' as PrivacyLevelEnum,
+        privacyLevel: PrivacyLevelEnum.PUBLIC,
       });
     }
 
