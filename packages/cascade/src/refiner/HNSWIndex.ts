@@ -639,7 +639,7 @@ export class HNSWIndex {
     }
 
     const similarity = dotProduct / denominator;
-    return 1 - similarity;
+    return Math.max(0, 1 - similarity); // Rounding can take a similarity past 1
   }
 
   /**
@@ -666,7 +666,7 @@ export class HNSWIndex {
     }
 
     const similarity = dotProduct / denominator;
-    return 1 - similarity;
+    return Math.max(0, 1 - similarity); // Rounding can take a similarity past 1
   }
 
   /**

@@ -21,8 +21,22 @@ for months behind a green or an ignored test.
   | 50 | 0.995 | −0.002 |
   | 200 and more | 1.000 | −0.003 |
 
-  20 pairs, 768 dimensions, with the offline embedder, which hashes words. The noise does not depend on the embedder, so a
-  better one will not help. Useful routing starts at about ε = 5, which is weak privacy. There is no setting here that is both.
+  20 pairs, 768 dimensions, with the offline embedder. **With OpenAI it is much worse.** The noise has the same size for every
+  embedder, but OpenAI's vectors have length 1 and the offline ones about 22.6. The same measurement with the offline vectors
+  scaled to length 1:
+
+  | ε | same query | unrelated |
+  |---:|---:|---:|
+  | 1 | 0.002 | 0.005 |
+  | 10 | 0.008 | −0.012 |
+  | 50 | 0.262 | 0.002 |
+  | 100 | 0.592 | 0.010 |
+  | 200 | 0.855 | 0.002 |
+  | 1,000 | 0.993 | 0.001 |
+
+  So with a real embedder, vectors become useful at about ε = 100, where hardly any privacy is left, and at the default they
+  are noise. There is no setting here that is both. (An earlier version of this page said that another embedder makes no
+  difference. That was a guess, and wrong.)
 - **The guarantee itself is not established.** `satisfiesDP` is always `true`. The Gaussian noise lacks the factor
   √(2 ln(1.25/δ)), the Laplacian noise is scaled to the wrong norm (L2 for L1), and both come from `Math.random`, which can be
   predicted. The reduction in dimensions uses a placeholder matrix.
@@ -42,6 +56,13 @@ for months behind a green or an ignored test.
 - `aequor status` reads fields that the services do not have.
 - Several options are accepted and have no effect. Their parameters begin with `_`, so `grep -rn "_[a-z]*:" packages/*/src`
   finds them. One is `includeSearch` of the documentation generator.
+
+### Embeddings
+
+- `CachedEmbeddingService.findSimilar` stores the text that it is asked about before it searches, so the best match is that text
+  itself, with a similarity of 1.
+- The offline embedder has no notion of meaning. Two texts are the same to it or have nothing to do with each other. Offline
+  embeddings that were stored before 24 December 2026 do not match new ones; clear such a cache.
 
 ### Hardware
 
@@ -87,6 +108,10 @@ dimensions.
 
 **Results that were wrong and looked right**
 
+- Offline, 13% of unrelated questions had a similarity above 0.85, which the semantic cache takes for the same question. The
+  hash was negative for some texts, `%` keeps the sign, and all their vectors leaned the same way. A privacy test passed only
+  because of it.
+- On a machine with 80 to 95% load, the dispatcher decided to run a query locally and did not say on what.
 - Adding two encrypted negative numbers gave 9,007,199,232.
 - One vector with a `NaN` in it spoiled every later search of the index.
 - Three cache warmers warmed nothing, and the native cache stored nothing.

@@ -515,9 +515,13 @@ export class OpenAIEmbeddingService {
     }
 
     // Fill embedding with deterministic values
+    // (a mulberry32 generator that starts at the hash). Multiples of the hash will not do: they
+    // make unrelated texts look alike, which the semantic cache takes for the same question.
     for (let i = 0; i < dimensions; i++) {
-      const value = ((hash * (i + 1)) % 10000) / 5000 - 1;
-      embedding[i] = value;
+      hash = (hash + 0x6d2b79f5) | 0;
+      let t = Math.imul(hash ^ (hash >>> 15), 1 | hash);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      embedding[i] = ((t ^ (t >>> 14)) >>> 0) / 2 ** 31 - 1;
     }
 
     return embedding;
