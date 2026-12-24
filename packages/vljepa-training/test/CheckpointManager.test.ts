@@ -3,16 +3,21 @@
  * @package @lsi/vljepa-training
  */
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { CheckpointManager } from '../src/checkpointing/CheckpointManager.js';
 import type { CheckpointConfig, TrainingMetrics, ModelConfig, TrainingConfig } from '../src/types.js';
 import { mkdir } from 'fs/promises';
-import { existsSync } from 'fs';
+import { existsSync, mkdtempSync, rmSync } from 'fs';
+import { tmpdir } from 'os';
+import { join } from 'path';
+
+/** A new one for each test: a manager begins with the checkpoints that it finds there */
+let dir: string;
 
 function createMockConfig(): CheckpointConfig {
   return {
     enabled: true,
-    dir: './test-checkpoints',
+    dir,
     frequency: 5,
     keep: {
       best: 2,
@@ -141,8 +146,13 @@ describe('CheckpointManager', () => {
   let manager: CheckpointManager;
 
   beforeEach(async () => {
+    dir = mkdtempSync(join(tmpdir(), 'checkpoints-'));
     manager = new CheckpointManager(createMockConfig());
     await manager.initialize();
+  });
+
+  afterEach(() => {
+    rmSync(dir, { recursive: true, force: true });
   });
 
   describe('Construction and Initialization', () => {
@@ -219,6 +229,28 @@ describe('CheckpointManager', () => {
 
       const checkpoints = manager.listCheckpoints();
       expect(checkpoints).toHaveLength(2);
+    });
+
+    it('should keep the best checkpoint while newer and worse ones are saved', async () => {
+      const paths: string[] = [];
+      for (let epoch = 1; epoch <= 8; epoch++) {
+        const metrics = createMockMetrics();
+        metrics.loss.validation = epoch;
+        paths.push(
+          await manager.save({
+            epoch,
+            metrics,
+            modelConfig: createMockModelConfig(),
+            trainingConfig: createMockTrainingConfig(),
+            timestamp: Date.now(),
+          })
+        );
+      }
+
+      expect(manager.getBestCheckpoint()?.epoch).toBe(1);
+      expect(existsSync(paths[0])).toBe(true);
+      expect(existsSync(paths[7])).toBe(true);
+      expect(existsSync(paths[3])).toBe(false);
     });
 
     it('should mark best checkpoints', async () => {
