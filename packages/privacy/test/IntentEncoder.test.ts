@@ -179,14 +179,13 @@ describe('IntentEncoder - ε-Differential Privacy', () => {
     expect(lowDiff).toBeGreaterThan(highDiff * 0.5);
   });
 
-  it('should bound sensitivity', async () => {
-    // Encoding similar queries should not produce vastly different outputs
-    const intent1 = await encoder.encode('The quick brown fox');
-    const intent2 = await encoder.encode('The quick brown cat');
-
-    // Similar queries should have relatively close embeddings
-    const similarity = cosineSimilarity(intent1.vector, intent2.vector);
-    expect(similarity).toBeGreaterThan(0);
+  it('should give vectors of length 1, whatever the query', async () => {
+    // That similar queries stay close cannot be tested here: the offline embedder knows nothing
+    // of meaning, and at ε = 1 the noise hides it from any embedder
+    for (const query of ['x', 'The quick brown fox', 'a long question '.repeat(50)]) {
+      const { vector } = await encoder.encode(query);
+      expect(Math.sqrt(vector.reduce((sum, x) => sum + x * x, 0))).toBeCloseTo(1, 4);
+    }
   });
 
   it('should prevent reconstruction', async () => {

@@ -375,11 +375,13 @@ export class HardwareAwareDispatcher {
   ): ResourceSpec | undefined {
     const capabilities = assessCapabilities(state);
 
-    if (!capabilities.recommendedResource) {
+    // Nothing is recommended on a busy machine, but it was found able to take the query, and a
+    // local decision has to say where it runs
+    const resourceType =
+      capabilities.recommendedResource ?? (capabilities.hasCPU ? "cpu" : null);
+    if (!resourceType) {
       return undefined;
     }
-
-    const resourceType = capabilities.recommendedResource;
 
     // Build resource spec
     const spec: ResourceSpec = {

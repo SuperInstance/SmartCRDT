@@ -270,6 +270,21 @@ describe('HardwareAwareDispatcher', () => {
   });
 
   describe('resource selection', () => {
+    it('should name a resource on a machine that is busy but not too busy', async () => {
+      const state = {
+        cpu: { usage: 0.9, availableCores: 4, physicalCores: 4, loadAverage: [3, 3, 3] },
+        memory: { usageRatio: 0.5 },
+        thermal: { zone: 'normal' },
+      } as unknown as HardwareState;
+      const { selectLocalResource } = dispatcher as unknown as {
+        selectLocalResource(query: RefinedQuery, state: HardwareState, constraints: object): unknown;
+      };
+
+      expect(selectLocalResource.call(dispatcher, createMockQuery(), state, {})).toMatchObject({
+        type: 'cpu',
+      });
+    });
+
     it('should include resource spec for local processing', async () => {
       await dispatcher.start();
       const query = createMockQuery({

@@ -30,6 +30,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      # The README and Dependabot install with pnpm
+      - name: Check that pnpm can install the same
+        run: npx --yes pnpm@10.28.0 install --frozen-lockfile --lockfile-only
+
       - name: Cache node_modules
         uses: actions/cache/save@v6
         with:

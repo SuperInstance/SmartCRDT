@@ -1,2 +1,6 @@
 packages:
   - 'packages/*'
+
+# The packages depend on each other by version, as npm wants it. Without this, pnpm looks for
+# them in the public registry, where they are not. Dependabot uses pnpm as well.
+linkWorkspacePackages: true
