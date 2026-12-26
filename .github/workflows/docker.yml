@@ -16,6 +16,12 @@ env:
   REGISTRY: docker.io
   IMAGE_NAME: lsi-ecosystem
 
+
+# The organisation default token is read-only.
+# These are the scopes this workflow actually uses.
+permissions:
+  contents: read
+  security-events: write
 jobs:
   build:
     runs-on: ubuntu-latest
