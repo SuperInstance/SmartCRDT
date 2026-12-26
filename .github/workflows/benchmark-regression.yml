@@ -9,6 +9,12 @@ on:
     # Run daily at 2 AM UTC
     - cron: '0 2 * * *'
 
+
+# The organisation default token is read-only.
+# These are the scopes this workflow actually uses.
+permissions:
+  contents: read
+  issues: write
 jobs:
   benchmark:
     runs-on: ${{ matrix.os }}
