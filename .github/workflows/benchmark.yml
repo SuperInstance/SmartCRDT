@@ -13,6 +13,11 @@ env:
   NODE_VERSION: '20'
   CACHE_VERSION: 'v1'
 
+
+# The organisation default token is read-only.
+# These are the scopes this workflow actually uses.
+permissions:
+  contents: write
 jobs:
   benchmark:
     name: Performance Benchmark
