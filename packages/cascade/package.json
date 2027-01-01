@@ -27,11 +27,11 @@
   "devDependencies": {
     "axios": "^1.7.7",
     "ioredis": "^5.4.1",
-    "redis": "^4.7.0"
+    "redis": "^6.4.0"
   },
   "peerDependencies": {
     "ioredis": "^5.4.1",
-    "redis": "^4.7.0"
+    "redis": "^6.4.0"
   },
   "peerDependenciesMeta": {
     "ioredis": {
