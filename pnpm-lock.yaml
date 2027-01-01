@@ -205,8 +205,8 @@ importers:
   packages/core:
     devDependencies:
       systeminformation:
-        specifier: ^5.23.5
-        version: 5.33.40
+        specifier: ^6.4.0
+        version: 6.4.0
 
   packages/embeddings: {}
 
@@ -1854,9 +1854,9 @@ packages:
   symbol-tree@3.2.4:
     resolution: {integrity: sha512-9QNk5KwDF+Bvz+PyObkmSYjI5ksVUYtjW7AU22r2NKcfLJcXp96hkDWU3+XndOsUb+AQ9QhfzfCT2O+CNWT5Tw==}
 
-  systeminformation@5.33.40:
-    resolution: {integrity: sha512-jHK3Gj6ZO8kEqW1qrp1e4dOO6egs82f1217nsLoM4ddDaE9iBUVXd1F56OyJ5NwpYc6fO4v5HFNj0YZ3g0TCWg==}
-    engines: {node: '>=10.0.0'}
+  systeminformation@6.4.0:
+    resolution: {integrity: sha512-ub9YlkChdn5LA3TMi5KguKPFxzEq6MqeBTyUqBO26of7WCpMQwYrhLsPojB7jYQv6XGllMCB/nM8OFAthCVgog==}
+    engines: {node: '>=20.0.0'}
     os: [darwin, linux, win32, freebsd, openbsd, netbsd, sunos, android]
     hasBin: true
 
@@ -3723,7 +3723,7 @@ snapshots:
   symbol-tree@3.2.4:
     optional: true
 
-  systeminformation@5.33.40: {}
+  systeminformation@6.4.0: {}
 
   tar@8.2.0: {}
 

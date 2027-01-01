@@ -20,10 +20,10 @@
   ],
   "license": "MIT",
   "devDependencies": {
-    "systeminformation": "^5.23.5"
+    "systeminformation": "^6.4.0"
   },
   "peerDependencies": {
-    "systeminformation": "^5.23.5"
+    "systeminformation": "^6.4.0"
   },
   "peerDependenciesMeta": {
     "systeminformation": {
