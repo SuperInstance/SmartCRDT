@@ -35,7 +35,7 @@
     "cli-table3": "^0.6.5",
     "commander": "^12.1.0",
     "fs-extra": "^11.2.0",
-    "inquirer": "^9.3.7",
+    "inquirer": "^16.0.3",
     "ora": "^8.1.0",
     "semver": "^7.6.3",
     "yaml": "^2.5.0"
